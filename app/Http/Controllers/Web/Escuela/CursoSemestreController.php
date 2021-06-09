@@ -99,7 +99,7 @@ class CursoSemestreController extends Controller
         $alumnos->map(function ($alumno) use ($request, $escuela, $semestre) {
             $alumno->veces = Rendimiento::where('Alumno', $alumno->Alumno)->where('Escuela', $escuela->escuela_id)
                     ->where('Curso', $request->get('curso'))->where('Semestre', '>=', '2015-1')
-                    ->where('Semestre', '!=', '2017-0')->where('Promedio', '<', '11')
+                    ->where('Semestre', 'NOT LIKE', '%-0')->where('Promedio', '<', '11')
                     ->where('Semestre', '<', $semestre)->count() + 1;
             return $alumno;
         });
