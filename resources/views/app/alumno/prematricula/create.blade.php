@@ -217,12 +217,12 @@
                     @else
                         <div class="label label-danger">No</div>
                     @endif
-                </li>
+                </li>{{--}}
                 <li class="list-group-item list-item-sm">
                     <h5 class="list-group-item-heading">Cursos máximos que puede llevar:</h5>
 
                     <p class="list-group-item-text">{{config('settings.numero_maximo_cursos')}}</p>
-                </li>
+                </li>--}}
             </ul>
         </div>
         <div class="tab-pane fade in" id="tab_reportes">
