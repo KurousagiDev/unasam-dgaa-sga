@@ -93,15 +93,15 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 --}}
 @include('layout.sidebar._sidebar_item', ['id' => 'renovacion_datos_moviles', 'url' => '/evaluaciones/renovacion_datos_moviles/create', 'icon' => 'pli-check','text' => 'Renovación de datos móviles', 'is_title' => true])
 
-{{--Prematricula
+{{--Prematricula--}}
 
 <li>
     <a href="{{route('alumno.prematricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Prematrícula 2020-1</span>
+        <span class="menu-title">Prematrícula 2021-1</span>
     </a>
 </li>
---}}
+
 {{--Sílabos--}}
 
 {{--Horarios--}}

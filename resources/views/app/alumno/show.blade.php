@@ -96,10 +96,10 @@
  --}}
                     <div class="panel">
                         <div class="panel-body">
-                            <h2>La matrícula del semestre 2020-2 esta activa:</h2>
-                            <a href="{{route('alumno.matricula.create',[$alumno])}}"
+                            <h2>La prematrícula del semestre 2021-1 esta activa:</h2>
+                            <a href="{{route('alumno.prematricula.create',[$alumno])}}"
                                class="btn btn-sm btn-primary pull-right" type="submit"><i
-                                        class="psi-right-4 icon-fw"></i> Ir a la matrícula
+                                        class="psi-right-4 icon-fw"></i> Ir a la prematrícula
                             </a>
                         </div>
                     </div>
