@@ -311,8 +311,10 @@ class PreMatriculaController extends Controller
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
 
+        $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
+        /*
        if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
-            $ciclo_maximo_consecutivo = 6;
+            $ciclo_maximo_consecutivo = 5;
         } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
             $ciclo_maximo_consecutivo = 8;
         } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
@@ -321,7 +323,7 @@ class PreMatriculaController extends Controller
             $ciclo_maximo_consecutivo = 12;
         } else {
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
-        }
+        }*/
      //   $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
       //  return compact('ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;

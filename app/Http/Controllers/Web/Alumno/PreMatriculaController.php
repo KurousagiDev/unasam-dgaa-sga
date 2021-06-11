@@ -63,9 +63,10 @@ class PreMatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-            if (!$estado_alumno->esta_matriculado) {
+          /*  if (!$estado_alumno->esta_matriculado) {
                 abort(403, 'Usted no se encuentra matriculado el semestre 2018-2.');
             }
+          */
             if (!$alumno->Activo) {
                 abort(403, 'Alumno no activo');
             }
