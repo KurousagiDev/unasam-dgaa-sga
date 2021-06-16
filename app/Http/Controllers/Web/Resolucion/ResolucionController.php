@@ -53,7 +53,7 @@ class ResolucionController extends Controller
 
         $datos = $request->get('resolucion');
         $datos['alumnos'] = json_encode($datos['alumno']);
-   //     $datos['semestre'] = $this->inicializarSemestre($request);
+        $datos['semestre'] = $this->inicializarSemestre($request);
 
 
         if ($datos['motivo'] == 'reincorporacion') {
