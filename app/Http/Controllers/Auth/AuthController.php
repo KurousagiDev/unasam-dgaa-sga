@@ -52,10 +52,12 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         if ($request->get('tipoUsuario') == 1) {
+            abort(503);
             $auth = auth()->guard('alumno');
             Session::put('guard', 'alumno');
             $usuario = Alumno::where('alumno', $request->get('usuario'))->where('password', $request->get('password'))->first();
         } elseif ($request->get('tipoUsuario') == 2) {
+            abort(503);
             $auth = auth()->guard('docente');
             Session::put('guard', 'docente');
             $usuario = Trabajador::where('Dni', $request->get('usuario'))->where('Password', $request->get('password'))->first();

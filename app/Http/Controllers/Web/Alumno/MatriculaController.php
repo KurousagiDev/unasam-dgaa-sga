@@ -53,7 +53,7 @@ class MatriculaController extends Controller
     {
         if (guard() == 'alumno' || guard() == 'admin') {
             if (!user()->administrador()) {
-                if ($alumno->escuela->horario()) {
+                if ($alumno->escuela->horario) {
                     if (!$alumno->escuela->horario()->validado) {
                         abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
                     }
