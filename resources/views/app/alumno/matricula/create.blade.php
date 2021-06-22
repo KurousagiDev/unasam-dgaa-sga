@@ -219,7 +219,7 @@
             </ul>
             <hr>
             <ul class="list-group bg-trans">
-                <li class="list-group-item list-item-sm">
+                <!--li class="list-group-item list-item-sm">
                     <h5 class="list-group-item-heading ">Monto de matrícula</h5>
 
                     <p class="list-group-item-text">S/ {{sprintf('%.2f',config('settings.monto_matricula'))}}</p>
@@ -228,7 +228,7 @@
                     <h5 class="list-group-item-heading ">Monto por crédito</h5>
 
                     <p class="list-group-item-text">S/ {{sprintf('%.2f',config('settings.monto_creditos'))}}</p>
-                </li>
+                </li-->
                 <li class="list-group-item list-item-sm">
                     <h5 class="list-group-item-heading">Se permiten adelantar cursos:</h5>
 
@@ -238,11 +238,11 @@
                         <div class="label label-danger">No</div>
                     @endif
                 </li>
-                <li class="list-group-item list-item-sm">
+                <!--li class="list-group-item list-item-sm">
                     <h5 class="list-group-item-heading">Cursos máximos que puede llevar:</h5>
 
                     <p class="list-group-item-text">{{config('settings.numero_maximo_cursos')}}</p>
-                </li>
+                </li-->
             </ul>
         </div>
         <div class="tab-pane fade in" id="tab_reportes">
