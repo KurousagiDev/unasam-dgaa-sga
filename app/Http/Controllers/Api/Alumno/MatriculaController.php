@@ -209,12 +209,13 @@ class MatriculaController extends Controller
         $extra = $sin_restricciones_capacidad?'Sin restriccion capacidad. ':'';
         $extra = $extra . ($sin_restricciones_horario?'Sin restriccion horario. ':'');
 
-
+/*
         $paralelos = $alumno->rendimientos()->where('Semestre', $semestre)->where('Observaciones','LIKE','Paralel%')->count();
 
         if ($paralelos > 0 && $request->has('paralelo')){
             return response(['message' => 'Solo puede seleccionar un paralelo'], 403);
         }
+        */
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
@@ -230,7 +231,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => ($request->has('motivo') ? $request->get('motivo') : 'Matrícula 2020-0.') . ' - ' . $extra,
+            'Observaciones' => ($request->has('motivo') ? $request->get('motivo') : 'Matrícula 2021-1.') . ' - ' . $extra,
             /*   TODO
             Este es el caso normal
             'modificable' => guard()=='admin'?false:true,*/
