@@ -80,7 +80,6 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
     <a href="/alumno/{{user()->getId()}}/voucher/{{config('settings.semestre')}}">
         <i class="pli-receipt"></i>
         <span class="menu-title">Registro de voucher</span>
-        <span class="label label-success pull-right">N</span>
     </a>
 </li>
 {{--Matricula
@@ -99,6 +98,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
     <a href="{{route('alumno.matricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
         <span class="menu-title">Matrícula 2021-1</span>
+        <span class="label label-success pull-right">N</span>
     </a>
 </li>
 
