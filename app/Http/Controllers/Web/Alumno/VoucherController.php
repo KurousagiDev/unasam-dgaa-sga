@@ -15,7 +15,7 @@ class VoucherController extends Controller
 {
     public function index (Alumno $alumno, Semestre $semestre)
     {
-        abort(403, 'Proceso de validación finalizado');
+        abort(403, 'La subida de vouchers se habilitará a partir del 24/06/2021');
         if($semestre->Semestre != config('settings.semestre')){
             abort(403);
         }
