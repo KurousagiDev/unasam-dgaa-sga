@@ -46,7 +46,7 @@ class VoucherController extends Controller
 
         $voucher = $alumno->vouchers()->create($data);
         $slug = implode('-', [
-            $voucher->id, $alumno->getId(), 'voucher', $data['tipo'], $alumno->vouchers()->where('semestre', $semestre->Semestre)->count(), Carbon::now()->timestamp
+            $alumno->getId(), 'voucher', $data['tipo'], $alumno->vouchers()->where('semestre', $semestre->Semestre)->count(), Carbon::now()->timestamp
         ]);
         $voucher->archivo = $slug . '.' . $request->archivo->getClientOriginalExtension();
 
