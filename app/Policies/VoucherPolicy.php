@@ -56,7 +56,7 @@ class VoucherPolicy
 
     public function before($usuario, $ability)
     {
-        if ($usuario->administrador_general()) {
+        if ($usuario->administrador()) {
             return true;
         }
     }

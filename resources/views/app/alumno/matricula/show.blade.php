@@ -7,7 +7,7 @@
         @include('auth._header')
         <div class="row">
             <div class="col-xs-8">
-                @if($alumno->pago || $semestre->Semestre != '2020-0')
+                @if($alumno->pago)
                     <h2>Ficha de Matricula
                         <small>{{$semestre->Semestre}}</small>
                     </h2>
