@@ -12,7 +12,7 @@ class Voucher extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'tipo','monto','numero','operacion','archivo','fecha','valido','user_id','user_type','semestre','validador_id','validador_type'
+        'tipo','monto','numero','operacion','archivo','fecha','valido','user_id','user_type','semestre','validador_id','validador_type','motivo'
     ];
 
     protected $casts = [

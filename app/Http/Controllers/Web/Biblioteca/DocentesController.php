@@ -35,7 +35,7 @@ class DocentesController extends Controller
             $total = $total == 0 ? 1 : $total;
         }
 
-        return view('biblioteca.escuelas.index', compact('escuelas', 'escuela', 'alumnos', 'total'));
+        return view('app.biblioteca.escuelas.index', compact('escuelas', 'escuela', 'alumnos', 'total'));
     }
 
     public function escuelaAll(Request $request)
@@ -44,7 +44,7 @@ class DocentesController extends Controller
 
         $alumnos = collect(DB::connection('biblioteca')->select('CALL kw_alumnos_todos'));
         $alumnos = collect();
-        return view('biblioteca.escuelas.todos', compact('alumnos'));
+        return view('app.biblioteca.escuelas.todos', compact('alumnos'));
     }
     public function libros(Request $request)
     {
@@ -61,7 +61,7 @@ class DocentesController extends Controller
             $total = $total == 0 ? 1 : $total;
         }
 
-        return view('biblioteca.libros.index', compact('escuelas', 'escuela', 'libros', 'total'));
+        return view('app.biblioteca.libros.index', compact('escuelas', 'escuela', 'libros', 'total'));
     }
 
     public function librosAll(Request $request)
@@ -69,7 +69,7 @@ class DocentesController extends Controller
         $this->authorizeForUser(user(), 'viewAll', Escuela::class);
 
         $libros = collect(DB::connection('biblioteca')->select('CALL kw_libros_todos'));
-        return view('biblioteca.libros.todos', compact('libros'));
+        return view('app.biblioteca.libros.todos', compact('libros'));
     }
 
     /**

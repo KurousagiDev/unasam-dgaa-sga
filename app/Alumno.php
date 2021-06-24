@@ -380,6 +380,10 @@ class Alumno extends Authenticatable
     {
         return false;
     }
+    public function administrador_general()
+    {
+        return false;
+    }
 
     public function getId()
     {

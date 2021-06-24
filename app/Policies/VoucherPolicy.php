@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Sga\Voucher;
+use App\Rendimiento;
+use App\Semestre;
+use Illuminate\Auth\Access\HandlesAuthorization;
+
+class VoucherPolicy
+{
+    use HandlesAuthorization;
+
+
+    /**
+     * Create a new policy instance.
+     *
+     */
+    public function __construct()
+    {
+        //
+    }
+
+
+    public function create($user, $model, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = Semestre::findOrFail(config('settings.semestre'));
+        }
+        $matriculado = Rendimiento::where('Semestre', $semestre->Semestre)->where('Alumno', $user->getId())->get()->count() > 0;
+        return $matriculado && $semestre->Semestre === config('settings.semestre') && config('settings.vouchers');
+    }
+
+    public function edit($usuario, Voucher $voucher, $semestre = null)
+    {
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $voucher->alumno->Escuela);
+        }
+        return $usuario === $voucher->alumno;
+    }
+
+    public function delete($usuario, Voucher $voucher)
+    {
+        if ($voucher->valido) {
+            return abort(403, 'Ya está validado');
+        }
+        if ($voucher->semestre !== config('settings.semestre')) {
+            return abort(403, 'Voucher de otro semestre');
+        }
+
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $voucher->alumno->Escuela);
+        }
+        return $usuario->getId() === $voucher->alumno_id;
+    }
+
+    public function before($usuario, $ability)
+    {
+        if ($usuario->administrador_general()) {
+            return true;
+        }
+    }
+
+}

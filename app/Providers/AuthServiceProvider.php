@@ -21,11 +21,13 @@ class AuthServiceProvider extends ServiceProvider
         'App\Silabo' => 'App\Policies\SilaboPolicy',
         'App\Docente' => 'App\Policies\DocentePolicy',
         'App\Models\Sga\FichaSalud' => 'App\Policies\FichaSaludPolicy',
+        'App\Models\Sga\Voucher' => 'App\Policies\VoucherPolicy',
         /* Plan estudios */
         'App\Models\Sga\PlanEstudio' => 'App\Policies\PlanEstudios\PlanPolicy',
         /* Indicadores calidad */
         'App\Models\Calidad\Proceso' => 'App\Policies\Calidad\ProcesoPolicy',
-        'App\Models\Calidad\Indicador' => 'App\Policies\Calidad\IndicadorPolicy'
+        'App\Models\Calidad\Indicador' => 'App\Policies\Calidad\IndicadorPolicy',
+       // \App\Models\Sga\Voucher::class => \App\Policies\VoucherPolicy::class
     ];
 
     /**

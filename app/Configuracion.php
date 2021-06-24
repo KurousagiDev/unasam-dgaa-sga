@@ -18,6 +18,7 @@ class Configuracion extends Model
         'matricula' => 'boolean',
         'actas' => 'boolean',
         'pedir_ficha' => 'boolean',
+        'vouchers' => 'boolean',
         'numero_maximo_cursos' => 'integer',
         'permitir_adelantar_cursos' => 'boolean'
     ];
