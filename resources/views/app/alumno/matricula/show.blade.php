@@ -27,7 +27,7 @@
         </div>
         <div class="row">
             <div class="col-xs-8">
-                <h4>{{utf8_encode($alumno->NombreCompleto)}}
+                <h4>{{$alumno->NombreCompleto}}
                     <small>{{$alumno->getId()}}</small>
                 </h4>
             </div>
