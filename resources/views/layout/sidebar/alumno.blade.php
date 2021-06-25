@@ -28,7 +28,7 @@
 <li class="list-header">Reportes</li>
 
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('alumno.reportes',
-user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' => true])
+user()), 'icon' => 'pli-pie-chart-3', 'text' => 'Todos los reportes', 'is_title' => true])
 
 <li>
     <a href="#">
@@ -75,7 +75,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 
 {{--Curricula--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index',
-user()->escuela), 'icon' => 'ti-file', 'text' => 'Plan curricular', 'is_title' => true])
+user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular', 'is_title' => true])
 
 
 <li class="list-header">Procesos</li>
