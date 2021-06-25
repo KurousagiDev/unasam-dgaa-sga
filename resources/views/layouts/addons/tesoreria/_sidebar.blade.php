@@ -72,13 +72,14 @@
                     {{--Links--}}
                     <ul id="mainnav-menu" class="list-group">
                         @if (guard()=='alumno')
+                            @include('layout.sidebar.alumno')
                         @endif
                         @if (guard()=='docente')
 
                         @endif
                         @if (guard()=='admin')
                                 @include('layout.sidebar._sidebar_item', ['id' => 'tesoreria_vouchers_index', 'url' => '/tesoreria/vouchers', 'icon' => 'pli-receipt','text' => 'Validación de váuchers', 'is_title' => true])
-                            @endif
+                        @endif
                     </ul>
 
                     @include('layouts.common.adicionales_sidebar')
