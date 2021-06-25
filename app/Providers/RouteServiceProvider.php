@@ -42,7 +42,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapWebRoutes($router);
 
         /** Addons */
-        $this->mapCalidadRoutes($router);
+     //   $this->mapCalidadRoutes($router);
         $this->mapTesoreriaRoutes($router);
 
         //
