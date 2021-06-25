@@ -35,6 +35,8 @@
         ],
         "psr-4": {
             "App\\": "app/",
+            "Calidad\\": "calidad/",
+            "Tesoreria\\": "addons/tesoreria/",
             "Helpers\\": "helpers/"
         },
         "files": [
