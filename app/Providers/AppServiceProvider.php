@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
         Carbon::setLocale(config('app.locale_carbon'));
         setlocale(LC_TIME, config('app.locale_carbon'));
 
-        /*if (!Collection::hasMacro('paginate')) {
+        if (!Collection::hasMacro('paginate')) {
 
             Collection::macro('paginate',
                 function ($perPage = 15, $page = null, $options = []) {
@@ -33,7 +33,7 @@ class AppServiceProvider extends ServiceProvider
                         'query' =>request()->all()
                     ]));
                 });
-        }*/
+        }
 
     }
 
