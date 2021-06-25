@@ -41,6 +41,10 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapAllRoutes($router);
         $this->mapWebRoutes($router);
 
+        /** Addons */
+        $this->mapCalidadRoutes($router);
+        $this->mapTesoreriaRoutes($router);
+
         //
     }
 
@@ -58,6 +62,26 @@ class RouteServiceProvider extends ServiceProvider
             'namespace' => $this->namespace, 'middleware' => 'web',
         ], function ($router) {
             require base_path('routes/web.php');
+        });
+    }
+    protected function mapCalidadRoutes(Router $router)
+    {
+        $router->group([
+            'namespace' => 'Calidad\Http\Controllers',
+            'middleware' => 'web',
+            'prefix' => 'calidad',
+        ], function ($router) {
+            require base_path('routes/calidad.php');
+        });
+    }
+    protected function mapTesoreriaRoutes(Router $router)
+    {
+        $router->group([
+            'namespace' => 'Tesoreria\Http\Controllers',
+            'middleware' => 'web',
+            'prefix' => 'tesoreria',
+        ], function ($router) {
+            require base_path('routes/tesoreria.php');
         });
     }
 
