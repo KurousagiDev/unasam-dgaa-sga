@@ -86,7 +86,7 @@
 											   data-caption="Imágenes" style="vertical-align: middle">
 												@if(substr($voucher->archivo, -3) =='pdf')
 													<div class="text-center">
-														<embed src="/res/silabos/2015-2-250253-1-02-25-efc432-ingenieria-del-software-i.pdf"
+														<embed src="/res/vouchers/{{$voucher->archivo}}"
 															   width="200" height="200">
 
 													</div>
