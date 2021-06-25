@@ -72,60 +72,16 @@
                     {{--Links--}}
                     <ul id="mainnav-menu" class="list-group">
                         @if (guard()=='alumno')
-                            @include('layout.sidebar.alumno')
                         @endif
                         @if (guard()=='docente')
-                            @include('layout.sidebar.docente')
+
                         @endif
                         @if (guard()=='admin')
-                            @if(user()->administrador())
-                                @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.edit', 21), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
-                                @include('layout.sidebar._sidebar_item', ['id' => 'alumno2_index', 'url' => route('plan_estudios.plan.show', 21), 'icon' => 'pli-pie-chart-2','text' => 'Ver plan', 'is_title' => true])
-                                @include('layout.sidebar._sidebar_item', ['id' => 'alumno3_index', 'url' => route('plan_estudios.plan.reunion', 21), 'icon' => 'pli-business-mens','text' => 'Reuniones de trabajo', 'is_title' => true])
-                            @elseif(user()->esDirectorEscuela())
-                                @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
-                            @elseif(user()->esDirectorDepartamento())
-                                @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_departamento_cursos_index', 'url' => route('plan_estudios.departamento.cursos.index', user()->departamentos()->first()), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true])
-
-                            @elseif(user()->esPlanesEstudios())
-                                @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
+                                @include('layout.sidebar._sidebar_item', ['id' => 'tesoreria_vouchers_index', 'url' => '/tesoreria/vouchers', 'icon' => 'pli-receipt','text' => 'Validación de váuchers', 'is_title' => true])
                             @endif
-                        @endif
                     </ul>
-                    <!--div class="mainnav-widget">
 
-                        <div id="demo-wg-server" class="hide-small mainnav-widget-content">
-                            <ul class="list-group">
-                                <li class="list-divider mar-no"></li>
-                                <li class="list-header pad-no mar-ver" style="margin-top: 10px !important">Programa innóvate Perú</li>
-                                <li class="mar-btm">
-                                    <p>Concurso de innovación y absorción tecnológica</p>
-                                </li>
-                                <li>
-                                    <img src="/images/logo_onnovate.png" alt="">
-                                </li>
-                                <li class="pad-ver"><a href="/res/ppt_publicidad_innovacion.pdf"
-                                                       class="btn btn-success">Más detalles</a></li>
-                            </ul>
-                        </div>
-                    </div-->
-
-                    <ul id="mainnav-menu" class="list-group">
-                        <li class="list-divider"></li>
-                        <li class="list-header">Plataformas</li>
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sva', 'url' => '/sva',
-                  'icon' => 'ti-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria',
-                    'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
-                        <li class="list-divider"></li>
-                        <li class="list-header">Licenciamiento</li>
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/reportes',
-                  'icon' => 'pli-folder-with-document', 'text' => 'Reportes', 'is_title' => true, 'class'=> ''])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index2', 'url' => '/normativa',
-                       'icon' => 'pli-file-clipboard-file-text', 'text' => 'Normatividad', 'is_title' => true])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index3', 'url' => '/manuales',
-                 'icon' => 'pli-books', 'text' => 'Manuales', 'is_title' => true])
-                    </ul>
+                    @include('layouts.common.adicionales_sidebar')
 
                 </div>
                 <div class="nano-pane">

@@ -1,8 +1,8 @@
 @extends('layout.principal')
-@section('pagetitle', 'Subir voucher de matrícula')
+@section('pagetitle', 'Subir váucher de matrícula')
 
 @section('title')
-	<h1 class="page-header text-overflow">Voucher de matrícula</h1>
+	<h1 class="page-header text-overflow">Váucher de matrícula</h1>
 @endsection
 @section('breadcrumb')
 	<li>{{$alumno->NombreCompleto}}</li>
@@ -15,7 +15,7 @@
 		<div class="col-xs-12">
 			<div class="panel panel-bordered-primary">
 				<div class="panel-heading">
-					<h3 class="panel-title">Subir voucher de matrícula</h3>
+					<h3 class="panel-title">Subir váucher de matrícula</h3>
 				</div>
 				<div class="panel-body">
 					<form action="/alumno/{{$alumno->alumno}}/voucher/{{$semestre->Semestre}}" method="POST"
@@ -83,7 +83,7 @@
 						</div>
 						<div class="row">
 							<div class="col-xs-12 col-md-4 col-md-offset-4 text-center">
-								<button class="btn btn-primary btn-block">Subir voucher</button>
+								<button class="btn btn-primary btn-block">Subir váucher</button>
 							</div>
 						</div>
 					</form>
@@ -91,7 +91,7 @@
 						<hr>
 						<div class="row">
 							<div class="col-xs-12">
-								<h4>Vouchers subidos</h4>
+								<h4>Váuchers subidos</h4>
 							</div>
 						</div>
 						<div class="row">
@@ -103,7 +103,7 @@
 										<th>Fecha</th>
 										<th>Motivo</th>
 										<th>Monto</th>
-										<th>Voucher</th>
+										<th>Váucher</th>
 										<th></th>
 									</tr>
 									</thead>

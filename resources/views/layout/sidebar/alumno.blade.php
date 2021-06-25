@@ -79,7 +79,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 <li>
     <a href="/alumno/{{user()->getId()}}/voucher/{{config('settings.semestre')}}">
         <i class="pli-receipt"></i>
-        <span class="menu-title">Registro de voucher</span>
+        <span class="menu-title">Registro de váuchers</span>
     </a>
 </li>
 {{--Matricula

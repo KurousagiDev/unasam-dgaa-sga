@@ -1,0 +1,39 @@
+<?php
+
+namespace Tesoreria\Http\Controllers;
+
+use App\Models\Sga\Voucher;
+use DB;
+use Illuminate\Http\Request;
+
+class VouchersController extends Controller
+{
+    public function index()
+    {
+        $semestre = $this->inicializarSemestre();
+
+        $vouchers = DB::connection('sqlsrv')->select('EXEC sga.kw_tesoreria_vouchers_index ?,?,?', [$semestre, (int)request('validos')?:0, (int)request('revisados')?:0]);
+        $vouchers = $this->convierteConsultaAObjeto($vouchers);
+
+
+        $this->authorizeForUser(user(), 'validar', Voucher::class);
+
+        $busqueda = request('busqueda')?:'';
+        if($busqueda){
+            $vouchers = $vouchers->filter(function ($v) use ($busqueda){
+                return $this->like($v->nombre_completo, $busqueda) || $this->like($v->codigo, $busqueda) || $this->like($v->numero, $busqueda);
+            });
+        }
+
+        $alumnos = $vouchers->groupBy('alumno_id')->paginate(15);
+
+        return view('addons.tesoreria.vouchers.index', compact('alumnos','semestre'));
+    }
+
+
+    public function like($text, $needle)
+    {
+        return starts_with($text, $needle) || ends_with($text, $needle);
+
+    }
+}

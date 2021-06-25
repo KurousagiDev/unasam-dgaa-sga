@@ -20,7 +20,7 @@ class EscuelasController extends Controller
      */
     public function index()
     {
-        return view('plan_estudios.escuelas.index');
+        return view('addons.plan_estudios.escuelas.index');
     }
 
     /**
@@ -65,7 +65,7 @@ class EscuelasController extends Controller
         $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas ?', [$plan_estudio_id]);
         $datos = $this->convierteConsultaAObjeto($datos)->first();
 
-        return view('plan_estudios.escuelas.show', compact('escuela', 'datos'));
+        return view('addons.plan_estudios.escuelas.show', compact('escuela', 'datos'));
     }
 
     /**

@@ -1,0 +1,14 @@
+<li class="list-header">Plataformas</li>
+@if(!isset($sva) || $sva)
+	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sva', 'url' => '/sva', 'icon' => 'pli-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
+@endif
+@if(!isset($sga) || $sga)
+	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sga', 'url' => '/', 'icon' => 'pli-tablet-2', 'text' => 'SGA UNASAM', 'is_title' => true, 'class'=> ''])
+@endif
+@if(!isset($tutoria) || $tutoria)
+	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria', 'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
+@endif
+@if(!isset($tesoreria) || $tesoreria)
+	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tesoreria', 'url' => '/tesoreria', 'icon' => 'pli-cash-register-2', 'text' => 'Tesorería', 'is_title' => true, 'class'=> ''])
+@endif
+<li class="list-divider"></li>

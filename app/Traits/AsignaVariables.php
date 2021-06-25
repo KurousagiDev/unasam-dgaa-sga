@@ -14,8 +14,11 @@ trait AsignaVariables
     }
 
 
-    public function inicializarSemestre($request)
+    public function inicializarSemestre($request = null)
     {
+        if(is_null($request)){
+            $request = request();
+        }
         return $this->asignarVariable('semestre', config('settings.semestre'), $request);
     }
 

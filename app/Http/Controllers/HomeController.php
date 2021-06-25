@@ -107,6 +107,12 @@ class HomeController extends Controller
                 }
                 return redirect(route('calidad.proceso.index'));
             }
+            if (user()->esTesoreria()) {
+                if (!user()->password_cambiado) {
+                    return redirect(route('auth.password.reset'));
+                }
+                return redirect('/tesoreria/vouchers');
+            }
             if (user()->esDirectorDepartamento()) {
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));

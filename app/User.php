@@ -195,6 +195,16 @@ class User extends Authenticatable
         return $this->roles->contains('id', '105');
     }
 
+    /**
+     * Comprueba si el usuario es de tesoreria
+     *
+     * @return mixed
+     */
+    public function esTesoreria()
+    {
+        return $this->roles->contains('id', '115');
+    }
+
 
     /**
      * Comprueba si el usuario es jefe de laboratorio

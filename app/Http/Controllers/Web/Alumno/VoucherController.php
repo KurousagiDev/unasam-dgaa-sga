@@ -41,16 +41,15 @@ class VoucherController extends Controller
         $data['user_id'] = user()->getId();
         $data['user_type'] = get_class(user());
         $data['semestre'] = $semestre->Semestre;
-        $data['archivo'] = 'temp';
 
 
-        $voucher = $alumno->vouchers()->create($data);
         $slug = implode('-', [
             $alumno->getId(), 'voucher', $data['tipo'], $alumno->vouchers()->where('semestre', $semestre->Semestre)->count(), Carbon::now()->timestamp
         ]);
-        $voucher->archivo = $slug . '.' . $request->archivo->getClientOriginalExtension();
+        $data['archivo'] = $slug . '.' . $request->archivo->getClientOriginalExtension();
 
         $request->archivo->move('res/vouchers', $slug . '.' . $request->archivo->getClientOriginalExtension());
+        $voucher = $alumno->vouchers()->create($data);
 
         $voucher->save();
 
@@ -59,12 +58,11 @@ class VoucherController extends Controller
 
     public function update(Voucher $voucher, Request $request)
     {
-        if (guard() == 'alumno') {
-            abort(403, 'Fechas terminadas');
-            return back();
-        }
+        $this->authorizeForUser(user(), 'edit', $voucher);
+
         $data = $request->all();
 
+        $data['revisado'] = true;
         $data['validador_id'] = user()->getId();
         $data['validador_type'] = get_class(user());
         $voucher->update($data);

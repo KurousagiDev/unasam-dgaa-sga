@@ -99,24 +99,7 @@
                         </div>
                     </div-->
 
-                    <ul id="mainnav-menu" class="list-group">
-                        <li class="list-divider"></li>
-                        <li class="list-header">Plataformas</li>
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sva', 'url' => '/sva',
-                  'icon' => 'ti-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria',
-                    'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
-                        <li class="list-divider"></li>
-                        <li class="list-header">Licenciamiento</li>
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/reportes',
-                  'icon' => 'pli-folder-with-document', 'text' => 'Reportes', 'is_title' => true, 'class'=> ''])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index2', 'url' => '/normativa',
-                       'icon' => 'pli-file-clipboard-file-text', 'text' => 'Normatividad', 'is_title' => true])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index3', 'url' => '/manuales',
-                 'icon' => 'pli-books', 'text' => 'Manuales', 'is_title' => true])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index4', 'url' => '/indicadores/encuestas_academicas',
-                 'icon' => 'pli-bar-chart', 'text' => 'Supervisión', 'is_title' => true])
-                    </ul>
+                    @include('layouts.common.adicionales_sidebar', ['sga' => false])
 
                 </div>
                 <div class="nano-pane">
@@ -124,9 +107,6 @@
                 </div>
             </div>
         </div>
-        <!--================================-->
-        <!--End menu-->
-
     </div>
 </nav>
 

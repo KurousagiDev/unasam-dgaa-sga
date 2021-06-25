@@ -1,0 +1,188 @@
+@extends('layouts.addons.tesoreria.app')
+@section('content')
+	<div class="row" id="app">
+		<div class="panel">
+			<div class="panel-heading">
+				<h3 class="panel-title">Validación de váuchers</h3>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-3">
+						<label>Revisados</label><br>
+						<select class="form-control" name="revisados" id="revisados"
+								v-model="revisados">
+							<option value="1">Solo revisados</option>
+							<option value="0">Solo pendientes</option>
+							<option value="2">Todos</option>
+						</select>
+						<input type="hidden" id="revisados_value" value="{{ (int)request('revisados')?:0 }}">
+					</div>
+					<div class="col-md-3">
+						<label>Validados</label><br>
+						<select class="form-control" name="validos" id="validos"
+								v-model="validados">
+							<option value="1">Solo validos</option>
+							<option value="0">Solo no validos</option>
+							<option value="2">Todos</option>
+						</select>
+						<input type="hidden" id="validos_value" value="{{ (int)request('validos')?:0 }}">
+					</div>
+					<div class="col-md-2">
+						<label>&nbsp;</label><br>
+						<a :href="'/tesoreria/vouchers?semestre={{$semestre}}&validos='+validados+'&revisados='+revisados"
+						   class="btn btn-default">Seleccionar
+						</a>
+					</div>
+					<div class="col-md-4"><label>Búsqueda</label><br>
+						<div class="input-group mar-btm">
+							<input class="form-control" id="busqueda" name="busqueda" v-model="busqueda" value="{{request('busqueda')?:''}}">
+							<span class="input-group-btn">
+								<a :href="'/tesoreria/vouchers?semestre={{$semestre}}&validos='+validados+'&revisados='+revisados+'&busqueda='+busqueda" class="btn btn-default">Buscar</a>
+							</span>
+						</div>
+					</div>
+				</div>
+				<hr>
+				<div class="row">
+					<div class="col-xs-12 table-responsive">
+						<table class="table table-bordered table-condensed table-hover">
+							<thead>
+							<tr>
+								<th width="30%" rowspan="2">Alumno</th>
+								<th rowspan="2">Total</th>
+								<th colspan="3">Vouchers</th>
+							</tr>
+							<tr>
+								<th>Datos</th>
+								<th>Imagen</th>
+								<th>Acciones</th>
+							</tr>
+							</thead>
+							<tbody>
+							@foreach($alumnos as $key=>$vouchers)
+								@foreach($vouchers as $key2=>$voucher)
+									<tr>
+										@if($key2===0)
+											<td rowspan="{{$vouchers->count()}}">{{ $voucher->nombre_completo }} <br><small>{{ $voucher->codigo }}</small></td>
+											<td rowspan="{{$vouchers->count()}}" class="text-center">
+												S/ {{ sprintf('%0.2f',$vouchers->sum('monto')) }}
+											</td>
+										@endif
+										<td>
+											<dl class="mar-no">
+												<dt>Número</dt>
+												<dd>{{$voucher->numero}}</dd>
+												<dt>Fecha</dt>
+												<dd>{{$voucher->fecha}}</dd>
+												<dt>Monto</dt>
+												<dd>S/ {{ sprintf('%0.2f', $voucher->monto) }}</dd>
+												<dt>Tipo</dt>
+												<dd>{{$voucher->tipo}}</dd>
+											</dl>
+										</td>
+										<td class="text-center text-middle">
+											<a href="/res/vouchers/{{$voucher->archivo}}"
+											   data-fancybox="alumno{{--str_replace('.','-',$voucher->alumno_id)--}}"
+											   data-caption="Imágenes" style="vertical-align: middle">
+												@if(substr($voucher->archivo, -3) =='pdf')
+													<div class="text-center">
+														<embed src="/res/silabos/2015-2-250253-1-02-25-efc432-ingenieria-del-software-i.pdf"
+															   width="200" height="200">
+
+													</div>
+													Ampliar
+												@else
+													<img src="/res/vouchers/{{$voucher->archivo}}"
+														 width="150" height="150">
+												@endif
+											</a>
+										</td>
+										<td class="text-center">
+											<div class="row">
+												@if($voucher->revisado)
+													<form action="/vouchers/{{$voucher->id}}"
+														  method="POST">
+														{{csrf_field()}}
+														{{method_field('PATCH')}}
+														<div class="form-group ">
+															@if($voucher->valido)
+																<button type="submit" name="valido" value="0"
+																		class="btn btn-danger btn-labeled fa fa-remove">Quitar validación
+																</button>
+															@else
+																<button type="submit" name="valido" value="1"
+																		class="btn btn-success btn-labeled fa fa-check">Validar
+																</button>
+															@endif
+														</div>
+													</form>
+												@else
+													<form action="/vouchers/{{$voucher->id}}"
+														  method="POST">
+														{{csrf_field()}}
+														{{method_field('PATCH')}}
+														<div class="btn-group">
+															<button type="submit" name="valido" value="1"
+																	class="btn btn-success btn-labeled btn-rounded fa fa-check">Válido
+															</button>
+															<button type="submit" name="valido" value="0"
+																	class="btn btn-danger btn-labeled  btn-rounded fa fa-remove">No válido
+															</button>
+														</div>
+													</form>
+												@endif
+											</div>
+											<hr>
+											<div class="row">
+												@if($voucher->revisado)
+													<div class="badge badge-success">Revisado</div>
+													@if($voucher->valido)
+														<div class="badge badge-success">Válido</div>
+													@else
+														<div class="badge badge-danger">No válido</div>
+													@endif
+												@else
+													<div class="badge badge-danger">No revisado</div>
+												@endif
+
+											</div>
+										</td>
+									</tr>
+									</tr>
+								@endforeach
+							@endforeach
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12">
+						{{$alumnos->links()}}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+@endsection
+@section('css')
+	<style>
+        .text-center {
+            vertical-align: middle !important;
+        }
+
+        .text-middle {
+            vertical-align: middle !important;
+        }
+
+        td, th {
+            vertical-align: middle !important;
+        }
+
+	</style>
+	<link rel="stylesheet" href="{{asset('css/plugins/jquery.fancybox.css')}}">
+
+@endsection
+@section('js')
+	<script src="{{asset('js/plugins/jquery.fancybox.js')}}"></script>
+	<script src="/js/addons/tesoreria/vouchers/index.js"></script>
+@endsection

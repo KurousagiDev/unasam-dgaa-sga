@@ -30,13 +30,23 @@ class VoucherPolicy
         $matriculado = Rendimiento::where('Semestre', $semestre->Semestre)->where('Alumno', $user->getId())->get()->count() > 0;
         return $matriculado && $semestre->Semestre === config('settings.semestre') && config('settings.vouchers');
     }
+    public function validar($user, $model, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = Semestre::findOrFail(config('settings.semestre'));
+        }
+        if (guard() == 'admin') {
+            return $user->esTesoreria();
+        }
+        return false;
+    }
 
     public function edit($usuario, Voucher $voucher, $semestre = null)
     {
         if (guard() == 'admin') {
-            return $usuario->escuelas->contains('escuela_id', $voucher->alumno->Escuela);
+            return $usuario->esTesoreria();
         }
-        return $usuario === $voucher->alumno;
+        return false;
     }
 
     public function delete($usuario, Voucher $voucher)

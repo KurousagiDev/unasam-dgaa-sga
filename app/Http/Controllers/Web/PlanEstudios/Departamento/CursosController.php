@@ -36,7 +36,7 @@ class CursosController extends Controller
             $departamentos = user()->departamentos()->orderBy('nombre')->get();
         }
 
-        return view('plan_estudios.departamentos.cursos.index', compact('departamento', 'cursos', 'departamentos', 'grupo'));
+        return view('addons.plan_estudios.departamentos.cursos.index', compact('departamento', 'cursos', 'departamentos', 'grupo'));
     }
 
     /**
@@ -85,7 +85,7 @@ class CursosController extends Controller
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $curso = Curso::whereId($curso)->firstOrFail();
         $this->authorizeForUser(user(), 'verObservacionesSumillas', $curso);
-        return view('plan_estudios.departamentos.cursos.show', compact('departamento', 'curso'));
+        return view('addons.plan_estudios.departamentos.cursos.show', compact('departamento', 'curso'));
 
     }
 
@@ -102,7 +102,7 @@ class CursosController extends Controller
         $this->authorizeForUser(user(), 'hacerObservacionesSumillas', $curso);
 
         $observaciones = user()->observaciones_sumilla()->where('curso_id', $curso->id)->get();
-        return view('plan_estudios.departamentos.cursos.edit', compact('departamento', 'curso', 'observaciones'));
+        return view('addons.plan_estudios.departamentos.cursos.edit', compact('departamento', 'curso', 'observaciones'));
     }
 
     /**

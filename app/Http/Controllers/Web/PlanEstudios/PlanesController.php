@@ -33,7 +33,7 @@ class PlanesController extends Controller
         $planes = PlanEstudio::select('id', 'escuela_id', 'curricula', 'codigo', 'denominacion')->whereIn('escuela_id', user()->escuelas()->pluck('escuelas.id')->toArray())
             ->with('escuela')->where('editable', true)->get();
         $planes = $planes->sortBy('escuela.nombre')->values();
-        return view('plan_estudios.planes.index', compact('planes'));
+        return view('addons.plan_estudios.planes.index', compact('planes'));
     }
 
     /**
@@ -84,7 +84,7 @@ class PlanesController extends Controller
      * return $escuela;
      * });
      * $escuelas = $escuelas->sortByDesc('porcentaje');
-     * return view('plan_estudios.planes.show', compact('plan', 'datos', 'escuelas'));
+     * return view('addons.plan_estudios.planes.show', compact('plan', 'datos', 'escuelas'));
      * }
      */
 
@@ -110,13 +110,13 @@ class PlanesController extends Controller
 
         list($grupos, $valoraciones) = $api->prepararValoraciones($plan);
         $datos_valoraciones = compact('grupos', 'valoraciones');
-        //return view('plan_estudios.planes.show', compact('plan'));
+        //return view('addons.plan_estudios.planes.show', compact('plan'));
 
         $curricula = $plan->escuela->curriculas()->where('Curricula', $plan->curricula)->firstOrFail();
         if (user()->administrador() && $request->has('pdf')) {
-            return view('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'));
+            return view('addons.plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'));
         }
-        return PDF::loadView('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
+        return PDF::loadview('addons.plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
             ->setPaper('A4')->stream();
     }
 
@@ -142,7 +142,7 @@ class PlanesController extends Controller
 
         list($grupos, $valoraciones) = $api->prepararValoraciones($plan);
         $datos_valoraciones = compact('grupos', 'valoraciones');
-        //return view('plan_estudios.planes.show', compact('plan'));
+        //return view('addons.plan_estudios.planes.show', compact('plan'));
 
         $curricula = $plan->escuela->curriculas()->where('Curricula', $plan->curricula)->firstOrFail();
         $pdf = new PDFMerger();
@@ -150,7 +150,7 @@ class PlanesController extends Controller
         for ($i = 0; $i <= 13; $i++) {
             $view = $i;
             $var = 'show_' . $i;
-            $pdfs[$var] = PDF::loadView('plan_estudios.planes.show_test', compact('view', 'plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
+            $pdfs[$var] = PDF::loadview('addons.plan_estudios.planes.show_test', compact('view', 'plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
                 ->setPaper('A4');
             if ($i == 13) {
                 $pdfs[$var]->setOrientation('landscape');
@@ -192,7 +192,7 @@ class PlanesController extends Controller
             return $escuela;
         });
         $escuelas = $escuelas->sortByDesc('porcentaje');
-        return view('plan_estudios.planes.observaciones', compact('plan', 'datos', 'escuelas'));
+        return view('addons.plan_estudios.planes.observaciones', compact('plan', 'datos', 'escuelas'));
     }
 
     /**
@@ -222,7 +222,7 @@ class PlanesController extends Controller
             return $escuela;
         });
         $escuelas = $escuelas->sortByDesc('porcentaje');
-        return view('plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
+        return view('addons.plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
     }
 
     public function edit($plan, Request $request)
@@ -244,7 +244,7 @@ class PlanesController extends Controller
             });
 
             $escuelas = $escuelas->sortByDesc('porcentaje');
-            return view('plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
+            return view('addons.plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
         } else {
             $this->authorizeForUser(user(), 'edit', $plan);
             $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas2 ?', [$plan->id]);
@@ -265,7 +265,7 @@ class PlanesController extends Controller
             });
 
             $escuelas = $escuelas->sortByDesc('porcentaje');
-            return view('plan_estudios.planes.edit2', compact('plan', 'datos', 'escuelas'));
+            return view('addons.plan_estudios.planes.edit2', compact('plan', 'datos', 'escuelas'));
         }
     }
 
@@ -297,7 +297,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.reunion', compact('plan'));
+        return view('addons.plan_estudios.planes.reunion', compact('plan'));
     }
 
     public function datosGenerales($plan)
@@ -305,7 +305,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.0_datos_generales', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.0_datos_generales', compact('plan'));
     }
 
     public function descripcionCarrera($plan)
@@ -313,7 +313,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.1_descripcion_carrera', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.1_descripcion_carrera', compact('plan'));
     }
 
     public function estudioDemanda($plan)
@@ -321,7 +321,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.2_estudio_demanda', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.2_estudio_demanda', compact('plan'));
     }
 
     public function modeloEducativo($plan)
@@ -329,7 +329,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.3_modelo_educativo', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.3_modelo_educativo', compact('plan'));
     }
 
     public function perfilEgreso($plan)
@@ -337,7 +337,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.4_perfil_egreso', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.4_perfil_egreso', compact('plan'));
     }
 
     public function cursos($plan)
@@ -346,7 +346,7 @@ class PlanesController extends Controller
         $this->authorizeForUser(user(), 'show', $plan);
         $ciclos = Ciclo::orderBy('Numero')->get();
         $departamentos = DepartamentoAcademico::orderBy('nombre')->get();
-        return view('plan_estudios.planes.edit.4_5_cursos', compact('plan', 'ciclos', 'departamentos'));
+        return view('addons.plan_estudios.planes.edit.4_5_cursos', compact('plan', 'ciclos', 'departamentos'));
     }
 
     public function equivalencias($plan)
@@ -356,7 +356,7 @@ class PlanesController extends Controller
         $curriculas = $plan->escuela->curriculas()->orderBy('Curricula', 'Desc')->where('Curricula', '!=', $plan->curricula)->get();
         $curriculas = $this->convierteModelosAObjeto($curriculas);
         $curricula_equivalente = $plan->escuela->curriculas()->where('Curricula', '!=', $plan->curricula)->max('Curricula');
-        return view('plan_estudios.planes.edit.4_5_equivalencias', compact('plan', 'curriculas', 'curricula_equivalente'));
+        return view('addons.plan_estudios.planes.edit.4_5_equivalencias', compact('plan', 'curriculas', 'curricula_equivalente'));
     }
 
 
@@ -365,7 +365,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.5_area_general', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.5_area_general', compact('plan'));
     }
 
     public function planEstudios($plan)
@@ -373,7 +373,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.7_plan_estudios', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.7_plan_estudios', compact('plan'));
     }
 
     public function perfilDocente($plan)
@@ -381,7 +381,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.8_perfil_docente', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.8_perfil_docente', compact('plan'));
     }
 
     public function implementacionCurriculo($plan)
@@ -389,7 +389,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.10_implementacion_curriculo', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.10_implementacion_curriculo', compact('plan'));
     }
 
     public function graduacion($plan)
@@ -397,7 +397,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.11_graduacion', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.11_graduacion', compact('plan'));
     }
 
     public function recursos($plan)
@@ -405,7 +405,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.12_recursos', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.12_recursos', compact('plan'));
     }
 
     public function coherencia($plan)
@@ -413,7 +413,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.13_coherencia', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.13_coherencia', compact('plan'));
     }
 
     public function valoracion($plan)
@@ -421,7 +421,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.13_3_valoracion', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.13_3_valoracion', compact('plan'));
     }
 
     public function diagnostico($plan)
@@ -429,7 +429,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.2_diagnostico', compact('plan'));
+        return view('addons.plan_estudios.planes.2_diagnostico', compact('plan'));
     }
 
     public function areasFormacion($plan)
@@ -437,7 +437,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.edit.5_area_general', compact('plan'));
+        return view('addons.plan_estudios.planes.edit.5_area_general', compact('plan'));
     }
 
     public function organizacion($plan)
@@ -445,7 +445,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.4_organizacion', compact('plan'));
+        return view('addons.plan_estudios.planes.4_organizacion', compact('plan'));
     }
 
     public function sumillas($plan)
@@ -453,7 +453,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.5_sumillas', compact('plan'));
+        return view('addons.plan_estudios.planes.5_sumillas', compact('plan'));
     }
 
     public function perfilDocente2($plan)
@@ -461,7 +461,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.6_perfil_docente', compact('plan'));
+        return view('addons.plan_estudios.planes.6_perfil_docente', compact('plan'));
     }
 
     public function graduacio2n($plan)
@@ -469,7 +469,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.7_graduacion', compact('plan'));
+        return view('addons.plan_estudios.planes.7_graduacion', compact('plan'));
     }
 
 

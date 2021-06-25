@@ -40,7 +40,7 @@
 <body class="nifty-ready">
 <div id="container" class="effect @yield('containerclass','') mainnav-lg">
     {{--Navegacion--}}
-    @include('layouts.plan_estudios._header')
+    @include('layouts.addons.plan_estudios._header')
 
     <div class="boxed" id="main_app">
         <div id="content-container">
@@ -61,13 +61,13 @@
         </div>
 
         {{--Sidebar--}}
-        @include('layouts.plan_estudios._sidebar')
+        @include('layouts.addons.plan_estudios._sidebar')
         {{--Aside--}}
-        @include('layouts.plan_estudios._aside')
+        @include('layouts.addons.plan_estudios._aside')
     </div>
 
     {{--Footer--}}
-    @include('layouts.plan_estudios._footer')
+    @include('layouts.addons.plan_estudios._footer')
     {{--Boton Arriba--}}
     <button id="scroll-top" class="btn"><i class="fa fa-chevron-up"></i></button>
 </div>

@@ -7,7 +7,7 @@
             <div class="row">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
-                        <h3 class="panel-title">Validación de Vouchers - {{$escuela->nombre}}</h3>
+                        <h3 class="panel-title">Validación de Váuchers - {{$escuela->nombre}}</h3>
                     </div>
                     <div class="panel-body table-responsive">
                         <div class="row">

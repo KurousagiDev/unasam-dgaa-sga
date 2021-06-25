@@ -1,8 +1,8 @@
 @extends('layout.principal')
-@section('pagetitle', 'Subir voucher de matrícula')
+@section('pagetitle', 'Subir váucher de matrícula')
 
 @section('title')
-    <h1 class="page-header text-overflow">Subir voucher de matrícula</h1>
+    <h1 class="page-header text-overflow">Subir váucher de matrícula</h1>
 @endsection
 @section('breadcrumb')
     <li>{{$alumno->NombreCompleto}}</li>
