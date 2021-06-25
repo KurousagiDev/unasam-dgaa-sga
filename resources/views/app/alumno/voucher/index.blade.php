@@ -1,4 +1,4 @@
-@extends('layout.principal')
+@extends('layouts.addons.tesoreria.app')
 @section('pagetitle', 'Subir váucher de matrícula')
 
 @section('title')
@@ -190,6 +190,7 @@
             },
             created: function () {
                 this.alumno = $("#alumno").val();
+                $("#alumno_voucher_index").addClass('active-link');
             },
             ready: function () {
                 $("#list_matriculas").niftyOverlay();

@@ -73,15 +73,12 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
     </a>
 </li>
 
+{{--Curricula--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index',
+user()->escuela), 'icon' => 'ti-file', 'text' => 'Plan curricular', 'is_title' => true])
 
 
 <li class="list-header">Procesos</li>
-<li>
-    <a href="/alumno/{{user()->getId()}}/voucher/{{config('settings.semestre')}}">
-        <i class="pli-receipt"></i>
-        <span class="menu-title">Registro de váuchers</span>
-    </a>
-</li>
 {{--Matricula
 <li>
     <a href="{{route('alumno.matricula.create', user())}}">
@@ -148,7 +145,10 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
     </ul>
 </li>
 
-{{--Curricula--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index',
-user()->escuela), 'icon' => 'ti-file', 'text' => 'Plan curricular', 'is_title' => true])
-
+<li class="list-header">Tesorería</li>
+<li id="alumno_voucher_index">
+    <a href="/alumno/{{user()->getId()}}/voucher/{{config('settings.semestre')}}">
+        <i class="pli-receipt"></i>
+        <span class="menu-title">Registro de váuchers</span>
+    </a>
+</li>
