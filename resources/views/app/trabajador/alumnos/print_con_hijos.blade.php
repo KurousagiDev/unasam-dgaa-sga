@@ -64,6 +64,7 @@
                         <th>N°</th>
                         <th>Código</th>
                         <th>Alumno</th>
+                        <th>Correo</th>
                         <th>Vez</th>
                     </tr>
                     </thead>
@@ -73,8 +74,9 @@
                             <td>{{$key+1}}</td>
                             <td>{{$alumno->Alumno}}</td>
                             <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
+                            <td>{{utf8_encode($alumno->correo_institucional)}}</td>
                             <td>{{$alumno->veces}}
-                                @if(user()->administrador() && $alumno->veces == 0)
+                                @if(user()->administrador() && $alumno->veces <= 1)
                                     <i class="fa fa-check text-success"></i>
                                 @endif
                             </td>
@@ -142,6 +144,7 @@
                             <th>N°</th>
                             <th>Código</th>
                             <th>Alumno</th>
+                            <th>Correo</th>
                             <th>Vez</th>
                         </tr>
                         </thead>
@@ -151,8 +154,9 @@
                                 <td>{{$key+1}}</td>
                                 <td>{{$a->Alumno}}</td>
                                 <td>{{utf8_encode($a->NombreCompleto)}}</td>
+                                <td>{{utf8_encode($a->correo_institucional)}}</td>
                                 <td>{{$a->veces}}
-                                    @if(user()->administrador() && $a->veces == 0)
+                                    @if(user()->administrador() && $a->veces <= 1)
                                         <i class="fa fa-check text-success"></i>
                                     @endif
                                 </td>

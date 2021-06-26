@@ -76,7 +76,7 @@
                             <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
                             <td>{{utf8_encode($alumno->correo_institucional)}}</td>
                             <td>{{$alumno->veces}}
-                                @if(user()->administrador() && $alumno->veces == 0)
+                                @if(user()->administrador() && $alumno->veces <= 1)
                                     <i class="fa fa-check text-success"></i>
                                 @endif
                             </td>
