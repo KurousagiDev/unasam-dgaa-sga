@@ -59,6 +59,7 @@
                                     <th>N°</th>
                                     <th>Código</th>
                                     <th>Alumno</th>
+                                    <th>Correo</th>
                                     <th>Vez</th>
                                 </tr>
                                 </thead>
