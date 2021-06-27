@@ -78,9 +78,9 @@
 												{{method_field('DELETE')}}
 												<button type="submit" class="btn btn-icon btn-flat-danger fa fa-remove" style="position: relative; float:  right"></button>
 											</form>
-											@endif
-											<button class="btn btn-icon fa fa-edit" @click="edit({{$voucher->id}})" style="position: relative; float:  right"></button>
 
+											<button class="btn btn-icon fa fa-edit" @click="edit({{$voucher->id}})" style="position: relative; float:  right"></button>
+											@endif
 											<dl class="mar-no">
 												<dt>Número</dt>
 												<dd>{{$voucher->numero}}</dd>
@@ -91,6 +91,8 @@
 												<dt>Tipo</dt>
 												<dd>{{$voucher->tipo}}</dd>
 											</dl>
+												<br>
+											{{$voucher->valido}}
 										</td>
 										<td class="text-center text-middle">
 											<a href="/res/vouchers/{{$voucher->archivo}}"
