@@ -65,7 +65,10 @@
 										@if($key2===0)
 											<td rowspan="{{$vouchers->count()}}">{{ $voucher->nombre_completo }} <br><small>{{ $voucher->codigo }}</small></td>
 											<td rowspan="{{$vouchers->count()}}" class="text-center">
-												S/ {{ sprintf('%0.2f',$vouchers->sum('monto')) }}
+												Registrado: <b>S/ {{ sprintf('%0.2f',$vouchers->sum('monto')) }}</b>
+												<hr>
+												Debe pagar: <b>S/ {{ sprintf('%0.2f', $voucher->costo_total) }}</b><br>
+												<a target="_blank" class="btn btn-primary" href="/alumno/{{$voucher->codigo}}/matricula/{{$semestre}}">Ver ficha</a>
 											</td>
 										@endif
 										<td>
