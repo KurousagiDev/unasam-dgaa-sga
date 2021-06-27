@@ -71,7 +71,16 @@
 												<a target="_blank" class="btn btn-primary" href="/alumno/{{$voucher->codigo}}/matricula/{{$semestre}}">Ver ficha</a>
 											</td>
 										@endif
-										<td>
+										<td id="voucher{{$voucher->id}}" data-target="#voucher{{$voucher->id}}">
+											@if(!$voucher->valido)
+											<form action="/vouchers/{{$voucher->id}}" onSubmit="if(!confirm('Eliminar voucher?')){return false;}" method="POST">
+												{{csrf_field()}}
+												{{method_field('DELETE')}}
+												<button type="submit" class="btn btn-icon btn-flat-danger fa fa-remove" style="position: relative; float:  right"></button>
+											</form>
+											@endif
+											<button class="btn btn-icon fa fa-edit" @click="edit({{$voucher->id}})" style="position: relative; float:  right"></button>
+
 											<dl class="mar-no">
 												<dt>Número</dt>
 												<dd>{{$voucher->numero}}</dd>
@@ -162,6 +171,63 @@
 					<div class="col-xs-12">
 						{{$alumnos->links()}}
 					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal" tabindex="-1" role="dialog" id="modal_edit">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Modificar voucher</h5>
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+					</div>
+					<form :action="'/tesoreria/vouchers/'+voucher.id" method="POST"
+						  enctype="multipart/form-data">
+						<div class="modal-body">
+							{{csrf_field()}}
+							{{method_field('PATCH')}}
+							<div class="row">
+								<div class="col-xs-6">
+									<div class="form-group">
+										<label for="numero" class="control-label">Número: <span class="text-danger">*</span></label>
+										<input type="text" class="form-control" id="numero" name="numero" v-model="voucher.numero" required>
+									</div>
+								</div>
+								<div class="col-xs-6">
+									<div class="form-group">
+										<label for="fecha" class="control-label">Fecha: <span class="text-danger">*</span></label>
+										<input type="date" class="form-control" id="fecha" name="fecha" v-model="voucher.fecha" required>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-xs-6">
+									<div class="form-group">
+										<label for="tipo" class="control-label">Tipo: <span class="text-danger">*</span></label>
+										<select class="form-control" id="tipo" name="tipo" v-model="voucher.tipo" required>
+											<option value="tesoreria">Tesorería de la UNASAM</option>
+											<option value="agente_bn">Agente del Banco de la Nación</option>
+											<option value="ventanilla_bn">Ventanilla del Banco de la Nación</option>
+											<option value="pago_electronico">Pago Electrónico</option>
+										</select>
+									</div>
+								</div>
+								<div class="col-xs-6">
+									<div class="form-group">
+										<label for="monto" class="control-label">Monto: (S/.)<span
+															class="text-danger">*</span></label>
+										<input type="number" class="form-control" id="monto" name="monto" v-model="voucher.monto" step="0.1" required>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="submit" class="btn btn-primary">Modificar váucher</button>
+							<button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+						</div>
+					</form>
 				</div>
 			</div>
 		</div>

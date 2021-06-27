@@ -30,6 +30,24 @@ class VouchersController extends Controller
         return view('addons.tesoreria.vouchers.index', compact('alumnos','semestre'));
     }
 
+    public function edit (Voucher $voucher)
+    {
+        return $voucher;
+    }
+
+
+    public function update (Voucher $voucher, Request $request)
+    {
+        $voucher->update($request->all());
+        return back();
+    }
+    public function destroy (Voucher $voucher, Request $request)
+    {
+
+        $this->authorizeForUser(user(), 'delete', $voucher);
+        $voucher->delete();
+        return back();
+    }
 
     public function like($text, $needle)
     {

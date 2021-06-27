@@ -193,9 +193,6 @@ class MatriculaController extends Controller
             }
         }
 
-        if ($alumno->reconsiderado) {
-            return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
-        }
         return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
