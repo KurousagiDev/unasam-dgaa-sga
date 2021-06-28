@@ -43,22 +43,17 @@
                                            href="#" data-original-title="No revisar cruces de horario"
                                            data-toggle="tooltip"><i class="icon-2x pli-calendar-clock"></i> No revisar
                                             cruces</a>
-                                      {{--}}  <a class="btn btn-icon add-tooltip"
+                                        <a class="btn btn-icon add-tooltip"
                                            @click="sin_restricciones_capacidad = !sin_restricciones_capacidad"
                                            :class="{'btn-info': sin_restricciones_capacidad}"
                                            href="#" data-original-title="No revisar capacidad"
-                                           data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar cupos</a>--}}
+                                           data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar cupos</a>
                                         <a class="btn btn-icon add-tooltip"
                                            @click="matricula_excepcional = !matricula_excepcional"
                                            :class="{'btn-info': matricula_excepcional}"
                                            href="#" data-original-title="Matricula excepcional"
                                            data-toggle="tooltip"><i class="icon-2x pli-add"></i> Excepcional</a>
                                     @endif
-                                    <a class="btn btn-icon add-tooltip"
-                                       @click="sin_restricciones_capacidad = !sin_restricciones_capacidad"
-                                       :class="{'btn-info': sin_restricciones_capacidad}"
-                                       href="#" data-original-title="No revisar capacidad"
-                                       data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar cupos</a>
                                     <a class="btn btn-icon add-tooltip"
                                        @click="mostrar_especiales = !mostrar_especiales"
                                        :class="{'btn-info': mostrar_especiales}"

@@ -276,6 +276,10 @@ class MatriculaController extends Controller
                     'msg' => 'No se puede modificar'
                 ], 401);
             }
+
+            if($rendimiento->Alumno != $alumno->getId()){
+                abort(403);
+            }
         }
 
 
