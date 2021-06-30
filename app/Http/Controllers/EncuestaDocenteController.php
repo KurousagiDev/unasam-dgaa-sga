@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Encuesta;
 use App\Models\Alumno\Colegio;
-use App\Models\Evaluacion\TecnologiaDigital;
+use Evaluacion\Models\TecnologiaDigital;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;

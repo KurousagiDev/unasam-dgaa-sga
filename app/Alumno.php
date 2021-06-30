@@ -8,7 +8,7 @@ use App\Models\Alumno\Suspension;
 use App\Models\Audit\Alumno\RetiroMateria;
 use App\Models\Audit\ErrorMatricula;
 use App\Models\Certificados\Solicitud;
-use App\Models\Evaluacion\Progreso;
+use Evaluacion\Models\Progreso;
 use App\Models\Sga\CompromisoAlumno;
 use App\Models\Sga\JustificacionEspecial;
 use App\Models\Sga\Voucher;

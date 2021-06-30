@@ -63,7 +63,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
     Route::resource('alumno.compromiso', 'Web\Alumno\CompromisoController');
 
 
-    Route::get('alumno/{alumno}/voucher/{semestre}', 'Web\Alumno\VoucherController@index');
+    Route::get('alumno/{alumno}/vouchers', 'Web\Alumno\VoucherController@index');
+    Route::get('alumno/{alumno}/voucher/{semestre}', 'Web\Alumno\VoucherController@create');
     Route::post('alumno/{alumno}/voucher/{semestre}', 'Web\Alumno\VoucherController@store');
     Route::delete('vouchers/{voucher}', 'Web\Alumno\VoucherController@destroy');
     Route::patch('vouchers/{voucher}', 'Web\Alumno\VoucherController@update');

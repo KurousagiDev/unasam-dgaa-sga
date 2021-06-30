@@ -1,105 +1,249 @@
-@extends('layout.principal')
+@extends('layouts.addons.tesoreria.app')
 @section('pagetitle', 'Subir váucher de matrícula')
 
 @section('title')
-    <h1 class="page-header text-overflow">Subir váucher de matrícula</h1>
+	<h1 class="page-header text-overflow">Váucher de matrícula</h1>
 @endsection
 @section('breadcrumb')
-    <li>{{$alumno->NombreCompleto}}</li>
-    <li class="active">{{$semestre->Semestre}}</li>
+	<li>{{$alumno->NombreCompleto}}</li>
+	<li class="active">{{$semestre->Semestre}}</li>
 @endsection
-{{--Content--}}
+
+{{--Contenido--}}
 @section('content')
-    <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-bordered-primary" id="app">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Verificación de Matrícula
-                        <small>{{config('settings.semestre')}}</small>
-                    </h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="{{ asset('/images/logo_frase_md.png')}}"
-                                 width="200px" height="50px" alt="Unasam">
-                        </div>
-                        <div class="col-md-4 text-center">
-                            <h5 class="text-center">Vicerrectorado académico <br>
-                                <small> Oficina General de Estudios</small>
-                            </h5>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="row">
-                        <h4 class="text-thin">
-                            Verificación de matrícula
-                        </h4>
+	<div class="row">
+		<div class="col-xs-12">
+			<div class="panel panel-bordered-primary">
+				<div class="panel-heading">
+					<h3 class="panel-title">Subir váucher de matrícula</h3>
+				</div>
+				<div class="panel-body">
+					<form action="/alumno/{{$alumno->alumno}}/voucher/{{$semestre->Semestre}}" method="POST"
+						  enctype="multipart/form-data">
+						{{csrf_field()}}
+						<div class="row">
+							<div class="col-xs-6">
+								<div class="form-group">
+									<label for="numero" class="control-label">Número: <span
+														class="text-danger">*</span></label>
+									<input type="text" class="form-control" id="numero" name="numero" v-model="numero"
+										   required>
+								</div>
+							</div>
+							<div class="col-xs-6">
+								<div class="form-group">
+									<label for="fecha" class="control-label">Fecha: <span class="text-danger">*</span>
+									</label>
+									<input type="date" class="form-control" id="fecha" name="fecha" v-model="fecha"
+										   required>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-6">
+								<div class="form-group">
+									<label for="tipo" class="control-label">Tipo: <span class="text-danger">*</span></label>
+									<select class="form-control" id="tipo" name="tipo" v-model="tipo" required>
+										<option value="tesoreria">Tesorería de la UNASAM</option>
+										<option value="agente_bn">Agente del Banco de la Nación</option>
+										<option value="ventanilla_bn">Ventanilla del Banco de la Nación</option>
+										<option value="pago_electronico">Pago Electrónico</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-xs-6">
+								<div class="form-group">
+									<label for="motivo" class="control-label">Motivo: <span
+														class="text-danger">*</span></label>
+									<select class="form-control" id="motivo" name="motivo" v-model="tipo" required>
+										<option value="matricula">Matrícula</option>
+										<option value="creditos">Créditos</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-6">
+								<div class="form-group">
+									<label for="monto" class="control-label">Monto: (S/.)<span
+														class="text-danger">*</span></label>
+									<input type="number" class="form-control" id="monto" name="monto" v-model="monto" step="0.1"
+										   required>
+								</div>
+							</div>
+							<div class="col-xs-6">
+								<div class="form-group">
+									<label for="archivo" class="control-label">Archivo: <span
+														class="text-danger">*</span></label>
+									<input type="file" class="form-control" id="archivo" name="archivo"
+										   v-model="archivo" accept=".jpeg,.jpg,.bmp,.png,.pdf"
+										   required>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-12 col-md-4 col-md-offset-4 text-center">
+								<button class="btn btn-primary btn-block">Subir váucher</button>
+							</div>
+						</div>
+					</form>
+					@if($vouchers->count() > 0)
+						<hr>
+						<div class="row">
+							<div class="col-xs-12">
+								<h4>Váuchers subidos</h4>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-12">
+								<table class="table table-bordered">
+									<thead>
+									<tr>
+										<th>Número</th>
+										<th>Fecha</th>
+										<th>Motivo</th>
+										<th>Monto</th>
+										<th>Váucher</th>
+										<th>Estado</th>
+										<th>Acciones</th>
+									</tr>
+									</thead>
+									<tbody>
+									@foreach($vouchers as $voucher)
+										<tr>
+											<td class="text-center">{{$voucher->numero}}</td>
+											<td class="text-center">{{$voucher->fecha}}</td>
+											<td class="text-center">{{$voucher->motivo}}</td>
+											<td class="text-center">S/ {{$voucher->monto}}</td>
+											<td class="text-center">
+												<a href="/res/vouchers/{{$voucher->archivo}}"
+												   data-fancybox="Voucher"
+												   data-caption="Imágenes">
+													@if(substr($voucher->archivo, -3) =='pdf')
+														<div>
+															<iframe src="/res/vouchers/{{$voucher->archivo}}" data-fancybox="Voucher/{{$voucher->archivo}}" width="200"
+																	height="200"></iframe>
 
-                        <p>Se les comunica a los estudiantes que deben verificar su matrícula de no haberlo hecho hasta
-                            el momento, como esta especificado en la Directiva de Implementación del semestre académico
-                            2017-2.</p>
-                    </div>
-                    <hr>
-                    <form action="{{route('alumno.verificacion.store', $alumno)}}" method="POST">
-                        {{csrf_field()}}
-                        <div class="row     table-responsive">
-                            <div class="col-md-12">
-                                <table width="100%" class="table table-striped table-hover table-condensed"
-                                       style="font-size: 11px; width: 100%">
-                                    <thead>
-                                    <tr>
-                                        <th>Código</th>
-                                        <th>Grupo</th>
-                                        <th>Curso</th>
-                                        <th>Ciclo</th>
-                                        <th>Créditos</th>
-                                        <th>Vez</th>
-                                        <th>Fecha</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    @foreach($cursos as $curso)
-                                        <tr>
-                                            <td>{{ $curso->Curso }}</td>
-                                            <td>{{ $curso->seccion }} - {{ $curso->grupo }}</td>
-                                            <td>{{ $curso->nombre }}</td>
-                                            <td>{{ $curso->ciclo }}</td>
-                                            <td>{{ $curso->creditos }}</td>
-                                            <td>{{ $curso->veces }}</td>
-                                            <td>{{ $curso->fecha_registro }}</td>
-                                        </tr>
-                                    @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="row">
-                            <div class="col-md-4 col-md-offset-4">
-                                <div class="form-group">
-                                    <button type="submit"
-                                            class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-check">
-                                        Verificar mi matrícula
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
-        </div>
-    </div>
+														</div>
+														Ampliar
+													@else
+														<img src="/res/vouchers/{{$voucher->archivo}}" width="150" height="150">
+													@endif
+												</a>
+											</td>
+											<td class="text-center">
+												@if($voucher->revisado)
+													<div class="label label-success">Revisado</div>
+													@if($voucher->valido)
+														<div class="label label-success">Válido</div>
+													@else
+														<div class="label label-danger">No válido</div>
+													@endif
+												@else
+													<div class="label label-danger">No revisado</div>
+												@endif
+											</td>
+											<td class="text-center">
+												<form action="/vouchers/{{$voucher->id}}" onSubmit="if(!confirm('Eliminar voucher?')){return false;}" method="POST">
+													{{csrf_field()}}
+													{{method_field('DELETE')}}
+													@if(!$voucher->valido)
+														<button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+													@endif
+												</form>
+											</td>
+										</tr>
+									@endforeach
+									</tbody>
+									<tfooter>
+										<tr>
+											<th colspan="3" class="text-right">Total</th>
+											<th class="text-center">S/. {{$vouchers->sum('monto')}}</th>
+											<th></th>
+											<th></th>
+										</tr>
+									</tfooter>
+								</table>
+							</div>
+						</div>
+					@endif
+				</div>
+			</div>
+		</div>
+	</div>
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <style>
-        #page-title, .breadcrumb {
-            padding: 0;
-            margin: 0;
+
+	<link rel="stylesheet" href="{{asset('css/plugins/dropzone.css')}}">
+	<link rel="stylesheet" href="{{asset('css/plugins/jquery.fancybox.css')}}">
+	<style>
+        td, th {
+            vertical-align: middle !important;
         }
-    </style>
+	</style>
 @endsection
 @section('js')
+	<script src="{{asset('js/plugins/lodash.js')}}"></script>
+	<script src="{{asset('js/plugins/dropzone.js')}}"></script>
+	<script src="{{asset('js/plugins/jquery.fancybox.js')}}"></script>
+	<script>
+        new Vue({
+            el: "#app",
+            data: {
+                filtro: '',
+                alumno: '',
+                semestres: [],
+                matricula: {
+                    cursos: [],
+                    estado: {},
+                    semestre: '',
+                    escuela: ''
+                },
+            },
+            created: function () {
+                this.alumno = $("#alumno").val();
+                $("#alumno_voucher_create").addClass('active-link');
+            },
+            ready: function () {
+                $("#list_matriculas").niftyOverlay();
+
+                $("#list_matriculas").niftyOverlay('show');
+                this.$http.get('/api/alumno/' + this.alumno + '/verificacion').then(function (response) {
+                    this.semestres = response.data.semestres;
+                    Vue.nextTick(function () {
+                        $('[data-toggle="tooltip"]').tooltip();
+                    });
+                    $("#list_matriculas").niftyOverlay('hide');
+                }).catch(function (response) {
+                    swal('Error', response.data, 'error');
+                    $("#list_matriculas").niftyOverlay('hide');
+                });
+            },
+            methods: {
+                seleccionarSemestre: function (semestre) {
+
+                    _.forEach(this.semestres, function (escuela) {
+                        _.forEach(escuela, function (semestre) {
+                            semestre.seleccionado = false;
+                        });
+                    });
+
+                    $("#list_matriculas").niftyOverlay('show');
+                    this.$http.get('/api/alumno/' + this.alumno + '/verificacion/' + semestre.semestre).then(function (response) {
+                        console.log(semestre);
+                        $("#list_matriculas").niftyOverlay('hide');
+                        this.matricula.estado = semestre.estado;
+                        this.matricula.semestre = semestre.semestre;
+                        this.matricula.escuela = semestre.escuela;
+                        this.matricula.cursos = response.data.cursos;
+                        semestre.seleccionado = true;
+                    }).catch(function (response) {
+                        swal('Error', response.data, 'error');
+                        $("#list_matriculas").niftyOverlay('hide');
+                    });
+                }
+            }
+        });
+	</script>
 @endsection

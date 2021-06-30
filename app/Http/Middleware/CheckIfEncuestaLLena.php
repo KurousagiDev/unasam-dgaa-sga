@@ -2,22 +2,10 @@
 
 namespace App\Http\Middleware;
 
-use App\Alumno;
-use App\CargaLectiva;
-use App\Curricula;
 use App\Lectura;
-use App\Models\Alumno\Matricula;
-use App\Models\Alumno\Respuesta;
-use App\Models\Evaluacion\ActualizacionDatos;
-use App\Models\Evaluacion\Emprendedor;
-use App\Models\Evaluacion\EntregaDatosMoviles;
-use App\Models\Evaluacion\FichaDocente;
-use App\Models\Evaluacion\NecesidadCapacitacion;
-use App\Models\Evaluacion\Progreso;
-use App\Models\Evaluacion\RenovacionDatosMoviles;
-use App\Models\Evaluacion\TecnologiaDigital;
-use App\Models\Tutoria\Ficha;
-use App\Rendimiento;
+use Evaluacion\Models\ActualizacionDatos;
+use Evaluacion\Models\FichaDocente;
+use Evaluacion\Models\RenovacionDatosMoviles;
 use DB;
 use App\Encuesta;
 use Closure;

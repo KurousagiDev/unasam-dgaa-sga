@@ -66,17 +66,3 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('provincia/{departamento}', 'UbigeoController@provincia');
     Route::get('distrito/{provincia}', 'UbigeoController@distrito');
 });
-
-Route::group(['prefix' => 'evaluaciones','middleware' => ['auth:admin,docente,alumno']], function () {
-    Route::resource('evaluacion', 'Web\Evaluacion\EvaluacionController');
-    Route::resource('emprendedores', 'Web\Evaluacion\EmprendedorController');
-    Route::resource('progreso', 'Web\Evaluacion\ProgresoController');
-
-    Route::resource('tecnologias', 'Web\Evaluacion\TecnologiasDigitalesController');
-    Route::resource('ficha_docente', 'Web\Evaluacion\FichaDocenteController');
-    Route::resource('necesidades_capacitacion', 'Web\Evaluacion\NecesidadesCapacitacionController');
-    Route::resource('actualizacion_datos', 'Web\Evaluacion\ActualizacionDatosController');
-    Route::resource('entrega_datos_moviles', 'Web\Evaluacion\EntregaDatosMovilesController');
-    Route::resource('renovacion_datos_moviles', 'Web\Evaluacion\RenovacionDatosMovilesController');
-    Route::resource('autoevaluacion_campus', 'Web\Evaluacion\AutoevaluacionCampusController');
-});

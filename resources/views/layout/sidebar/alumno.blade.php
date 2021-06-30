@@ -146,9 +146,7 @@ user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular', 'is_tit
 </li>
 
 <li class="list-header">Tesorería</li>
-<li id="alumno_voucher_index">
-    <a href="/alumno/{{user()->getId()}}/voucher/{{config('settings.semestre')}}">
-        <i class="pli-receipt"></i>
-        <span class="menu-title">Registro de váuchers</span>
-    </a>
-</li>
+
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_voucher_create', 'url' => '/alumno/'.user()->getId().'/voucher/'.config('settings.semestre'), 'icon' => 'pli-receipt','text' => 'Registro de váuchers', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_voucher_index', 'url' => '/alumno/'.user()->getId().'/vouchers', 'icon' => 'pli-basket-coins','text' => 'Listado de váuchers', 'is_title' => true])
+

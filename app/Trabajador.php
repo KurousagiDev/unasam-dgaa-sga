@@ -3,7 +3,7 @@
 namespace App;
 
 use App\Models\Asistencia\Sesiones;
-use App\Models\Evaluacion\Progreso;
+use Evaluacion\Models\Progreso;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use App\Models\Sga\FichaSalud;
 use App\Models\Sga\ObservacionSumilla;

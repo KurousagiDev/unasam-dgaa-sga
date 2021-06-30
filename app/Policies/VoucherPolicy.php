@@ -22,6 +22,14 @@ class VoucherPolicy
     }
 
 
+    public function viewAny($user, $model)
+    {
+        if (guard() == 'admin') {
+            return false;
+        }
+        return true;
+    }
+
     public function create($user, $model, $semestre = null)
     {
         if (is_null($semestre)) {
@@ -30,6 +38,7 @@ class VoucherPolicy
         $matriculado = Rendimiento::where('Semestre', $semestre->Semestre)->where('Alumno', $user->getId())->get()->count() > 0;
         return $matriculado && $semestre->Semestre === config('settings.semestre') && config('settings.vouchers');
     }
+
     public function validar($user, $model, $semestre = null)
     {
         if (is_null($semestre)) {

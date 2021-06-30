@@ -44,6 +44,7 @@ class RouteServiceProvider extends ServiceProvider
         /** Addons */
      //   $this->mapCalidadRoutes($router);
         $this->mapTesoreriaRoutes($router);
+        $this->mapEvaluacionesRoutes($router);
 
         //
     }
@@ -82,6 +83,16 @@ class RouteServiceProvider extends ServiceProvider
             'prefix' => 'tesoreria',
         ], function ($router) {
             require base_path('routes/tesoreria.php');
+        });
+    }
+    protected function mapEvaluacionesRoutes(Router $router)
+    {
+        $router->group([
+            'namespace' => 'Evaluacion\Http\Controllers',
+            'middleware' => 'web',
+            'prefix' => 'evaluaciones',
+        ], function ($router) {
+            require base_path('routes/addons/evaluaciones/web.php');
         });
     }
 

@@ -4,7 +4,7 @@ namespace App;
 
 use App\Models\Audit\Horario;
 use App\Models\Calidad\Proceso;
-use App\Models\Evaluacion\Progreso;
+use Evaluacion\Models\Progreso;
 use App\Models\Sga\ObservacionSumilla;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 

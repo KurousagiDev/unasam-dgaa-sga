@@ -15,10 +15,18 @@ class VoucherController extends Controller
 {
     public function index(Alumno $alumno, Semestre $semestre)
     {
+        $this->authorizeForUser(user(), 'viewAny', Voucher::class);
+
+        $vouchers = $alumno->vouchers()->with('alumno')->get();
+        return view('app.alumno.voucher.index', compact('alumno', 'semestre', 'vouchers'));
+    }
+
+    public function create(Alumno $alumno, Semestre $semestre)
+    {
         $this->authorizeForUser(user(), 'create', [Voucher::class, $semestre]);
 
         $vouchers = $alumno->vouchers()->where('semestre', $semestre->Semestre)->with('alumno')->get();
-        return view('app.alumno.voucher.index', compact('alumno', 'semestre', 'vouchers'));
+        return view('app.alumno.voucher.create', compact('alumno', 'semestre', 'vouchers'));
     }
 
     public function store(Alumno $alumno, Semestre $semestre, Request $request)

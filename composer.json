@@ -37,6 +37,7 @@
             "App\\": "app/",
             "Calidad\\": "calidad/",
             "Tesoreria\\": "addons/tesoreria/",
+            "Evaluacion\\": "addons/evaluaciones/",
             "Helpers\\": "helpers/"
         },
         "files": [

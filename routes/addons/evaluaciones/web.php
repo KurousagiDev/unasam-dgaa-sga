@@ -1,0 +1,20 @@
+<?php
+
+Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
+    Route::resource('evaluacion', 'EvaluacionController');
+    Route::resource('emprendedores', 'EmprendedorController');
+    Route::resource('progreso', 'ProgresoController');
+
+    Route::resource('tecnologias', 'TecnologiasDigitalesController');
+    Route::resource('ficha_docente', 'FichaDocenteController');
+    Route::resource('necesidades_capacitacion', 'NecesidadesCapacitacionController');
+    Route::resource('actualizacion_datos', 'ActualizacionDatosController');
+    Route::resource('entrega_datos_moviles', 'EntregaDatosMovilesController');
+    Route::resource('renovacion_datos_moviles', 'RenovacionDatosMovilesController');
+    Route::resource('autoevaluacion_campus', 'AutoevaluacionCampusController');
+
+    Route::get('ubigeo/departamentos', 'UbigeosController@departamentos');
+    Route::get('ubigeo/provincias/{departamento}', 'UbigeosController@provincias');
+    Route::get('ubigeo/distritos/{provincia}', 'UbigeosController@distritos');
+    Route::get('ubigeo/localidades/{distrito}', 'UbigeosController@localidades');
+});
