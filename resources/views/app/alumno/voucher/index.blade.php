@@ -43,7 +43,8 @@
 										<tr>
 											<td class="text-center">{{$voucher->semestre}}</td>
 											<td class="text-center">{{$voucher->numero}}</td>
-											<td class="text-center"><b>Voucher: </b>{{\Carbon\Carbon::parse($voucher->fecha)->format('d/m/Y')}} <br> <b>Subida: </b>{{\Carbon\Carbon::parse($voucher->created_at)->format('d/m/Y h:m a')}} </td>
+											<td class="text-center"><b>Voucher: </b>{{\Carbon\Carbon::parse($voucher->fecha)->format('d/m/Y')}}
+												{{--}} <br> <b>Subida: </b>{{\Carbon\Carbon::parse($voucher->created_at)->format('d/m/Y h:m a')}} --}} </td>
 											<td class="text-center">
 												<ul class="list-unstyled">
 													@if($voucher->motivo)
