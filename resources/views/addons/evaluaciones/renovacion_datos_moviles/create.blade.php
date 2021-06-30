@@ -220,7 +220,7 @@
                         this.departamentos = response.data;
                         if (!this.loaded.departamento) {
 							@if($entrega->ubigeo)
-                                this.departamento = '{{utf8_decode($entrega->ubigeo->departamento)}}';
+                                this.departamento = '{{utf8_encode($entrega->ubigeo->departamento)}}';
 							@endif
                         } else {
                             this.departamento = response.data.length > 0 ? response.data[0].departamento : '';
@@ -237,7 +237,7 @@
                         this.provincias = response.data;
                         if (!this.loaded.provincia) {
 							@if($entrega->ubigeo)
-                                this.provincia = '{{utf8_decode($entrega->ubigeo->provincia)}}';
+                                this.provincia = '{{utf8_encode($entrega->ubigeo->provincia)}}';
 							@endif
                         } else {
                             this.provincia = response.data.length > 0 ? response.data[0].provincia : '';
@@ -254,7 +254,7 @@
                         this.distritos = response.data;
                         if (!this.loaded.distrito) {
 							@if($entrega->ubigeo)
-                                this.distrito = '{{utf8_decode($entrega->ubigeo->distrito)}}';
+                                this.distrito = '{{utf8_encode($entrega->ubigeo->distrito)}}';
 							@endif
                         } else {
                             this.distrito = response.data.length > 0 ? response.data[0].distrito : '';
