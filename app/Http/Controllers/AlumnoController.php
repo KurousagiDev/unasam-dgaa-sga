@@ -337,7 +337,7 @@ class AlumnoController extends Controller
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
 
-        $constancia = new stdClass();
+        $constancia = new stdClass;
         $constancia->uuid = '123123123';
         if (request()->has('pdf')) {
             return PDF::loadView('certificaciones.alumno.pronabec', compact('resultado', 'alumno', 'constancia'))->stream('constancia - ' . $alumno->getId() . '.pdf');
