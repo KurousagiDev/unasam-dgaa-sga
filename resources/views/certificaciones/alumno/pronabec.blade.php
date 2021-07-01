@@ -110,7 +110,7 @@
 		</div>
 		<div class="row mar-top">
 			<div class="col-xs-12 text-center">
-				<h1 class="text-light">{{$resultado->orden_merito}}</h1>
+				<h1>{{$resultado->orden_merito}}</h1>
 			</div>
 		</div>
 		<hr>
