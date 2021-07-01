@@ -1,5 +1,5 @@
 @extends('print.layout')
-@section('title', 'CONSTANCIA -'.$nombre)
+@section('title', 'CONSTANCIA -'.$resultado->nombre_completo)
 
 {{--Content--}}
 @section('content')
