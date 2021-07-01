@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Foto;
-use App\Http\Requests\MatriculaRequest AS Request;
+use App\Http\Requests\MatriculaRequest as Request;
 use App\Models\Alumno\OrdenMerito;
 use App\Models\Asistencia\Clase;
 use App\Models\Asistencia\Clases;
@@ -128,7 +128,7 @@ class AlumnoController extends Controller
                 ->where('Semestre', '!=', '2020-0')
                 ->count();
         });
-        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?',['2020-1',$alumno->getId()]);
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?', ['2020-1', $alumno->getId()]);
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
         $beca = !!$resultado;
@@ -337,55 +337,47 @@ class AlumnoController extends Controller
         /*if (!user()->administrador()) {
           //  abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
         }*/
-        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?',['2020-1',$alumno->getId()]);
+
+        $tipo = 'pronabec2021';
+
+        $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
+
+        if ($constancia_generada) {
+            return redirect('/constancias/verificar/' . $constancia_generada->uuid);
+        }
+
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?', ['2020-1', $alumno->getId()]);
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
 
         $tipo = 'pronabec2021';
         $numero = Constancia::where('tipo', $tipo)->get()->count();
+
         $constancia = Constancia::create([
             'uuid' => Uuid::uuid(),
-            'codigo' => 'C'.config('settings.semestre').'-'.$tipo.'-'.Carbon::now()->timestamp,
-            'numero' => $numero+1,
+            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp,
+            'numero' => $numero + 1,
             'tipo' => $tipo,
             'receptor_id' => $alumno->getId(),
             'receptor_type' => get_class($alumno),
             'emisor_id' => user()->getId(),
             'emisor_type' => get_class(user())
         ]);
-        if (request()->has('pdf')) {
-            return PDF::loadView('certificaciones.alumno.pronabec', compact('resultado', 'alumno', 'constancia'))->stream('constancia - ' . $alumno->getId() . '.pdf');
-        }
-       // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
+        $pdf = PDF::loadView('certificaciones.alumno.pronabec', compact('resultado', 'alumno', 'constancia'))
+            ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
+        // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
+
+        return redirect('/constancias/verificar/' . $constancia_generada->uuid);
     }
 
 
     public function constanciaVerifica($constancia)
     {
 
-        $resultados = OrdenMerito::findOrFail($constancia);
-        /*  $resultados = OrdenMerito::select('id', 'alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ciclo_anterior', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
-              ->where('alumno', $alumno->alumno)->where('semestre', '2019-2')
-              ->get()->first();
-  */
-        $alumno = $resultados->AlumnoD;
-        $codigo = $alumno->alumno;
-        $nombre = $alumno->NombreCompleto;
-        $dni = $alumno->Dni;
-        $resultados->Escuela = utf8_encode($resultados->Escuela);
+        $constancia = Constancia::where('uuid', $constancia)->firstOrFail();
 
-        $titulo = '';
-        if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
-            $titulo = 'Oficina general de estudios';
-        }
-        if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
-            || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
-        ) {
-            //   $resultados->Escuela = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
-            $titulo = $resultados->descrip_escuela . ' Profesional de ' . ($resultados->Escuela);
-        }
-
-        return PDF::loadView('pages.alumno.print_constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'))->stream('constancia - ' . $alumno->getId() . '.pdf');
+        $archivo = storage_path('app/public/constancias/' . $constancia->tipo . '/' . $constancia->codigo . '.pdf');
+        return response()->file($archivo);
     }
 
 }

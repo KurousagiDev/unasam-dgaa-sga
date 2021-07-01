@@ -146,7 +146,7 @@
 		<div class="row mar-top">
 			<div class="col-xs-12">
 				<h4 class="text-left">
-					NOTA: Este documento es válido solo para su presentación, si usted es acreedor a la beca de permanencia, deberá imprimir y visar el documento para su tramite
+					NOTA: Este documento es válido solo para su presentación, si usted es acreedor a la beca de permanencia, deberá imprimir y visar el documento para su trámite
 					respectivo.
 				</h4>
 			</div>
