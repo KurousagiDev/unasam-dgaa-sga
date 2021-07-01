@@ -135,10 +135,10 @@
 			</div>
 			<div class="col-xs-8 text-center">
 				<img src="{{ public_path() .'/images/firma_oge_sm.png'}}"
-					 width="400px" height="185px" style="margin-bottom: -90px; padding-bottom: -90px">
+					 width="400px" height="185px">
 			</div>
 		</div>
-		<div class="row">
+		<div class="row" style="margin-bottom: -90px; padding-bottom: -90px">
 			<div class="col-xs-12">
 				<p class="text-muted"><b> Puede verificar la validez de esta constancia en la siguiente url: </b><span class="text-muted">{{config('app.url').'/constancias/verificar/'.$constancia->uuid}}</span></p>
 			</div>
