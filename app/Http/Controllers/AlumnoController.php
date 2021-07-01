@@ -124,31 +124,12 @@ class AlumnoController extends Controller
                 ->where('Semestre', '!=', '2020-0')
                 ->count();
         });
-        $resultados = OrdenMerito::select('alumno', 'Escuela', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede')
-            ->where('alumno', $alumno->alumno)->where('semestre', '2019-2')
-            ->get()->first();
-
-        $beca = false;
+        $resultados = DB::connection('sqlsrv')->select('EXEC kw_pronabec_consulta_habilitado ?,?',['2020-1',$alumno->getId()]);
+        $resultados = $this->convierteConsultaAObjeto($resultados);
+        $resultado = $resultados->first();
+        $beca = !!$resultado;
         $titulo = '';
-        if ($resultados) {
-            if ($resultados->orden_merito == 'Decimo superior' || $resultados->orden_merito == 'Medio superior') {
-                $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
-             dirigida al Ms. Flores Chacón Erick Giovanny Director de la Oficina general de estudios solicitando
-              la expedición de su constancia de rendimiento académico.';
-                $beca = true;
-            }
-            if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio superior'
-                || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
-            ) {
-                $beca = true;
-                $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
-             en su escuela profesional, solicitando la expedición de su constancia de rendimiento académico.';
-            }
-            if ($resultados->orden_merito == 'Debajo del medio superior') {
-                $titulo = '';
-                $beca = false;
-            }
-        }
+
         $estado_alumno = [
             'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
             'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];

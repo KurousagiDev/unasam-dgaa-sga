@@ -9,7 +9,7 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <img src="/images/bg/bg_pronabec_20192.png" style="width: 100%" alt="">
+                                <img src="/images/bg/bg_pronabec_2021_1.png" style="width: 100%" alt="">
                             </div>
                             <div class="col-md-6" style="vertical-align: middle">
                                 <div class="row">

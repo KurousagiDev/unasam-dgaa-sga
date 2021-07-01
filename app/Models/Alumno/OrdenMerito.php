@@ -14,7 +14,7 @@ class OrdenMerito extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'escuela_id','Escuela','Alumno','ponderado','CreditosA','CreditosO','ciclo_anterior','ciclo_actual','total_ciclos','orden_merito','puesto','sede','descrip_escuela'
+        'escuela_id','escuela','alumno_id','ponderado','creditos_aprobados','creditos_obligatorios','ciclo_anterior','ciclo_actual','total_ciclos','orden_merito','puesto','sede','descrip_escuela','observacion','semestre'
     ];
 
     public function AlumnoD()
