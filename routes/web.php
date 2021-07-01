@@ -240,6 +240,12 @@ Route::group(['prefix' => 'campus', 'middleware' => ['web']], function () {
     Route::get('escuela/{escuela}/docentes/{semestre}', 'Web\Escuela\SvaController@docentes')->name('escuela.sva.docentes');
 });
 
+
+/** TODO
+ *
+ * Modificar esto para que no esté en alumno
+ *
+ */
 Route::get('constancias/verificar/{constancia}', 'AlumnoController@constanciaVerifica')->name('app.constancia.show');
 
 
