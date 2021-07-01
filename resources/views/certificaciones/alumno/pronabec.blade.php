@@ -105,7 +105,12 @@
 				<h3 class="text-bold text-right">Orden de mérito en el 2020-1:</h3>
 			</div>
 			<div class="col-xs-6">
-				<h3 class="text-left">{{$resultado->orden_merito}}</h3>
+				<h3 class="text-left">{{$resultado->puesto}}</h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-12 text-center">
+				<h2>{{$resultado->orden_merito}}</h2>
 			</div>
 		</div>
 		<hr>
@@ -117,12 +122,13 @@
 			</div>
 		</div>
 		<div class="row">
-			<div class="col-xs-8">
+			<div class="col-xs-12 text-right text-muted">
 				<ul class="list-group">
 					<li><h4>Resolución Directoral Ejecutiva Nº 107-2021-MINEDU/VMGI-PRONABEC</h4></li>
 				</ul>
 			</div>
 		</div>
+		<hr>
 		<div class="row mar-top" style="margin-top: 250px">
 			<div class="col-xs-4 text-center">
 				{!! QrCode::errorCorrection('M')->margin(0)->size(165)->generate(route('app.constancia.show', [$resultado->id, 'pdf' => 1])) !!}
