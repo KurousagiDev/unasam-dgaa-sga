@@ -240,7 +240,7 @@ Route::group(['prefix' => 'campus', 'middleware' => ['web']], function () {
     Route::get('escuela/{escuela}/docentes/{semestre}', 'Web\Escuela\SvaController@docentes')->name('escuela.sva.docentes');
 });
 
-Route::get('contancia_meritos/{constancia}', 'AlumnoController@constanciaVerifica')->name('app.constancia.show');
+Route::get('constancias/verificar/{constancia}', 'AlumnoController@constanciaVerifica')->name('app.constancia.show');
 
 
 

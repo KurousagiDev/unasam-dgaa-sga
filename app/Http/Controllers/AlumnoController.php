@@ -367,7 +367,7 @@ class AlumnoController extends Controller
             ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
         // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
 
-        return redirect('/constancias/verificar/' . $constancia_generada->uuid);
+        return redirect('/constancias/verificar/' . $constancia->uuid);
     }
 
 
