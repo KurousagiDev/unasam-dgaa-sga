@@ -33,8 +33,8 @@
                                 </div>
                                 <hr>
                                 <div class="row">
-                                    <div class="col-xs-12">
-                                        <a class="btn btn-primary" href="{{route('pages.alumno.constancia', [$alumno, 'pdf' => 1])}}">Constancia
+                                    <div class="col-xs-12 text-center">
+                                        <a class="btn btn-primary" href="{{route('pages.alumno.constancia', [$alumno, 'pdf' => 1])}}">Emitir constancia
                                             de rendimiento</a>
                                     </div>
                                 </div>
