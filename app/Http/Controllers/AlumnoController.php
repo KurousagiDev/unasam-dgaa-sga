@@ -338,7 +338,7 @@ class AlumnoController extends Controller
         $resultado = $resultados->first();
 
         if (request()->has('pdf')) {
-            return PDF::loadView('app.certificaciones.alumno.pronabec', compact('resultado', 'alumno'))->stream('constancia - ' . $alumno->getId() . '.pdf');
+            return PDF::loadView('certificaciones.alumno.pronabec', compact('resultado', 'alumno'))->stream('constancia - ' . $alumno->getId() . '.pdf');
         }
        // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
     }
