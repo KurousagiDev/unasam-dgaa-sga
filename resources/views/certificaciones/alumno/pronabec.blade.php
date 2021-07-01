@@ -129,7 +129,7 @@
 			</div>
 		</div>
 		<hr>
-		<div class="row mar-top" style="margin-top: 150px">
+		<div class="row mar-top" style="margin-top: 150px; margin-bottom: 20px">
 			<div class="col-xs-4 text-left">
 				{!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(config('app.url').'/constancias/verificar/'.$constancia->uuid) !!}
 			</div>
@@ -138,7 +138,7 @@
 					 width="400px" height="185px">
 			</div>
 		</div>
-		<div class="row" style="margin-bottom: -90px; padding-bottom: -90px">
+		<div class="row" style="margin-bottom: 50px">
 			<div class="col-xs-12">
 				<p class="text-muted"><b> Puede verificar la validez de esta constancia en la siguiente url: </b><span class="text-muted">{{config('app.url').'/constancias/verificar/'.$constancia->uuid}}</span></p>
 			</div>
