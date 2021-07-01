@@ -20,10 +20,8 @@
                                 <div class="row">
                                     <div class="col-md-12  text-center">
                                         <p>
-                                            AVISO: "Usted cumple con MEDIO SUPERIOR/ TERCIO/QUINTO/DECIMO/ PRIMER O
-                                            SEGUNDO PUESTO", puede participar en el concurso de beca de permanencia;
-                                            consulte las bases y puede descargar su constancia de alto rendimiento en el
-                                            siguiente link.
+                                            AVISO: "Usted cumple con el criterio de selección establecido y puede participar en el concurso de beca de permanencia;
+                                            consulte las bases y puede descargar su constancia de alto rendimiento en el siguiente link.
                                         </p>
                                         <ul class="list-inline">
                                             <li class="tag tag-sm">#UNASAM</li>
