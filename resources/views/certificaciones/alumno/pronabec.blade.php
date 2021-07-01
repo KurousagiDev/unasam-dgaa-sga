@@ -1,5 +1,5 @@
 @extends('print.layout')
-@section('title', 'CONSTANCIA -'.$resultado->nombre_completo)
+@section('title', 'CONSTANCIA DE ESTUDIOS -'.$resultado->nombre_completo)
 
 {{--Content--}}
 @section('content')
@@ -94,7 +94,15 @@
 		</div>
 		<div class="row mar-top">
 			<div class="col-xs-6">
-				<h3 class="text-bold text-right">Orden de mérito de rendimiento académico acumulado al 2020-1:</h3>
+				<h3 class="text-bold text-right">Rendimiento académico acumulado al 2020-1:</h3>
+			</div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->ponderado}}</h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-6">
+				<h3 class="text-bold text-right">Orden de mérito en el 2020-1:</h3>
 			</div>
 			<div class="col-xs-6">
 				<h3 class="text-left">{{$resultado->orden_merito}}</h3>
@@ -110,7 +118,7 @@
 		</div>
 		<div class="row">
 			<div class="col-xs-8">
-				<ul>
+				<ul class="list-group">
 					<li><h4>Resolución Directoral Ejecutiva Nº 107-2021-MINEDU/VMGI-PRONABEC</h4></li>
 				</ul>
 			</div>
@@ -119,7 +127,7 @@
 			<div class="col-xs-4 text-center">
 				{!! QrCode::errorCorrection('M')->margin(0)->size(165)->generate(route('app.constancia.show', [$resultado->id, 'pdf' => 1])) !!}
 			</div>
-			<div class="col-xs-8 text-center">
+			<div class="col-xs-8 text-right">
 				<img src="{{ public_path() .'/images/firma.png'}}"
 					 width="400px" height="300px" style="margin-bottom: -90px; padding-bottom: -90px">
 				<h3 class="text-bold">
