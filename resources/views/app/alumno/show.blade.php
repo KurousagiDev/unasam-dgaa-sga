@@ -2,7 +2,7 @@
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')
-    @if($beca && false)
+    @if($beca)
         <div class="fixed-fluid">
             <div class="col-md-12">
                 <div class="panel panel-bordered-primary">
