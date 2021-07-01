@@ -7,7 +7,10 @@ use App\Http\Requests\MatriculaRequest AS Request;
 use App\Models\Alumno\OrdenMerito;
 use App\Models\Asistencia\Clase;
 use App\Models\Asistencia\Clases;
+use App\Models\Sga\Constancia;
 use App\Traits\AsignaVariables;
+use Carbon\Carbon;
+use Faker\Provider\Uuid;
 use Fenos\Notifynder\Facades\Notifynder;
 
 use App\Http\Requests;
@@ -338,8 +341,18 @@ class AlumnoController extends Controller
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
 
-        $constancia = new stdClass;
-        $constancia->uuid = '123123123';
+        $tipo = 'pronabec2021';
+        $numero = Constancia::where('tipo', $tipo)->get()->count();
+        $constancia = Constancia::create([
+            'uuid' => Uuid::uuid(),
+            'codigo' => 'C'.config('settings.semestre').'-'.$tipo.'-'.Carbon::now()->timestamp,
+            'numero' => $numero+1,
+            'tipo' => $tipo,
+            'receptor_id' => $alumno->getId(),
+            'receptor_type' => get_class($alumno),
+            'emisor_id' => user()->getId(),
+            'emisor_type' => get_class(user())
+        ]);
         if (request()->has('pdf')) {
             return PDF::loadView('certificaciones.alumno.pronabec', compact('resultado', 'alumno', 'constancia'))->stream('constancia - ' . $alumno->getId() . '.pdf');
         }
