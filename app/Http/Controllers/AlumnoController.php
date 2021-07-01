@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 
 use App\Http\Controllers\Controller;
+use stdClass;
 
 class AlumnoController extends Controller
 {
