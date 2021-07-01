@@ -1,0 +1,152 @@
+@extends('print.layout')
+@section('title', 'CONSTANCIA -'.$nombre)
+
+{{--Content--}}
+@section('content')
+	<div class="container">
+
+		<div class="row mar-top">
+
+			<div class="col-md-12">
+				<div class="row mar-top">
+					<div class="col-xs-6">
+						<img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+							 style="float: left;"
+							 width="350px" height="90px" alt="Unasam">
+					</div>
+					<div class="col-xs-6">
+						<img src="{{ public_path() .'/images/logo_ogevl_md.png'}}"
+							 style="float: right;"
+							 width="280px" height="90px">
+					</div>
+				</div>
+				<br>
+				<br>
+				<h1 class="panel-title text-center text-bold" style="font-size: 40px">CONSTANCIA DE ESTUDIOS</h1>
+				<br>
+				<br>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-12">
+				<h2 class="text-bold text-center">
+					El director de la Oficina General de Estudios, <br>
+					deja constancia de la condición académica del estudiante, según el siguiente detalle:
+				</h2>
+			</div>
+		</div>
+		<hr>
+		<div class="row mar-top">
+			<div class="col-xs-6">
+				<h3 class="text-bold text-right">Apellidos y Nombres:</h3>
+			</div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->nombre_completo}}</h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-6">
+				<h3 class="text-bold text-right">DNI:</h3>
+			</div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->dni}}</h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-6">
+				<h3 class="text-bold text-right">Código de Estudiante:</h3>
+			</div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->codigo}}</h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-6">
+				<h3 class="text-bold text-right">Escuela Profesional:</h3>
+			</div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->escuela}}</h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-6">
+				<h3 class="text-bold text-right">Sede:</h3>
+			</div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->sede}}</h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-6">
+				<h3 class="text-bold text-right">Ciclo académico matriculado en el semestre 2020-1:</h3>
+			</div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->ciclo_actual}}° ciclo </h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-6">
+				<h3 class="text-bold text-right">Total de ciclos académicos de la carrera:</h3>
+			</div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->total_ciclos}}</h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-6">
+				<h3 class="text-bold text-right">Orden de mérito de rendimiento académico acumulado al 2020-1:</h3>
+			</div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->orden_merito}}</h3>
+			</div>
+		</div>
+		<hr>
+		<div class="row mar-top">
+			<div class="col-xs-12">
+				<h2 class="text-bold text-center">
+					La mencionada constancia es válida para el “Concurso Beca de Permanencia de Estudios <br> Nacional Convocatoria 2021”
+				</h2>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-8">
+				<ul>
+					<li><h4>Resolución Directoral Ejecutiva Nº 107-2021-MINEDU/VMGI-PRONABEC</h4></li>
+				</ul>
+			</div>
+		</div>
+		<div class="row mar-top" style="margin-top: 250px">
+			<div class="col-xs-4 text-center">
+				{!! QrCode::errorCorrection('M')->margin(0)->size(165)->generate(route('app.constancia.show', [$resultado->id, 'pdf' => 1])) !!}
+			</div>
+			<div class="col-xs-8 text-center">
+				<img src="{{ public_path() .'/images/firma.png'}}"
+					 width="400px" height="300px" style="margin-bottom: -90px; padding-bottom: -90px">
+				<h3 class="text-bold">
+
+					------------------------------------------------------<br>
+					Firma y sello
+				</h3>
+			</div>
+		</div>
+		<div class="row mar-top">
+			<div class="col-xs-12">
+				<h4 class="text-center">
+					NOTA: Este documento es válido solo para su presentación, si usted es acreedor a la beca de permanencia, deberá imprimir y visar el documento para su tramite
+					respectivo.
+				</h4>
+			</div>
+		</div>
+	</div>
+@endsection
+@section('css')
+	<style>
+        td {
+            vertical-align: middle !important;
+        }
+
+        h3 {
+            font-size: 21px !important;
+        }
+	</style>
+@endsection

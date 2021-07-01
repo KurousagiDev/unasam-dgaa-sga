@@ -333,30 +333,14 @@ class AlumnoController extends Controller
         /*if (!user()->administrador()) {
           //  abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
         }*/
-        $resultados = OrdenMerito::select('id', 'alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ciclo_anterior', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
-            ->where('alumno', $alumno->alumno)->where('semestre', '2019-2')
-            ->get()->first();
-
-        $codigo = $alumno->alumno;
-        $nombre = $alumno->NombreCompleto;
-        $dni = $alumno->Dni;
-        $resultados->Escuela = utf8_encode($resultados->Escuela);
-
-        $titulo = '';
-        if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
-            $titulo = 'Oficina general de estudios';
-        }
-        if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
-            || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
-        ) {
-            //   $resultados->Escuela = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
-            $titulo = $resultados->descrip_escuela . ' Profesional de ' . ($resultados->Escuela);
-        }
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?',['2020-1',$alumno->getId()]);
+        $resultados = $this->convierteConsultaAObjeto($resultados);
+        $resultado = $resultados->first();
 
         if (request()->has('pdf')) {
-            return PDF::loadView('pages.alumno.print_constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'))->stream('constancia - ' . $alumno->getId() . '.pdf');
+            return PDF::loadView('app.certificaciones.alumno.pronabec', compact('resultado', 'alumno'))->stream('constancia - ' . $alumno->getId() . '.pdf');
         }
-        return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
+       // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
     }
 
 
