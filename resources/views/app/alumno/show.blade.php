@@ -44,6 +44,10 @@
                 </div>
             </div>
         </div>
+    @endif
+
+    {{--
+
         <div class="fixed-fluid">
             <div class="col-md-12">
                 <div class="panel panel-bordered-primary">
@@ -76,8 +80,7 @@
                 </div>
             </div>
         </div>
-    @endif
-
+    --}}
     <div class="fixed-fluid">
         <div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
             @include('app.alumno._show.perfil', ['alumno' => $alumno])
