@@ -110,14 +110,14 @@
 		</div>
 		<div class="row mar-top">
 			<div class="col-xs-12 text-center">
-				<h2>{{$resultado->orden_merito}}</h2>
+				<h1 class="text-light">{{$resultado->orden_merito}}</h1>
 			</div>
 		</div>
 		<hr>
 		<div class="row mar-top">
 			<div class="col-xs-12">
 				<h2 class="text-bold text-center">
-					La mencionada constancia es válida para el “Concurso Beca de Permanencia de Estudios <br> Nacional Convocatoria 2021”
+					La mencionada constancia es válida para el <br> “Concurso Beca de Permanencia de Estudios  Nacional Convocatoria 2021”
 				</h2>
 			</div>
 		</div>
@@ -129,7 +129,7 @@
 			</div>
 		</div>
 		<hr>
-		<div class="row mar-top" style="margin-top: 150px; margin-bottom: 20px">
+		<div class="row mar-top" style="margin-top: 150px; margin-bottom: 30px">
 			<div class="col-xs-4 text-left">
 				{!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(config('app.url').'/constancias/verificar/'.$constancia->uuid) !!}
 			</div>
@@ -138,14 +138,14 @@
 					 width="400px" height="185px">
 			</div>
 		</div>
-		<div class="row" style="margin-bottom: 50px">
+		<div class="row" style="margin-bottom: 80px">
 			<div class="col-xs-12">
 				<p class="text-muted"><b> Puede verificar la validez de esta constancia en la siguiente url: </b><span class="text-muted">{{config('app.url').'/constancias/verificar/'.$constancia->uuid}}</span></p>
 			</div>
 		</div>
 		<div class="row mar-top">
 			<div class="col-xs-12">
-				<h4 class="text-center">
+				<h4 class="text-left">
 					NOTA: Este documento es válido solo para su presentación, si usted es acreedor a la beca de permanencia, deberá imprimir y visar el documento para su tramite
 					respectivo.
 				</h4>
