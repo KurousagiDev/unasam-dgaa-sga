@@ -134,8 +134,8 @@
 				{!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(config('app.url').'/constancias/verificar/'.$constancia->uuid) !!}
 			</div>
 			<div class="col-xs-8 text-center">
-				<img src="{{ public_path() .'/images/firma.png'}}"
-					 width="400px" height="300px" style="margin-bottom: -90px; padding-bottom: -90px">
+				<img src="{{ public_path() .'/images/firma_oge_sm.png.png'}}"
+					 width="400px" height="185px" style="margin-bottom: -90px; padding-bottom: -90px">
 				<h3 class="text-bold">
 
 					------------------------------------------------------<br>
