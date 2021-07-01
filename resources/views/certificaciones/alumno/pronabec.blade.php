@@ -131,7 +131,7 @@
 		<hr>
 		<div class="row mar-top" style="margin-top: 150px">
 			<div class="col-xs-4 text-left">
-				{!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(config('app.url').'/constancias/verificar/'.$constacia->uuid) !!}
+				{!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(config('app.url').'/constancias/verificar/'.$constancia->uuid) !!}
 			</div>
 			<div class="col-xs-8 text-center">
 				<img src="{{ public_path() .'/images/firma.png'}}"
@@ -145,7 +145,7 @@
 		</div>
 		<div class="row">
 			<div class="col-xs-12">
-				<p class="text-muted"><b> Puede verificar la validez de esta constancia en la siguiente url: </b><span class="text-muted">{{config('app.url').'/constancias/verificar/'.$constacia->uuid}}</span></p>
+				<p class="text-muted"><b> Puede verificar la validez de esta constancia en la siguiente url: </b><span class="text-muted">{{config('app.url').'/constancias/verificar/'.$constancia->uuid}}</span></p>
 			</div>
 		</div>
 		<div class="row mar-top">
