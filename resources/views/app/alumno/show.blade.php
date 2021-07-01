@@ -25,9 +25,11 @@
                                             consulte las bases y puede descargar su constancia de alto rendimiento en el
                                             siguiente link.
                                         </p>
+                                        @if(user()->administrador())
                                         <a class="btn-link"
                                            href="{{route('pages.alumno.constancia', [$alumno, 'pdf' => 1])}}">Constancia
                                             de rendimiento</a>
+                                        @endif
                                         <ul class="list-inline">
                                             <li class="tag tag-sm">#UNASAM</li>
                                             <li class="tag tag-sm">#OGRSU</li>
