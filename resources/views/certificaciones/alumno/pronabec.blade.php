@@ -129,18 +129,13 @@
 			</div>
 		</div>
 		<hr>
-		<div class="row mar-top" style="margin-top: 250px">
+		<div class="row mar-top" style="margin-top: 200px">
 			<div class="col-xs-8 text-center">
 				<img src="{{ public_path() .'/images/firma.png'}}"
-					 width="400px" height="300px" style="margin-bottom: -90px; padding-bottom: -90px">
-				<h3 class="text-bold">
-
-					------------------------------------------------------<br>
-					Firma y sello
-				</h3>
+					 width="400px" height="300px">
 			</div>
 			<div class="col-xs-4 text-right">
-				{!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('app.constancia.show', [$resultado->id, 'pdf' => 1])) !!}
+				{!! QrCode::errorCorrection('M')->size(150)->generate(route('app.constancia.show', [$resultado->id, 'pdf' => 1])) !!}
 			</div>
 		</div>
 		<div class="row mar-top">
