@@ -136,11 +136,6 @@
 			<div class="col-xs-8 text-center">
 				<img src="{{ public_path() .'/images/firma_oge_sm.png'}}"
 					 width="400px" height="185px" style="margin-bottom: -90px; padding-bottom: -90px">
-				<h3 class="text-bold">
-
-					------------------------------------------------------<br>
-					Firma y sello
-				</h3>
 			</div>
 		</div>
 		<div class="row">
