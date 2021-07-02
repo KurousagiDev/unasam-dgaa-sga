@@ -1,4 +1,5 @@
 @extends('layout.principal')
+@section('pagetitle', 'Validación de matrículas - ' .$escuela->nombre)
 @section('title')
 	<h1 class="page-header text-overflow">Validación de matriculas</h1>
 @endsection
@@ -50,8 +51,12 @@
 									<div :class="'label label-'+alumno.color">@{{alumno.estado}}</div>
 								</td>
 								<td class="text-center">
-									<button v-if="!alumno.validado" class="btn btn-xs btn-bordered-mint btn-labeled fa fa-check" @click="validar(alumno)" :disabled="alumno.loading">Validar</button>
-									<button v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)" :disabled="alumno.loading">Quitar validación</button>
+									<button v-if="!alumno.validado" class="btn btn-xs btn-bordered-mint btn-labeled fa fa-check" @click="validar(alumno)"
+											:disabled="alumno.loading">Validar
+									</button>
+									<button v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)" :disabled="alumno.loading">Quitar
+										validación
+									</button>
 								</td>
 							</tr>
 							</tbody>
@@ -98,14 +103,14 @@
                         this.loading = false;
                     });
                 },
-                validar(alumno){
+                validar(alumno) {
                     alumno.loading = true;
                     this.$http.patch('/api/validacion_matricula/' + alumno.id + '/validar', {
                         semestre: this.semestre_id
-                    }).then(function(response){
+                    }).then(function (response) {
                         alumno.validado = true;
                         alumno.loading = false;
-					}).catch(function () {
+                    }).catch(function () {
                         $.niftyNoty({
                             type: 'danger',
                             container: "floating",
@@ -115,16 +120,17 @@
                             timer: 1500
                         });
                         alumno.loading = false;
-                    });;
-				},
-                eliminar(alumno){
+                    });
+                    ;
+                },
+                eliminar(alumno) {
                     alumno.loading = true;
                     this.$http.patch('/api/validacion_matricula/' + alumno.id + '/eliminar', {
                         semestre: this.semestre_id
-					}).then(function(response){
+                    }).then(function (response) {
                         alumno.validado = false;
                         alumno.loading = false;
-					}).catch(function () {
+                    }).catch(function () {
                         $.niftyNoty({
                             type: 'danger',
                             container: "floating",
@@ -133,9 +139,9 @@
                             closeBtn: true,
                             timer: 1500
                         });
-					    alumno.loading = false;
+                        alumno.loading = false;
                     });
-				}
+                }
             },
             watch: {
                 loading: function (e) {
