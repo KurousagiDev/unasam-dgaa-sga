@@ -41,7 +41,7 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::get('escuela/{escuela}/reporte/{semestre}/consolidado', 'ReporteEscuelaController@reporteConsolidado')->name('escuela.reporte.consolidado.index');
 
 
-    Route::get('escuela/{escuela}/validacion_matricula', 'Web\Escuela\ValidacionMatriculaController@index');
+    Route::get('escuela/{escuela}/validacion_matricula', 'Web\Escuela\ValidacionMatriculaController@index')->name('escuela.validacion_matricula.index');
     Route::resource('escuela.validacion_silabo', 'Web\Escuela\ValidacionSilaboController');
     Route::resource('escuela.s03', 'Web\Escuela\ReporteS03Controller');
     Route::get('escuela.cursoprogramado', 'Web\Escuela\ValidacionSilaboController@ver_recomendacion')->name('escuela.ver_recomendacion');
