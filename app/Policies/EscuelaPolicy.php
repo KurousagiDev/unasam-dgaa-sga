@@ -39,6 +39,15 @@ class EscuelaPolicy
         return false;
     }
 
+    public function validarMatriculas($usuario, Escuela $escuela, $guard = null)
+    {
+        $guard = guard();
+        if ($guard === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id);
+        }
+        return false;
+    }
+
     public function before($user, $ability)
     {
         if ($user->administrador_general()) {

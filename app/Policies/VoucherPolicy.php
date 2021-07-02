@@ -36,7 +36,12 @@ class VoucherPolicy
             $semestre = Semestre::findOrFail(config('settings.semestre'));
         }
         $matriculado = Rendimiento::where('Semestre', $semestre->Semestre)->where('Alumno', $user->getId())->get()->count() > 0;
-        return $matriculado && $semestre->Semestre === config('settings.semestre') && config('settings.vouchers');
+        $habilitado =  $matriculado && $semestre->Semestre === config('settings.semestre') && config('settings.vouchers');
+
+        if(!$habilitado){
+            abort(403, 'El proceso de subida de váuchers ha finalizado.');
+        }
+        return $habilitado;
     }
 
     public function validar($user, $model, $semestre = null)

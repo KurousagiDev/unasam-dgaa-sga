@@ -64,6 +64,9 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('escuela.adaptacion_no_presencial', 'Api\Escuela\AdaptacionNoPresencialController');
     Route::resource('escuela.analisis_no_presencial', 'Api\Escuela\AnalisisNoPresencialController');
 
+    Route::get('escuela/{escuela}/validacion_matricula/{semestre}', 'Api\Escuela\ValidacionMatriculaController@index');
+    Route::patch('/validacion_matricula/{alumno}/validar', 'Api\Escuela\ValidacionMatriculaController@validar');
+    Route::patch('/validacion_matricula/{alumno}/eliminar', 'Api\Escuela\ValidacionMatriculaController@eliminar');
 
     /**
      * Supervisiones

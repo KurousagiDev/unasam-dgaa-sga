@@ -29,7 +29,7 @@ class EscuelaRequest extends Request
         }
 
         if (guard() == 'admin') {
-            return user()->escuelas->contains('id', $escuela->id) || user()->id == 66;
+            return user()->escuelas->contains('id', $escuela->id);
         }
 
         return false;

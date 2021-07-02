@@ -39,7 +39,6 @@
                                 <th>Sección</th>
                                 <th>Grupo</th>
                                 <th>Recom.</th>
-                                <th></th>
                             </tr>
                             </thead>
                             <tbody>
