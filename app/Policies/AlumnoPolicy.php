@@ -41,10 +41,10 @@ class AlumnoPolicy
         }
 
         if (guard() == 'admin') {
-            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela);
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.validacion_matricula');
         }
 
-        return $usuario == $alumno;
+        return false;
 
     }
 
