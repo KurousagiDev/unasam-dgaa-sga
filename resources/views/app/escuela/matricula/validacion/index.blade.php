@@ -1,5 +1,5 @@
 @extends('layout.principal')
-@section('pagetitle', 'Validación de matrículas - ' .$escuela->nombre)
+@section('pagetitle', 'Validación de matrículas - ' .$escuela->nombre . ' - ' . $semestre)
 @section('title')
 	<h1 class="page-header text-overflow">Validación de matriculas</h1>
 @endsection
