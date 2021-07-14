@@ -76,11 +76,24 @@
 									<label for="archivo" class="control-label">Archivo: <span
 														class="text-danger">*</span></label>
 									<input type="file" class="form-control" id="archivo" name="archivo"
-										   v-model="archivo" accept=".jpeg,.jpg,.bmp,.png,.pdf"
-										   required>
+										   v-model="archivo" accept=".jpeg,.jpg,.bmp,.png,.pdf" required>
+									<b>Peso máximo 1.5Mb</b>
 								</div>
 							</div>
 						</div>
+						@if (count($errors) > 0)
+							<div class="row">
+								<div class="col-xs-12">
+									<div class="alert alert-danger">
+										<ul>
+											@foreach ($errors->all() as $error)
+												<li>{{ $error }}</li>
+											@endforeach
+										</ul>
+									</div>
+								</div>
+							</div>
+						@endif
 						<div class="row">
 							<div class="col-xs-12 col-md-4 col-md-offset-4 text-center">
 								<button class="btn btn-primary btn-block">Subir váucher</button>
@@ -188,6 +201,15 @@
 	<script src="{{asset('js/plugins/dropzone.js')}}"></script>
 	<script src="{{asset('js/plugins/jquery.fancybox.js')}}"></script>
 	<script>
+        var uploadField = document.getElementById("archivo");
+
+        uploadField.onchange = function() {
+            if(this.files[0].size > 2097152){
+                alert("El archivo es demasiado grande");
+                this.value = "";
+            };
+        };
+
         new Vue({
             el: "#app",
             data: {
