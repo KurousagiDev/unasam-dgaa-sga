@@ -43,9 +43,11 @@
     </form>
 @endsection
 @section('js')
-    @if(Session::has('message'))
+    @if (count($errors) > 0)
         <script>
-            swal('Error', '{{Session::get('message')}}', 'error');
+            @foreach ($errors->all() as $error)
+            swal('Error', '{{$error}}', 'error');
+            @endforeach
         </script>
     @endif
 @endsection
