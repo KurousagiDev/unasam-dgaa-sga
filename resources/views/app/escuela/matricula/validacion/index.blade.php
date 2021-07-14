@@ -58,7 +58,9 @@
 										validación
 									</button>
 								</td>
-								<td v-else></td>
+								<td v-else>
+									<div class="label label-default">No subió váuchers</div>
+								</td>
 							</tr>
 							</tbody>
 						</table>
