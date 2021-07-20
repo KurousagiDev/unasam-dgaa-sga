@@ -2,7 +2,7 @@
 {{--Titulo--}}
 @section('title')
 	<h2 class="page-header text-overflow">Encuesta</h2>
-	<p class="text-light">ENCUESTA A LOS ESTUDIANTES PARA LA RENOVACIÓN DE DATOS MÓVILES</p>
+	<p class="text-light">ENCUESTA PARA LA RENOVACIÓN DE DATOS MÓVILES</p>
 @endsection
 {{--Contenido--}}
 @section('content')
@@ -10,7 +10,7 @@
 		<div class="col-md-10 col-md-offset-1">
 			<div class="panel panel-bordered-primary">
 				<div class="panel-heading">
-					<h3 class="panel-title">ENCUESTA A LOS ESTUDIANTES PARA LA RENOVACIÓN DE DATOS MÓVILES</h3>
+					<h3 class="panel-title">ENCUESTA PARA LA RENOVACIÓN DE DATOS MÓVILES</h3>
 				</div>
 				<form action="{{route('evaluaciones.renovacion_datos_moviles.store')}}" method="POST">
 					{{csrf_field()}}
