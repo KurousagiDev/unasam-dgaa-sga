@@ -33,6 +33,9 @@ class CheckIfEncuestaLlena
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 16)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
+            if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.renovacion_datos_moviles.create'));
+            }
 /*
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 11)->get()->isEmpty()) {
