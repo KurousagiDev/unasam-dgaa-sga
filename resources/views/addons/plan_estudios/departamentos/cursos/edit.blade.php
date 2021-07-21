@@ -1,4 +1,4 @@
-@extends('layouts.plan_estudios.app')
+@extends('layouts.addons.plan_estudios.app')
 @section('title')
     <h1 class="page-header text-overflow">Registrar observaciones a sumillas</h1>
 @endsection

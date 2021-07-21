@@ -1,4 +1,4 @@
-@extends('layouts.plan_estudios.app')
+@extends('layouts.addons.plan_estudios.app')
 @section('title')
     <div class="row">
         <div class="col-md-8">
