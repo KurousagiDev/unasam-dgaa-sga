@@ -32,7 +32,7 @@ class VoucherController extends Controller
     public function store(Alumno $alumno, Semestre $semestre, Request $request)
     {
        $this->validate($request, [
-            'archivo' => 'mimes:jpeg,bmp,png,pdf|max:1500',
+            'archivo' => 'mimes:jpg,jpeg,bmp,png,pdf|max:1500',
             'numero' => 'required',
             'monto' => 'required',
             'fecha' => 'required',

@@ -13,7 +13,7 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_prematricula_2021-1.png);
+                     style="background-image:url(/images/bg/bg_curso_autoaprendizaje_patentes.jpeg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <!--a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
