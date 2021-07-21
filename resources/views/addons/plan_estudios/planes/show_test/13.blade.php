@@ -6,7 +6,7 @@
         <b>13.1. Evaluación de la coherencia de las competencias genéricas y especificas con el plan de estudios</b>
     </div>
     <div class="col-xs-12 mar-top pad-lft-2">
-        @include('plan_estudios.planes.show.13_coherencia.13_1')
+        @include('addons.plan_estudios.planes.show.13_coherencia.13_1')
     </div>
 </div>
 <div class="row no-break">

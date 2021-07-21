@@ -5,20 +5,20 @@
 
         --}}
 
-        @include('plan_estudios.planes.show.caratula')
-        @include('plan_estudios.planes.show.1_descripcion')
-        @include('plan_estudios.planes.show.2_estudio_demanda')
-        @include('plan_estudios.planes.show.3_modelo')
-        @include('plan_estudios.planes.show.4_perfil')
-        @include('plan_estudios.planes.show.5_area_general')
-        @include('plan_estudios.planes.show.6_area_especifica')
-        @include('plan_estudios.planes.show.7_plan_estudios')
-        @include('plan_estudios.planes.show.8_perfil_docente')
-        @include('plan_estudios.planes.show.9_silabo')
-        @include('plan_estudios.planes.show.10_curriculo')
-        @include('plan_estudios.planes.show.11_graduacion')
-        @include('plan_estudios.planes.show.12_recursos')
-        @include('plan_estudios.planes.show.13_coherencia')
+        @include('addons.plan_estudios.planes.show.caratula')
+        @include('addons.plan_estudios.planes.show.1_descripcion')
+        @include('addons.plan_estudios.planes.show.2_estudio_demanda')
+        @include('addons.plan_estudios.planes.show.3_modelo')
+        @include('addons.plan_estudios.planes.show.4_perfil')
+        @include('addons.plan_estudios.planes.show.5_area_general')
+        @include('addons.plan_estudios.planes.show.6_area_especifica')
+        @include('addons.plan_estudios.planes.show.7_plan_estudios')
+        @include('addons.plan_estudios.planes.show.8_perfil_docente')
+        @include('addons.plan_estudios.planes.show.9_silabo')
+        @include('addons.plan_estudios.planes.show.10_curriculo')
+        @include('addons.plan_estudios.planes.show.11_graduacion')
+        @include('addons.plan_estudios.planes.show.12_recursos')
+        @include('addons.plan_estudios.planes.show.13_coherencia')
 
     </div>
 

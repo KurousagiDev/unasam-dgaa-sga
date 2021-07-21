@@ -4,7 +4,7 @@
     </div>
 </div>
 
-@include('plan_estudios.planes.show.3_modelo.3_1_a_2')
+@include('addons.plan_estudios.planes.show.3_modelo.3_1_a_2')
 <div class="row  break-after">
 
 </div>

@@ -42,21 +42,21 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @include('plan_estudios.planes.show.0_datos_generales')
-                    @include('plan_estudios.planes.show.1_descripcion_carrera')
-                    @include('plan_estudios.planes.show.2_estudio_demanda')
-                    @include('plan_estudios.planes.show.3_modelo_educativo')
-                    @include('plan_estudios.planes.show.4_perfil_egreso')
-                    @include('plan_estudios.planes.show.5_areas_formacion_general')
-                    @include('plan_estudios.planes.show.6_area_formacion_especifica')
-                    @include('plan_estudios.planes.show.7_plan_estudios')
-                    @include('plan_estudios.planes.show.8_perfil_docente')
-                    @include('plan_estudios.planes.show.9_silabo')
-                    @include('plan_estudios.planes.show.10_implementacion_curriculo')
-                    @include('plan_estudios.planes.show.11_graduacion_titulacion')
-                    @include('plan_estudios.planes.show.12_recursos')
-                    @include('plan_estudios.planes.show.13_evaluacion_curriculo')
-                    @include('plan_estudios.planes.show.14_totales')
+                    @include('addons.plan_estudios.planes.show.0_datos_generales')
+                    @include('addons.plan_estudios.planes.show.1_descripcion_carrera')
+                    @include('addons.plan_estudios.planes.show.2_estudio_demanda')
+                    @include('addons.plan_estudios.planes.show.3_modelo_educativo')
+                    @include('addons.plan_estudios.planes.show.4_perfil_egreso')
+                    @include('addons.plan_estudios.planes.show.5_areas_formacion_general')
+                    @include('addons.plan_estudios.planes.show.6_area_formacion_especifica')
+                    @include('addons.plan_estudios.planes.show.7_plan_estudios')
+                    @include('addons.plan_estudios.planes.show.8_perfil_docente')
+                    @include('addons.plan_estudios.planes.show.9_silabo')
+                    @include('addons.plan_estudios.planes.show.10_implementacion_curriculo')
+                    @include('addons.plan_estudios.planes.show.11_graduacion_titulacion')
+                    @include('addons.plan_estudios.planes.show.12_recursos')
+                    @include('addons.plan_estudios.planes.show.13_evaluacion_curriculo')
+                    @include('addons.plan_estudios.planes.show.14_totales')
                     </tbody>
                 </table>
             </div>
