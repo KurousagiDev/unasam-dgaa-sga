@@ -215,14 +215,14 @@
                                            <td class="pad-no" :rowspan="obtenerLongitudArea(area)" v-if="index2 === 0 && index3 === 0">
                                                <textarea class="form-control square" v-model="area.descripcion" rows="5"
                                                          :class="{'text-deleted': area.eliminar}"></textarea>
-                                               @include('plan_estudios.planes.edit._boton_marcar_eliminacion',
+                                               @include('addons.plan_estudios.planes.edit._boton_marcar_eliminacion',
                                                 ['arreglo' => 'plan.areas_desempenio', 'indice' => 'index', 'condicion' => 'area'])
                                                 <ui-button color="primary" @click="area.competenciasespecificas.push({ unidadescompetenciasespecificas: [{ descripcion: '', eliminar: false, nuevo: true,}], descripcion: '', eliminar: false, nuevo: true})">Agregar competencia</ui-button>
                                            </td>
                                            <td class="pad-no" :rowspan="competencia.unidadescompetenciasespecificas.length" v-if="index3 === 0">
                                                <textarea class="form-control square" v-model="competencia.descripcion" rows="15"
                                                          :class="{'text-deleted': competencia.eliminar || area.eliminar}"></textarea>
-                                               @include('plan_estudios.planes.edit._boton_marcar_eliminacion',
+                                               @include('addons.plan_estudios.planes.edit._boton_marcar_eliminacion',
                                                ['arreglo' => 'area.competenciasespecificas', 'indice' => 'index2', 'condicion' => 'competencia'])
                                                <br>
                                                <ui-button color="primary" @click="competencia.unidadescompetenciasespecificas.push({ descripcion: '', eliminar: false, nuevo: true,})">Agregar unidad</ui-button>
@@ -230,7 +230,7 @@
                                            <td class="pad-no" >
                                                <ui-textbox v-model="unidad.codigo" class="p-y-5 mar-no"
                                                            :class="{'text-deleted': unidad.eliminar || competencia.eliminar || area.eliminar}"></ui-textbox>
-                                               @include('plan_estudios.planes.edit._boton_marcar_eliminacion',
+                                               @include('addons.plan_estudios.planes.edit._boton_marcar_eliminacion',
                                                ['arreglo' => 'competencia.unidadescompetenciasespecificas', 'indice' => 'index3', 'condicion' => 'unidad'])
                                            </td>
                                            <td class="pad-no" :class="{'text-deleted': unidad.eliminar || competencia.eliminar || area.eliminar}">

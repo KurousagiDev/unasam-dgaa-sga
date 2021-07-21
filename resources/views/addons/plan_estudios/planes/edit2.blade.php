@@ -44,33 +44,33 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
                 <div class="panel-body" id="panel_carga" data-target="#panel_carga">
-                    @include('plan_estudios.planes.edit.widgets.0_datos_generales')
+                    @include('addons.plan_estudios.planes.edit.widgets.0_datos_generales')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.1_descripcion_carrera')
+                    @include('addons.plan_estudios.planes.edit.widgets.1_descripcion_carrera')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.2_estudio_demanda')
+                    @include('addons.plan_estudios.planes.edit.widgets.2_estudio_demanda')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.3_modelo_educativo')
+                    @include('addons.plan_estudios.planes.edit.widgets.3_modelo_educativo')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.4_perfil_egreso')
+                    @include('addons.plan_estudios.planes.edit.widgets.4_perfil_egreso')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.4_5_cursos')
+                    @include('addons.plan_estudios.planes.edit.widgets.4_5_cursos')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.5_area_general')
+                    @include('addons.plan_estudios.planes.edit.widgets.5_area_general')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.7_plan_estudios')
+                    @include('addons.plan_estudios.planes.edit.widgets.7_plan_estudios')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.8_perfil_docente')
+                    @include('addons.plan_estudios.planes.edit.widgets.8_perfil_docente')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.10_implementacion_curriculo')
+                    @include('addons.plan_estudios.planes.edit.widgets.10_implementacion_curriculo')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.11_graduacion')
+                    @include('addons.plan_estudios.planes.edit.widgets.11_graduacion')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.12_recursos')
+                    @include('addons.plan_estudios.planes.edit.widgets.12_recursos')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.13_coherencia')
+                    @include('addons.plan_estudios.planes.edit.widgets.13_coherencia')
                     <hr>
-                    @include('plan_estudios.planes.edit.widgets.13_3_valoracion')
+                    @include('addons.plan_estudios.planes.edit.widgets.13_3_valoracion')
                 </div>
             </div>
         </div>

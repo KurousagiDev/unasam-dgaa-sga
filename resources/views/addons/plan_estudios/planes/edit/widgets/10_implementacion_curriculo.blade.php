@@ -1,12 +1,12 @@
 <div class="row">
     <div class="col-md-1 text-center">
-        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 10, 'porcentaje' => round($datos->dg10*100/5)])
+        @include('addons.plan_estudios.planes.edit._numero_modulo', ['numero' => 10, 'porcentaje' => round($datos->dg10*100/5)])
     </div>
     <div class="col-md-5">
         <div class="row">
             <div class="col-md-12">
                 <h5>Implementación del currículo</h5>
-                @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg10*100/5)])
+                @include('addons.plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg10*100/5)])
                 <!--p>Datos y conceptos generales del plan de estudios</p-->
             </div>
         </div>
