@@ -27,21 +27,21 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
                 <div class="panel-body" id="panel_carga" data-target="#panel_carga">
-                    @include('plan_estudios.planes.edit_old.1_datos_generales')
+                    @include('addons.plan_estudios.planes.edit_old.1_datos_generales')
                     <hr>
-                    @include('plan_estudios.planes.edit_old.2_diagnostico_competencias')
+                    @include('addons.plan_estudios.planes.edit_old.2_diagnostico_competencias')
                     <hr>
-                    @include('plan_estudios.planes.edit_old.3_areas_formacion')
+                    @include('addons.plan_estudios.planes.edit_old.3_areas_formacion')
                     <hr>
-                    @include('plan_estudios.planes.edit_old.4_organizacion')
+                    @include('addons.plan_estudios.planes.edit_old.4_organizacion')
                     <hr>
-                    @include('plan_estudios.planes.edit_old.5_sumillas')
+                    @include('addons.plan_estudios.planes.edit_old.5_sumillas')
                     <hr>
-                    @include('plan_estudios.planes.edit_old.6_perfil_docente')
+                    @include('addons.plan_estudios.planes.edit_old.6_perfil_docente')
                     <hr>
-                    @include('plan_estudios.planes.edit_old.7_graduacion')
+                    @include('addons.plan_estudios.planes.edit_old.7_graduacion')
                     <hr>
-                    @include('plan_estudios.planes.edit_old.8_recursos')
+                    @include('addons.plan_estudios.planes.edit_old.8_recursos')
                 </div>
             </div>
         </div>
