@@ -302,9 +302,9 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-            return response([
+           /* return response([
                 'message' => 'La matrícula no está en las fechas permitidas'
-          ], 403);
+          ], 403);*/
         }
 
         if(guard() === 'alumno'){
@@ -376,7 +376,7 @@ class MatriculaController extends Controller
             //if (user()->getId() != 69)
 
         }
-        /*
+
                 $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
                 $rendimiento->delete();
@@ -386,7 +386,7 @@ class MatriculaController extends Controller
                     'retirador_type' => get_class(user()),
                     'semestre' => $rendimiento_audit->Semestre,
                     'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-                    'motivo' => 'Retiro de materias, 5ta semana.'
+                    'motivo' => 'Retiro de materias, 4ta semana.'
                 ]);
 
                 return response([
@@ -394,7 +394,7 @@ class MatriculaController extends Controller
                     'minimo' => $minimo,
                     'matriculados' => $matriculados
                 ], 200);
-        */
+
 
         /*
                 $curso->veces = $alumno->rendimientosSinCurricula()
