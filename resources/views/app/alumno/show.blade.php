@@ -15,30 +15,30 @@
 							<div class="col-md-6" style="vertical-align: middle">
 								<div class="row">
 									<div class="col-md-12  text-center">
-										Estimado estudiante cumples con los requisitos para la Beca continuidad Convocatoria 2021 del PRONABEC, por ello la UNASAM ha precargado tu
-										información académica para tu postulación electrónica en el Módulo de postulación del PRONABEC que lo encontrarás la siguiente dirección:
+										<h3>Estimado estudiante cumples con los requisitos para la Beca continuidad Convocatoria 2021 del PRONABEC, por ello la UNASAM ha precargado tu
+										información académica para tu postulación electrónica en el Módulo de postulación del PRONABEC que lo encontrarás la siguiente dirección:</h3>
 										<br>
-										<a target="_blank" href="https://www.pronabec.gob.pe/beca-continuidad-de-estudios/">https://www.pronabec.gob.pe/beca-continuidad-de-estudios/</a>
+										<a class="btn-link" target="_blank" href="https://www.pronabec.gob.pe/beca-continuidad-de-estudios/">https://www.pronabec.gob.pe/beca-continuidad-de-estudios/</a>
 									</div>
 								</div>
 								<div class="row">
 									<div class="col-md-12  text-center">
-										Si el sistema de PRONABEC te solicita subir tu Certificado de antecedentes penales, judiciales o policiales puedes tramitarlo en la página
-										del Ministerio de Trabajo y Promoción del Empleo de manera gratuita: <br>
-										<a target="_blank" href="https://www.empleosperu.gob.pe/#/nuevo-usuario">https://www.empleosperu.gob.pe/#/nuevo-usuario</a>
+										<h3>Si el sistema de PRONABEC te solicita subir tu Certificado de antecedentes penales, judiciales o policiales puedes tramitarlo en la página
+										del Ministerio de Trabajo y Promoción del Empleo de manera gratuita:</h3> <br>
+										<a class="btn-link" target="_blank" href="https://www.empleosperu.gob.pe/#/nuevo-usuario">https://www.empleosperu.gob.pe/#/nuevo-usuario</a>
 									</div>
 								</div>
 								<div class="row">
 									<div class="col-md-12  text-center">
-										Aquí tiene un tutorial de cómo registrarte y tramitar su CERTIJOVEN (documento que contiene los tres Certificados, Penales, Judiciales y
-										Policiales): <br>
-										<a target="_blank" href="https://www.youtube.com/watch?v=OSvN_YHeKFo&t=8s">https://www.youtube.com/watch?v=OSvN_YHeKFo&t=8s</a>
+										<h3>Aquí tiene un tutorial de cómo registrarte y tramitar su CERTIJOVEN (documento que contiene los tres Certificados, Penales, Judiciales y
+										Policiales):</h3> <br>
+										<a class="btn-link" target="_blank" href="https://www.youtube.com/watch?v=OSvN_YHeKFo&t=8s">https://www.youtube.com/watch?v=OSvN_YHeKFo&t=8s</a>
 									</div>
 								</div>
 								<div class="row">
 									<div class="col-md-12  text-center">
-										¡No pierdas esta gran oportunidad!
-										Para consultas al Equipo de PRONABEC Ancash a los celulares: 975552622, 926309223, 975097515.
+										<h3>¡No pierdas esta gran oportunidad!
+										Para consultas al Equipo de PRONABEC Ancash a los celulares: 975552622, 926309223, 975097515.</h3>
 									</div>
 								</div>
 								@if($alumno->codigo == '191.2503.059' || $alumno->codigo == '191.3503.023')
