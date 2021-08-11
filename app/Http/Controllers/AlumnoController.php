@@ -372,7 +372,7 @@ class AlumnoController extends Controller
 
     public function constanciaEspecial(Alumno $alumno)
     {
-        if ($alumno != '191.2503.059' && $alumno != '191.3503.023') {
+        if ($alumno->codigo != '191.2503.059' && $alumno->codigo != '191.3503.023') {
             abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
         }
 
