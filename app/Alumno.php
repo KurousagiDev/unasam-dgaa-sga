@@ -57,13 +57,34 @@ class Alumno extends Authenticatable
     ];
 
     /**
+     * Casts
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id' => 'string',
+        'alumno' => 'string',
+        'Activo' => 'boolean',
+        'activo' => 'boolean',
+        'pago' => 'boolean',
+        'tiene_dni_valido' => 'boolean',
+        'reconsiderado' => 'boolean',
+        'matricula_especial' => 'boolean',
+        'solicitoCarne' => 'boolean',
+        'solicitoCarne' => 'boolean',
+        'Varon' => 'integer',
+        'variable' => 'integer',
+        'pronabec' => 'boolean'
+    ];
+
+    /**
      * La escuela a la que pertenece el alumno
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function escuelas()
     {
-        return $this->belongsTo(\App\Escuela::class, 'Escuela');
+        return $this->belongsTo(Escuela::class, 'Escuela');
     }
 
     public function escuela()
@@ -97,7 +118,6 @@ class Alumno extends Authenticatable
     {
         return $this->hasMany(Foto::class, 'alumno_id', 'alumno');
     }
-
     /**
      * Retorna las imagenes del dni del usuario
      *
@@ -108,6 +128,7 @@ class Alumno extends Authenticatable
     {
         return $this->hasMany(Models\Alumno\Dni::class, 'alumno_id', 'alumno');
     }
+
     /**
      * Retorna los vouchers
      *
@@ -137,11 +158,11 @@ class Alumno extends Authenticatable
         return $this->hasMany(Estado::class);
     }
 
+
     public function estado()
     {
         return $this->hasOne(Estado::class);
     }
-
 
     /**
      * Retorna los retiros de materia del alumno
@@ -152,25 +173,6 @@ class Alumno extends Authenticatable
     {
         return $this->hasMany(RetiroMateria::class, 'alumno_id');
     }
-
-    /**
-     * Casts
-     *
-     * @var array
-     */
-    protected $casts = [
-        'id' => 'string',
-        'alumno' => 'string',
-        'Activo' => 'boolean',
-        'activo' => 'boolean',
-        'pago' => 'boolean',
-        'tiene_dni_valido' => 'boolean',
-        'reconsiderado' => 'boolean',
-        'matricula_especial' => 'boolean',
-        'solicitoCarne' => 'boolean',
-        'Varon' => 'integer',
-        'variable' => 'integer'
-    ];
 
 
     public function getFacultad()

@@ -370,6 +370,43 @@ class AlumnoController extends Controller
         return redirect('/constancias/verificar/' . $constancia->uuid);
     }
 
+    public function constanciaEspecial(Alumno $alumno)
+    {
+        if ($alumno != '191.2503.059' && $alumno != '191.3503.023') {
+            abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
+        }
+
+        $tipo = 'pronabec2021E';
+
+        $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
+
+        if ($constancia_generada) {
+            return redirect('/constancias/verificar/' . $constancia_generada->uuid);
+        }
+
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?', ['2020-1', $alumno->getId()]);
+        $resultados = $this->convierteConsultaAObjeto($resultados);
+        $resultado = $resultados->first();
+
+        $numero = Constancia::where('tipo', $tipo)->get()->count();
+
+        $constancia = Constancia::create([
+            'uuid' => Uuid::uuid(),
+            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp,
+            'numero' => $numero + 1,
+            'tipo' => $tipo,
+            'receptor_id' => $alumno->getId(),
+            'receptor_type' => get_class($alumno),
+            'emisor_id' => user()->getId(),
+            'emisor_type' => get_class(user())
+        ]);
+        $pdf = PDF::loadView('certificaciones.alumno.pronabec_especial', compact('resultado', 'alumno', 'constancia'))
+            ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
+        // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
+
+        return redirect('/constancias/verificar/' . $constancia->uuid);
+    }
+
 
     public function constanciaVerifica($constancia)
     {

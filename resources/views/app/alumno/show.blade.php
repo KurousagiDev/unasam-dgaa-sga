@@ -2,134 +2,190 @@
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')
-    @if($beca)
-        <div class="fixed-fluid">
-            <div class="col-md-12">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <img src="/images/bg/bg_pronabec_2021_1.png" style="width: 100%" alt="">
-                            </div>
-                            <div class="col-md-6" style="vertical-align: middle">
-                                <div class="row">
-                                    <div class="col-md-12  text-center">
-                                        <h3>Beca Permanencia Académica</h3>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12  text-center">
-                                        <p>
-                                            AVISO: "Usted cumple con el criterio de selección establecido y puede participar en el concurso de beca de permanencia;
-                                            consulte las bases y puede descargar su constancia de alto rendimiento en el siguiente link.
-                                        </p>
-                                        <ul class="list-inline">
-                                            <li class="tag tag-sm">#UNASAM</li>
-                                            <li class="tag tag-sm">#OGRSU</li>
-                                            <li class="tag tag-sm">#RSU</li>
-                                            <li class="tag tag-sm">#Pronabec</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <hr>
-                                <div class="row">
-                                    <div class="col-xs-12 text-center">
-                                        <a class="btn btn-primary" href="{{route('pages.alumno.constancia', [$alumno, 'pdf' => 1])}}">Emitir constancia
-                                            de rendimiento</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @endif
 
-    {{--
+	@if($alumno->pronabec)
+		<div class="fixed-fluid">
+			<div class="col-md-12">
+				<div class="panel panel-bordered-primary">
+					<div class="panel-body">
+						<div class="row">
+							<div class="col-md-6">
+								<img src="/images/bg/bg_pronabec_2021_1.png" style="width: 100%" alt="">
+							</div>
+							<div class="col-md-6" style="vertical-align: middle">
+								<div class="row">
+									<div class="col-md-12  text-center">
+										Estimado estudiante cumples con los requisitos para la Beca continuidad Convocatoria 2021 del PRONABEC, por ello la UNASAM ha precargado tu
+										información académica para tu postulación electrónica en el Módulo de postulación del PRONABEC que lo encontrarás la siguiente dirección:
+										<br>
+										<a target="_blank" href="https://www.pronabec.gob.pe/beca-continuidad-de-estudios/">https://www.pronabec.gob.pe/beca-continuidad-de-estudios/</a>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12  text-center">
+										Si el sistema de PRONABEC te solicita subir tu Certificado de antecedentes penales, judiciales o policiales puedes tramitarlo en la página
+										del Ministerio de Trabajo y Promoción del Empleo de manera gratuita: <br>
+										<a target="_blank" href="https://www.empleosperu.gob.pe/#/nuevo-usuario">https://www.empleosperu.gob.pe/#/nuevo-usuario</a>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12  text-center">
+										Aquí tiene un tutorial de cómo registrarte y tramitar su CERTIJOVEN (documento que contiene los tres Certificados, Penales, Judiciales y
+										Policiales): <br>
+										<a target="_blank" href="https://www.youtube.com/watch?v=OSvN_YHeKFo&t=8s">https://www.youtube.com/watch?v=OSvN_YHeKFo&t=8s</a>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12  text-center">
+										¡No pierdas esta gran oportunidad!
+										Para consultas al Equipo de PRONABEC Ancash a los celulares: 975552622, 926309223, 975097515.
+									</div>
+								</div>
+								@if($alumno->codigo == '191.2503.059' || $alumno->codigo == '191.3503.023')
+									<hr>
+									<div class="row">
+										<div class="col-xs-12 text-center">
+											<a class="btn btn-primary" href="{{route('pages.alumno.constancia_especial', [$alumno, 'pdf' => 1])}}">Emitir constancia
+												de rendimiento</a>
+										</div>
+									</div>
+								@endif
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	@endif
+	{{--
 
-        <div class="fixed-fluid">
-            <div class="col-md-12">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <object id="silabo-container"
-                                        data="/res/instructivo20201.pdf"
-                                        type="application/pdf"
-                                        width="100%"
-                                        height="500px">
-                                </object>
-                            </div>
-                            <div class="col-md-6" style="vertical-align: middle">
-                                <div class="row">
-                                    <div class="col-md-12  text-center">
-                                        <h3>Instructivo Digital - N° 004-OGE-2020</h3>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12  text-center">
-                                        <p><b>Proceso:  </b>Matricula regular a través del SGA</p>
-                                        <p><b>Contexto: </b>Continuidad del servicio educativo superior universitario, en el marco de la emergencia sanitaria por la COVID-19</p>
-                                        <p><b>Temporalidad: </b>Semestre Académico 2020-1</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    --}}
-    <div class="fixed-fluid">
-        <div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
-            @include('app.alumno._show.perfil', ['alumno' => $alumno])
-        </div>
-        <div class="fluid">
-            @include('app.alumno._show.resumen_curricular', ['alumno' => $alumno])
+	@if($beca)
+		<div class="fixed-fluid">
+			<div class="col-md-12">
+				<div class="panel panel-bordered-primary">
+					<div class="panel-body">
+						<div class="row">
+							<div class="col-md-6">
+								<img src="/images/bg/bg_pronabec_2021_1.png" style="width: 100%" alt="">
+							</div>
+							<div class="col-md-6" style="vertical-align: middle">
+								<div class="row">
+									<div class="col-md-12  text-center">
+										<h3>Beca Permanencia Académica</h3>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12  text-center">
+										<p>
+											AVISO: "Usted cumple con el criterio de selección establecido y puede participar en el concurso de beca de permanencia;
+											consulte las bases y puede descargar su constancia de alto rendimiento en el siguiente link.
+										</p>
+										<ul class="list-inline">
+											<li class="tag tag-sm">#UNASAM</li>
+											<li class="tag tag-sm">#OGRSU</li>
+											<li class="tag tag-sm">#RSU</li>
+											<li class="tag tag-sm">#Pronabec</li>
+										</ul>
+									</div>
+								</div>
+								<hr>
+								<div class="row">
+									<div class="col-xs-12 text-center">
+										<a class="btn btn-primary" href="{{route('pages.alumno.constancia', [$alumno, 'pdf' => 1])}}">Emitir constancia
+											de rendimiento</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	@endif
 
-            <div class="fixed-fluid">
-                <div class="fixed-lg-300 pull-lg-right">
-                    {{--Plan Curricular
-                    @include('app.alumno._show.plan_curricular', ['alumno' => $alumno])--}}
-                    {{--Reportes--}}
-                    @include('app.alumno._show.reportes', ['alumno' => $alumno, 'prematricula' => false])
-                </div>
-                <div class="fluid">
-                    {{--Estado
-                    @include('app.alumno._show.estado', ['alumno' => $alumno])
+
+		<div class="fixed-fluid">
+			<div class="col-md-12">
+				<div class="panel panel-bordered-primary">
+					<div class="panel-body">
+						<div class="row">
+							<div class="col-md-6">
+								<object id="silabo-container"
+										data="/res/instructivo20201.pdf"
+										type="application/pdf"
+										width="100%"
+										height="500px">
+								</object>
+							</div>
+							<div class="col-md-6" style="vertical-align: middle">
+								<div class="row">
+									<div class="col-md-12  text-center">
+										<h3>Instructivo Digital - N° 004-OGE-2020</h3>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12  text-center">
+										<p><b>Proceso:  </b>Matricula regular a través del SGA</p>
+										<p><b>Contexto: </b>Continuidad del servicio educativo superior universitario, en el marco de la emergencia sanitaria por la COVID-19</p>
+										<p><b>Temporalidad: </b>Semestre Académico 2020-1</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	--}}
+	<div class="fixed-fluid">
+		<div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
+			@include('app.alumno._show.perfil', ['alumno' => $alumno])
+		</div>
+		<div class="fluid">
+			@include('app.alumno._show.resumen_curricular', ['alumno' => $alumno])
+
+			<div class="fixed-fluid">
+				<div class="fixed-lg-300 pull-lg-right">
+					{{--Plan Curricular
+					@include('app.alumno._show.plan_curricular', ['alumno' => $alumno])--}}
+					{{--Reportes--}}
+					@include('app.alumno._show.reportes', ['alumno' => $alumno, 'prematricula' => false])
+				</div>
+				<div class="fluid">
+					{{--Estado
+					@include('app.alumno._show.estado', ['alumno' => $alumno])
  --}}
-                    <div class="panel">
-                        <div class="panel-body">
-                            <h2>La matrícula del semestre 2021-1 esta activa:</h2>
-                            <a href="{{route('alumno.matricula.create',[$alumno])}}"
-                               class="btn btn-sm btn-primary pull-right" type="submit"><i
-                                        class="psi-right-4 icon-fw"></i> Ir a la matrícula
-                            </a>
-                        </div>
-                    </div>
+					<div class="panel">
+						<div class="panel-body">
+							<h2>La matrícula del semestre 2021-1 esta activa:</h2>
+							<a href="{{route('alumno.matricula.create',[$alumno])}}"
+							   class="btn btn-sm btn-primary pull-right" type="submit"><i
+												class="psi-right-4 icon-fw"></i> Ir a la matrícula
+							</a>
+						</div>
+					</div>
 
-                    {{--Cursos matrículados
-                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
-                     --}}
+					{{--Cursos matrículados
+					 @include('app.alumno._show.cursos', ['alumno' => $alumno])
+					 --}}
 
-                    @include('app.alumno._show.dnis', ['alumno' => $alumno])
-                </div>
-            </div>
-        </div>
-    </div>
+					@include('app.alumno._show.dnis', ['alumno' => $alumno])
+				</div>
+			</div>
+		</div>
+	</div>
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <style>
+	<style>
         #page-title, .breadcrumb {
             padding: 0;
             margin: 0;
         }
-    </style>
+	</style>
 @endsection
 @section('js')
-    <script>
+	<script>
         $('#alumno_show').attr('class', 'active');
-    </script>
+	</script>
 @endsection
