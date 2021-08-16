@@ -95,7 +95,7 @@ user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular', 'is_tit
     <a href="{{route('alumno.matricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
         <span class="menu-title">Matrícula 2021-1</span>
-        <span class="label label-success pull-right">N</span>
+        <!--span class="label label-success pull-right">N</span-->
     </a>
 </li>
 
