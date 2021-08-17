@@ -43,7 +43,7 @@ class EscuelaPolicy
     {
         $guard = guard();
         if ($guard === 'admin') {
-            return $usuario->escuelas->contains('id', $escuela->id);
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.vouchers');
         }
         return false;
     }
