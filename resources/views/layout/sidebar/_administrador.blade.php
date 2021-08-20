@@ -78,7 +78,8 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher', 'icon' => 'pli-receipt','text' => 'Validación de váuchers', 'is_title' => true,  'new' => true, 'class'=> 'bg-warning'])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher', 'icon' => 'pli-receipt','text' => 'Validación de váuchers', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/validacion_matricula', 'icon' => 'pli-receipt-2','text' => 'Validación de matrícula', 'is_title' => true])
 
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_planes_index', 'url' => '/escuela/verplanes','icon' => 'ti-book', 'text' => 'Planes actualizados', 'is_title' => true, 'new' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_carga_create', 'url' => route('escuela.carga.create', user()->escuelas->first()),'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
