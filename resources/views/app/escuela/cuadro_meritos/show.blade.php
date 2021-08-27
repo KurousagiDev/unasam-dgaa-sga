@@ -60,7 +60,7 @@
                             <tbody>
                             @if(!is_null($alumnos))
                                 @foreach($alumnos as $key=>$alumno)
-                                    <tr data-user="{{count($alumnos)/5>$key?'2':(count($alumnos)/3>$key?'1':'0')}}">
+                                    <tr data-user="{{count($alumnos)/5>$key+1?'2':(count($alumnos)/3>$key+1?'1':'0')}}">
                                         <td>{{($key+1)}}</td>
                                         <td>{{$alumno->alumno}}</td>
                                         <td>{{utf8_encode($alumno->nombrecompleto)}}</td>
