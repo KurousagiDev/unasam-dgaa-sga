@@ -302,9 +302,10 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-            return response([
+           /* return response([
                 'message' => 'La matrícula no está en las fechas permitidas'
           ], 403);
+          */
         }
 
         if(guard() === 'alumno'){
@@ -377,7 +378,7 @@ class MatriculaController extends Controller
 
         }
 
-                $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
+ /*               $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
                 $rendimiento->delete();
 
@@ -394,9 +395,9 @@ class MatriculaController extends Controller
                     'minimo' => $minimo,
                     'matriculados' => $matriculados
                 ], 200);
+*/
 
-
-        /*
+        
                 $curso->veces = $alumno->rendimientosSinCurricula()
                     ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                     ->where('Semestre', '!=', '2017-0')
@@ -433,7 +434,7 @@ class MatriculaController extends Controller
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 401);
-*/
+
 
     }
 
