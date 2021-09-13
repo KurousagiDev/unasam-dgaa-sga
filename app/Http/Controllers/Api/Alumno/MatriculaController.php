@@ -327,12 +327,13 @@ class MatriculaController extends Controller
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
         if (!user()->administrador()) {
+            /*
             $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
             if ($materias_eliminadas > 0) {
                 return response([
                     'msg' => 'Solo se puede retirar de una materia'
                 ], 401);
-            }
+            }*/
         }
 
         if (!user()->administrador()) {
