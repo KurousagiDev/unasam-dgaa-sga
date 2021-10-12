@@ -54,7 +54,9 @@ class HomeController extends Controller
             if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.renovacion_datos_moviles.create'));
             }
-
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
  /*
             if (ActualizacionDatos::where('modificado', true)->where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
@@ -78,9 +80,9 @@ class HomeController extends Controller
             if (FichaDocente::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.ficha_docente.index'));
             }
-         /*   if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 16)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
-            }*/
+            }
             if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.renovacion_datos_moviles.create'));
             }

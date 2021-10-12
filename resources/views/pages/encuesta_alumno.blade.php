@@ -25,11 +25,11 @@
                     </div>
                     <hr>
                     <form action="{{route('lectura.store')}}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="15">
+                        <input type="hidden" name="anuncio_id" value="17">
                         {{csrf_field()}}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdJjyiJ0pSIgYOENzKB31fFZq3h5eJxmD9-XnE7fRRaKuyX1Q/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSesdDV5K7BJrnq5kheJv-eYyuE_uO4wmtxIDN0XJi2lY9cVcQ/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                             </div>
                         </div>
                         <hr>
