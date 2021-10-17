@@ -50,7 +50,11 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-
+            if(user()->pronabec){
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 18)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
+            }
             if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.renovacion_datos_moviles.create'));
             }
