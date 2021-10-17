@@ -29,7 +29,8 @@
                         {{csrf_field()}}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSesdDV5K7BJrnq5kheJv-eYyuE_uO4wmtxIDN0XJi2lY9cVcQ/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <!--iframe src="https://docs.google.com/forms/d/e/1FAIpQLSesdDV5K7BJrnq5kheJv-eYyuE_uO4wmtxIDN0XJi2lY9cVcQ/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe-->
+                                <iframe src="https://encuestauniversitaria.minedu.gob.pe/" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                             </div>
                         </div>
                         <hr>
