@@ -51,7 +51,7 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-            if(user()->pronabec){
+            if(user()->pronabec == 1){
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 18)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
