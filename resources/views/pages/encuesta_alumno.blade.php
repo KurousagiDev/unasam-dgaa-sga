@@ -23,20 +23,13 @@
                                      width="200px" height="50px" alt="British Council">
                             </div-->
                     </div>
-                    <hr>
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <h4>Por favor complete la encuesta a continuación. Si no puede verla, ingrese al siguiente link <a href="https://encuestauniversitaria.minedu.gob.pe/"
-                                   class="btn-link">https://encuestauniversitaria.minedu.gob.pe/</a> y complete los datos solicitados.</h4>
-                        </div>
-                    </div>
                     <form action="{{ route('lectura.store') }}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="18">
+                        <input type="hidden" name="anuncio_id" value="19">
                         {{ csrf_field() }}
                         <div class="row">
                             <div class="col-md-12">
-                                <!--iframe src="https://docs.google.com/forms/d/e/1FAIpQLSesdDV5K7BJrnq5kheJv-eYyuE_uO4wmtxIDN0XJi2lY9cVcQ/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe-->
-                                <iframe src="https://encuestauniversitaria.minedu.gob.pe/" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf4l6C49MiaRdLU-bl0ou3UjvjmyY4QliUxloEQ17QaiViJFg/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <!--iframe src="https://encuestauniversitaria.minedu.gob.pe/" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe-->
                             </div>
                         </div>
                         <hr>
