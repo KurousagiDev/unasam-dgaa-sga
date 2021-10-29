@@ -46,6 +46,10 @@ class EscuelaPolicy
             return $usuario->escuelas->contains('id', $escuela->id) && config('settings.vouchers');
         }
         return false;
+    } public function validarVouchers($usuario, Escuela $escuela, $guard = null)
+    {
+        $guard = guard();
+        return false;
     }
 
     public function before($user, $ability)
