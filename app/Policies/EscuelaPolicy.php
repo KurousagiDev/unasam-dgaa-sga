@@ -50,7 +50,7 @@ class EscuelaPolicy
 
     public function before($user, $ability)
     {
-        if ($user->administrador_general()) {
+        if ($user->administrador()) {
             return true;
         }
     }
