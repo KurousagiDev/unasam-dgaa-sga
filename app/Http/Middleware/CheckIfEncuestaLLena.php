@@ -51,8 +51,11 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 19)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+
+            if (user()->pronabec){
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
             }
             
             if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
