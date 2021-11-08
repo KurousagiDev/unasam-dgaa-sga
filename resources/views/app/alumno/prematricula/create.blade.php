@@ -97,8 +97,8 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <h4>Estudiante @{{ promedios.condicion }}
-                                        <small>Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b> créditos
-                                        </small>
+                                        <!--small>Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b> créditos
+                                        </small-->
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
@@ -217,12 +217,14 @@
                     @else
                         <div class="label label-danger">No</div>
                     @endif
-                </li>{{--}}
+                </li>
+                @if(config('settings.numero_maximo_cursos') !== 100)
                 <li class="list-group-item list-item-sm">
                     <h5 class="list-group-item-heading">Cursos máximos que puede llevar:</h5>
 
                     <p class="list-group-item-text">{{config('settings.numero_maximo_cursos')}}</p>
-                </li>--}}
+                </li>
+                @endif
             </ul>
         </div>
         <div class="tab-pane fade in" id="tab_reportes">
