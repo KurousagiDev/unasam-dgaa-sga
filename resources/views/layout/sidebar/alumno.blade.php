@@ -92,9 +92,9 @@ user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular', 'is_tit
 {{--Prematricula--}}
 
 <li>
-    <a href="{{route('alumno.matricula.create', user())}}">
+    <a href="{{route('alumno.prematricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matrícula 2021-1</span>
+        <span class="menu-title">Preinscripción 2022-0</span>
         <!--span class="label label-success pull-right">N</span-->
     </a>
 </li>

@@ -120,13 +120,12 @@ class PreMatriculaController extends Controller
         }
 
         $valida_matricula = $this->revisaValidadMatricula($alumno, $request, $semestre, $promedios);
-/*
         if ($alumno->rendimientosSinCurricula($semestre)->get()->count() >= config('settings.numero_maximo_cursos') && !$sin_restricciones_capacidad) {
             return response([
                 'message' => 'No puede matricularse a más de dos cursos'
             ], 403);
         }
-*/
+
         if (!user()->administrador()) {
             if (!$valida_matricula->estado) {
                 return response([
@@ -276,6 +275,7 @@ class PreMatriculaController extends Controller
                     ]);
                 }
             }
+            
             /*
              $curso->grupos = collect([]);
              if ($curso->llevable) {
