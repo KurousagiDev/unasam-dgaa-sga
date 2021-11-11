@@ -123,7 +123,7 @@ class CargaController extends Controller
                          $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                              ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
                              ->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)
-                             ->where('Semestre', '2019-2')
+                             ->where('Semestre', '2021-1')
                              ->first();
                          $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
 
