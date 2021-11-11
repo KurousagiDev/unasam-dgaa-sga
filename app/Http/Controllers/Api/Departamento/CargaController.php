@@ -116,7 +116,7 @@ class CargaController extends Controller
                      }
                      if ($cursos_con_docente >= $cursos_maximos_docente) {
                          return response([
-                             'mensaje' => 'No puede asignar más de 2 cursos a un docente.  Art.5.2.2 Directiva 2020-0'
+                             'mensaje' => 'No puede asignar más +de 2 cursos a un docente.'
                          ], 401);
                      }
                      if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
