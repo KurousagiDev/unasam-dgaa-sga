@@ -92,9 +92,9 @@ user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular', 'is_tit
 {{--Prematricula--}}
 
 <li>
-    <a href="{{route('alumno.prematricula.create', user())}}">
+    <a href="{{route('alumno.matricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Preinscripción ciclo recuperación</span>
+        <span class="menu-title">Matrícula ciclo recuperación</span>
         <!--span class="label label-success pull-right">N</span-->
     </a>
 </li>
