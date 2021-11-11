@@ -81,7 +81,9 @@
 
                                 </td>
                             @else
-                                <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}
+                                <td class="text-right">
+                                    {{--$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''--}}
+                                    {{$curso?$curso->costo=$curso->curso->NumeroCreditos*40}}
                                     .00
                                 </td>
                             @endif
