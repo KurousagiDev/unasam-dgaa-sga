@@ -108,7 +108,7 @@ class CargaController extends Controller
             if ($tipo == 'T') {
                 $docente = Trabajador::find($seccion->TrabajadorTeoria);
                 if($docente){
-                    /*
+                    
                      $cursos_con_docente = $docente->cursoprogramadosinhijos($semestre)->distinct()->count();
                      $cursos_maximos_docente = 200;
                      if(user()->administrador()){
@@ -133,7 +133,7 @@ class CargaController extends Controller
                              ], 401);
                          }
                      }
-                 */
+                 
                 }
             }
 
