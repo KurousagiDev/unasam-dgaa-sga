@@ -56,7 +56,12 @@
         </li>
         <li class="list-group-item list-item-sm text-primary text-semibold">
             <a href="#" class="btn-link text-semibold">
-                <i class="ti-email icon-lg icon-fw"></i> {{$alumno->Telefono==''?'Desconocida':$alumno->Telefono}}
+                <i class="fa fa-phone icon-lg icon-fw"></i> {{$alumno->Telefono==''?'Desconocida':$alumno->Telefono}}
+            </a>
+        </li>
+        <li class="list-group-item list-item-sm text-primary text-semibold">
+            <a href="#" class="btn-link text-semibold">
+                <i class="fa fa-phone icon-lg icon-fw"></i> {{$alumno->Celular==''?'Desconocida':$alumno->Celular}}
             </a>
         </li>
         <li class="list-group-item list-item-sm text-primary text-semibold">
