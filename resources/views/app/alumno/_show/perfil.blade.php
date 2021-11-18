@@ -54,6 +54,16 @@
                 <i class="ti-email icon-lg icon-fw"></i> {{$alumno->Email==''?'Desconocida':$alumno->Email}}
             </a>
         </li>
+        <li class="list-group-item list-item-sm text-primary text-semibold">
+            <a href="#" class="btn-link text-semibold">
+                <i class="ti-email icon-lg icon-fw"></i> {{$alumno->Telefono==''?'Desconocida':$alumno->Telefono}}
+            </a>
+        </li>
+        <li class="list-group-item list-item-sm text-primary text-semibold">
+            <a href="#" class="btn-link text-semibold">
+                <i class="ti-email icon-lg icon-fw"></i> {{$alumno->correo_institucional==''?'Desconocida':$alumno->correo_institucional}}
+            </a>
+        </li>
     </ul>
     <div class="pad-hor mar-btm">
         <small class="text-muted">{{user()->administrador()?$alumno->Observacion:''}}
