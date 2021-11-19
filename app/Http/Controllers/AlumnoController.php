@@ -433,9 +433,8 @@ class AlumnoController extends Controller
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
 
-
         $numero = Constancia::where('tipo', $tipo)->get()->count();
-        dd($alumno);
+
         $constancia = Constancia::create([
             'uuid' => Uuid::uuid(),
             'codigo' => 'C2020-' . $tipo . '-' . Carbon::now()->timestamp,
@@ -446,6 +445,7 @@ class AlumnoController extends Controller
             'emisor_id' => user()->getId(),
             'emisor_type' => get_class(user())
         ]);
+
         $pdf = PDF::loadView('certificaciones.alumno.pronabec_antiguo', compact('resultado', 'alumno', 'constancia'))
             ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
         // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
