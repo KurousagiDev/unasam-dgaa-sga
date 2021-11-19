@@ -30,10 +30,6 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-12">
-                <!--h2 class="text-bold text-center">
-                    El/La director(a) de la {{($titulo)}} , <br>
-                    deja constancia de la condición académica del estudiante, según el siguiente detalle:
-                </h2-->
                     <h2 class="text-bold text-center">
                         El director de la Oficina General de Estudios, <br>
                         deja constancia de la condición académica del estudiante, según el siguiente detalle:
