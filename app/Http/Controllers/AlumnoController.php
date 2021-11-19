@@ -419,22 +419,6 @@ class AlumnoController extends Controller
     public function constanciaVerificaPronabecAntiguo($orden)
     {
 
-        /*
-        $constancia = Constancia::create([
-            'uuid' => Uuid::uuid(),
-            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp,
-            'numero' => $numero + 1,
-            'tipo' => $tipo,
-            'receptor_id' => $alumno->getId(),
-            'receptor_type' => get_class($alumno),
-            'emisor_id' => user()->getId(),
-            'emisor_type' => get_class(user())
-        ]);
-        $pdf = PDF::loadView('certificaciones.alumno.pronabec_especial', compact('resultado', 'alumno', 'constancia'))
-            ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
-
-            */
-
         $orden = DB::connection('sqlsrv')->table('sga.orden_merito_ex')->find($orden);
         $alumno = Alumno::findOrFail($orden->Alumno);
         $tipo = 'pronabec_antiguo';
@@ -451,10 +435,10 @@ class AlumnoController extends Controller
 
 
         $numero = Constancia::where('tipo', $tipo)->get()->count();
-
+        dd($alumno);
         $constancia = Constancia::create([
             'uuid' => Uuid::uuid(),
-            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp,
+            'codigo' => 'C2020-' . $tipo . '-' . Carbon::now()->timestamp,
             'numero' => $numero + 1,
             'tipo' => $tipo,
             'receptor_id' => $alumno->getId(),
