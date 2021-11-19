@@ -449,7 +449,6 @@ class AlumnoController extends Controller
         $pdf = PDF::loadView('certificaciones.alumno.pronabec_antiguo', compact('resultado', 'alumno', 'constancia'))
             ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
         // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
-        dd(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
         return redirect('/constancias/verificar/' . $constancia->uuid);
     }
 }
