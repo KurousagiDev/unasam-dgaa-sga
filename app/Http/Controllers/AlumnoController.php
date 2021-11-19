@@ -99,7 +99,6 @@ class AlumnoController extends Controller
      */
     public function store(Request $request)
     {
-
     }
 
     /**
@@ -114,8 +113,10 @@ class AlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
-        $promedios = collect(DB::connection('sqlsrv')->select("exec kw_alumnos_resumen_curricular ?,?,?,?",
-            [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre]))->first();
+        $promedios = collect(DB::connection('sqlsrv')->select(
+            "exec kw_alumnos_resumen_curricular ?,?,?,?",
+            [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre]
+        ))->first();
 
         $cursos = $alumno->rendimientosSinCurricula(config('settings')->semestre)->get();
 
@@ -136,7 +137,8 @@ class AlumnoController extends Controller
 
         $estado_alumno = [
             'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
-            'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
+            'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11
+        ];
 
 
         return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno', 'titulo', 'beca'));
@@ -216,7 +218,7 @@ class AlumnoController extends Controller
 
     public function uploadPhoto(Alumno $alumno)
     {
-//return;
+        //return;
         return view('pages.alumno.photo')->withAlumno($alumno);
     }
 
@@ -289,7 +291,6 @@ class AlumnoController extends Controller
         //$semestre = Semestre::findOrFail(config('settings')->semestre);
 
         return PDF::loadView('pages.alumno.cursos_faltantes.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Cursos Faltantes - ' . $alumno->getId() . '.pdf');
-
     }
 
     public function vecesLlevadas(Alumno $alumno, Request $request)
@@ -302,7 +303,6 @@ class AlumnoController extends Controller
         //$semestre = Semestre::findOrFail(config('settings')->semestre);
 
         return PDF::loadView('pages.alumno.veces_llevadas.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Veces llevadas - ' . $alumno->getId() . '.pdf');
-
     }
 
     public function reportesIndex(Request $request, Alumno $alumno)
@@ -416,5 +416,56 @@ class AlumnoController extends Controller
         $archivo = storage_path('app/public/constancias/' . $constancia->tipo . '/' . $constancia->codigo . '.pdf');
         return response()->file($archivo);
     }
+    public function constanciaVerificaPronabecAntiguo($orden)
+    {
 
+        /*
+        $constancia = Constancia::create([
+            'uuid' => Uuid::uuid(),
+            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp,
+            'numero' => $numero + 1,
+            'tipo' => $tipo,
+            'receptor_id' => $alumno->getId(),
+            'receptor_type' => get_class($alumno),
+            'emisor_id' => user()->getId(),
+            'emisor_type' => get_class(user())
+        ]);
+        $pdf = PDF::loadView('certificaciones.alumno.pronabec_especial', compact('resultado', 'alumno', 'constancia'))
+            ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
+
+            */
+
+        $orden = DB::connection('sqlsrv')->table('sga.orden_merito_ex')->find($orden);
+        $alumno = Alumno::findOrFail($orden->Alumno);
+        $tipo = 'pronabec_antiguo';
+
+        $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
+
+        if ($constancia_generada) {
+            return redirect('/constancias/verificar/' . $constancia_generada->uuid);
+        }
+
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado_antiguo ?', [$orden->id]);
+        $resultados = $this->convierteConsultaAObjeto($resultados);
+        $resultado = $resultados->first();
+
+
+        $numero = Constancia::where('tipo', $tipo)->get()->count();
+
+        $constancia = Constancia::create([
+            'uuid' => Uuid::uuid(),
+            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp,
+            'numero' => $numero + 1,
+            'tipo' => $tipo,
+            'receptor_id' => $alumno->getId(),
+            'receptor_type' => get_class($alumno),
+            'emisor_id' => user()->getId(),
+            'emisor_type' => get_class(user())
+        ]);
+        $pdf = PDF::loadView('certificaciones.alumno.pronabec_antiguo', compact('resultado', 'alumno', 'constancia'))
+            ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
+        // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
+
+        return redirect('/constancias/verificar/' . $constancia->uuid);
+    }
 }
