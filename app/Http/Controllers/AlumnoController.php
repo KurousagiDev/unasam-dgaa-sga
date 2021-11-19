@@ -424,11 +424,11 @@ class AlumnoController extends Controller
         $tipo = 'pronabec_antiguo';
 
         $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
-
+/*
         if ($constancia_generada) {
             return redirect('/constancias/verificar/' . $constancia_generada->uuid);
         }
-
+*/
         $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado_antiguo ?', [$orden->id]);
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
@@ -449,7 +449,7 @@ class AlumnoController extends Controller
         $pdf = PDF::loadView('certificaciones.alumno.pronabec_antiguo', compact('resultado', 'alumno', 'constancia'))
             ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
         // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
-
+        dd(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
         return redirect('/constancias/verificar/' . $constancia->uuid);
     }
 }
