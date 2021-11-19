@@ -66,7 +66,7 @@
                 <h3 class="text-bold text-right">Escuela Profesional:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->escuela}}</h3>
+                <h3 class="text-left">{{$resultado->escuela}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -74,7 +74,7 @@
                 <h3 class="text-bold text-right">Sede:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->sede}}</h3>
+                <h3 class="text-left">{{$resultado->sede}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -82,7 +82,7 @@
                 <h3 class="text-bold text-right">Ciclo académico matriculado en el semestre 2019-2:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->ciclo_anterior}}° ciclo </h3>
+                <h3 class="text-left">{{$resultado->ciclo_anterior}}° ciclo </h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -90,7 +90,7 @@
                 <h3 class="text-bold text-right">Ciclo académico a matricularse en el semestre 2020-1:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->ciclo_actual}}° ciclo </h3>
+                <h3 class="text-left">{{$resultado->ciclo_actual}}° ciclo </h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -98,7 +98,7 @@
                 <h3 class="text-bold text-right">Total de ciclos académicos de la carrera:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->total_ciclos}}</h3>
+                <h3 class="text-left">{{$resultado->total_ciclos}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -106,7 +106,7 @@
                 <h3 class="text-bold text-right">Orden de mérito de rendimiento académico acumulado al 2019-2:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->orden_merito}}</h3>
+                <h3 class="text-left">{{$resultado->orden_merito}}</h3>
             </div>
         </div>
         <hr>
