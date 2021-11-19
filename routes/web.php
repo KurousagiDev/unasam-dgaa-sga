@@ -247,7 +247,7 @@ Route::group(['prefix' => 'campus', 'middleware' => ['web']], function () {
  *
  */
 Route::get('constancias/verificar/{constancia}', 'AlumnoController@constanciaVerifica')->name('app.constancia.show');
-Route::get('contancia_meritos/{constancia}', 'AlumnoController@constanciaVerificaPronabecAntiguo');
+Route::get('contancia_meritos/{orden}', 'AlumnoController@constanciaVerificaPronabecAntiguo');
 
 
 
