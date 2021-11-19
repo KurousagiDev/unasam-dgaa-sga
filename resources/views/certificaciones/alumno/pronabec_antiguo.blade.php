@@ -41,32 +41,32 @@
             <div class="col-xs-6">
                 <h3 class="text-bold text-right">Apellidos y Nombres:</h3>
             </div>
-            <div class="col-xs-6">
-                <h3 class="text-left">{{($nombre)}}</h3>
-            </div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->nombre_completo}}</h3>
+			</div>
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
                 <h3 class="text-bold text-right">DNI:</h3>
             </div>
-            <div class="col-xs-6">
-                <h3 class="text-left">{{$dni}}</h3>
-            </div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->dni}}</h3>
+			</div>
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
                 <h3 class="text-bold text-right">Código de Estudiante:</h3>
             </div>
-            <div class="col-xs-6">
-                <h3 class="text-left">{{$codigo}}</h3>
-            </div>
+			<div class="col-xs-6">
+				<h3 class="text-left">{{$resultado->codigo}}</h3>
+			</div>
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
                 <h3 class="text-bold text-right">Escuela Profesional:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->Escuela}}</h3>
+                <h3 class="text-left">{{$resultados->escuela}}</h3>
             </div>
         </div>
         <div class="row mar-top">
