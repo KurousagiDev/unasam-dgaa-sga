@@ -32,10 +32,10 @@
 								<th>N</th>
 								<th>Código</th>
 								<th>Alumno</th>
-								<th>Créditos</th>
+								<th>Créditos</th>{{--
 								<th class="text-right">Debe pagar</th>
 								<th class="text-right">Monto pagado</th>
-								<th class="text-center">Estado</th>
+								<th class="text-center">Estado</th>--}}
 								<th class="text-center">Validación</th>
 							</tr>
 							</thead>
@@ -44,12 +44,12 @@
 								<td>@{{alumno.n}}</td>
 								<td>@{{alumno.codigo}}</td>
 								<td>@{{alumno.nombre_completo}}</td>
-								<td class="text-center">@{{alumno.creditos}}</td>
+								<td class="text-center">@{{alumno.creditos}}</td>{{--
 								<td class="text-right">S/ @{{alumno.costo_total}}</td>
 								<td class="text-right">S/ @{{alumno.monto_valido}}</td>
 								<td class="text-center">
 									<div :class="'label label-'+alumno.color">@{{alumno.estado}}</div>
-								</td>
+								</td>--}}
 								<td class="text-center" {{--v-if="alumno.tiene_voucher"--}}>
 									<button v-if="!alumno.validado" class="btn btn-xs btn-bordered-mint btn-labeled fa fa-check" @click="validar(alumno)"
 											:disabled="alumno.loading">Validar
