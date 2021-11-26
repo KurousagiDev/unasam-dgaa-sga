@@ -19,7 +19,7 @@ class OrdenMerito extends Model
 
     public function AlumnoD()
     {
-        return $this->belongsTo(Alumno::class, 'Alumno','Alumno');
+        return $this->belongsTo(Alumno::class, 'alumno_id','Alumno');
     }
 
 
