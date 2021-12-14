@@ -158,7 +158,9 @@ class MatriculaController extends Controller
                 ->where('Semestre', '!=', '2018-0')
                 ->where('Semestre', '!=', '2019-0')
                 ->where('Semestre', '!=', '2020-0')
-                ->count();
+                ->where('Semestre', '!=', '2022-0')
+                ->where('Semestre', '!=', $semestre->Semestre)
+                ->count() + 1;
         });
 
         $matricula = Matricula::where('alumno', $alumno->getId())->where('semestre', $semestre->Semestre)->first();
