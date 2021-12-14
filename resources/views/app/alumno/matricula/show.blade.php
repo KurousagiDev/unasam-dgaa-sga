@@ -75,14 +75,14 @@
                             <td>{{$curso?$curso->curso->Nombre:''}}</td>
                             <td>{{$curso?$curso->curso->Ciclo:''}}</td>
                             <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
-                            <td>{{$curso->veces}}</td>
+                            <td>{{$curso->veces+1}}</td>
                             @if($semestre->Semestre == '2020-1')
                                 <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*0:''}}.00
 
                                 </td>
                             @else
                                 <td class="text-right">
-                                    {{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}
+                                    {{$curso?$curso->costo=$curso->curso->NumeroCreditos*((($curso->veces+1)<=4?($curso->veces+1):4)-(($curso->veces+1)>0?1:0)):''}}
                                     {{--$curso?$curso->costo=$curso->curso->NumeroCreditos*40:''}}
                                     .00--}}
                                 </td>
