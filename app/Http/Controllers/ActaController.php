@@ -56,7 +56,7 @@ class ActaController extends Controller
         $cursos_programados->map(function ($curso) use ($docentes) {
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
-            $docente = $docentes->whereLoose('Trabajador', $curso->TrabajadorTeoria)->first();
+            $docente = $docentes->where('Trabajador', $curso->TrabajadorTeoria)->first();
             $curso->docente = utf8_encode($docente ? $docente->NombreCompleto : '--');
             $curso->departamento_academico = $docente ? ($docente->departamento ? $docente->departamento->nombre : '-') : '--';
             return $curso;
@@ -122,7 +122,7 @@ class ActaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         if (guard() == 'docente') {
-            abort(403, 'Proceso de validación finalizada');
+           // abort(403, 'Proceso de validación finalizada');
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }/*
@@ -170,7 +170,7 @@ class ActaController extends Controller
 
         $curso_programado = CursoProgramado::findOrFail($curso);
         if (guard() == 'docente') {
-          return response(['message' => 'Proceso de validación finalizada'], 401);
+         // return response(['message' => 'Proceso de validación finalizada'], 401);
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -246,7 +246,7 @@ class ActaController extends Controller
             }
 
             foreach ($acta->detalles as $nota) {
-                $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
+                $rendimiento = $rendimientos->where('Alumno', $nota->alumno)->first();
                 $nota_antes = $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : ($nota->promedio_sustituido > 20 || $nota->promedio_sustituido < 0 ? $nota->promedio_final : $nota->promedio_sustituido);
                 $aplazado = $nota->aplazado > 20 || $nota->aplazado < 0 ? 'NP' : $nota->aplazado;
                 $promedio = $nota->promedio_calculado_final;
@@ -294,7 +294,7 @@ class ActaController extends Controller
 
             if ($curso) {
                 //$aplazado = Aplazado::where('alumno', $alumno->getId())->where('curso_programado_id', $curso->CursoProgramado)->first();
-                $aplazado = $aplazados->whereLoose('alumno', $alumno->getId())->first();
+                $aplazado = $aplazados->where('alumno', $alumno->getId())->first();
 
                 $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
                 $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
@@ -312,13 +312,13 @@ class ActaController extends Controller
         foreach ($notas as $key => $nota) {
             foreach ($nota['variables'] as $key2 => $variable) {
                 if ($variable['tipo'] == 1) {
-                    $nota_bd = $notas_bd->whereLoose('formula_id', $variable['id'])->whereLoose('alumno', $nota['alumno'])->first();
+                    $nota_bd = $notas_bd->where('formula_id', $variable['id'])->where('alumno', $nota['alumno'])->first();
                     $notas[$key]['variables'][$key2]['valor'] = $nota_bd ? $nota_bd->valor : 21;
                     $notas[$key]['variables'][$key2]['nota_id'] = $nota_bd ? $nota_bd->id : 0;
                     $notas[$key]['variables'][$key2]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
                 } else {
                     foreach ($variable['detalles'] as $key3 => $detalle) {
-                        $nota_bd = $notas_bd->whereLoose('formula_id', $detalle['id'])->whereLoose('alumno', $nota['alumno'])->first();
+                        $nota_bd = $notas_bd->where('formula_id', $detalle['id'])->where('alumno', $nota['alumno'])->first();
                         $notas[$key]['variables'][$key2]['detalles'][$key3]['valor'] = $nota_bd ? $nota_bd->valor : 21;
                         $notas[$key]['variables'][$key2]['detalles'][$key3]['nota_id'] = $nota_bd ? $nota_bd->id : 21;
                         $notas[$key]['variables'][$key2]['detalles'][$key3]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
@@ -381,7 +381,7 @@ class ActaController extends Controller
         }
 
         foreach ($curso->acta->detalles as $nota) {
-            $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
+            $rendimiento = $rendimientos->where('Alumno', $nota->alumno)->first();
 
             $rendimiento->update([
                 'Promedio' => $nota->promedio_calculado_final,
