@@ -154,6 +154,9 @@ class ActaController extends Controller
             'Curricula' => $curso_programado->Curricula
         ])->firstOrFail();
         $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
+        if (user()->administrador()) {
+           dd($notas);
+        }
         return view('app.actas.edit', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
     }
 
