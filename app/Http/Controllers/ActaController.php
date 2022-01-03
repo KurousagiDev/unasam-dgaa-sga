@@ -220,7 +220,7 @@ class ActaController extends Controller
 
             // $curso = CursoProgramado::findOrFail($curso);
             $rendimientos = $curso_programado->joinRendimientos()->select('Rendimiento.Rendimiento')->distinct()
-                ->where('CursoProgramado.CursoProgramado', $curso_programado->CursoProgramado)->whereLoose('Rendimiento.TipoAprobado', 'M')->pluck('Rendimiento');
+                ->where('CursoProgramado.CursoProgramado', $curso_programado->CursoProgramado)->where('Rendimiento.TipoAprobado', 'M')->pluck('Rendimiento');
             $rendimientos = Rendimiento::whereIn('Rendimiento', $rendimientos)->get();
 
 
