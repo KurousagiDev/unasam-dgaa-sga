@@ -298,11 +298,12 @@ class ActaController extends Controller
             if ($curso) {
                 //$aplazado = Aplazado::where('alumno', $alumno->getId())->where('curso_programado_id', $curso->CursoProgramado)->first();
                 $aplazado = $aplazados->whereLoose('alumno', $alumno->getId())->first();
-
+/*
                 $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
                 $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
                 $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
                 $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
+                */
             }
 
             foreach ($variables as $key2 => $variable) {
