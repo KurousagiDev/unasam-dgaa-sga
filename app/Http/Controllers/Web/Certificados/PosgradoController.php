@@ -60,7 +60,7 @@ class PosgradoController extends Controller
 
     public function show(Alumno $alumno)
     {
-        $numero = Certificado::where('tipo', 'posgrado_2021')->max('numero') + 1;
+        $numero = Certificado::where('tipo', 'posgrado_2022')->max('numero') + 1;
 
         $notas = collect(DB::connection('posgrado')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
 
@@ -76,9 +76,9 @@ class PosgradoController extends Controller
             return $curso;
         });
         $resumen = (object)[
-            'creditos_obligatorios_aprobados' => $cursos->whereLoose('tipo_id', 1)->whereLoose('condicion', 'A')->sum('numero_creditos'),
-            'creditos_electivos_aprobados' => $cursos->whereLoose('tipo_id', 2)->whereLoose('condicion', 'A')->sum('numero_creditos'),
-            'promedio_ponderado' => $cursos->whereLoose('condicion', 'A')->sum('valor')/$cursos->whereLoose('condicion', 'A')->sum('numero_creditos')
+            'creditos_obligatorios_aprobados' => $cursos->where('tipo_id', 1)->where('condicion', 'A')->sum('numero_creditos'),
+            'creditos_electivos_aprobados' => $cursos->where('tipo_id', 2)->where('condicion', 'A')->sum('numero_creditos'),
+            'promedio_ponderado' => $cursos->where('condicion', 'A')->sum('valor')/$cursos->where('condicion', 'A')->sum('numero_creditos')
         ];
 
         return view('certificaciones.posgrado.show', compact('alumno', 'cursos', 'numero', 'resumen'));
@@ -105,9 +105,9 @@ class PosgradoController extends Controller
             return $curso;
         });
         $resumen = (object)[
-            'creditos_obligatorios_aprobados' => $cursos->whereLoose('tipo_id', 1)->whereLoose('condicion', 'A')->sum('numero_creditos'),
-            'creditos_electivos_aprobados' => $cursos->whereLoose('tipo_id', 2)->whereLoose('condicion', 'A')->sum('numero_creditos'),
-            'promedio_ponderado' => $cursos->whereLoose('condicion', 'A')->sum('valor')/$cursos->whereLoose('condicion', 'A')->sum('numero_creditos')
+            'creditos_obligatorios_aprobados' => $cursos->where('tipo_id', 1)->where('condicion', 'A')->sum('numero_creditos'),
+            'creditos_electivos_aprobados' => $cursos->where('tipo_id', 2)->where('condicion', 'A')->sum('numero_creditos'),
+            'promedio_ponderado' => $cursos->where('condicion', 'A')->sum('valor')/$cursos->where('condicion', 'A')->sum('numero_creditos')
         ];
 
 

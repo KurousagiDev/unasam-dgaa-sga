@@ -8,7 +8,7 @@
         </div>
         <div class="row" style="margin-top: 50px">
             <div class="col-xs-12 text-center">
-                <h3>CERTIFICADO DE ESTUDIOS N° CP21 - {{sprintf('%04d',$numero)}}</h3>
+                <h3>CERTIFICADO DE ESTUDIOS N° CP22 - {{sprintf('%04d',$numero)}}</h3>
             </div>
         </div>
         <div class="row" style="margin-top: 10px">
@@ -51,7 +51,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($cursos->whereLoose('condicion', 'A') as $curso)
+                    @foreach($cursos->where('condicion', 'A') as $curso)
                         <tr>
                             <td class="text-center">{{$curso->codigo}}</td>
                             <td>{{$curso->nombre}}</td>

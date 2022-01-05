@@ -2,7 +2,7 @@
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>
-            CERTIFICADO DE ESTUDIOS N° CP20 - {{sprintf('%04d',$numero)}}
+            CERTIFICADO DE ESTUDIOS N° CP22 - {{sprintf('%04d',$numero)}}
         </q-toolbar-title>
     </div>
     <q-space></q-space>
@@ -37,7 +37,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($cursos->whereLoose('condicion', 'A') as $curso)
+                        @foreach($cursos->where('condicion', 'A') as $curso)
                             <tr>
                                 <td class="text-center">{{$curso->codigo}}</td>
                                 <td>{{$curso->nombre}}</td>
