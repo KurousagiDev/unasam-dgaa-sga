@@ -17,7 +17,7 @@ class CertificadosController extends Controller
 
     public function getAll()
     {
-        $certificados = Certificado::where('tipo','pregrado_2021')->latest()->get();
+        $certificados = Certificado::where('tipo','pregrado_2022')->latest()->get();
         return view('certificaciones.alumnos.all', compact('certificados'));
 
     }
