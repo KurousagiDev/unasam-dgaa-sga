@@ -19,6 +19,6 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::get('ubigeo/localidades/{distrito}', 'UbigeosController@localidades');
 
     
-    Route::get('servicio_educativo/alumnos', 'ServicioEducativoController@alumnos')->name('servicio_educativo.alumnos.create');
-    Route::post('servicio_educativo/alumnos', 'ServicioEducativoController@alumnosStore')->name('servicio_educativo.alumnos.store');
+    Route::get('servicio_educativo/alumnos', 'ServicioEducativoController@alumnos')->name('evaluaciones.servicio_educativo.alumnos.create');
+    Route::post('servicio_educativo/alumnos', 'ServicioEducativoController@alumnosStore')->name('evaluaciones.servicio_educativo.alumnos.store');
 });
