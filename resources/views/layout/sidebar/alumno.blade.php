@@ -152,9 +152,9 @@ true])
 
 
 
-<li class="list-header">Trámites</li>
+<li class="list-header">Trámites</li>{{--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'tramites_alumno_solicitudes', 'url' => route('tramites.alumnos.solicitudes.create', user()->getId()), 'icon' => 'pli-notepad','text' =>
-'FUT', 'is_title' => true])
+'FUT', 'is_title' => true])--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'tramites_alumno_retiro_materias', 'url' => route('tramites.alumnos.retiro_materias.create', user()->getId()), 'icon' => 'pli-file-delete','text' =>
 'Retiro de materias', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'tramites_alumno_retiro_semestre', 'url' => route('tramites.alumnos.retiro_semestre.create', user()->getId()), 'icon' => 'pli-inbox-out','text' =>
