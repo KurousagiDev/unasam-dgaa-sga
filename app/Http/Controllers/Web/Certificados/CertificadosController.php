@@ -40,7 +40,7 @@ class CertificadosController extends Controller
                 ->orWhere('NombreCompleto', 'LIKE', '%' . utf8_decode($criterio) . '%')
                 ->orWhere('Dni', 'LIKE', '%' . utf8_decode($criterio) . '%')
                 ->get()
-                ->whereIn('Escuela', user()->escuelas()->pluck('id')->toArray());
+                ->whereInLoose('Escuela', user()->escuelas()->pluck('id')->toArray());
             $time = array_get(DB::getQueryLog(), '0.time');
             DB::disableQueryLog();
             $time = number_format(($time / 1000), 2);
