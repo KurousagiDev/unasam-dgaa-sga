@@ -12,7 +12,7 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">ENCUESTA DIRIGIDA A ESTUDIANTES</h3>
                 </div>
-                <form action="{{ route('evaluaciones.servicio_educativo.alumnos.store') }}" method="POST" id="form1" @submit.prevent="validar">
+                <form action="/evaluaciones/servicio_educativo/alumnos" method="POST" id="form1" @submit.prevent="validar">
                     {{ csrf_field() }}
                     <div class="panel-body" id="panel" data-target="#panel">
                         <div class="row">

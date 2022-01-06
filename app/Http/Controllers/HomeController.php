@@ -57,7 +57,7 @@ class HomeController extends Controller
                 }
             }
             if (ServicioEducativoAlumno::where('alumno_id', user()->getId())->get()->isEmpty()) {
-                return redirect(route('evaluaciones.servicio_educativo.alumnos.create'));
+                return redirect('/evaluaciones/servicio_educativo/alumnos');
             }
            /* if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));

@@ -9,6 +9,7 @@ use Evaluacion\Models\RenovacionDatosMoviles;
 use DB;
 use App\Encuesta;
 use Closure;
+use Evaluacion\Models\ServicioEducativoAlumno;
 
 class CheckIfEncuestaLlena
 {
@@ -58,8 +59,9 @@ class CheckIfEncuestaLlena
                 }
             }
             
-            if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.renovacion_datos_moviles.create'));
+          
+            if (ServicioEducativoAlumno::where('alumno_id', user()->getId())->get()->isEmpty()) {
+                return redirect('/evaluaciones/servicio_educativo/alumnos');
             }
 
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
