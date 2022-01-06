@@ -129,7 +129,7 @@
                                         <td class=""></td>
                                         <td class="text-bold">Aplazado</td>
                                         <td class="text-bold text-right">
-                                            @if(Str::endsWith('-0', $semestre->Semestre))
+                                            @if(substr($semestre->Semestre, 4, 2) == '-0')
                                                 --
                                             @else
                                             {{$curso->sustitutorio->aplazado<=20?$curso->sustitutorio->aplazado:'--'}}
