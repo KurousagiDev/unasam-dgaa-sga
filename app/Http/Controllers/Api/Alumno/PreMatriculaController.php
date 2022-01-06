@@ -310,7 +310,7 @@ class PreMatriculaController extends Controller
         $semestreoriginalEstudiante = $alumno->SemestreIngreso ? $alumno->SemestreIngreso : $semestreoriginalEstudiante;
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
-
+/*
        if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
             $ciclo_maximo_consecutivo = 5;
         } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
@@ -324,6 +324,13 @@ class PreMatriculaController extends Controller
         } else {
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
         }
+*/
+        $ciclo_maximo_consulta = DB::connection('sqlsrv')->selectOne('EXEC sga.kw_alumno_matricula_ciclo_maximo_consecutivo ?', [$alumno->getId()]);
+        $ciclo_maximo_consecutivo = 12;
+        if ($ciclo_maximo_consulta){
+            $ciclo_maximo_consecutivo = $ciclo_maximo_consulta->maximo;
+        }
+
      //   $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
       //  return compact('ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;

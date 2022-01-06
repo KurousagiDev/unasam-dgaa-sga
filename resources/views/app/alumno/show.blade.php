@@ -3,7 +3,7 @@
 {{--Contenido--}}
 @section('content')
 
-	@if($alumno->pronabec && false)
+	@if(true)
 		<div class="fixed-fluid">
 			<div class="col-md-12">
 				<div class="panel panel-bordered-primary">
@@ -41,7 +41,6 @@
 										Para consultas al Equipo de PRONABEC Ancash a los celulares: 975552622, 926309223, 975097515.</h4>
 									</div>
 								</div>
-								@if($alumno->codigo == '191.2503.059' || $alumno->codigo == '191.3503.023')
 									<hr>
 									<div class="row">
 										<div class="col-xs-12 text-center">
@@ -49,7 +48,6 @@
 												de rendimiento</a>
 										</div>
 									</div>
-								@endif
 							</div>
 						</div>
 					</div>
@@ -157,10 +155,10 @@
  --}}
 					<div class="panel">
 						<div class="panel-body">
-							<h2>La matrícula del ciclo de recuperación en periodo vacacional está activa:</h2>
-							<a href="{{route('alumno.matricula.create',[$alumno])}}"
+							<h2>La prematrícula del ciclo 2021-2 está activa:</h2>
+							<a href="{{route('alumno.prematricula.create',[$alumno])}}"
 							   class="btn btn-sm btn-primary pull-right" type="submit"><i
-												class="psi-right-4 icon-fw"></i> Ir a la matrícula
+												class="psi-right-4 icon-fw"></i> Ir a la prematrícula
 							</a>
 						</div>
 					</div>
