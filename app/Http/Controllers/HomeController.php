@@ -27,6 +27,7 @@ use Auth;
 use DB;
 use Session;
 use App\Http\Controllers\Controller;
+use Evaluacion\Models\ServicioEducativoAlumno;
 
 class HomeController extends Controller
 {
@@ -55,8 +56,8 @@ class HomeController extends Controller
                     return redirect(route('encuesta.index'));
                 }
             }
-            if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.renovacion_datos_moviles.create'));
+            if (ServicioEducativoAlumno::where('alumno_id', user()->getId())->get()->isEmpty()) {
+                return redirect(route('evaluaciones.servicio_educativo.alumnos.create'));
             }
            /* if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
