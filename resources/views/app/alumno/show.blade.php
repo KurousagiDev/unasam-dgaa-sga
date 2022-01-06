@@ -3,7 +3,7 @@
 {{--Contenido--}}
 @section('content')
 
-	@if(true)
+	@if(false)
 		<div class="fixed-fluid">
 			<div class="col-md-12">
 				<div class="panel panel-bordered-primary">
