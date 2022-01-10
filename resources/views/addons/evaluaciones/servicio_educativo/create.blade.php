@@ -41,7 +41,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <select name="frecuencia_comunicacion_docente" id="frecuencia_comunicacion_docente" v-model="frecuencia_comunicacion_docente" class="form-control" required>
+                                    <select name="frecuencia_comunicacion" id="frecuencia_comunicacion" v-model="frecuencia_comunicacion" class="form-control" required>
                                         <option value="mensualmente">Mensualmente</option>
                                         <option value="quincenalmente">Quincenalmente</option>
                                         <option value="semanalmente">Semanalmente</option>
@@ -90,7 +90,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <select name="satisfaccion_modalidad_no_presencial" id="satisfaccion_modalidad_no_presencial" v-model="satisfaccion_modalidad_no_presencial" class="form-control">
+                                    <select name="satisfaccion_modalidad_no_pre" id="satisfaccion_modalidad_no_pre" v-model="satisfaccion_modalidad_no_pre" class="form-control">
                                         <option :value="1">Muy insatisfecho</option>
                                         <option :value="2">Insatisfecho</option>
                                         <option :value="3">Indiferente</option>
@@ -233,15 +233,15 @@
                 $("#panel").niftyOverlay();
             },
             data: {
-                frecuencia_comunicacion_docente: '{{ $guardado->frecuencia_comunicacion_docente ? $guardado->frecuencia_comunicacion_docente : 'mensualmente' }}',
+                frecuencia_comunicacion: '{{ $guardado->frecuencia_comunicacion ? $guardado->frecuencia_comunicacion : 'mensualmente' }}',
                 materiales_no_presenciales: {{ $guardado->materiales_no_presenciales ? $guardado->materiales_no_presenciales : '[]' }},
                 dificultades: {{ $guardado->dificultades ? $guardado->dificultades : '[]' }},
-                satisfaccion_modalidad_no_presencial: {{ $guardado->satisfaccion_modalidad_no_presencial ? $guardado->satisfaccion_modalidad_no_presencial : 3 }},
+                satisfaccion_modalidad_no_pre: {{ $guardado->satisfaccion_modalidad_no_pre ? $guardado->satisfaccion_modalidad_no_pre : 3 }},
                 modalidad_clases_preferida: '{{ $guardado->modalidad_clases_preferida ? $guardado->modalidad_clases_preferida : 'presencial' }}',
                 mejor_momento_retomar_clases: '{{ $guardado->mejor_momento_retomar_clases ? $guardado->mejor_momento_retomar_clases : 'no_precisa' }}',
                 principales_preocupaciones: {{ $guardado->principales_preocupaciones ? $guardado->principales_preocupaciones : '[]' }},
                 medidas_retorno: {{ $guardado->medidas_retorno ? $guardado->medidas_retorno : '[]' }},
-                nivel_cumplimiento_protocolos: {{ $guardado->nivel_cumplimiento_protocolos ? $guardado->nivel_cumplimiento_protocolos : 1 }}
+                    : {{ $guardado->nivel_cumplimiento_protocolos ? $guardado->nivel_cumplimiento_protocolos : 1 }}
             },
             methods: {
                 validar: function() {

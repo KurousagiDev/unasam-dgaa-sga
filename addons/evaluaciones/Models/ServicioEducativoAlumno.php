@@ -12,7 +12,7 @@ class ServicioEducativoAlumno extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'alumno_id', 'frecuencia_comunicacion_docente', 'materiales_no_presenciales','dificultades','satisfaccion_modalidad_no_presencial',
+        'alumno_id', 'frecuencia_comunicacion', 'materiales_no_presenciales','dificultades','satisfaccion_modalidad_no_pre',
         'modalidad_clases_preferida','mejor_momento_retomar_clases','principales_preocupaciones','medidas_retorno','nivel_cumplimiento_protocolos'
     ];
 

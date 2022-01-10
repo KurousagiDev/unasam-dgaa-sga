@@ -59,7 +59,7 @@
                             <div class="col-md-12">
 
                                 <div class="form-group">
-                                    <select name="evaluacion_respuesta_estudiantes" id="evaluacion_respuesta_estudiantes" v-model="evaluacion_respuesta_estudiantes" class="form-control">
+                                    <select name="evaluacion_respuestases" id="evaluacion_respuestases" v-model="evaluacion_respuestases" class="form-control">
                                         <option :value="1">Muy mala</option>
                                         <option :value="2">Mala</option>
                                         <option :value="3">Regular</option>
@@ -220,7 +220,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <select name="satisfaccion_modalidad_no_presencial" id="satisfaccion_modalidad_no_presencial" v-model="satisfaccion_modalidad_no_presencial" class="form-control">
+                                    <select name="satisfaccion_modalidad_no_pre" id="satisfaccion_modalidad_no_pre" v-model="satisfaccion_modalidad_no_pre" class="form-control">
                                         <option :value="1">Muy insatisfecho</option>
                                         <option :value="2">Insatisfecho</option>
                                         <option :value="3">Indiferente</option>
@@ -358,7 +358,7 @@
             },
             data: {
                 tiene_enfermedad: '{{ $guardado->tiene_enfermedad ? ($guardado->tiene_enfermedad?1:0) : 0 }}',
-                evaluacion_respuesta_estudiantes: {{ $guardado->evaluacion_respuesta_estudiantes ? $guardado->evaluacion_respuesta_estudiantes : 1 }},
+                evaluacion_respuestas: {{ $guardado->evaluacion_respuestas ? $guardado->evaluacion_respuestas : 1 }},
 
                 acceso_internet: {{ $guardado->acceso_internet ? $guardado->acceso_internet : 3 }},
                 conectividad: {{ $guardado->conectividad ? $guardado->conectividad : 3 }},
@@ -371,7 +371,7 @@
                 logro_capacidades: {{ $guardado->logro_capacidades ? $guardado->logro_capacidades : 3 }},
                 proceso_evaluacion: {{ $guardado->proceso_evaluacion ? $guardado->proceso_evaluacion : 3 }},
 
-                satisfaccion_modalidad_no_presencial: {{ $guardado->satisfaccion_modalidad_no_presencial ? $guardado->satisfaccion_modalidad_no_presencial : 1 }},
+                satisfaccion_modalidad_no_pre: {{ $guardado->satisfaccion_modalidad_no_pres ? $guardado->satisfaccion_modalidad_no_pres : 1 }},
                 mejor_momento_retomar_clases: '{{ $guardado->mejor_momento_retomar_clases ? $guardado->mejor_momento_retomar_clases : "no_precisa" }}',
                 principales_preocupaciones: {{ $guardado->principales_preocupaciones ? $guardado->principales_preocupaciones : '[]' }},
                 medidas_retorno: {{ $guardado->medidas_retorno ? $guardado->medidas_retorno : '[]' }},
