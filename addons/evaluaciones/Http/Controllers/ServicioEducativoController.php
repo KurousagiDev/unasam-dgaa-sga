@@ -76,6 +76,10 @@ class ServicioEducativoController extends Controller
         if (!$guardado) {
             $guardado = new ServicioEducativoDocente();
         }
+if(user()->administrador()){
+    dd($guardado);
+}
+
         return view('addons.evaluaciones.servicio_educativo.docentes.create', compact('opciones','guardado'));
     }
 
