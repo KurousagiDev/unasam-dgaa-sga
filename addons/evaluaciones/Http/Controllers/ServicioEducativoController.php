@@ -11,6 +11,8 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use Evaluacion\Models\ServicioEducativoAlumno;
 use Evaluacion\Models\ServicioEducativoAlumnoOpcion;
+use Evaluacion\Models\ServicioEducativoDocente;
+use Evaluacion\Models\ServicioEducativoDocenteOpcion;
 
 class ServicioEducativoController extends Controller
 {
@@ -62,6 +64,38 @@ class ServicioEducativoController extends Controller
 
         $respuestas['alumno_id'] = user()->getId();
         ServicioEducativoAlumno::create($respuestas);
+        return back();
+    }
+
+
+    public function docentes()
+    {
+        $opciones = ServicioEducativoDocenteOpcion::whereIn('grupo', [1, 2])->get();
+
+        $guardado = ServicioEducativoDocente::where('trabajador_id', user()->getId())->first();
+        if (!$guardado) {
+            $guardado = new ServicioEducativoDocente();
+        }
+        return view('addons.evaluaciones.servicio_educativo.docentes.create', compact('opciones','guardado'));
+    }
+
+    public function docentesStore(Request $request)
+    {
+        $respuestas = $request->all();
+        ServicioEducativoDocente::where('trabajador_id', user()->getId())->delete();
+
+        foreach (array_except($respuestas, ['_token']) as $key => $data) {
+
+            if (is_array($respuestas[$key])) {
+                foreach ($respuestas[$key] as $k => $r) {
+                    $data[$k] = (int)$r;
+                }
+                $respuestas[$key] = json_encode($data);
+            }
+        }
+
+        $respuestas['trabajador_id'] = user()->getId();
+        ServicioEducativoDocente::create($respuestas);
         return back();
     }
 

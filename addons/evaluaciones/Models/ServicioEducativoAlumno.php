@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ServicioEducativoAlumno extends Model
 {
- //   use SoftDeletes;
+    use SoftDeletes;
     protected $table = 'evaluaciones.apreciacion_servicio_educativo_alumnos';
     protected $connection = 'sqlsrv';
 

@@ -21,4 +21,8 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     
     Route::get('servicio_educativo/alumnos', 'ServicioEducativoController@alumnos')->name('evaluaciones.servicio_educativo.alumnos.create');
     Route::post('servicio_educativo/alumnos', 'ServicioEducativoController@alumnosStore')->name('evaluaciones.servicio_educativo.alumnos.store');
+
+    Route::get('servicio_educativo/docentes', 'ServicioEducativoController@docentes')->name('evaluaciones.servicio_educativo.docentes.create');
+    Route::post('servicio_educativo/docentes', 'ServicioEducativoController@docentesStore')->name('evaluaciones.servicio_educativo.docentes.store');
+
 });

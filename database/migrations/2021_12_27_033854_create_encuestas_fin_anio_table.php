@@ -18,6 +18,7 @@ class CreateEncuestasFinAnioTable extends Migration
             $table->integer('grupo');
             $table->string('nombre', 1000);
             $table->timestamps();
+            $table->softDeletes();
         });
         Schema::connection('sqlsrv')->create('evaluaciones.apreciacion_servicio_educativo_alumnos', function (Blueprint $table) {
             $table->increments('id');
@@ -35,6 +36,7 @@ class CreateEncuestasFinAnioTable extends Migration
 
 
             $table->timestamps();
+            $table->softDeletes();
         });
 
       /*  Schema::connection('sqlsrv')->create('evaluaciones.apreciacion_servicio_educativo_docentes', function (Blueprint $table) {
