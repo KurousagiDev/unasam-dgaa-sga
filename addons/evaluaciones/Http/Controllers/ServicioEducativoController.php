@@ -38,7 +38,7 @@ class ServicioEducativoController extends Controller
         if (!$guardado) {
             $guardado = new ServicioEducativoAlumno();
         }
-        return view('addons.evaluaciones.servicio_educativo.create', compact('opciones','guardado'));
+        return view('addons.evaluaciones.servicio_educativo.create', compact('opciones', 'guardado'));
     }
 
     /**
@@ -76,11 +76,11 @@ class ServicioEducativoController extends Controller
         if (!$guardado) {
             $guardado = new ServicioEducativoDocente();
         }
-if(user()->administrador()){
-    dd($guardado);
-}
+        if (user()->getId() == 'SCW323') {
+            dd($guardado);
+        }
 
-        return view('addons.evaluaciones.servicio_educativo.docentes.create', compact('opciones','guardado'));
+        return view('addons.evaluaciones.servicio_educativo.docentes.create', compact('opciones', 'guardado'));
     }
 
     public function docentesStore(Request $request)
