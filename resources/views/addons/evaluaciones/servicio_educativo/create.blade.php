@@ -233,15 +233,15 @@
                 $("#panel").niftyOverlay();
             },
             data: {
-                frecuencia_comunicacion: '{{ $guardado->frecuencia_comunicacion ? $guardado->frecuencia_comunicacion : 'mensualmente' }}',
+                frecuencia_comunicacion: '{{ $guardado->frecuencia_comunicacion ? $guardado->frecuencia_comunicacion : "mensualmente" }}',
                 materiales_no_presenciales: {{ $guardado->materiales_no_presenciales ? $guardado->materiales_no_presenciales : '[]' }},
                 dificultades: {{ $guardado->dificultades ? $guardado->dificultades : '[]' }},
                 satisfaccion_modalidad_no_pre: {{ $guardado->satisfaccion_modalidad_no_pre ? $guardado->satisfaccion_modalidad_no_pre : 3 }},
-                modalidad_clases_preferida: '{{ $guardado->modalidad_clases_preferida ? $guardado->modalidad_clases_preferida : 'presencial' }}',
-                mejor_momento_retomar_clases: '{{ $guardado->mejor_momento_retomar_clases ? $guardado->mejor_momento_retomar_clases : 'no_precisa' }}',
+                modalidad_clases_preferida: '{{ $guardado->modalidad_clases_preferida ? $guardado->modalidad_clases_preferida : "presencial" }}',
+                mejor_momento_retomar_clases: '{{ $guardado->mejor_momento_retomar_clases ? $guardado->mejor_momento_retomar_clases : "no_precisa" }}',
                 principales_preocupaciones: {{ $guardado->principales_preocupaciones ? $guardado->principales_preocupaciones : '[]' }},
                 medidas_retorno: {{ $guardado->medidas_retorno ? $guardado->medidas_retorno : '[]' }},
-                    : {{ $guardado->nivel_cumplimiento_protocolos ? $guardado->nivel_cumplimiento_protocolos : 1 }}
+                nivel_cumplimiento_protocolos: {{ $guardado->nivel_cumplimiento_protocolos ? $guardado->nivel_cumplimiento_protocolos : 1 }}
             },
             methods: {
                 validar: function() {
