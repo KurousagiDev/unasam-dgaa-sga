@@ -58,6 +58,11 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
      * Evaluacion Recursos
      */
     Route::resource('escuela.evaluacion_recursos_digitales', 'Web\Escuela\EvaluacionRecursosDigitalesController');
+
+
+    Route::get('/escuelas/{escuela}/criticos_virtuales','Web\Escuela\CriticosVirtualesController@index');
+    Route::get('/api/escuelas/{escuela}/criticos_virtuales','Api\Escuela\CriticosVirtualesController@index');
+    Route::patch('/api/escuelas/{escuela}/criticos_virtuales/{critico_id}','Api\Escuela\CriticosVirtualesController@update');
 });
 
 

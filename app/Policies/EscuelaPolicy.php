@@ -46,9 +46,86 @@ class EscuelaPolicy
             return $usuario->escuelas->contains('id', $escuela->id) && config('settings.vouchers');
         }
         return false;
-    } public function validarVouchers($usuario, Escuela $escuela, $guard = null)
+    }
+    public function validarVouchers($usuario, Escuela $escuela, $guard = null)
     {
         $guard = guard();
+        return false;
+    }
+
+    public function puedeRegistrarCriticosVirtuales($usuario, Escuela $escuela)
+    {
+        $guard = guard();
+        if ($guard === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.criticos_virtuales');
+        }
+        return false;
+    }
+
+
+    public function puede_realizar_retiro_materias($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id);
+        }
+        return false;
+    }
+    public function puede_ver_solicitudes_tramite($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id);
+        }
+        return false;
+    }
+    public function puede_realizar_retiro_semestres($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id);
+        }
+        return false;
+    }
+    public function puede_aprobar_retiro_semestres($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id);
+        }
+        return false;
+    }
+    public function puede_revisar_solicitudes_academicas($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id);
+        }
         return false;
     }
 
