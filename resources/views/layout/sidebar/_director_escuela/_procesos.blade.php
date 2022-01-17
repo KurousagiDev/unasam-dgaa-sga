@@ -9,8 +9,9 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => '/escuelas/'.user()->escuelas->first()->id.'/criticos_virtuales', 
 'icon' => 'ti-file', 'text' => 'Cursos críticos', 'is_title' => true, 'new' => true, 'class'=> 'bg-warning'])
 
-{{--
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Requerimiento de cursos', 'is_title' => true])
+
+{{--
 
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_curso_semestre_index', 'url' => route('escuela.curso_semestre.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Oferta de cursos', 'is_title' => true, 'new' => true, 'class'=> 'bg-warning'])
 --}}
