@@ -54,7 +54,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="control-label text-bold">&nbsp;</label><br>
-                                    <button type="submit" name="pdf" value="1"
+                                    <button type="submit" name="pdf" :value="true"
                                             class="btn btn-labeled fa fa-print btn-primary">Imprimir
                                     </button>
                                 </div>
@@ -84,7 +84,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    <tr v-for="curso in cursos | filterBy escuela_id in 'escuela_id'">
+                                    <tr v-for="curso in cursos | filterBy escuela_id in 'escuela_id'" v-if="(solo_solicitados && curso.solicitado) || !solo_solicitados">
                                         <td>@{{ curso.escuela }}</td>
                                         <td>@{{ curso.curricula_id }}</td>
                                         <td style="white-space: nowrap">@{{ curso.curso_id }}</td>
