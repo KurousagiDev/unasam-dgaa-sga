@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\CursoProgramado;
 use App\Departamento;
+use App\DepartamentoAcademico;
 use App\Models\Sga\Inscripcion;
 use App\Semestre;
 use App\Silabo;
@@ -86,7 +87,7 @@ class TrabajadorController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
-        $departamentos = Departamento::get();
+        $departamentos = DepartamentoAcademico::get();
 
         return view('app.trabajador.create', compact('departamentos'));
     }

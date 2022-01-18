@@ -34,12 +34,14 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label for="DepartamentoAcademico" class="control-label">DepartamentoAcademico</label>
-                                <select class="form-control" id="DepartamentoAcademico" name="DepartamentoAcademico" required>
-                                    @foreach ($departamentos as $departamento)
-                                        <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
-                                    @endforeach
-                                </select>
+                                <div class="form-group">
+                                    <label for="DepartamentoAcademico" class="control-label">DepartamentoAcademico</label>
+                                    <select class="form-control" id="DepartamentoAcademico" name="DepartamentoAcademico" required>
+                                        @foreach ($departamentos as $departamento)
+                                            <option value="{{ $departamento->id }}">{{ $departamento->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
