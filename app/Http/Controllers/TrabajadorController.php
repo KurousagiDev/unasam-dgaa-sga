@@ -87,7 +87,7 @@ class TrabajadorController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
-        $departamentos = DepartamentoAcademico::get();
+        $departamentos = user()->departamentos()->get();
 
         return view('app.trabajador.create', compact('departamentos'));
     }
