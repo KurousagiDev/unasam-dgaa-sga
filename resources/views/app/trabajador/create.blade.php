@@ -7,8 +7,8 @@
                     <h3 class="panel-title">Agregar nuevo docente</h3>
                 </div>
                 <div class="panel-body">
-                    <form action="{{route('trabajador.store')}}" method="post">
-                        {{csrf_field()}}
+                    <form action="{{ route('trabajador.store') }}" method="post">
+                        {{ csrf_field() }}
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
@@ -30,6 +30,16 @@
                                     <input type="text" class="form-control" id="Nombre" name="Nombre" v-model="Nombre"
                                            placeholder="Nombre" required>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="DepartamentoAcademico" class="control-label">DepartamentoAcademico</label>
+                                <select class="form-control" id="DepartamentoAcademico" name="DepartamentoAcademico" required>
+                                    @foreach ($departamentos as $departamento)
+                                        <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="row">
@@ -144,8 +154,8 @@
     <script>
         $("#trabajador_create").addClass('active');
 
-        $(document).ready(function () {
-            $(function () {
+        $(document).ready(function() {
+            $(function() {
                 var dtToday = new Date();
 
                 var month = dtToday.getMonth() + 1;

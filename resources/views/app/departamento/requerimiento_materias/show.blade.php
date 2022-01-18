@@ -80,6 +80,7 @@
                                         <th>HP</th>
                                         <th>Ciclo</th>
                                         <th>Prematriculados</th>
+                                        <th>Estado</th>
                                         <th>Solicitado</th>
                                     </tr>
                                     </thead>
@@ -95,6 +96,9 @@
                                         </td>
                                         <td class="text-center">@{{ curso.ciclo_romano }}</td>
                                         <td class="text-center">@{{ curso.alumnos_count }}</td>
+                                        <td class="text-center">
+                                            <span class="label label-danger" v-if="curso.critico">Crítico</span>
+                                        </td>
                                         <td>
                                             <div class="label label-success" v-if="curso.solicitado">Solicitado</div>
                                             <div class="label label-danger" v-else>No</div>
