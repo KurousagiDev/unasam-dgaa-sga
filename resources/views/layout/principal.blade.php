@@ -30,6 +30,10 @@
         body, #content-container {
             color: #444;
         }
+
+        .text-white-forced{
+            color: #fff !important;
+        }
     </style>
 </head>
 <body class="nifty-ready">

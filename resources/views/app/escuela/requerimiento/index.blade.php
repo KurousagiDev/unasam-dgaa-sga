@@ -88,7 +88,7 @@
                                         <th width="3%" style="white-space: nowrap">HP</th>
                                         <th>Departamento <br> Académico</th>
                                         {{-- }} <th>Matri.</th> --}}
-                                        <th>Matriculados</th>
+                                        <th>Prematriculados</th>
                                         <th>Solicitar</th>
                                         <th width="3%">Crítico</th>
                                     </tr>

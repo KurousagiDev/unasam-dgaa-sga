@@ -11,7 +11,7 @@
 {{--Distribución de carga académica--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_carga_academica_index',
         'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()),
-        'icon'=>'ti-ruler-pencil', 'text' => 'Distribución de carga académica', 'is_title' => true])
+        'icon'=>'ti-ruler-pencil', 'text' => 'Distribución de carga académica', 'is_title' => true, 'class' => 'bg-mint text-white-forced'])
 {{--Supervisión de cumplimiento de ingreso de recursos al SGA--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
         'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
@@ -25,15 +25,15 @@
 --}}
 {{--Formato S04--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.index', user()->departamentos()->first()),
-'icon' => 'ti-ruler-pencil', 'text' => 'Resumen S04', 'is_title' => true, 'new' => true])
+'icon' => 'ti-ruler-pencil', 'text' => 'Resumen S04', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_create', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
 'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.departamento.cursos.index',  user()->departamentos()->first()), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true, 'new' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.departamento.cursos.index',  user()->departamentos()->first()), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true])
 
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'cursos_adaptacion_no_presencial_index', 'url' => route('departamento.analisis_no_presencial', [user()->departamentos->first()]),'icon' => 'ti-file', 'text' => '2. Alcances de la adaptación', 'is_title' => true, 'new' => true, 'class'=> 'bg-pink'])
+@include('layout.sidebar._sidebar_item', ['id' => 'cursos_adaptacion_no_presencial_index', 'url' => route('departamento.analisis_no_presencial', [user()->departamentos->first()]),'icon' => 'ti-file', 'text' => '2. Alcances de la adaptación', 'is_title' => true])
 
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_actas_index', 'url' => route('departamento.actas.index', user()->departamentos()->first()),
 'icon' => 'ti-check', 'text' => 'Constancia de validación de actas', 'is_title' => true])
