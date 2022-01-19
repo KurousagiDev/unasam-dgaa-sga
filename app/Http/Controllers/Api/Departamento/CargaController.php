@@ -115,11 +115,11 @@ class CargaController extends Controller
                          $cursos_maximos_docente = 500;
                      }
                      if ($cursos_con_docente >= $cursos_maximos_docente) {
-                         return response([
+                         /**return response([
                              'mensaje' => 'No puede asignar más +de 2 cursos a un docente.'
-                         ], 401);
+                         ], 401);**/
                      }
-                     if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
+                     /*if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
                          $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                              ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
                              ->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)
@@ -132,7 +132,7 @@ class CargaController extends Controller
                                  'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2020-0'
                              ], 401);
                          }
-                     }
+                     }*/
                  
                 }
             }
