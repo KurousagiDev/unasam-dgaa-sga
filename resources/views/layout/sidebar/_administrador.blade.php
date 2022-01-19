@@ -84,7 +84,10 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_planes_index', 'url' => '/escuela/verplanes','icon' => 'ti-book', 'text' => 'Planes actualizados', 'is_title' => true, 'new' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_carga_create', 'url' => route('escuela.carga.create', user()->escuelas->first()),'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
 
-        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.curso_semestre.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Oferta de cursos', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_curso_semestre_index', 'url' => route('escuela.curso_semestre.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Oferta de cursos', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_criticos_virtuales_index', 'url' => '/escuelas/'.user()->escuelas->first()->id.'/criticos_virtuales', 'icon' => 'pli-exclamation', 'text' => 'Cursos críticos', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'pli-gowalla', 'text' => 'Requerimiento de cursos', 'is_title' => true, 'class'=> 'bg-mint text-white-forced'])
+
         {{--Escuelas--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_index', 'url' => route('escuela.index'), 'text' => 'Índice', 'is_title' => false])
         {{--Plan Curricular--}}
