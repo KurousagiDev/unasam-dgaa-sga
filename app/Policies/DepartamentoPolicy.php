@@ -20,6 +20,8 @@ class DepartamentoPolicy
         //D
     }
 
+   
+
     public function viewAll($usuario, $model, $guard = null)
     {
         if (is_null($guard)) {
@@ -60,7 +62,7 @@ class DepartamentoPolicy
     public function before($user, $ability)
     {
         if ($user->administrador_general()) {
-           // return true;
+            // return true;
         }
     }
 }

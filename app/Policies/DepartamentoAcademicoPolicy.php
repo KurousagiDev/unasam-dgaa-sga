@@ -19,6 +19,13 @@ class DepartamentoAcademicoPolicy
         //
     }
 
+    public function cambiarDocenteEnCarga($usuario, $departamento)
+    {
+        if (guard() === 'admin') {
+            return true;
+        }
+        return false;
+    }
 
     public function manage($usuario, DepartamentoAcademico $departamento, $guard = null)
     {
@@ -53,5 +60,4 @@ class DepartamentoAcademicoPolicy
         }
         // return false;
     }
-
 }

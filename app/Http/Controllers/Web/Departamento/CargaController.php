@@ -135,8 +135,10 @@ class CargaController extends Controller
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $filtro = $request->get('filtro');
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        $docentes = collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?,?', ['01', $departamento->id,
-            $semestre, 'A', '', 'N', $filtro]))->groupBy('trabajador');
+        $docentes = collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?,?', [
+            '01', $departamento->id,
+            $semestre, 'A', '', 'N', $filtro
+        ]))->groupBy('trabajador');
 
         $docentes->transform(function ($docente) {
             return $docente->groupBy('codigo');
@@ -180,5 +182,38 @@ class CargaController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function prepararCambioCarga()
+    {
+        $this->authorizeForUser(user(), 'cambiarDocenteEnCarga', DepartamentoAcademico::class);
+        
+        $departamentos = user()->departamentos;
+
+        $semestres = Semestre::orderBy('Semestre', 'DESC')->get();
+        $docentes = $departamentos->load(['trabajadores' => function ($q){
+            return $q->select('Trabajador', DB::raw('TRIM(NombreCompleto) as NombreCompleto'), 'DepartamentoAcademico')->where(DB::raw("TRIM(NombreCompleto)"), '!=', '');
+        }]);
+        $docentes = $departamentos->pluck('trabajadores')->flatten()->sortBy('NombreCompleto');
+
+        return view('app.departamento.carga.cambios.index', compact('docentes', 'semestres'));
+    }
+    public function ejecutarCambioCarga(Request $request)
+    {
+        $this->authorizeForUser(user(), 'cambiarDocenteEnCarga', DepartamentoAcademico::class);
+
+        $this->validate($request, [
+            'docente_original' => 'required',
+            'docente_nuevo' => 'required'
+        ]);
+
+        DB::connection('sqlsrv')->update('EXEC spIT_CARecodificarDocente_nuevo ?, ?, ?, ?', [
+            $request->has('sede') ? $request->get('sede') : '01',
+            $request->has('semestre') ? $request->get('semestre') : config('settings.semestre'),
+            $request->get('docente_original'),
+            $request->get('docente_nuevo')
+        ]);
+        
+        return back();
     }
 }

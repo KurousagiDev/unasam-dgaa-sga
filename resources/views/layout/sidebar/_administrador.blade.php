@@ -142,8 +142,8 @@
         'icon' => 'ti-calendar', 'text' => 'Resultados encuestas', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
          'text' => 'Carga y horarios docentes', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
-        'text' => 'Programación de carga', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_carga_academica_index', 'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()), 'icon'=>'ti-ruler-pencil', 'text' => 'Distribución de carga académica', 'is_title' => true])
+
     </ul>
 </li>
 <li>

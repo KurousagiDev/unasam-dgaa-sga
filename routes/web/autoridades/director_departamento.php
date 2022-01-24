@@ -21,8 +21,11 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      */
     Route::get('departamento/{departamento}/procesos/carga_academica', 'Web\Departamento\ProcesosController@carga_academica')->name('departamento.procesos.carga_academica');
     Route::resource('departamento.requerimiento_materia', 'Web\Departamento\RequerimientoMateriaController');
-    Route::resource('departamento.carga', 'Web\Departamento\CargaController');
 
+    Route::get('departamentos/carga/cambios', 'Web\Departamento\CargaController@prepararCambioCarga')->name('departamentos.carga.cambios.index');
+    Route::patch('departamentos/carga/cambios', 'Web\Departamento\CargaController@ejecutarCambioCarga')->name('departamentos.carga.cambios.update');
+
+    Route::resource('departamento.carga', 'Web\Departamento\CargaController');
     Route::resource('departamento.integracion', 'Web\Departamento\IntegracionController');
 
     /**
