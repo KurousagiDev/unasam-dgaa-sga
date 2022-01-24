@@ -22,7 +22,9 @@ class DepartamentoAcademicoPolicy
     public function cambiarDocenteEnCarga($usuario, $departamento)
     {
         if (guard() === 'admin') {
-            return true;
+            if (user()->administrador()) {
+                return true;
+            }
         }
         return false;
     }
