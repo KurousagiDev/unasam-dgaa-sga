@@ -52,13 +52,12 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (user()->pronabec){
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
-                    return redirect(route('encuesta.index'));
-                }
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 19)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
             }
-            if (ServicioEducativoAlumno::where('alumno_id', user()->getId())->get()->isEmpty()) {
-                return redirect('/evaluaciones/servicio_educativo/alumnos');
+
+            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
            /* if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
