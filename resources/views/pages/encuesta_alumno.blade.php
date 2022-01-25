@@ -30,7 +30,7 @@
                         </div>
                     </div>
                     <form action="{{ route('lectura.store') }}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="19">
+                        <input type="hidden" name="anuncio_id" value="21">
                         {{ csrf_field() }}
                         <div class="row">
                             <div class="col-md-12">
