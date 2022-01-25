@@ -351,7 +351,7 @@ class CargaController extends Controller
 
 
             $existeCruze = false;
-            if ($request->get('seccion')['Trabajador'] != $curso->Trabajador) {
+            if ($request->get('grupo')['Trabajador'] != $curso->Trabajador) {
                 $existeCruze = $cruzeHorario->cantidad > 0;
             }
             if ($existeCruze) {
