@@ -50,7 +50,7 @@
 								<td class="text-center">
 									<div :class="'label label-'+alumno.color">@{{alumno.estado}}</div>
 								</td>
-								<td class="text-center" {{--v-if="alumno.tiene_voucher"--}}>
+								<td class="text-center" v-if="alumno.tiene_voucher">
 									<button v-if="!alumno.validado" class="btn btn-xs btn-bordered-mint btn-labeled fa fa-check" @click="validar(alumno)"
 											:disabled="alumno.loading">Validar
 									</button>
@@ -58,10 +58,9 @@
 										validación
 									</button>
 								</td>
-                                {{--
 								<td class="text-center" v-else>
 									<div class="label label-default">No subió váuchers</div>
-								</td>--}}
+								</td>
 							</tr>
 							</tbody>
 						</table>
