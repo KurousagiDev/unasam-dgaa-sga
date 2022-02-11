@@ -51,7 +51,7 @@
 									<div :class="'label label-'+alumno.color">@{{alumno.estado}}</div>
 								</td>
 								<td class="text-center" v-if="alumno.tiene_voucher">
-									<button v-if="!alumno.validado" class="btn btn-xs btn-bordered-mint btn-labeled fa fa-check" @click="validar(alumno)"
+									<button v-if="!alumno.validado" class="btn btn-xs btn-bordered-mint btn-labeled fa fa-check" @click="validar(alumno, false)"
 											:disabled="alumno.loading">Validar
 									</button>
 									<button v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)" :disabled="alumno.loading">Quitar
@@ -59,7 +59,13 @@
 									</button>
 								</td>
 								<td class="text-center" v-else>
-									<div class="label label-default">No subió váuchers</div>
+                                    <button v-if="!alumno.validado" class="btn btn-xs btn-bordered-warning btn-labeled fa fa-check" @click="validar(alumno, true)"
+											:disabled="alumno.loading">Validar como exonerado
+									</button>
+                                    <button v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)" :disabled="alumno.loading">Quitar
+										exoneración
+									</button>
+									<!--div class="label label-default">No subió váuchers</div-->
 								</td>
 							</tr>
 							</tbody>
@@ -106,10 +112,11 @@
                         this.loading = false;
                     });
                 },
-                validar(alumno) {
+                validar(alumno, exonerado) {
                     alumno.loading = true;
                     this.$http.patch('/api/validacion_matricula/' + alumno.id + '/validar', {
-                        semestre: this.semestre_id
+                        semestre: this.semestre_id,
+                        exonerado: exonerado
                     }).then(function (response) {
                         alumno.validado = true;
                         alumno.loading = false;

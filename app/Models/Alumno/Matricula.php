@@ -15,11 +15,12 @@ class Matricula extends Model
 
     protected $casts = [
         'validado' => 'boolean',
-        'verificado' => 'boolean'
+        'verificado' => 'boolean',
+        'exonerado' => 'boolean'
     ];
 
     protected $fillable = [
-        'validado', 'verificado', 'validador_id', 'validador_type',  'verificador_id', 'verificador_type', 'fecha_validacion', 'semestre'
+        'validado', 'verificado', 'validador_id', 'validador_type',  'verificador_id', 'verificador_type', 'fecha_validacion', 'semestre', 'exonerado'
     ];
 
     /*

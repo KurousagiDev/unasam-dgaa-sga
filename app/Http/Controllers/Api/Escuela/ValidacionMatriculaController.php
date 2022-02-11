@@ -60,7 +60,8 @@ class ValidacionMatriculaController extends Controller
             'validador_type' => get_class(user()),
             'validado' => true,
             'fecha_validacion' => Carbon::now(),
-            'semestre' => $semestre
+            'semestre' => $semestre,
+            'exonerado' => $request->get('exonerado')
         ]);
 
         $alumno->pago = true;
