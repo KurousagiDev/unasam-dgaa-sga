@@ -60,10 +60,10 @@ class HomeController extends Controller
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
-           /* if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
+            /* if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }*/
- /*
+            /*
             if (ActualizacionDatos::where('modificado', true)->where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
@@ -76,19 +76,21 @@ class HomeController extends Controller
                 return redirect(route('encuesta.index'));
             }*/
 
-            if(user()->dnis()->count() === 0){
-              //  return redirect(route('alumno.edit', user()->getId()));
+            if (user()->dnis()->count() === 0) {
+                //  return redirect(route('alumno.edit', user()->getId()));
             }
             return redirect(route('alumno.show', user()->getId()));
         }
 
         if (guard() == 'docente') {
-         
+
             if (ServicioEducativoDocente::where('trabajador_id', user()->getId())->get()->isEmpty()) {
                 return redirect('/evaluaciones/servicio_educativo/docentes');
             }
-            if (Docente::where('trabajador', user()->Trabajador)->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
-                return redirect(route('trabajador.docente.create', user()->Trabajador));
+            if (config('settings')->pedir_ficha) {
+                if (Docente::where('trabajador', user()->Trabajador)->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
+                    return redirect(route('trabajador.docente.create', user()->Trabajador));
+                }
             }
             /*
             if (AutoevaluacionCampus::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
@@ -100,7 +102,7 @@ class HomeController extends Controller
             }
             */
             //return redirect(route('trabajador.show', user()));
-           /* if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
+            /* if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 9)->get()->isEmpty()) {
                   //  return redirect(route('encuesta.index'));
                 }
@@ -126,7 +128,7 @@ class HomeController extends Controller
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));
                 }
-            /*    $cursos = DB::connection('sqlsrv')->table('audit.cursos_eliminados_presenciales')
+                /*    $cursos = DB::connection('sqlsrv')->table('audit.cursos_eliminados_presenciales')
                     ->whereIn('departamento_id', user()->departamentos()->pluck('id')->toArray())->get();
                 $cursos = $this->convierteConsultaAObjeto($cursos);
                 return view('app.departamento.cursos_presenciales_eliminados', compact('cursos'));*/
@@ -176,16 +178,15 @@ class HomeController extends Controller
             if (user()->administrador()) {
                 return redirect(route('dashboard.admin', user()));
             }
-
         }
         return view('pages.inicio');
     }
 
 
-    public function tutoria ()
+    public function tutoria()
     {
-        if (guard() == 'docente'){
-            return redirect('/tutoria/dashboard/trabajador/'.user()->getId());
+        if (guard() == 'docente') {
+            return redirect('/tutoria/dashboard/trabajador/' . user()->getId());
         }
         return view('tutoria.home');
     }
