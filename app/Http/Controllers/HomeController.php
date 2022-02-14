@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\CargaLectiva;
+use App\Docente;
 use App\Encuesta;
 use App\Lectura;
 use App\Models\Alumno\Matricula;
@@ -85,6 +86,9 @@ class HomeController extends Controller
          
             if (ServicioEducativoDocente::where('trabajador_id', user()->getId())->get()->isEmpty()) {
                 return redirect('/evaluaciones/servicio_educativo/docentes');
+            }
+            if (Docente::where('trabajador', user()->Trabajador)->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
+                return redirect(route('trabajador.docente.create', user()->Trabajador));
             }
             /*
             if (AutoevaluacionCampus::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
