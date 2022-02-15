@@ -257,6 +257,11 @@ class User extends Authenticatable
         return $this->roles->contains('id', '4');
     }
 
+    public function esSilabos()
+    {
+        return $this->roles->contains('id', '116');
+    }
+
 
     public function permisos()
     {

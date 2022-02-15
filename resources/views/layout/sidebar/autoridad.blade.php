@@ -4,6 +4,9 @@
 @if(user()->esCoordinadorNivelacion())
     @include('layout.sidebar._coordinador_nivelacion')
 @endif
+@if(user()->esSilabos())
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_matricula.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Validación de matrículas',  'is_title' => true])
+@endif
 @if(user()->esAsesorJuridico())
     @include('layout.sidebar._asesor_juridico')
 @endif
