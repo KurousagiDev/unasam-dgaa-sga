@@ -19,8 +19,24 @@ class CertificadosController extends Controller
     {
         $certificados = Certificado::where('tipo','pregrado_2022')->latest()->get();
         return view('certificaciones.alumnos.all', compact('certificados'));
-
     }
+
+    
+    public function getAnios()
+    {
+        $anios = Certificado::where('nivel','pregrado')->select('anio')->distinct('anio')->orderBy('anio')->get()->pluck('anio');
+        $anio = config('settings.anio');
+        return compact('anios', 'anio');
+    }
+    public function getCertificados(Request $request)
+    {
+        $certificados = Certificado::where('nivel','pregrado')->where('anio', $request->get('anio'))
+        ->with(['alumno' => function($q){
+            $q->select('id','alumno','NombreCompleto');
+        }])->latest()->get();
+        return compact('certificados');
+    }
+
 
     public function index(Request $request)
     {
@@ -90,6 +106,8 @@ class CertificadosController extends Controller
         $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
         $certificado->numero = $numero;
         $certificado->tipo = 'pregrado_2022';
+        $certificado->nivel = 'pregrado';
+        $certificado->anio = config('settings.anio');
         $certificado->cursos = $cursos->count();
         $certificado->save();
 

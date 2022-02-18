@@ -24,6 +24,19 @@ class PosgradoController extends Controller
 
     }
 
+    public function getAnios()
+    {
+        $anios = Certificado::where('nivel','posgrado')->select('anio')->distinct('anio')->orderBy('anio')->get()->pluck('anio');
+        $anio = config('settings.anio');
+        return compact('anios', 'anio');
+    }
+    public function getCertificados(Request $request)
+    {
+        $certificados = Certificado::where('nivel','posgrado')->where('anio', $request->get('anio'))
+        ->with('alumnopg.persona')->latest()->get();
+        return compact('certificados');
+    }
+
     public function index(Request $request)
     {
 
