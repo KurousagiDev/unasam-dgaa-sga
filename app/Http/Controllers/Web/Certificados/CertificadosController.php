@@ -34,6 +34,7 @@ class CertificadosController extends Controller
         ->with(['alumno' => function($q){
             $q->select('id','alumno','NombreCompleto');
         }])->latest()->get();
+        $certificados = $this->convierteConsultaAObjeto($certificados);
         return compact('certificados');
     }
 
