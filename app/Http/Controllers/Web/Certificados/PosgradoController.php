@@ -130,6 +130,8 @@ class PosgradoController extends Controller
         $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
         $certificado->numero = $numero;
         $certificado->tipo = 'posgrado_2022';
+        $certificado->nivel = 'posgrado';
+        $certificado->anio = config('settings.anio');
         $certificado->cursos = $cursos->count();
         $certificado->save();
 
@@ -144,7 +146,7 @@ class PosgradoController extends Controller
     {
         $certificado->delete();
 
-        return back();
+        //return back();
     }
 
     public function view(Certificado $certificado)

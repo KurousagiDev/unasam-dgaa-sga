@@ -129,7 +129,7 @@ class CertificadosController extends Controller
     {
         $certificado->delete();
 
-        return back();
+        //return back();
     }
 
     public function view(Certificado $certificado)

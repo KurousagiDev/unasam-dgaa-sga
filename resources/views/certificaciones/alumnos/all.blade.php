@@ -126,7 +126,7 @@
                         }
                     }).onOk(() => {
                         self.loading = true;
-                        self.$http.delete('/certificaciones/certificados/' + props.row.id).then(function() {
+                        this.$http.delete('/certificaciones/certificados/' + props.row.id).then(function() {
                             self.loading = false;
                             self.certificados.splice(props.rowIndex, 1);
                         }).catch(function() {
