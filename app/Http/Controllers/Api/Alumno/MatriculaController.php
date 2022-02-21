@@ -379,7 +379,7 @@ class MatriculaController extends Controller
 
         }
 
- /*               $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
+               $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
                 $rendimiento->delete();
 
@@ -396,15 +396,16 @@ class MatriculaController extends Controller
                     'minimo' => $minimo,
                     'matriculados' => $matriculados
                 ], 200);
-*/
 
-        
+   /*     
                 $curso->veces = $alumno->rendimientosSinCurricula()
                     ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                     ->where('Semestre', '!=', '2017-0')
                     ->where('Semestre', '!=', '2018-0')
                     ->where('Semestre', '!=', '2019-0')
                     ->where('Semestre', '!=', '2020-0')
+                    ->where('Semestre', '!=', '2021-0')
+                    ->where('Semestre', '!=', '2022-0')
                     ->count();
 
 
@@ -428,7 +429,7 @@ class MatriculaController extends Controller
                     ], 200);
 
                 }
-
+*/
         return response([
             'msg' => 'No se puede eliminar, no está en riesgo académico.',
            // 'msg' => 'No se puede eliminar.',

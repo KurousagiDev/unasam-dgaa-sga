@@ -113,26 +113,13 @@
                 },
                 deleteItem: function(props) {
                     let self = this;
-                    this.$q.dialog({
-                        title: 'Eliminar',
-                        message: '¿Confirma que desea eliminar este elemento?',
-                        cancel: {
-                            label: 'Cancelar',
-                            color: 'red',
-                            flat: true
-                        },
-                        ok: {
-                            label: 'Eliminar'
-                        }
-                    }).onOk(() => {
-                        self.loading = true;
+                    self.loading = true;
                         this.$http.delete('/certificaciones/certificados/' + props.row.id).then(function() {
                             self.loading = false;
                             self.certificados.splice(props.rowIndex, 1);
                         }).catch(function() {
                             self.loading = false;
                         });
-                    });
                 }
             },
             watch: {
