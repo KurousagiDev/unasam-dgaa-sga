@@ -114,12 +114,12 @@
                 deleteItem: function(props) {
                     let self = this;
                     self.loading = true;
-                        this.$http.delete('/certificaciones/certificados/' + props.row.id).then(function() {
-                            self.loading = false;
-                            self.certificados.splice(props.rowIndex, 1);
-                        }).catch(function() {
-                            self.loading = false;
-                        });
+                    this.$http.delete('/certificaciones/certificados/' + props.row.id).then(function() {
+                        self.loading = false;
+                        self.certificados.splice(props.rowIndex, 1);
+                    }).catch(function() {
+                        self.loading = false;
+                    });
                 }
             },
             watch: {

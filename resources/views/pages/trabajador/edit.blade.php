@@ -79,7 +79,7 @@
                             <label for="Grado" class="control-label">Grado</label>
                             <select class="form-control" id="Grado" name="Grado" v-model="trabajador.Grado">
                                 <option value="B" {{$trabajador->Grado=='B'?'selected':''}}>Bachiller</option>
-                                <option value="M" {{$trabajador->Grado=='M'?'selected':''}}>Máster o Magíster</option>
+                                <option value="M" {{$trabajador->Grado=='M'?'selected':''}}>Máster/Magíster/Maestro</option>
                                 <option value="D" {{$trabajador->Grado=='D'?'selected':''}}>Doctor</option>
                             </select>
                         </div>
