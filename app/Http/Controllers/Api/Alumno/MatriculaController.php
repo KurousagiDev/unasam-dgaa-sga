@@ -378,7 +378,7 @@ class MatriculaController extends Controller
             //if (user()->getId() != 69)
 
         }
-
+/*
                $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
                 $rendimiento->delete();
@@ -396,7 +396,7 @@ class MatriculaController extends Controller
                     'minimo' => $minimo,
                     'matriculados' => $matriculados
                 ], 200);
-
+*/
    /*     
                 $curso->veces = $alumno->rendimientosSinCurricula()
                     ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
