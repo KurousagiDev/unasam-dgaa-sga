@@ -378,24 +378,28 @@ class MatriculaController extends Controller
             //if (user()->getId() != 69)
 
         }
+
+        if (user()->administrador()) {
+            $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
+
+            $rendimiento->delete();
+
+            $alumno->retiros_materia()->create([
+                'retirador_id' => user()->getId(),
+                'retirador_type' => get_class(user()),
+                'semestre' => $rendimiento_audit->Semestre,
+                'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
+                'motivo' => 'Retiro de materias, 4ta semana.'
+            ]);
+
+            return response([
+                'msg' => 'Eliminado.',
+                'minimo' => $minimo,
+                'matriculados' => $matriculados
+            ], 200);
+        }
 /*
-               $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
-
-                $rendimiento->delete();
-
-                $alumno->retiros_materia()->create([
-                    'retirador_id' => user()->getId(),
-                    'retirador_type' => get_class(user()),
-                    'semestre' => $rendimiento_audit->Semestre,
-                    'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-                    'motivo' => 'Retiro de materias, 4ta semana.'
-                ]);
-
-                return response([
-                    'msg' => 'Eliminado.',
-                    'minimo' => $minimo,
-                    'matriculados' => $matriculados
-                ], 200);
+             
 */
    /*     
                 $curso->veces = $alumno->rendimientosSinCurricula()
@@ -431,8 +435,8 @@ class MatriculaController extends Controller
                 }
 */
         return response([
-            'msg' => 'No se puede eliminar, no está en riesgo académico.',
-           // 'msg' => 'No se puede eliminar.',
+           // 'msg' => 'No se puede eliminar, no está en riesgo académico.',
+            'msg' => 'No se puede eliminar.',
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 401);
