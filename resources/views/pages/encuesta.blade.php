@@ -12,9 +12,6 @@
 {{-- Content --}}
 @section('content')
     <div class="row">
-        <div class="col-md-2">
-            <img src="/images/bg/bg_encuesta_20201_pmsut_docentes.jpeg" style="width: 100%" alt="">
-        </div>
         <div class="col-md-8">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-body">
