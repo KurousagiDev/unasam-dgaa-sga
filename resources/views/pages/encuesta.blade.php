@@ -1,15 +1,15 @@
 @extends('layout.principal')
 @section('pagetitle', 'Encuesta')
 
-{{--Cabecera--}}
+{{-- Cabecera --}}
 @section('title')
     <h1 class="page-header text-overflow">Anuncios</h1>
 @endsection
 @section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
+    <li><a href="{{ url('/') }}">Inicio</a></li>
 @endsection
 
-{{--Content--}}
+{{-- Content --}}
 @section('content')
     <div class="row">
         <div class="col-md-2">
@@ -20,17 +20,23 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-4 text-center">
-                            <img src="{{ asset('/images/logo_frase_md.png')}}"
+                            <img src="{{ asset('/images/logo_frase_md.png') }}"
                                  width="200px" height="50px" alt="Unasam">
                         </div>
                     </div>
                     <hr>
-                    <form action="{{route('lectura.store')}}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="17">
-                        {{csrf_field()}}
+                    <form action="{{ route('lectura.store') }}" method="POST">
+                        <input type="hidden" name="anuncio_id" value="22">
+                        {{ csrf_field() }}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeSLvyMemZ1GlKbJ5D8Zd06TcDck782eZqWgh6Nnuc1THfipw/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <h4>Por favor complete la encuesta a continuación. </h4>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdW_sLOsFr1qhxYRW751Bzimfh-kcrZEw8TtweFlBt0wn0X4Q/viewform?embedded=true" width="100%" height="747" frameborder="0"
+                                        marginheight="0" marginwidth="0">Cargando…</iframe>
                             </div>
                         </div>
                         <hr>
@@ -50,11 +56,11 @@
         </div>
     </div>
 @endsection
-{{--Custom Imports--}}
+{{-- Custom Imports --}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/plugins/bootstrap-datepicker.css') }}">
 @endsection
 @section('js')
-    <script src="{{asset('js//plugins/bootstrap-datepicker.js')}}"></script>
-    <script src="{{elixir('js/trabajador.js')}}"></script>
+    <script src="{{ asset('js//plugins/bootstrap-datepicker.js') }}"></script>
+    <script src="{{ elixir('js/trabajador.js') }}"></script>
 @endsection
