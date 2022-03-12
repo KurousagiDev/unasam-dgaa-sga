@@ -12,6 +12,7 @@
 {{-- Content --}}
 @section('content')
     <div class="row">
+        <div class="col-md-2"></div>
         <div class="col-md-8">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-body">
