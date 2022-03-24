@@ -78,7 +78,7 @@
 		</div>
 		<div class="row mar-top">
 			<div class="col-xs-6">
-				<h3 class="text-bold text-right">Ciclo académico matriculado en el semestre 2020-1:</h3>
+				<h3 class="text-bold text-right">Ciclo académico matriculado en el semestre 2021-1:</h3>
 			</div>
 			<div class="col-xs-6">
 				<h3 class="text-left">{{$resultado->ciclo_actual}}° ciclo </h3>
