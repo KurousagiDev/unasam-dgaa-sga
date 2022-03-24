@@ -56,7 +56,7 @@
 		</div>
 	@endif
 
-
+{{--
 	@if($beca)
 		<div class="fixed-fluid">
 			<div class="col-md-12">
@@ -100,6 +100,7 @@
 			</div>
 		</div>
 	@endif
+	--}}
 	{{--
 
 		<div class="fixed-fluid">
