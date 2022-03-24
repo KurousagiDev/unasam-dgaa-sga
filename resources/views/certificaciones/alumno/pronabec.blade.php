@@ -30,7 +30,7 @@
 		<div class="row mar-top">
 			<div class="col-xs-12">
 				<h2 class="text-bold text-center">
-					El director de la Oficina General de Estudios, <br>
+					La directora de la Oficina General de Estudios, <br>
 					deja constancia de la condición académica del estudiante, según el siguiente detalle:
 				</h2>
 			</div>
@@ -94,7 +94,7 @@
 		</div>
 		<div class="row mar-top">
 			<div class="col-xs-6">
-				<h3 class="text-bold text-right">Rendimiento académico acumulado al 2020-1:</h3>
+				<h3 class="text-bold text-right">Rendimiento académico acumulado al 2021-1:</h3>
 			</div>
 			<div class="col-xs-6">
 				<h3 class="text-left">{{$resultado->ponderado}}</h3>
@@ -102,7 +102,7 @@
 		</div>
 		<div class="row mar-top">
 			<div class="col-xs-6">
-				<h3 class="text-bold text-right">Orden de mérito en el 2020-1:</h3>
+				<h3 class="text-bold text-right">Orden de mérito en el 2021-1:</h3>
 			</div>
 			<div class="col-xs-6">
 				<h3 class="text-left">{{$resultado->puesto}}</h3>
@@ -117,19 +117,28 @@
 		<div class="row mar-top">
 			<div class="col-xs-12">
 				<h2 class="text-bold text-center">
-					La mencionada constancia es válida para el <br> “Concurso Beca de Permanencia de Estudios  Nacional Convocatoria 2021”
+					La mencionada constancia es válida para el <br> “Concurso Beca de Permanencia de Estudios  Nacional Convocatoria 2022”
 				</h2>
 			</div>
 		</div>
 		<div class="row">
 			<div class="col-xs-12 text-right text-muted">
 				<ul class="list-group">
-					<li><h4>Resolución Directoral Ejecutiva Nº 107-2021-MINEDU/VMGI-PRONABEC</h4></li>
+					<li><h4>Resolución Directoral Ejecutiva Nº 054-2022-MINEDU-VMGI-PRONABEC</h4></li>
+				</ul>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-12 text-right text-muted">
+				<ul class="list-group">
+					<li>Programa Nacional de Becas y Crédito Educativo</li>
+					<li>Resolución Directoral Ejecutiva N° 054-2022-MINEDU-VMGI-PRONABEC</li>
+					<li>Expediente Técnico y Bases del Concurso Beca de Continuidad de Estudios de Educación Superior- Convocatoria 2022</li>
 				</ul>
 			</div>
 		</div>
 		<hr>
-		<div class="row mar-top" style="margin-top: 150px; margin-bottom: 30px">
+		<div class="row mar-top" style="margin-top: 100px; margin-bottom: 30px">
 			<div class="col-xs-4 text-left">
 				{!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(config('app.url').'/constancias/verificar/'.$constancia->uuid) !!}
 			</div>

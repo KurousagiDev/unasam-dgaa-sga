@@ -127,9 +127,11 @@ class AlumnoController extends Controller
                 ->where('Semestre', '!=', '2018-0')
                 ->where('Semestre', '!=', '2019-0')
                 ->where('Semestre', '!=', '2020-0')
+                ->where('Semestre', '!=', '2021-0')
+                ->where('Semestre', '!=', '2022-0')
                 ->count();
         });
-        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?', ['2020-1', $alumno->getId()]);
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?', ['2021-1', $alumno->getId()]);
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
         $beca = !!$resultado;
