@@ -340,7 +340,7 @@ class AlumnoController extends Controller
           //  abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
         }*/
 
-        $tipo = 'pronabec2022';
+        $tipo = 'pronabec2022b';
 
         $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
 
@@ -352,7 +352,7 @@ class AlumnoController extends Controller
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
 
-        $tipo = 'pronabec2022';
+        $tipo = 'pronabec2022b';
         $numero = Constancia::where('tipo', $tipo)->get()->count();
 
         $constancia = Constancia::create([
