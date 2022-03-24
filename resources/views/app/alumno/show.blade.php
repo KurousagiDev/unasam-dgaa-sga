@@ -64,12 +64,12 @@
 					<div class="panel-body">
 						<div class="row">
 							<div class="col-md-6">
-								<img src="/images/bg/bg_pronabec_2021_1.png" style="width: 100%" alt="">
+								<img src="/images/bg/bg_pronabec_2022.png" style="width: 100%" alt="">
 							</div>
 							<div class="col-md-6" style="vertical-align: middle">
 								<div class="row">
 									<div class="col-md-12  text-center">
-										<h3>Beca Permanencia Académica</h3>
+										<h3>Beca Continuidad de Estudios 2022</h3>
 									</div>
 								</div>
 								<div class="row">
