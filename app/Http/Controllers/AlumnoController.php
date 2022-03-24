@@ -340,7 +340,7 @@ class AlumnoController extends Controller
           //  abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
         }*/
 
-        $tipo = 'pronabec2021';
+        $tipo = 'pronabec2022';
 
         $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
 
@@ -348,11 +348,11 @@ class AlumnoController extends Controller
             return redirect('/constancias/verificar/' . $constancia_generada->uuid);
         }
 
-        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?', ['2020-1', $alumno->getId()]);
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?', ['2021-1', $alumno->getId()]);
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
 
-        $tipo = 'pronabec2021';
+        $tipo = 'pronabec2022';
         $numero = Constancia::where('tipo', $tipo)->get()->count();
 
         $constancia = Constancia::create([
