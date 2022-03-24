@@ -117,7 +117,7 @@
 		<div class="row mar-top">
 			<div class="col-xs-12">
 				<h2 class="text-bold text-center">
-					La mencionada constancia es válida para el <br> “Concurso Beca Continuidad Estudios 2022”
+					La mencionada constancia es válida para el <br> “Concurso de Beca Continuidad de Estudios Educación Superior - Convocatoria 2022”
 				</h2>
 			</div>
 		</div>
