@@ -11,9 +11,22 @@ use DB;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
+use App\Models\Indicadores\Calidad\Api\Grupo;
+use App\Models\Indicadores\Calidad\Api\Requerimiento;
 
-class IndicadorController extends Controller
+class IndicadoresController extends Controller
 {
+
+    public function api()
+    {
+        $grupos = Grupo::with(['requerimientos' => function($q){
+            return $q->orderBy('numero')->orderBy('requerimiento');
+        }])->get();
+        
+        return view('indicadores.api.index', compact('grupos'));
+    }
+
+
     public function silabosPorSemana(Semestre $semestre, Request $request)
     {
         $this->validate($request, [
@@ -69,6 +82,4 @@ class IndicadorController extends Controller
         return view('report.indicadores.silabos.ingresados_por_fecha', compact('escuelas', 'data_escuelas', 'data_fechas', 'data_silabos'));
         return PDF::loadView('report.indicadores.silabos.ingresados_por_fecha')->stream('Silabos ingresados por fecha - ' . $semestre->Semestre . '.pdf');
     }
-
-
 }

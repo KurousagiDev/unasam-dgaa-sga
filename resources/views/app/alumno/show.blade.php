@@ -56,8 +56,9 @@
 		</div>
 	@endif
 
-{{--
-	@if($beca)
+{{-- 
+	--}}
+	@if($beca && $alumno->pronabec)
 		<div class="fixed-fluid">
 			<div class="col-md-12">
 				<div class="panel panel-bordered-primary">
@@ -69,7 +70,7 @@
 							<div class="col-md-6" style="vertical-align: middle">
 								<div class="row">
 									<div class="col-md-12  text-center">
-										<h3>Beca Continuidad de Estudios 2022</h3>
+										<h3>Concurso de Beca Continuidad de Estudios Educación Superior - Convocatoria 2022</h3>
 									</div>
 								</div>
 								<div class="row">
@@ -100,7 +101,6 @@
 			</div>
 		</div>
 	@endif
-	--}}
 	{{--
 
 		<div class="fixed-fluid">
