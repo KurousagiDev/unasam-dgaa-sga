@@ -378,7 +378,7 @@ class MatriculaController extends Controller
             //if (user()->getId() != 69)
 
         }
-
+/*
         if (user()->administrador()) {
             $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
@@ -398,10 +398,11 @@ class MatriculaController extends Controller
                 'matriculados' => $matriculados
             ], 200);
         }
+        */
 /*
              
 */
-   /*     
+        
                 $curso->veces = $alumno->rendimientosSinCurricula()
                     ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                     ->where('Semestre', '!=', '2017-0')
@@ -433,7 +434,7 @@ class MatriculaController extends Controller
                     ], 200);
 
                 }
-*/
+
         return response([
            // 'msg' => 'No se puede eliminar, no está en riesgo académico.',
             'msg' => 'No se puede eliminar.',
