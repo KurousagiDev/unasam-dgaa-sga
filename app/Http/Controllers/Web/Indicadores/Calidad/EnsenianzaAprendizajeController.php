@@ -18,7 +18,7 @@ class EnsenianzaAprendizajeController extends Controller
             'codigo' => 'required'
         ]);
 
-        return $this->convierteModeloAObjeto(DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_01 ?', [$request->get('codigo')]));
+        return $this->convierteModeloAObjeto(DB::connection('sqlsrv')->selectOne('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_01 ?', [$request->get('codigo')]));
     }
     public function cursos($tipo, Request $request)
     {
