@@ -35,7 +35,7 @@
                                                 <tr>
                                                     <td class="text-center">{{ $indicador->numero }}</td>
                                                     <td>
-                                                        <strong>{{ $indicador->requerimiento }}</strong> <br>
+                                                        <strong>{{ utf8_encode($indicador->requerimiento) }}</strong> <br>
                                                         <small><a target="_blank" href="{{ $indicador->url }}" class="btn-link">{{ $indicador->url }}</small>
                                                     </td>
                                                     <td class="text-center pad-none">
