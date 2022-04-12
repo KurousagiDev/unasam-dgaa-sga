@@ -10,7 +10,8 @@ class Requerimiento extends Model
     protected $table = 'indicadores.calidad_api_requerimientos';
 
     protected $casts = [
-        'numero' => 'int'
+        'numero' => 'int',
+        'implementado' => 'boolean'
     ];
 
     protected $hidden = [

@@ -26,6 +26,7 @@ class CreateIndicadoresCalidadApiTable extends Migration
             $table->integer('grupo_id');
             $table->integer('numero');
             $table->string('requerimiento');
+            $table->boolean('implementado')->default(true);
             $table->string('entrada');
             $table->string('salida');
             $table->string('url');

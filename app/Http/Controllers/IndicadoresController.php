@@ -19,11 +19,18 @@ class IndicadoresController extends Controller
 
     public function api()
     {
-        $grupos = Grupo::with(['requerimientos' => function($q){
+        $grupos = Grupo::with(['requerimientos' => function ($q) {
             return $q->orderBy('numero')->orderBy('requerimiento');
         }])->get();
-        
-        return view('indicadores.api.index', compact('grupos'));
+        $colores = [
+            'mint', 'info', 'danger', 'warning', 'primary', 'pink'
+        ];
+
+        $escuelas = user()->escuelas()->with('facultad')->orderBy('nombre')->get();
+        $departamentos = user()->departamentos()->with('facultad')->orderBy('nombre')->get();
+        $facultades =  $escuelas->pluck('facultad')->flatten()->merge($departamentos->pluck('facultad')->flatten());
+        $semestres = Semestre::orderBy('Semestre','DESC')->get();
+        return view('indicadores.api.index', compact('grupos', 'colores', 'escuelas', 'departamentos', 'facultades', 'semestres'));
     }
 
 

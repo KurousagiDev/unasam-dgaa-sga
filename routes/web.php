@@ -98,7 +98,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('indicadores/api', 'IndicadoresController@api');
 
     Route::get('/api/indicadores/proceso_docente/01', 'Web\Indicadores\Calidad\ProcesoDocenteController@docente');
-    Route::get('/api/indicadores/proceso_docente/escuela/{numero}', 'Web\Indicadores\Calidad\ProcesoDocenteController@departamento');
+    Route::get('/api/indicadores/proceso_docente/departamento/{numero}', 'Web\Indicadores\Calidad\ProcesoDocenteController@departamento');
     Route::get('/api/indicadores/proceso_docente/facultad/{numero}', 'Web\Indicadores\Calidad\ProcesoDocenteController@facultad');
 
     
