@@ -19,7 +19,7 @@ class ProcesoDocenteController extends Controller
             'codigo' => 'required'
         ]);
 
-        return DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_docente_01 ?', [$request->get('codigo')]);
+        return $this->convierteModeloAObjeto(DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_docente_01 ?', [$request->get('codigo')]));
     }
     public function estudiante(Request $request)
     {
