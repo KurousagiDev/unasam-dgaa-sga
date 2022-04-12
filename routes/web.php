@@ -95,19 +95,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('padron/general', 'PadronController@general');
     Route::get('padron/especifico', 'PadronController@especifico');
     Route::get('padron/guia', 'PadronController@alumnosCurso');
-    Route::get('indicadores/api', 'IndicadoresController@api');
-
-    Route::get('/api/indicadores/proceso_docente/01', 'Web\Indicadores\Calidad\ProcesoDocenteController@docente');
-    Route::get('/api/indicadores/proceso_docente/departamento/{numero}', 'Web\Indicadores\Calidad\ProcesoDocenteController@departamento');
-    Route::get('/api/indicadores/proceso_docente/facultad/{numero}', 'Web\Indicadores\Calidad\ProcesoDocenteController@facultad');
-
     
-    Route::get('/api/indicadores/ensenianza_aprendizaje/01', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@estudiante');
-    Route::get('/api/indicadores/ensenianza_aprendizaje/{tipo}/02', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@cursos');
-    Route::get('/api/indicadores/ensenianza_aprendizaje/{tipo}/03', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@estudiantes');
-    Route::get('/api/indicadores/ensenianza_aprendizaje/escuela/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@escuela');
-    Route::get('/api/indicadores/ensenianza_aprendizaje/facultad/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@facultad');
-
     Route::get('indicadores/silabos/por_semana/{semestre}', 'IndicadoresController@silabosPorSemana');
 });
 
@@ -271,3 +259,18 @@ Route::get('contancia_meritos/{orden}', 'AlumnoController@constanciaVerificaPron
  });
 
   */
+
+  /** INDICADORES API */
+
+  Route::get('indicadores/api', 'IndicadoresController@api');
+
+    Route::get('/api/indicadores/proceso_docente/01', 'Web\Indicadores\Calidad\ProcesoDocenteController@docente');
+    Route::get('/api/indicadores/proceso_docente/departamento/{numero}', 'Web\Indicadores\Calidad\ProcesoDocenteController@departamento');
+    Route::get('/api/indicadores/proceso_docente/facultad/{numero}', 'Web\Indicadores\Calidad\ProcesoDocenteController@facultad');
+
+    
+    Route::get('/api/indicadores/ensenianza_aprendizaje/01', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@estudiante');
+    Route::get('/api/indicadores/ensenianza_aprendizaje/{tipo}/02', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@cursos');
+    Route::get('/api/indicadores/ensenianza_aprendizaje/{tipo}/03', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@estudiantes');
+    Route::get('/api/indicadores/ensenianza_aprendizaje/escuela/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@escuela');
+    Route::get('/api/indicadores/ensenianza_aprendizaje/facultad/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@facultad');
