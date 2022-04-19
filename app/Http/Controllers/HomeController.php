@@ -53,7 +53,7 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 23)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
 
@@ -83,7 +83,7 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 22)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             if (ServicioEducativoDocente::where('trabajador_id', user()->getId())->get()->isEmpty()) {
@@ -127,6 +127,10 @@ class HomeController extends Controller
                 return redirect('/tesoreria/vouchers');
             }
             if (user()->esDirectorDepartamento()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
+
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));
                 }
@@ -162,6 +166,10 @@ class HomeController extends Controller
             }
 
             if (user()->esDirectorEscuela()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
+                
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));
                 }

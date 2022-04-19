@@ -26,7 +26,7 @@ class CheckIfEncuestaLlena
         //dd('docente');
         if (guard() == 'docente') {
 
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 22)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             if (ServicioEducativoDocente::where('trabajador_id', user()->getId())->get()->isEmpty()) {
@@ -41,14 +41,16 @@ class CheckIfEncuestaLlena
             return $next($request);
         }
         if (guard() == 'admin') {
-            return $next($request);
-            if (Encuesta::where('user', user()->id)->get()->isEmpty() && user()->esDirectorEscuela()) {
-                return redirect(route('encuesta.index'));
+            if (user()->esDirectorEscuela() || user()->esDirectorDepartamento()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
             }
+            return $next($request);
         }
         if (guard() == 'alumno') {
 
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 23)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
 
