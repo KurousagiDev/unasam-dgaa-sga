@@ -274,3 +274,10 @@ Route::get('contancia_meritos/{orden}', 'AlumnoController@constanciaVerificaPron
     Route::get('/api/indicadores/ensenianza_aprendizaje/{tipo}/03', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@estudiantes');
     Route::get('/api/indicadores/ensenianza_aprendizaje/escuela/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@escuela');
     Route::get('/api/indicadores/ensenianza_aprendizaje/facultad/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@facultad');
+
+    
+    Route::get('/api/indicadores/proceso_matricula/escuela/{numero}', 'Web\Indicadores\Calidad\ProcesoMatriculaController@escuela');
+    Route::get('/api/indicadores/proceso_matricula/facultad/{numero}', 'Web\Indicadores\Calidad\ProcesoMatriculaController@facultad');
+
+    Route::get('/api/indicadores/tutoria_consejeria/escuela/{numero}', 'Web\Indicadores\Calidad\TutoriaConsejeriaController@escuela');
+    Route::get('/api/indicadores/tutoria_consejeria/facultad/{numero}', 'Web\Indicadores\Calidad\TutoriaConsejeriaController@facultad');

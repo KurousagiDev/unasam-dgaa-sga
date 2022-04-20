@@ -78,6 +78,8 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
+        @include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Solicitud de cursos', 'is_title' => true, 'class'=> 'bg-mint text-white-forced'])
+
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher', 'icon' => 'pli-receipt','text' => 'Validación de váuchers', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/validacion_matricula', 'icon' => 'pli-receipt-2','text' => 'Validación de matrícula', 'is_title' => true])
 

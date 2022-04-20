@@ -21,8 +21,12 @@ class CursosVirtualesController extends Controller
         $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
         $curricula = $escuela->curriculas()->where('Vigente', 1)->firstOrFail();
         $curriculas = $escuela->curriculas()->orderBy('Vigente', 'desc')->orderBy('Curricula')->get();
-        $this->authorizeForUser(user(), 'manage', $escuela);
-        return view('app.escuela.cursos_virtuales.index', compact('escuela', 'curricula', 'escuelas', 'curriculas'));
+
+        $this->authorizeForUser(user(), 'ver_cursos_virtuales', $escuela);
+
+        $semestre = $this->inicializarSemestre();
+
+        return view('app.escuela.cursos_virtuales.index', compact('escuela', 'curricula', 'escuelas', 'curriculas', 'semestre'));
     }
 
     /**

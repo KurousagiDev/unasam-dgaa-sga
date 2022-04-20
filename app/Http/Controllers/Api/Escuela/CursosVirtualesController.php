@@ -44,19 +44,18 @@ class CursosVirtualesController extends Controller
      */
     public function store(Escuela $escuela, Request $request)
     {
-        $this->authorizeForUser(user(), 'manage', $escuela);
-        if (!user()->administrador()) {
-            $mensaje = 'El periodo de solicitudes ha terminado';
-            return response(compact('mensaje'), 403);
-        }
+        $this->authorizeForUser(user(), 'marcar_cursos_virtuales', $escuela);
 
         $curso = Curso::where('id', $request->get('curso_id'))->update([
-            'virtual' => 1
+            'virtual' => $request->get('virtual'),
+            'prediccion_matriculados' => $request->get('prediccion_matriculados')
         ]);
 
-       // $curso->virtual = true;
-      //  $curso->formato_virtual = utf8_decode($request->get('formato'));
-      //  $curso->save();
+        // $curso->virtual = true;
+        //  $curso->formato_virtual = utf8_decode($request->get('formato'));
+        //  $curso->save();
+
+        return compact('curso');
     }
 
     /**
@@ -68,10 +67,12 @@ class CursosVirtualesController extends Controller
      */
     public function show(Escuela $escuela, $curricula)
     {
-        $this->authorizeForUser(user(), 'manage', $escuela);
-        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_cursos ?,?', [$escuela->id, $curricula]);
+        $this->authorizeForUser(user(), 'ver_cursos_virtuales', $escuela);
+
+        $semestre = $this->inicializarSemestre();
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_cursos ?,?,?', [$semestre, $escuela->id, $curricula]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
-        return compact('cursos');
+        return compact('cursos', 'semestre');
     }
 
     /**

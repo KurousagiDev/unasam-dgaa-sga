@@ -128,6 +128,47 @@ class EscuelaPolicy
         }
         return false;
     }
+    public function marcar_cursos_virtuales($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.cursos_virtuales');
+        }
+        return false;
+    }
+    public function ver_cursos_virtuales($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id);
+        }
+        return false;
+    }
+
+    
+    public function solicitar_curso_semestre ($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.curso_semestre');
+        }
+        return false;
+    }
 
     public function before($user, $ability)
     {
