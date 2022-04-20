@@ -180,6 +180,8 @@ return [
         Spatie\LaravelAnalytics\LaravelAnalyticsServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
 
+        Fruitcake\Cors\CorsServiceProvider::class
+
     ],
 
     /*
