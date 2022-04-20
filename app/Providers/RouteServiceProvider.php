@@ -117,7 +117,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         $router->group([
             'namespace' => $this->namespace,
-           // 'middleware' => 'api_all',
+            'middleware' => 'api_all',
         ], function ($router) {
             require base_path('routes/all.php');
         });

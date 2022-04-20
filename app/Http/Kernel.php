@@ -49,7 +49,7 @@ class Kernel extends HttpKernel
           //  \App\Http\Middleware\VerifyCsrfToken::class,
         ],
         'api_all' => [
-            \Fruitcake\Cors\HandleCors::class,
+            \App\Http\Middleware\Cors::class,
           //  \App\Http\Middleware\VerifyCsrfToken::class,
         ],
 
