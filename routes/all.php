@@ -6,3 +6,26 @@ Route::group(['prefix' => 'asistencia'], function () {
     Route::post('start_session', 'Web\Asistencia\AsistenciaController@start_session');
     Route::post('unasist', 'Web\Asistencia\AsistenciaController@unasist');
 });
+
+
+  /** INDICADORES API */
+
+  Route::get('indicadores/api', 'IndicadoresController@api');
+
+    Route::get('/api/indicadores/proceso_docente/01', 'Web\Indicadores\Calidad\ProcesoDocenteController@docente');
+    Route::get('/api/indicadores/proceso_docente/departamento/{numero}', 'Web\Indicadores\Calidad\ProcesoDocenteController@departamento');
+    Route::get('/api/indicadores/proceso_docente/facultad/{numero}', 'Web\Indicadores\Calidad\ProcesoDocenteController@facultad');
+
+    
+    Route::get('/api/indicadores/ensenianza_aprendizaje/01', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@estudiante');
+    Route::get('/api/indicadores/ensenianza_aprendizaje/{tipo}/02', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@cursos');
+    Route::get('/api/indicadores/ensenianza_aprendizaje/{tipo}/03', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@estudiantes');
+    Route::get('/api/indicadores/ensenianza_aprendizaje/escuela/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@escuela');
+    Route::get('/api/indicadores/ensenianza_aprendizaje/facultad/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@facultad');
+
+    
+    Route::get('/api/indicadores/proceso_matricula/escuela/{numero}', 'Web\Indicadores\Calidad\ProcesoMatriculaController@escuela');
+    Route::get('/api/indicadores/proceso_matricula/facultad/{numero}', 'Web\Indicadores\Calidad\ProcesoMatriculaController@facultad');
+
+    Route::get('/api/indicadores/tutoria_consejeria/escuela/{numero}', 'Web\Indicadores\Calidad\TutoriaConsejeriaController@escuela');
+    Route::get('/api/indicadores/tutoria_consejeria/facultad/{numero}', 'Web\Indicadores\Calidad\TutoriaConsejeriaController@facultad');
