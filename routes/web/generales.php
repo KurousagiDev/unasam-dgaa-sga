@@ -11,9 +11,14 @@
  * Autentificación
  */
 
-Route::get('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@showLoginForm']);
-Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@login']);
-Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\AuthController@logout']);
+ 
+Route::group(['middleware' => ['web']], function () {
+    Route::get('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@showLoginForm']);
+    Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@login']);
+    Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\AuthController@logout']);
+});
+
+
 
 /*
 Route::get('register', ['as' => 'auth.register', 'uses' => 'Auth\AuthController@showRegistrationForm']);
