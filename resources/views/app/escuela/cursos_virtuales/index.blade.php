@@ -67,6 +67,7 @@
                                     <th>Departamento</th>
                                     <th class="text-center">Matriculados <br> 2020-1</th>
                                     <th class="text-center">Matriculados <br> 2021-1</th>
+                                    <th class="text-center">Ingresantes</th>
                                     <th>Estado</th>
                                     <!--th>Formato</th-->
                                     <th class="text-center">Prediccion de <br> matriculados</th>
@@ -85,6 +86,7 @@
                                     <td>@{{ curso.departamento.nombre }}</td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2020 }}</b></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021 }}</b></td>
+                                    <td class="text-center"><b>@{{ curso.ingresantes }}</b></td>
                                     <td class="text-center pad-no">
                                         <select :disabled="curso.loading" class="form-control input-sm" id="virtual" name="virtual"
                                                 v-model="curso.virtual" @change="actualizaEstadoCurso(curso)">
