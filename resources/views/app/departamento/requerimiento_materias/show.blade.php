@@ -80,10 +80,11 @@
                                             <th>HP</th>
                                             <th>Ciclo</th>
                                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
-                                                <th>Predicción de matriculados</th>
+                                                <th class="text-center">Predicción <br> de matriculados</th>
+                                            @else
+                                                <th class="text-center">Prematriculados</th>
                                             @endif
                                             <th>Ingresantes</th>
-                                            <th>Prematriculados</th>
                                             <th>Estado</th>
                                             <th>Solicitado</th>
                                         </tr>
@@ -101,9 +102,10 @@
                                             <td class="text-center">@{{ curso.ciclo_romano }}</td>
                                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
                                                 <td class="text-center">@{{ curso.alumnos_prediccion_count }}</td>
+                                            @else
+                                                <td class="text-center">@{{ curso.alumnos_count }}</td>
                                             @endif
                                             <td class="text-center">@{{ curso.ingresantes_count }}</td>
-                                            <td class="text-center">@{{ curso.alumnos_count }}</td>
                                             <td class="text-center">
                                                 <span class="label label-danger" v-if="curso.critico">Crítico</span>
                                             </td>
