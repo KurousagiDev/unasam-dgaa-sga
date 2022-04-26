@@ -33,10 +33,10 @@ class RequerimientoMateriaController extends Controller
         ]));
 
         $semestres->map(function ($semestre) {
-            $semestre->activo = existe_semestre_adelanto()?($semestre->semestre == semestre_adelanto()):($semestre->semestre == semestre_actual());
+            $semestre->activo = existe_semestre_adelanto() ? ($semestre->semestre == semestre_adelanto()) : ($semestre->semestre == semestre_actual());
             return $semestre;
         });
-        
+
         return view('app.departamento.requerimiento_materias.index', compact('semestres', 'departamento'));
     }
 
@@ -70,7 +70,7 @@ class RequerimientoMateriaController extends Controller
     public function show($departamento, $semestre, Request $request)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
-        
+
         $semestre = Semestre::findOrFail($semestre);
 
         if ($request->has('pdf')) {
@@ -80,12 +80,7 @@ class RequerimientoMateriaController extends Controller
             $filtro_escuela = $this->asignarVariable('escuela_id', '', $request);
             $filtro_solicitados = $this->asignarVariable('solo_solicitados', 0, $request);
 
-
-            $cursos->map(function ($curso) {
-                $curso->curso = utf8_encode($curso->curso);
-                $curso->escuela = utf8_encode($curso->escuela);
-                return $curso;
-            });
+            $cursos = $this->convierteConsultaAObjeto($cursos);
 
             if ($filtro_escuela != '') {
 
@@ -111,7 +106,6 @@ class RequerimientoMateriaController extends Controller
      */
     public function edit($id)
     {
-
     }
 
     /**
