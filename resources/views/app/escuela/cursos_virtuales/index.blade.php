@@ -74,7 +74,7 @@
                                     <th rowspan="2">Créd.</th>
                                     <th rowspan="2">Tipo</th>
                                     <th rowspan="2">Departamento</th>
-                                    <th colspan="3" class="text-center">Matriculados</th>
+                                    <th colspan="4" class="text-center">Matriculados</th>
                                     <th rowspan="2" class="text-center">Ingresantes</th>
                                     <th rowspan="2">Modalidad</th>
                                     <!--th>Formato</th-->
@@ -85,6 +85,7 @@
                                     <th class="text-center">2019-1</th>
                                     <th class="text-center">2020-1</th>
                                     <th class="text-center">2021-1</th>
+                                    <th class="text-center">2021-2</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -100,6 +101,7 @@
                                     <td class="text-center"><b>@{{ curso.alumnos_2019 }}</b></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2020 }}</b></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021 }}</b></td>
+                                    <td class="text-center"><b>@{{ curso.alumnos_2021_2 }}</b></td>
                                     <td class="text-center"><b>@{{ curso.ingresantes }}</b></td>
                                     <td class="text-center pad-no">
                                         <select :disabled="curso.loading" class="form-control input-sm" id="virtual" name="virtual"
