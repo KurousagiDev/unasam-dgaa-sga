@@ -46,22 +46,42 @@
                             class="text-right text-thin">@{{ curso.HorasTeoria }}</td>
                         <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                             class="text-right text-thin">@{{ curso.HorasPractica }}</td>
-                        <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
-                            class="text-center text-thin">
-                            <span class="label label-success"
-                                  data-original-title="Suficientes secciones programadas"
-                                  data-toggle="tooltip"
-                                  v-if="curso.pre_matriculados + curso.ingresantes<= curso.secciones.length * 40">@{{ curso.pre_matriculados + curso.ingresantes }}</span>
-                            <span class="label label-warning"
-                                  data-original-title="No hay suficientes secciones programadas"
-                                  data-toggle="tooltip"
-                                  v-if="curso.pre_matriculados + curso.ingresantes> curso.secciones.length * 40">@{{ curso.pre_matriculados + curso.ingresantes }}</span>
-                            {{-- }}
+
+                        @if (existe_semestre_adelanto() && $semestre === semestre_adelanto())
+                            <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
+                                class="text-center text-thin">
+                                <span class="label label-success"
+                                      data-original-title="Suficientes secciones programadas"
+                                      data-toggle="tooltip"
+                                      v-if="curso.prediccion_matriculados <= curso.secciones.length * 40">@{{ curso.prediccion_matriculados }}</span>
+                                <span class="label label-warning"
+                                      data-original-title="No hay suficientes secciones programadas"
+                                      data-toggle="tooltip"
+                                      v-if="curso.prediccion_matriculados > curso.secciones.length * 40">@{{ curso.prediccion_matriculados }}</span>
+                                {{-- }}
                                                                        <span class="label label-primary" style="font-size:11px" data-toggle="tooltip"
                                                                              data-original-title="Matriculados / Prematriculados">
                                                                            @{{ curso.pre_matriculados_con_pago }}/
                                                                            @{{ curso.pre_matriculados + curso.ingresantes }}</span> --}}
-                        </td>
+                            </td>
+                        @else
+                            <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
+                                class="text-center text-thin">
+                                <span class="label label-success"
+                                      data-original-title="Suficientes secciones programadas"
+                                      data-toggle="tooltip"
+                                      v-if="curso.pre_matriculados + curso.ingresantes<= curso.secciones.length * 40">@{{ curso.pre_matriculados + curso.ingresantes }}</span>
+                                <span class="label label-warning"
+                                      data-original-title="No hay suficientes secciones programadas"
+                                      data-toggle="tooltip"
+                                      v-if="curso.pre_matriculados + curso.ingresantes> curso.secciones.length * 40">@{{ curso.pre_matriculados + curso.ingresantes }}</span>
+                                {{-- }}
+                                                                   <span class="label label-primary" style="font-size:11px" data-toggle="tooltip"
+                                                                         data-original-title="Matriculados / Prematriculados">
+                                                                       @{{ curso.pre_matriculados_con_pago }}/
+                                                                       @{{ curso.pre_matriculados + curso.ingresantes }}</span> --}}
+                            </td>
+                        @endif
 
                         <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                             class="text-center text-thin">
@@ -136,11 +156,11 @@
                                 <div class="label label-success"
                                      data-original-title="Suficientes secciones programadas"
                                      data-toggle="tooltip"
-                                     v-if="curso.prediccion_matriculados <= curso.secciones.length * 40">@{{ prediccion_matriculados }}</div>
+                                     v-if="curso.prediccion_matriculados <= curso.secciones.length * 40">@{{ curso.prediccion_matriculados }}</div>
                                 <div class="label label-warning"
                                      data-original-title="No hay suficientes secciones programadas"
                                      data-toggle="tooltip"
-                                     v-if="curso.prediccion_matriculados > curso.secciones.length * 40">@{{ prediccion_matriculados }}</div>
+                                     v-if="curso.prediccion_matriculados > curso.secciones.length * 40">@{{ curso.prediccion_matriculados }}</div>
                                 {{-- }}        <span class="label label-primary" style="font-size:11px"
                                       data-toggle="tooltip"
                                       data-original-title="Matriculados / Prematriculados">
