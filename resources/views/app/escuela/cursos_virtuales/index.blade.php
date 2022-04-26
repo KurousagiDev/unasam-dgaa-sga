@@ -76,7 +76,7 @@
                                     <th rowspan="2">Departamento</th>
                                     <th colspan="3" class="text-center">Matriculados</th>
                                     <th rowspan="2" class="text-center">Ingresantes</th>
-                                    <th rowspan="2">Estado</th>
+                                    <th rowspan="2">Modalidad</th>
                                     <!--th>Formato</th-->
                                     <th rowspan="2" class="text-center">Prediccion de <br> matriculados</th>
                                     <th rowspan="2">Solicitar</th>
