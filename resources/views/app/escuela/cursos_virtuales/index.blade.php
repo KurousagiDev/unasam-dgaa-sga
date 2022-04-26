@@ -15,6 +15,15 @@
             </div>
             <div class="panel-body">
                 <div class="row">
+                    <div class="col-xs-12">
+                        <div class="alert alert-info">
+
+                            <h4>Registro y selección de cursos para el retorno gradual.</h4>
+                            RVM N°015 -2022-MINEDU "Orientaciones para la implementación del retorno gradual a la presencialidad y/o semipresencialidad del servicio educativo superior universitario en el marco de la emergencia sanitaria por la Covid-19
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
 
                     <input type="hidden" id="ruta_api_requerimiento" value="{{ route('api.escuela.curso_semestre.index', $escuela->id) }}">
                     <input type="hidden" id="semestre_actual" value="{{ $semestre }}">
