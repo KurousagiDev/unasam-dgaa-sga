@@ -49,7 +49,7 @@ class CargaController extends Controller
 
 
         $departamento = DepartamentoAcademico::findOrFail($departamento);
-        $semestre = $this->inicializarSemestre($request);
+        $semestre = $this->inicializarSemestreAdelantado($request);
 
         if (!user()->departamentos->contains('id', $departamento->id)) {
             return abort(403);

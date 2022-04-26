@@ -70,7 +70,7 @@ class CargaController extends Controller
     public function create($departamento, Request $request)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
-        $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
+        $semestre = $this->inicializarSemestreAdelantado();
 
         $docentes = $this->fetchDocentes($departamento);
         $cursos = $this->fetchCursos($departamento, $semestre);
@@ -512,6 +512,7 @@ class CargaController extends Controller
            // $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
             $curso->pre_matriculados = (int)$curso->pre_matriculados;
             $curso->ingresantes = (int)$curso->ingresantes;
+            $curso->prediccion_matriculados = (int)$curso->prediccion_matriculados;
             $curso->pre_matriculados_con_pago = (int)$curso->pre_matriculados_con_pago;
             $curso->critico = $curso->critico_boolean==1;
 

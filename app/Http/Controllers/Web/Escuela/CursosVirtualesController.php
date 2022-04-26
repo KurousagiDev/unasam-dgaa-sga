@@ -24,8 +24,8 @@ class CursosVirtualesController extends Controller
 
         $this->authorizeForUser(user(), 'ver_cursos_virtuales', $escuela);
 
-        $semestre = $this->inicializarSemestre();
-
+        $semestre = $this->inicializarSemestreAdelantado();
+        
         return view('app.escuela.cursos_virtuales.index', compact('escuela', 'curricula', 'escuelas', 'curriculas', 'semestre'));
     }
 

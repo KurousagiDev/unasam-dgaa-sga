@@ -16,8 +16,8 @@
             <div class="panel-body">
                 <div class="row">
 
-                    <input type="hidden" id="ruta_api_requerimiento" value="{{route('api.escuela.curso_semestre.index', $escuela->id)}}">
-                    <input type="hidden" id="semestre_actual" value="{{$semestre}}">
+                    <input type="hidden" id="ruta_api_requerimiento" value="{{ route('api.escuela.curso_semestre.index', $escuela->id) }}">
+                    <input type="hidden" id="semestre_actual" value="{{ $semestre }}">
 
                     <div class="col-md-4">
                         <h5 class="text-thin">Escuela</h5>
@@ -38,7 +38,7 @@
                     </div>
                     <div class="col-md-2">
                         <h5>&nbsp;</h5>
-                        <a :href="'/escuela/'+escuela_id+'/virtuales?curricula='+curricula_id"
+                        <a :href="'/escuela/' + escuela_id + '/virtuales?curricula=' + curricula_id"
                            class="btn btn-default">Seleccionar
                         </a>
                     </div>
@@ -57,21 +57,25 @@
                         <table class="table table-condensed table-bordered table-striped" id="tabla_silabos" style="font-size: 11px">
                             <thead>
                                 <tr>
-                                    <th>N</th>
-                                    <th>Código</th>
-                                    <th>Cur.</th>
-                                    <th>Curso</th>
-                                    <th>Ciclo</th>
-                                    <th>Créd.</th>
-                                    <th>Tipo</th>
-                                    <th>Departamento</th>
-                                    <th class="text-center">Matriculados <br> 2020-1</th>
-                                    <th class="text-center">Matriculados <br> 2021-1</th>
-                                    <th class="text-center">Ingresantes</th>
-                                    <th>Estado</th>
+                                    <th rowspan="2">N</th>
+                                    <th rowspan="2">Código</th>
+                                    <th rowspan="2">Cur.</th>
+                                    <th rowspan="2">Curso</th>
+                                    <th rowspan="2">Ciclo</th>
+                                    <th rowspan="2">Créd.</th>
+                                    <th rowspan="2">Tipo</th>
+                                    <th rowspan="2">Departamento</th>
+                                    <th colspan="3" class="text-center">Matriculados</th>
+                                    <th rowspan="2" class="text-center">Ingresantes</th>
+                                    <th rowspan="2">Estado</th>
                                     <!--th>Formato</th-->
-                                    <th class="text-center">Prediccion de <br> matriculados</th>
-                                    <th>Solicitar</th>
+                                    <th rowspan="2" class="text-center">Prediccion de <br> matriculados</th>
+                                    <th rowspan="2">Solicitar</th>
+                                </tr>
+                                <tr>
+                                    <th class="text-center">2019-1</th>
+                                    <th class="text-center">2020-1</th>
+                                    <th class="text-center">2021-1</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -84,6 +88,7 @@
                                     <td>@{{ curso.numero_creditos }}</td>
                                     <td>@{{ curso.tipo }}</td>
                                     <td>@{{ curso.departamento.nombre }}</td>
+                                    <td class="text-center"><b>@{{ curso.alumnos_2019 }}</b></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2020 }}</b></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021 }}</b></td>
                                     <td class="text-center"><b>@{{ curso.ingresantes }}</b></td>
@@ -96,17 +101,17 @@
                                         </select>
                                     </td>
                                     <!--td>
-                                                <select type="text" class="form-control" id="justificacion" name="justificacion"
-                                                        v-model="curso.formato">
-                                                    <option>Word</option>
-                                                    <option>Power Point</option>
-                                                    <option>Pdf</option>
-                                                    <option>Audio asíncrono</option>
-                                                    <option>Video de clase (streaming)</option>
-                                                    <option>Podcast</option>
-                                                    <option>Otro</option>
-                                                </select>
-                                            </td-->
+                                                    <select type="text" class="form-control" id="justificacion" name="justificacion"
+                                                            v-model="curso.formato">
+                                                        <option>Word</option>
+                                                        <option>Power Point</option>
+                                                        <option>Pdf</option>
+                                                        <option>Audio asíncrono</option>
+                                                        <option>Video de clase (streaming)</option>
+                                                        <option>Podcast</option>
+                                                        <option>Otro</option>
+                                                    </select>
+                                                </td-->
                                     <td class="text-center" style="padding: 0 10px">
                                         <input :disabled="curso.loading" type="number" class="form-control input-sm" v-model.lazy="curso.prediccion_matriculados" @change="actualizaEstadoCurso(curso)">
                                     </td>

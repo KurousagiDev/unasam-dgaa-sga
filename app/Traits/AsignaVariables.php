@@ -20,6 +20,13 @@ trait AsignaVariables
             $request = request();
         }
         return $this->asignarVariable('semestre', config('settings.semestre'), $request);
+    } 
+     public function inicializarSemestreAdelantado($request = null)
+    {
+        if(is_null($request)){
+            $request = request();
+        }
+        return $this->asignarVariable('semestre', config('settings.semestre_adelanto')?:config('settings.semestre'), $request);
     }
 
     public function inicializarSelectorEscuelas($semestre_inicial = '2016-1')
