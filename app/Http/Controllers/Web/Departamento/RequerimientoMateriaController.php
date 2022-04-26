@@ -84,7 +84,6 @@ class RequerimientoMateriaController extends Controller
             $cursos->map(function ($curso) {
                 $curso->curso = utf8_encode($curso->curso);
                 $curso->escuela = utf8_encode($curso->escuela);
-                $curso->solicitado = $curso->requerimiento_id ? true : false;
                 return $curso;
             });
 
