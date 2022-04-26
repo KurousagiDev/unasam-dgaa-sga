@@ -11,12 +11,7 @@ require('laravel-elixir-vueify');
  |
  */
 
-elixir(function (mix) {
-    mix.scripts(['tutoria/trabajador/tutorados/index.js'], 'tutoria/js/trabajador/tutorados/index.js');
+elixir(function(mix) {
+    // mix.scripts(['tutoria/trabajador/tutorados/index.js'], 'tutoria/js/trabajador/tutorados/index.js');
+    mix.browserify('app/escuela/horario.js', 'public/js/app/escuela/horario.js');
 });
-
-
-
-
-
-

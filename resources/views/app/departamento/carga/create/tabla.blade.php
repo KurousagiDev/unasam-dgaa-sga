@@ -11,6 +11,7 @@
                 <th>Ci</th>
                 <th>HT</th>
                 <th>HP</th>
+                <th>Tipo</th>
                 <th><span data-original-title="Prematriculados + Ingresantes" data-toggle="tooltip" data-placement="bottom">Alu.</span></th>
                 <th><span data-original-title="Ingresantes" data-toggle="tooltip" data-placement="bottom">Ingre</span></th>
                 <th>T</th>
@@ -46,6 +47,14 @@
                             class="text-right text-thin">@{{ curso.HorasTeoria }}</td>
                         <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                             class="text-right text-thin">@{{ curso.HorasPractica }}</td>
+                        <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
+                            class="text-center text-thin">
+                            <div class="label label-default"
+                                 :data-original-title=" curso.virtual == 0 ? 'Presencial' : (curso.virtual == 1 ? 'No Presencial' : 'Semipresencial')"
+                                 data-toggle="tooltip">
+                                @{{ curso.virtual == 0 ? 'P' : (curso.virtual == 1 ? 'NP' : 'SP') }}
+                            </div>
+                        </td>
 
                         @if (existe_semestre_adelanto() && $semestre === semestre_adelanto())
                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
@@ -149,6 +158,14 @@
                             class="text-right">@{{ curso.HorasTeoria }}</td>
                         <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)"
                             class="text-right">@{{ curso.HorasPractica }}</td>
+                        <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)"
+                            class="text-center">
+                            <div class="label label-default"
+                                 :data-original-title=" curso.virtual == 0 ? 'Presencial' : (curso.virtual == 1 ? 'No Presencial' : 'Semipresencial')"
+                                 data-toggle="tooltip">
+                                @{{ curso.virtual == 0 ? 'P' : (curso.virtual == 1 ? 'NP' : 'SP') }}
+                            </div>
+                        </td>
 
                         @if (existe_semestre_adelanto() && $semestre === semestre_adelanto())
                             <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)"
@@ -242,6 +259,13 @@
                         <td>@{{ curso.Ciclo }}</td>
                         <td class="text-right">@{{ curso.HorasTeoria }}</td>
                         <td class="text-right">@{{ curso.HorasPractica }}</td>
+                        <td class="text-center">
+                            <div class="label label-default"
+                                 :data-original-title=" curso.virtual == 0 ? 'Presencial' : (curso.virtual == 1 ? 'No Presencial' : 'Semipresencial')"
+                                 data-toggle="tooltip">
+                                @{{ curso.virtual == 0 ? 'P' : (curso.virtual == 1 ? 'NP' : 'SP') }}
+                            </div>
+                        </td>
                         @if (existe_semestre_adelanto() && $semestre === semestre_adelanto())
                             <td class="text-center">
                                 <span class="label label-danger"
