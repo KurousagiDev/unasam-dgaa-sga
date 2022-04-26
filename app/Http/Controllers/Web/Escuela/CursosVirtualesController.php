@@ -19,7 +19,7 @@ class CursosVirtualesController extends Controller
     public function index(Escuela $escuela, Request $request)
     {
         $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
-        $curricula = $escuela->curriculas()->where('Vigente', 1)->firstOrFail();
+        $curricula = $escuela->curriculas()->orderBy('Vigente', 'desc')->firstOrFail();
         $curriculas = $escuela->curriculas()->orderBy('Vigente', 'desc')->orderBy('Curricula')->get();
 
         $this->authorizeForUser(user(), 'ver_cursos_virtuales', $escuela);
