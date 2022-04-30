@@ -15,11 +15,20 @@
             </div>
             <div class="panel-body">
                 <div class="row">
-                    <div class="col-xs-12">
+                    <div class="col-xs-9">
                         <div class="alert alert-info">
 
                             <h4>Registro y selección de cursos para el retorno gradual.</h4>
-                            RVM N°015 -2022-MINEDU "Orientaciones para la implementación del retorno gradual a la presencialidad y/o semipresencialidad del servicio educativo superior universitario en el marco de la emergencia sanitaria por la Covid-19
+                            RVM N°015 -2022-MINEDU "Orientaciones para la implementación del retorno gradual a la presencialidad y/o semipresencialidad del servicio educativo superior universitario en el
+                            marco de la emergencia sanitaria por la Covid-19
+                        </div>
+                    </div>
+                    <div class="col-xs-3">
+                        <button class="btn btn-mint btn-block" @click="validarSolicitudes" :disabled="validado" v-if="!validado">
+                            <i class="fa fa-check"></i> <br>
+                            Validar solicitudes</button>
+                        <div class="alert alert-success text-center" v-else>
+                            <div class=""> <i class="fa fa-check"></i> <br> Validado correctamente</div>
                         </div>
                     </div>
                 </div>
@@ -104,34 +113,24 @@
                                     <td class="text-center"><b>@{{ curso.alumnos_2021_2 }}</b></td>
                                     <td class="text-center"><b>@{{ curso.ingresantes }}</b></td>
                                     <td class="text-center pad-no">
-                                        <select :disabled="curso.loading" class="form-control input-sm" id="virtual" name="virtual"
+                                        <select :disabled="curso.loading || validado" class="form-control input-sm" id="virtual" name="virtual"
                                                 v-model="curso.virtual" @change="actualizaEstadoCurso(curso)">
                                             <option :value="0">Presencial</option>
                                             <option :value="1">No presencial</option>
                                             <option :value="2">Semipresencial</option>
                                         </select>
                                     </td>
-                                    <!--td>
-                                                    <select type="text" class="form-control" id="justificacion" name="justificacion"
-                                                            v-model="curso.formato">
-                                                        <option>Word</option>
-                                                        <option>Power Point</option>
-                                                        <option>Pdf</option>
-                                                        <option>Audio asíncrono</option>
-                                                        <option>Video de clase (streaming)</option>
-                                                        <option>Podcast</option>
-                                                        <option>Otro</option>
-                                                    </select>
-                                                </td-->
                                     <td class="text-center" style="padding: 0 10px">
-                                        <input :disabled="curso.loading" type="number" class="form-control input-sm" v-model.lazy="curso.prediccion_matriculados" @change="actualizaEstadoCurso(curso)">
+                                        <input v-if="!validado" :disabled="curso.loading" type="number" class="form-control input-sm" v-model.lazy="curso.prediccion_matriculados"
+                                               @change="actualizaEstadoCurso(curso)">
+                                        <span v-else>@{{ curso.prediccion_matriculados }}</span>
                                     </td>
                                     <td>
-                                        <button :disabled="curso.loading" v-if="curso.solicitado" class="btn btn-xs btn-success"
+                                        <button :disabled="curso.loading || validado" v-if="curso.solicitado" class="btn btn-xs btn-success"
                                                 @click="eliminarSolicitud(curso)">
                                             <i class=" fa fa-check"></i> Ofertado
                                         </button>
-                                        <button :disabled="curso.loading" v-else class="btn btn-xs btn-bordered-danger bord-no"
+                                        <button :disabled="curso.loading || validado" v-else class="btn btn-xs btn-bordered-danger bord-no"
                                                 @click="solicitarCurso(curso)">
                                             <i class=" fa fa-edit"></i> No ofertado
                                         </button>
@@ -155,7 +154,10 @@
                 escuela_id: '{{ $escuela->id }}',
                 curricula_id: '{{ $curricula->Curricula }}',
                 cursos: [],
-                ruta_api: ''
+                ruta_api: '',
+                semestre_actual: '',
+                loading: false,
+                validado: false
             },
             ready: function() {
                 this.obtenerDatos();
@@ -166,6 +168,7 @@
                 obtenerDatos() {
                     this.$http.get('/api/escuela/' + this.escuela_id + '/virtuales/' + this.curricula_id).then(function(response) {
                         this.cursos = response.data.cursos;
+                        this.validado = response.data.validado;
                     });
                 },
                 actualizaEstadoCurso(curso) {
@@ -218,6 +221,19 @@
                     }).catch(function(response) {
                         swal('Error', response.data.mensaje, 'error');
                         curso.loading = false;
+                    });
+                },
+                validarSolicitudes: function() {
+                    this.loading = true;
+                    this.$http.post(this.ruta_api + '/validar', {
+                        semestre: this.semestre_actual
+                    }).then(function(response) {
+                        this.loading = false;
+                        this.validado = response.data.validado;
+                        swal('Completado', 'Solicitudes de curso validadas correctamente', 'success');
+                    }).catch(function(response) {
+                        swal('Error', response.data.mensaje, 'error');
+                        this.loading = false;
                     });
                 }
             }

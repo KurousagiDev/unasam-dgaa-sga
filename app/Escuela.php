@@ -10,6 +10,7 @@ use App\Models\Sga\Horario;
 use App\Models\Sga\MinimoCicloAlumno;
 use App\Models\Sga\PlanEstudio;
 use App\Models\Sga\Proceso;
+use App\Models\Sga\ValidacionCursoSemestre;
 use DB;
 use Illuminate\Database\Eloquent\Model;
 
@@ -257,5 +258,10 @@ class Escuela extends Model
     public function constancias_no_presenciales ()
     {
         return $this->hasMany(ConstanciaNoPresencial::class);
+    }
+
+    public function validaciones_curso_semestre ()
+    {
+        return $this->hasMany(ValidacionCursoSemestre::class);
     }
 }

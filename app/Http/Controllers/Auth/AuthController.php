@@ -61,6 +61,7 @@ class AuthController extends Controller
             $usuario = Trabajador::where('Dni', $request->get('usuario'))->where('Password', $request->get('password'))->first();
         } else {
             $auth = auth()->guard('admin');
+            Auth::guard('admin');
             Session::put('guard', 'admin');
             $usuario = User::where('activo', 1)->where('username', $request->get('usuario'))->where('password', $request->get('password'))->first();
         }

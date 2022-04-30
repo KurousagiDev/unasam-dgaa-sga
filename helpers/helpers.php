@@ -27,6 +27,24 @@ if (!function_exists('guard')) {
     }
 }
 
+
+if (!function_exists('auth')) {
+    /**
+     * Returns the current guard name
+     *
+     * @return mixed
+     */
+
+    function auth($guard = null)
+    {
+        if (is_null($guard)) {
+            return app(AuthFactory::class)->guard(guard());
+        } else {
+            return app(AuthFactory::class)->guard($guard);
+        }
+    }
+}
+
 if (!function_exists('notifications')) {
     /**
      * Get the notifications for current user
@@ -57,7 +75,7 @@ if (!function_exists('semestre_adelanto')) {
      */
     function semestre_adelanto()
     {
-        return config('settings.semestre_adelanto')?:config('settings.semestre');
+        return config('settings.semestre_adelanto') ?: config('settings.semestre');
     }
 }
 if (!function_exists('existe_semestre_adelanto')) {

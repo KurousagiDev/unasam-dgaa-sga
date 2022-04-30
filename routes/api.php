@@ -50,6 +50,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
     Route::resource('escuela.requerimientos', 'Api\Escuela\RequerimientoMateriaController');
     Route::resource('escuela.curso_semestre', 'Api\Escuela\CursoSemestreController');
+    Route::post('escuela/{escuela}/curso_semestre/validar', 'Api\Escuela\CursoSemestreController@validar');
 
     Route::post('escuela/{escuela}/horario/{semestre}/all', 'Api\Escuela\Horario2Controller@obtenerHorarios');
     Route::post('escuela/{escuela}/horario/{semestre}/obten_hora_programadas', 'Api\Escuela\Horario2Controller@obtenHorasProgramadas');

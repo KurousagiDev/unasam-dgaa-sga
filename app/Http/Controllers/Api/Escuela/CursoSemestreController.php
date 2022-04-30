@@ -41,6 +41,26 @@ class CursoSemestreController extends Controller
         return compact('cursos');
     }
 
+    public function validar(Escuela $escuela, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $this->authorizeForUser(user(), 'solicitar_curso_semestre', [$escuela, $semestre]);
+
+
+        $escuela->validaciones_curso_semestre()->where('semestre_id', $semestre)->delete();
+        $escuela->validaciones_curso_semestre()->create([
+            'escuela_id' => $escuela->id,
+            'semestre_id' => $semestre,
+            'usuario_type' => get_class(user()),
+            'usuario_id' => user()->getId()
+
+        ]);
+
+        $validado = !$escuela->validaciones_curso_semestre()->where('semestre_id', $semestre)->get()->isEmpty();
+
+        return compact('validado');
+    }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -60,7 +80,7 @@ class CursoSemestreController extends Controller
      */
     public function store(Escuela $escuela, Request $request)
     {
-      
+
         $this->authorizeForUser(user(), 'solicitar_curso_semestre', $escuela);
 
         $curso = Curso::where('id', $request->get('id'))->firstOrFail();

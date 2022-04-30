@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Escuela;
+use App\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class EscuelaPolicy
@@ -155,17 +156,18 @@ class EscuelaPolicy
         return false;
     }
 
-    
-    public function solicitar_curso_semestre ($usuario, Escuela $escuela, $semestre = null)
+
+    public function solicitar_curso_semestre(User $usuario, Escuela $escuela, $semestre = null)
     {
         if (is_null($semestre)) {
             $semestre = config('settings.semestre');
         }
-        if ($semestre !== config('settings.semestre')) {
+        if ($semestre !== semestre_actual() && $semestre !== semestre_adelanto()) {
             return abort(403, 'Es de otro semestre');
         }
         if (guard() === 'admin') {
-            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.curso_semestre');
+            $no_validado = $escuela->validaciones_curso_semestre()->where('semestre_id', $semestre)->get()->isEmpty();
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.curso_semestre') && $no_validado;
         }
         return false;
     }

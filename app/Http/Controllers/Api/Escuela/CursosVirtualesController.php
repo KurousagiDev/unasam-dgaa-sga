@@ -23,6 +23,7 @@ class CursosVirtualesController extends Controller
     {
         //
     }
+  
 
     /**
      * Show the form for creating a new resource.
@@ -70,10 +71,13 @@ class CursosVirtualesController extends Controller
         $this->authorizeForUser(user(), 'ver_cursos_virtuales', $escuela);
 
         $semestre = $this->inicializarSemestreAdelantado();
-        
+
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_cursos ?,?,?', [$semestre, $escuela->id, $curricula]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
-        return compact('cursos', 'semestre');
+
+        $validado = !$escuela->validaciones_curso_semestre()->where('semestre_id', $semestre)->get()->isEmpty();
+
+        return compact('cursos', 'semestre', 'validado');
     }
 
     /**
