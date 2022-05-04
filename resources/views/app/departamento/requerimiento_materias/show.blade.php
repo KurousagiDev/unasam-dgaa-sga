@@ -47,14 +47,15 @@
                                     <label class="control-label text-bold">Estado:</label>
                                     <div class="checkbox">
                                         <input id="solo_solicitados" class="magic-checkbox" type="checkbox"
-                                               name="solo_solicitados" :value="true"
+                                                :value="true"
                                                v-model="solo_solicitados">
                                         <label for="solo_solicitados">Ver solo las materias solicitadas</label>
                                     </div>
+                                    <input type="hidden" :value="solo_solicitados?1:0" name="solo_solicitados">
                                 </div>
                                 <div class="col-md-4">
                                     <label class="control-label text-bold">&nbsp;</label><br>
-                                    <button type="submit" name="pdf"
+                                    <button type="submit" name="pdf" value="1"
                                             class="btn btn-labeled fa fa-print btn-primary">Imprimir
                                     </button>
                                 </div>
