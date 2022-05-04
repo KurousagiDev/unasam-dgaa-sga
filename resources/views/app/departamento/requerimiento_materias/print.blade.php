@@ -61,7 +61,6 @@
                                 <th class="text-center">Prematriculados</th>
                             @endif
                             <th>Ingresantes</th>
-                            <th>Estado</th>
                             <th>Solicitado</th>
                         </tr>
                     </thead>
@@ -82,6 +81,8 @@
                                 @else
                                 <td class="text-center">{{ $curso->alumnos_count }}</td>
                                 @endif
+                                <td class="text-center">{{ $curso->ingresantes_count }}</td>
+
                                 <td>
                                     @if ($curso->solicitado)
                                         <div class="label label-success">Solicitado</div>
