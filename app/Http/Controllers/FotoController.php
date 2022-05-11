@@ -163,7 +163,7 @@ class FotoController extends Controller
         $files = glob('res/fotos/new/');
         // $path = public_path() . "/res/fotos/new/fotos.zip";
         //  $headers = [ 'Content-Type' => 'application/octet-stream' ];
-        Zipper::make('res/fotos/alumnos/' . $name . '/new/' . $name . '.zip')->add($files);
+        Zipper::make('res/fotos/alumnos/' . $name . '/new/' . $name . '.zip')->add($files)->close();
 
         return redirect('res/fotos/alumnos/' . $name . '/new/' . $name . '.zip');
         // return Response::download($path, 'fotos.zip', $headers);
