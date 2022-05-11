@@ -69,7 +69,6 @@ class FotoController extends Controller
      */
     public function edit(Foto $foto)
     {
-
     }
 
     /**
@@ -112,7 +111,7 @@ class FotoController extends Controller
     public function download(Semestre $semestre, Request $request)
     {
         $storage = Storage::disk('fotos');
-      //  $fotos = Foto::where('revisado', 0)->get();
+        //  $fotos = Foto::where('revisado', 0)->get();
         $semestre = $this->inicializarSemestre($request);
         $fotos = Foto::where('foto_correcta', '10')->get();
         $archivos = $storage->allFiles('new');
@@ -125,11 +124,11 @@ class FotoController extends Controller
             $codigo = sprintf("%010d", $codigo);
 
             $nombre = '033_' . str_replace(".", "", $codigo);
-        //    $nombre =  $foto->alumno_id;
+            //    $nombre =  $foto->alumno_id;
 
-           // $nombre = $nombre . $foto->alumno->Dni;
+            // $nombre = $nombre . $foto->alumno->Dni;
             $nombre = '1_' . $foto->alumno->Dni;
-          //  $nombre =  $foto->alumno_id;
+            //  $nombre =  $foto->alumno_id;
 
             //$nombre = $codigo . ' - ' . $foto->alumno->Dni;
             //  dd($nombre);
@@ -139,9 +138,7 @@ class FotoController extends Controller
             try {
                 $storage->copy($foto->alumno_id . '.jpg', 'new/' . $nombre . '.jpg');
             } catch (Exception $e) {
-
             }
-
         }
 
         $name = $request->has('name') ? $request->get('name') : 'fotos' . Carbon::now()->timestamp;
@@ -149,9 +146,9 @@ class FotoController extends Controller
         $files = glob('res/fotos/new/');
         // $path = public_path() . "/res/fotos/new/fotos.zip";
         //  $headers = [ 'Content-Type' => 'application/octet-stream' ];
-        Zipper::make('res/fotos/new/fotos.zip')->add($files);
+        Zipper::make('res/fotos/alumnos/' . $name . '/new/' . $name . '.zip')->add($files);
 
-        return redirect('res/fotos/new/fotos.zip');
+        return redirect('res/fotos/alumnos/' . $name . '/new/' . $name . '.zip');
         // return Response::download($path, 'fotos.zip', $headers);
 
     }
