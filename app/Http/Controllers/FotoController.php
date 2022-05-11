@@ -148,7 +148,7 @@ class FotoController extends Controller
                     return $q == $nombre;
                 })->count() > 0) {
                     $nombre = $nombre . '(' . $nombres->filter(function ($q) use ($nombre) {
-                        return $q == $nombre;
+                        return Str::startsWith($q, $nombre);
                     })->count() . ')';
                 }
                 $nombres->push($nombre);
@@ -158,7 +158,6 @@ class FotoController extends Controller
             } catch (Exception $e) {
             }
         }
-        
         $name = $request->has('name') ? $request->get('name') : 'fotos' . Carbon::now()->timestamp;
 
         $files = glob('res/fotos/new/');
