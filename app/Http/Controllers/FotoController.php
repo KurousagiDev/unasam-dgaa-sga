@@ -122,7 +122,7 @@ class FotoController extends Controller
 
 
             $codigo = sprintf("%010d", $codigo);
-
+            $nombres = collect();
             $nombre = '033_' . str_replace(".", "", $codigo);
             //    $nombre =  $foto->alumno_id;
 
@@ -136,7 +136,17 @@ class FotoController extends Controller
             $escuela = strtoupper(str_replace(":", "-", $escuela));
 
             try {
-                $storage->copy($foto->alumno_id . '.jpg', 'new/' . $nombre . '.jpg');
+                if ($nombres->filter(function ($q) use ($nombre) {
+                    return $q = $nombre;
+                })->count() > 0) {
+                    $nombre = $nombre . '(' . $nombres->filter(function ($q) use ($nombre) {
+                        return $q = $nombre;
+                    })->count() . ')';
+                }
+                $nombres->push($nombre);
+                if ($storage->exists($foto->alumno_id . '.jpg')) {
+                    $storage->copy($foto->alumno_id . '.jpg', 'new/' . $nombre . '.jpg');
+                }
             } catch (Exception $e) {
             }
         }
