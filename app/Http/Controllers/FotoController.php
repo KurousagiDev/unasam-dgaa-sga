@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Facades\Image;
 use ZipArchive;
+use DB;
+use Illuminate\Support\Str;
 use Carbon\Carbon;
 
 class FotoController extends Controller
@@ -110,37 +112,43 @@ class FotoController extends Controller
 
     public function download(Semestre $semestre, Request $request)
     {
+        DB::enableQueryLog();
         $storage = Storage::disk('fotos');
         //  $fotos = Foto::where('revisado', 0)->get();
         $semestre = $this->inicializarSemestre($request);
-        $fotos = Foto::where('foto_correcta', '10')->get();
+        $fotos = Foto::select('sga.fotos.id', 'sga.fotos.alumno_id', 'Alumno.Dni AS dni', 'Escuela.Abreviatura AS escuela')->join('Alumno', 'Alumno.Alumno', '=', 'sga.fotos.alumno_id')
+        ->join('Escuela', 'Escuela.Escuela', '=', 'Alumno.Escuela')
+        ->where('foto_correcta', 1)->get();
+        
+    
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
+
+
+        $nombres = collect();
 
         foreach ($fotos as $foto) {
             $codigo = str_replace(".", "", $foto->alumno_id);
 
 
             $codigo = sprintf("%010d", $codigo);
-            $nombres = collect();
             $nombre = '033_' . str_replace(".", "", $codigo);
             //    $nombre =  $foto->alumno_id;
 
             // $nombre = $nombre . $foto->alumno->Dni;
-            $nombre = '1_' . $foto->alumno->Dni;
+            $nombre = '1_' . $foto->dni;
             //  $nombre =  $foto->alumno_id;
 
             //$nombre = $codigo . ' - ' . $foto->alumno->Dni;
             //  dd($nombre);
-            $escuela = $foto->alumno ? ($foto->alumno->escuela ? $foto->alumno->escuela->nombre : 'Sin escuela') : 'Sin Alumno';
-            $escuela = strtoupper(str_replace(":", "-", $escuela));
+            $escuela = Str::slug($foto->escuela);
 
             try {
                 if ($nombres->filter(function ($q) use ($nombre) {
-                    return $q = $nombre;
+                    return $q == $nombre;
                 })->count() > 0) {
                     $nombre = $nombre . '(' . $nombres->filter(function ($q) use ($nombre) {
-                        return $q = $nombre;
+                        return $q == $nombre;
                     })->count() . ')';
                 }
                 $nombres->push($nombre);
@@ -150,7 +158,7 @@ class FotoController extends Controller
             } catch (Exception $e) {
             }
         }
-
+        
         $name = $request->has('name') ? $request->get('name') : 'fotos' . Carbon::now()->timestamp;
 
         $files = glob('res/fotos/new/');
