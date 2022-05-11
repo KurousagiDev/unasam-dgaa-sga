@@ -270,7 +270,7 @@
             </div>
         </div>
         @include('home.widgets._widget_mainlink_small', ['size' => 6, 'bg' => 'warning', 'icon' => 'fa-warning', 'text' => 'Riesgo académico', 'desc'=>'Alumnos matriculados por 3ra o 4ta vez durante el semestre ' . $semestre, 'a' => route('riesgo_academico.index')])
-        @include('home.widgets._widget_mainlink_small', ['size' => 6, 'bg' => 'info', 'icon' => 'fa-download', 'text' => 'Descargar fotos de los alumnos', 'a' => '/res/fotos/new/fotos.zip'])
+        @include('home.widgets._widget_mainlink_small', ['size' => 6, 'bg' => 'info', 'icon' => 'fa-download', 'text' => 'Descargar fotos de los alumnos', 'a' => '/download/2022-1/foto'])
         @include('home.widgets._widget_mainlink_small', ['size' => 6, 'bg' => 'danger', 'icon' => 'fa-download', 'text' => 'Descargar sílabos docentes', 'a' => route('silabo.export', $semestre)])
     </div>
 @endsection
