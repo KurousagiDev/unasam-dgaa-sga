@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Facades\Image;
 use ZipArchive;
+use Carbon\Carbon;
 
 class FotoController extends Controller
 {
@@ -126,7 +127,8 @@ class FotoController extends Controller
             $nombre = '033_' . str_replace(".", "", $codigo);
         //    $nombre =  $foto->alumno_id;
 
-            $nombre = $nombre . $foto->alumno->Dni;
+           // $nombre = $nombre . $foto->alumno->Dni;
+            $nombre = '1_' . $foto->alumno->Dni;
           //  $nombre =  $foto->alumno_id;
 
             //$nombre = $codigo . ' - ' . $foto->alumno->Dni;
@@ -141,6 +143,8 @@ class FotoController extends Controller
             }
 
         }
+
+        $name = $request->has('name') ? $request->get('name') : 'fotos' . Carbon::now()->timestamp;
 
         $files = glob('res/fotos/new/');
         // $path = public_path() . "/res/fotos/new/fotos.zip";
