@@ -53,31 +53,18 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }
+            if (user()->encuestable) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 25)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
 
-            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.actualizacion_datos.create'));
-            }
-            /* if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 17)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }*/
-            /*
-            if (ActualizacionDatos::where('modificado', true)->where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.actualizacion_datos.create'));
-            }
+                if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                    return redirect(route('evaluaciones.actualizacion_datos.create'));
+                }
 
-            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.tecnologias.index'));
-            }
-
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 15)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }*/
-
-            if (user()->dnis()->count() === 0) {
-                //  return redirect(route('alumno.edit', user()->getId()));
+                if (user()->dnis()->count() === 0) {
+                    return redirect(route('alumno.edit', user()->getId()));
+                }
             }
             return redirect(route('alumno.show', user()->getId()));
         }
@@ -169,7 +156,7 @@ class HomeController extends Controller
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
-                
+
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));
                 }

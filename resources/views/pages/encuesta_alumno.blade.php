@@ -30,11 +30,11 @@
                         </div>
                     </div>
                     <form action="{{ route('lectura.store') }}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="24">
+                        <input type="hidden" name="anuncio_id" value="25">
                         {{ csrf_field() }}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfYfT0ljZLDde86I3H0dA0ho4GAGhGqlSIkwXjV8oaKDCBWrw/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeIkgPo61XPBazf125tK0kVaL9jCFmHBe6dMeMhBAk8vx03bA/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                                 <!--iframe src="https://forms.office.com/Pages/ResponsePage.aspx?id=CTvSxQGv7EqrdHpdHaAQhO59dC4HZ4xGtINnoLnlXKZUMUpDTklVOU1RRjEwTTVUMUIzUDlITTNTWC4u" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe-->
                             </div>
                         </div>

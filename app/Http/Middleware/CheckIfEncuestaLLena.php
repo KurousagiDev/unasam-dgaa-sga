@@ -49,13 +49,13 @@ class CheckIfEncuestaLlena
             return $next($request);
         }
         if (guard() == 'alumno') {
-
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }
-
-            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.actualizacion_datos.create'));
+            if (user()->encuestable) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 25)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
+                if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                    return redirect(route('evaluaciones.actualizacion_datos.create'));
+                }
             }
         }
         return $next($request);

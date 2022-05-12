@@ -74,7 +74,8 @@ class Alumno extends Authenticatable
         'solicitoCarne' => 'boolean',
         'Varon' => 'integer',
         'variable' => 'integer',
-        'pronabec' => 'boolean'
+        'pronabec' => 'boolean',
+        'encuestable' => 'boolean'
     ];
 
     /**
