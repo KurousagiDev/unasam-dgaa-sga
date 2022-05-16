@@ -50,15 +50,15 @@
                 <div class="panel-heading">
                     <div class="panel-control">
                         <div class="btn-group">
-                            <a :href="'/ambiente/' + selecciones.ambiente.codigo + '/horario/{{ config('settings.semestre') }}'"
+                            <a :href="'/ambiente/' + selecciones.ambiente.codigo + '/horario/{{ semestre_adelanto() }}'"
                                class="btn btn-default btn-labeled" target="_blank">
                                 Horario Ambiente
                             </a>
-                            <a :href="'/trabajador/' + selecciones.seccion.docente_id + '/horario/{{ config('settings.semestre') }}'"
+                            <a :href="'/trabajador/' + selecciones.seccion.docente_id + '/horario/{{ semestre_adelanto() }}'"
                                class="btn btn-default btn-labeled" target="_blank">
                                 Horario docente
                             </a>
-                            <a :href="'/escuela/' + {{ $escuela->id }} + '/horario/{{ config('settings.semestre') }}?ciclo=' + selecciones.curso.ciclo"
+                            <a :href="'/escuela/' + {{ $escuela->id }} + '/horario/{{ semestre_adelanto() }}?ciclo=' + selecciones.curso.ciclo"
                                class="btn btn-default btn-labeled" target="_blank">
                                 Horario del ciclo
                             </a>
