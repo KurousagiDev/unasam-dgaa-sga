@@ -25,4 +25,7 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::get('servicio_educativo/docentes', 'ServicioEducativoController@docentes')->name('evaluaciones.servicio_educativo.docentes.create');
     Route::post('servicio_educativo/docentes', 'ServicioEducativoController@docentesStore')->name('evaluaciones.servicio_educativo.docentes.store');
 
+    
+    Route::resource('fe_retorno_clases', 'FeRetornoClasesController');
+
 });
