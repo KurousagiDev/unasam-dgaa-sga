@@ -155,7 +155,7 @@
 		<div class="row mar-top">
 			<div class="col-xs-12">
 				<h4 class="text-left">
-					NOTA: Este documento es válido solo para su presentación, si usted es acreedor a la beca de continuidad de estudios de esducación superior - convocatoria 2022.
+					NOTA: Este documento es válido solo para su presentación, si usted es acreedor a la beca de continuidad de estudios de educación superior - convocatoria 2022.
 				</h4>
 			</div>
 		</div>

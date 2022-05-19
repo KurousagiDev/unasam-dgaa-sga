@@ -18,6 +18,12 @@
                 data-html="true">
             Ocupado
         </button>
+        
+        <button class="btn btn-bordered-info btn-hover-info btn-xs alineado-medio" data-trigger="hover"
+                data-toggle="popover" :data-content="texto_cruces" data-html="true" style="font-size: 10px"
+                v-if="estaOcupado() && !cargando && admin" @click="agregarHorario()">
+                <i class="fa fa-plus"></i>
+        </button>
         <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
     </div>
     <div v-if="indice != 0 && (horario.disponible || (!horario.disponible && mostrar))" class="btn-group">
@@ -55,7 +61,12 @@
                 cargando: false
             }
         },
-        props: ['horario', 'seccion', 'ambiente', 'indice', 'escuela', 'mostrar'],
+        props: {
+            horario: {}, seccion: {}, ambiente: {}, indice: {}, escuela: {}, mostrar: {},
+            admin: {
+                default: false, type: Boolean
+            }
+        },
         methods: {
             estaOcupado: function () {
                 if (this.horario)

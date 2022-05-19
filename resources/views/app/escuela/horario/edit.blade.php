@@ -62,6 +62,11 @@
                                class="btn btn-default btn-labeled" target="_blank">
                                 Horario del ciclo
                             </a>
+                            @if(user()->administrador())
+                            <button class="btn btn-labeled" :class="is_admin?'btn-info':'btn-bordered-danger'" target="_blank" @click="is_admin = !is_admin">
+                                Habilitar cruces 
+                            </button>
+                            @endif
                         </div>
                     </div>
                     <h3 class="panel-title">
@@ -278,6 +283,5 @@
 @endsection
 @section('js')
     <script src="{{ asset('js/plugins/lodash.js') }}"></script>
-    <script src="{{ asset('js/plugins/select2.js') }}"></script>
-    <script src="{{ asset('js/app/escuela/horario.js') }}"></script>
+    <script src="{{ asset('js/app/escuela/horario.js?901') }}"></script>
 @endsection
