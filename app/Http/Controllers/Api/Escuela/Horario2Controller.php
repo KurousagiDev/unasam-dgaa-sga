@@ -152,10 +152,10 @@ class Horario2Controller extends Controller
 
         if ($sin_errores) {
             try {
-                $resultado = DB::connection('sqlsrv')->select("EXEC sga.kw_escuela_horario_store ?,?,?,?,?,?,?,?,?,?,?,?,?,?", [
+                $resultado = DB::connection('sqlsrv')->select("EXEC sga.kw_escuela_horario_store ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", [
                     $sede, $escuela->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
                     , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id,
-                    0, user()->getId(), get_class(user())]);
+                    0, user()->getId(), get_class(user()), user()->administrador()?1:0]);
 
                 if ($resultado != Null) {
                     $mensaje = utf8_encode($resultado[0]->mensaje);
