@@ -13,7 +13,7 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_entrega_viveres.png);
+                     style="background-image:url(/images/bg/bg_ingreso_notas_2021-2.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <!--a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
