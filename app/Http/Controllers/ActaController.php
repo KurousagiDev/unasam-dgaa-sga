@@ -302,8 +302,8 @@ class ActaController extends Controller
                 $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
                 $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
                 $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
-                //$nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
-                $nota['aplazado'] = $aplazado ? '--' : '--';
+                $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
+               // $nota['aplazado'] = $aplazado ? '--' : '--';
                 
             }
 
