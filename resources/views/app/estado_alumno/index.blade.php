@@ -166,7 +166,7 @@
                                         </h5>
                                     </li>
                                     <li v-if="suspension.reconsiderado">
-                                        <h4>Fue reconsiderado, en el semestre @{{ suspension.semestre_reconsideracion }}, con el documento <a href="">@{{ suspension.documento_reconsideracion }}</a> </h4>
+                                        <h5>Fue reconsiderado, en el semestre @{{ suspension.semestre_reconsideracion }}, con el documento <a href="">@{{ suspension.documento_reconsideracion }}</a> </h5>
                                     </li>
                                 </ul>
                             </li>
@@ -182,7 +182,7 @@
                                         </h5>
                                     </li>
                                     <li v-if="suspension.reconsiderado">
-                                        <h4>Fue reconsiderado, en el semestre @{{ suspension.semestre_reconsideracion }}, con el documento <a href="">@{{ suspension.documento_reconsideracion }}</a> </h4>
+                                        <h5>Fue reconsiderado, en el semestre @{{ suspension.semestre_reconsideracion }}, con el documento <a href="">@{{ suspension.documento_reconsideracion }}</a> </h5>
                                     </li>
                                 </ul>
                             </li>
