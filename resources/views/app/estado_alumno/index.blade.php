@@ -203,7 +203,7 @@
         new Vue({
             el: "#app",
             data: {
-                consulta: '171.0706.087',
+                consulta: '',
                 alumno: {
                     escuela: {},
                     estados: [],
@@ -215,7 +215,7 @@
             },
             ready: function() {
                 $("#panel_alumnos").niftyOverlay();
-                this.buscarAlumnos();
+                //this.buscarAlumnos();
             },
             methods: {
                 buscarAlumnos: function() {
