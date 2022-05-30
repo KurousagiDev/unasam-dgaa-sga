@@ -50,7 +50,7 @@ class EstadoAlumnoController extends Controller
      */
     public function show($alumno)
     {
-        $alumno = Alumno::select('id', 'alumno', 'NombreCompleto', 'Escuela')->where('id', $alumno)
+        $alumno = Alumno::select('id', 'alumno', 'NombreCompleto', 'Escuela')->where('alumno', $alumno)
             ->with('estados.detalle_estado', 'suspension', 'escuela')->firstOrFail();
         $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
         $alumno->estados->map(function($estado){
