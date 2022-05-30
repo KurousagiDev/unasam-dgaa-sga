@@ -147,7 +147,11 @@ class Alumno extends Authenticatable
 
     public function suspension()
     {
-        return $this->hasOne(Suspension::class);
+        return $this->hasOne(Suspension::class)->orderBy('semestre_suspension', 'DESC');
+    }
+    public function suspensiones()
+    {
+        return $this->hasMany(Suspension::class);
     }
 
     /**

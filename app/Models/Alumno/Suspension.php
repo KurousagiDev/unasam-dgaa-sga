@@ -20,6 +20,14 @@ class Suspension extends Model
         'alumno_id', 'suspendido', 'separado', 'semestre_suspension', 'reconsiderado', 'semestre_reincorporacion', 'semestre_reconsideracion'
     ];
 
+    
+
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
+
+
+
     /*
         protected $dates = [
             'fecha_validacion', 'fecha_verificacion'
