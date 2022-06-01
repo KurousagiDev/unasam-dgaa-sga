@@ -127,7 +127,7 @@
                                 <td class="pad-no"></td>
                                 <td class="text-bold pad-no">Aplazado</td>
                                 <td class="text-bold pad-no text-right">
-                                    {{$curso->sustitutorio->aplazado<=20?$curso->sustitutorio->aplazado:'--'}}
+                                    {{--$curso->sustitutorio->aplazado<=20?$curso->sustitutorio->aplazado:'--'--}}
                                 </td>
                             </tr>
                         @endif
