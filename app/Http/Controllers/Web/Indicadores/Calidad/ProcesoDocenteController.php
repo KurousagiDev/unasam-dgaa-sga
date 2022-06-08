@@ -66,10 +66,10 @@ class ProcesoDocenteController extends Controller
 
         if ($indicador && $indicador->implementado) {
             if ($indicador->salida === 'object') {
-                $resultados = DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_docente_facultad_' . $numero . ' ?, ?', [$request->get('departamento'), $semestre]);
+                $resultados = DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_docente_facultad_' . $numero . ' ?, ?', [$request->get('facultad'), $semestre]);
                 $resultados = $this->convierteConsultaAObjeto($resultados);
             } else {
-                $resultados = DB::connection('sqlsrv')->selectOne('EXEC indicadores.kw_calidad_proceso_docente_facultad_' . $numero . ' ?, ?', [$request->get('departamento'), $semestre]);
+                $resultados = DB::connection('sqlsrv')->selectOne('EXEC indicadores.kw_calidad_proceso_docente_facultad_' . $numero . ' ?, ?', [$request->get('facultad'), $semestre]);
                 $resultados = $this->convierteModeloAObjeto($resultados);
                 $resultados = isset($resultados['cantidad']) ? $resultados['cantidad'] : 'No registrado';
             }
