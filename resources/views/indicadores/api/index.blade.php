@@ -127,8 +127,8 @@
         new Vue({
             el: "#app",
             data: {
-                escuela: '{{$escuelas->first()->id}}',
-                facultad: '{{$facultades->first()->id}}',
+                escuela: '{{$escuelas->first()->escuela_id}}',
+                facultad: '{{$facultades->first()->codigo}}',
                 departamento: '{{$departamentos->first()->id}}',
                 semestre: '{{$semestres->first()->Semestre}}',
                 codigo: '31677232'
