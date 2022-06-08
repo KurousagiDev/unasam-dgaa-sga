@@ -3,16 +3,19 @@
 {{--Contenido--}}
 @section('content')
 
-	@if(false)
+	@if($beca && $alumno->pronabec)
 		<div class="fixed-fluid">
 			<div class="col-md-12">
 				<div class="panel panel-bordered-primary">
 					<div class="panel-body">
 						<div class="row">
-							<div class="col-md-6">
-								<img src="/images/bg/bg_pronabec_2021_1.png" style="width: 100%" alt="">
+							<div class="col-md-6 text-center">
+								<img src="/images/bg/bg_pronabec_2022_1.png" style="width: 100%" alt="">
 							</div>
-							<div class="col-md-6" style="vertical-align: middle">
+							<div class="col-md-6 text-center">
+								<img src="/images/bg/bg_pronabec_2022_2.png" style="height: 600px" alt="">
+							</div>
+							<!--div class="col-md-6" style="vertical-align: middle">
 								<div class="row">
 									<div class="col-md-12  text-center">
 										<h4>Estimado estudiante cumples con los requisitos para la Beca continuidad Convocatoria 2021 del PRONABEC, por ello la UNASAM ha precargado tu
@@ -48,7 +51,7 @@
 												de rendimiento</a>
 										</div>
 									</div>
-							</div>
+							</!--div-->
 						</div>
 					</div>
 				</div>
@@ -58,7 +61,7 @@
 
 {{-- 
 	--}}
-	@if($beca && $alumno->pronabec)
+	@if(false)
 		<div class="fixed-fluid">
 			<div class="col-md-12">
 				<div class="panel panel-bordered-primary">
