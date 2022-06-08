@@ -55,13 +55,13 @@
                                                             @if (explode(':', $entrada)[0] === 'facultad')
                                                                 <select v-model="facultad" class="form-control input-sm">
                                                                     @foreach ($facultades as $facultad)
-                                                                        <option value="{{ $facultad->id }}">{{ $facultad->nombre }}</option>
+                                                                        <option value="{{ $facultad->codigo }}">{{ $facultad->nombre }}</option>
                                                                     @endforeach
                                                                 </select>
                                                             @elseif (explode(':', $entrada)[0] === 'escuela')
                                                                 <select v-model="escuela" class="form-control input-sm">
                                                                     @foreach ($escuelas as $escuela)
-                                                                        <option value="{{ $escuela->id }}">{{ $escuela->nombre }}</option>
+                                                                        <option value="{{ $escuela->escuela_id }}">{{ $escuela->nombre }}</option>
                                                                     @endforeach
                                                                 </select>
                                                             @elseif (explode(':', $entrada)[0] === 'departamento')
