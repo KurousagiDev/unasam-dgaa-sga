@@ -19,7 +19,6 @@ Route::group(['prefix' => 'asistencia'], function () {
     
     Route::get('/api/indicadores/ensenianza_aprendizaje/01', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@estudiante');
     Route::get('/api/indicadores/ensenianza_aprendizaje/{tipo}/02', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@cursos');
-    Route::get('/api/indicadores/ensenianza_aprendizaje/{tipo}/03', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@estudiantes');
     Route::get('/api/indicadores/ensenianza_aprendizaje/escuela/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@escuela');
     Route::get('/api/indicadores/ensenianza_aprendizaje/facultad/{numero}', 'Web\Indicadores\Calidad\EnsenianzaAprendizajeController@facultad');
 

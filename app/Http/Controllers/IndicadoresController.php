@@ -28,7 +28,7 @@ class IndicadoresController extends Controller
 
         $escuelas = user()->escuelas()->with('facultad')->orderBy('nombre')->get();
         $departamentos = user()->departamentos()->with('facultad')->orderBy('nombre')->get();
-        $facultades =  $escuelas->pluck('facultad')->flatten()->merge($departamentos->pluck('facultad')->flatten());
+        $facultades =  $escuelas->pluck('facultad')->flatten()->merge($departamentos->pluck('facultad')->flatten())->unique();
         $semestres = Semestre::orderBy('Semestre','DESC')->get();
         return view('indicadores.api.index', compact('grupos', 'colores', 'escuelas', 'departamentos', 'facultades', 'semestres'));
     }
