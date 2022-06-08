@@ -65,7 +65,6 @@ class ProcesoDocenteController extends Controller
         $resultados = rand(10, 200);
 
         if ($indicador && $indicador->implementado) {
-
             if ($indicador->salida === 'object') {
                 $resultados = DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_docente_facultad_' . $numero . ' ?, ?', [$request->get('departamento'), $semestre]);
                 $resultados = $this->convierteConsultaAObjeto($resultados);

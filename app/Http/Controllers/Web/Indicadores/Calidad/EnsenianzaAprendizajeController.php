@@ -55,14 +55,15 @@ class EnsenianzaAprendizajeController extends Controller
         $indicador = Requerimiento::where('url', $url)->first();
 
         $resultados = rand(10, 200);
+        dd($resultados);
 
         if ($indicador && $indicador->implementado) {
 
             if ($indicador->salida === 'object') {
-                $resultados = DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_escuela_' . $numero . ' ?, ?', [$request->get('departamento'), $semestre]);
+                $resultados = DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_escuela_' . $numero . ' ?, ?', [$request->get('escuela'), $semestre]);
                 $resultados = $this->convierteConsultaAObjeto($resultados);
             } else {
-                $resultados = DB::connection('sqlsrv')->selectOne('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_escuela_' . $numero . ' ?, ?', [$request->get('departamento'), $semestre]);
+                $resultados = DB::connection('sqlsrv')->selectOne('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_escuela_' . $numero . ' ?, ?', [$request->get('escuela'), $semestre]);
                 $resultados = $this->convierteModeloAObjeto($resultados);
                 $resultados = isset($resultados['cantidad']) ? $resultados['cantidad'] : 'No registrado';
             }
@@ -78,14 +79,15 @@ class EnsenianzaAprendizajeController extends Controller
         $indicador = Requerimiento::where('url', $url)->first();
 
         $resultados = rand(10, 200);
+        dd($resultados);
 
         if ($indicador && $indicador->implementado) {
 
             if ($indicador->salida === 'object') {
-                $resultados = DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_facultad_' . $numero . ' ?, ?', [$request->get('departamento'), $semestre]);
+                $resultados = DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_facultad_' . $numero . ' ?, ?', [$request->get('facultad'), $semestre]);
                 $resultados = $this->convierteConsultaAObjeto($resultados);
             } else {
-                $resultados = DB::connection('sqlsrv')->selectOne('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_facultad_' . $numero . ' ?, ?', [$request->get('departamento'), $semestre]);
+                $resultados = DB::connection('sqlsrv')->selectOne('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_facultad_' . $numero . ' ?, ?', [$request->get('facultad'), $semestre]);
                 $resultados = $this->convierteModeloAObjeto($resultados);
                 $resultados = isset($resultados['cantidad']) ? $resultados['cantidad'] : 'No registrado';
             }
