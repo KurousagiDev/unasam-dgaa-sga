@@ -36,13 +36,23 @@ class EnsenianzaAprendizajeController extends Controller
 
         return $data;
     }
-    public function estudiantes($tipo, Request $request)
+    public function indicador_11($tipo, Request $request)
     {
         if ($tipo === 'escuela') {
-            return DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_escuela_03 ?', [$request->get('escuela')]);
+            return DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_escuela_11 ?', [$request->get('escuela'), $request->get('semestre'), $request->get('fecha_inicio'), $request->get('fecha_fin')]);
         }
         if ($tipo === 'facultad') {
-            return DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_facultad_03 ?', [$request->get('facultad')]);
+            return DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_facultad_11 ?', [$request->get('facultad'), $request->get('semestre'), $request->get('fecha_inicio'), $request->get('fecha_fin')]);
+        }
+        return 'No registrado';
+    }
+    public function indicador_12($tipo, Request $request)
+    {
+        if ($tipo === 'escuela') {
+            return DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_escuela_12 ?', [$request->get('escuela'), $request->get('semestre'), $request->get('fecha_inicio'), $request->get('fecha_fin')]);
+        }
+        if ($tipo === 'facultad') {
+            return DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_proceso_ensenianza_aprendizaje_facultad_12 ?', [$request->get('facultad'), $request->get('semestre'), $request->get('fecha_inicio'), $request->get('fecha_fin')]);
         }
         return 'No registrado';
     }
