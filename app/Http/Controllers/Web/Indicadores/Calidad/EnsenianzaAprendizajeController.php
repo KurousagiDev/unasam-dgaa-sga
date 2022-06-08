@@ -55,7 +55,6 @@ class EnsenianzaAprendizajeController extends Controller
         $indicador = Requerimiento::where('url', $url)->first();
 
         $resultados = rand(10, 200);
-        dd($resultados);
 
         if ($indicador && $indicador->implementado) {
 
@@ -79,7 +78,6 @@ class EnsenianzaAprendizajeController extends Controller
         $indicador = Requerimiento::where('url', $url)->first();
 
         $resultados = rand(10, 200);
-        dd($resultados);
 
         if ($indicador && $indicador->implementado) {
 
