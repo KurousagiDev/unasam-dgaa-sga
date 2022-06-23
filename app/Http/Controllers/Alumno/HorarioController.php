@@ -55,7 +55,7 @@ class HorarioController extends Controller
     public function show(Alumno $alumno, $id, Request $request)
     {
         if (guard() == 'alumno') {
-         //   abort(403, 'Los horarios se publicarán posteriormente.');
+            abort(403, 'Los horarios se publicarán posteriormente.');
 
 
             if ($alumno->escuela->horario()) {
