@@ -516,7 +516,7 @@ class MatriculaController extends Controller
         $semestreoriginalEstudiante = $alumno->SemestreIngreso ? $alumno->SemestreIngreso : $semestreoriginalEstudiante;
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
-        $ciclo_maximo_consulta = DB::connection('sqlsrv')->selectOne('EXEC sga.kw_alumno_matricula_ciclo_maximo_consecutivo ?', [$alumno->getId()]);
+        $ciclo_maximo_consulta = DB::connection('sqlsrv')->selectOne('EXEC sga.kw_alumno_matricula_ciclo_maximo_consecutivo ?, ?', [$alumno->getId(), $semestre]);
         $ciclo_maximo_consecutivo = 12;
         if ($ciclo_maximo_consulta){
             $ciclo_maximo_consecutivo = $ciclo_maximo_consulta->maximo;

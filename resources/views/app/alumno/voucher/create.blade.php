@@ -48,6 +48,8 @@
 										<option value="agente_bn">Agente del Banco de la Nación</option>
 										<option value="ventanilla_bn">Ventanilla del Banco de la Nación</option>
 										<option value="pago_electronico">Pago Electrónico</option>
+										<option value="exonerado">Exonerado</option>
+										<option value="hermanos">Hermanos</option>
 									</select>
 								</div>
 							</div>

@@ -325,7 +325,7 @@ class PreMatriculaController extends Controller
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
         }
 */
-        $ciclo_maximo_consulta = DB::connection('sqlsrv')->selectOne('EXEC sga.kw_alumno_matricula_ciclo_maximo_consecutivo ?', [$alumno->getId()]);
+        $ciclo_maximo_consulta = DB::connection('sqlsrv')->selectOne('EXEC sga.kw_alumno_matricula_ciclo_maximo_consecutivo ?, ?', [$alumno->getId(), $semestre]);
         $ciclo_maximo_consecutivo = 12;
         if ($ciclo_maximo_consulta){
             $ciclo_maximo_consecutivo = $ciclo_maximo_consulta->maximo;
