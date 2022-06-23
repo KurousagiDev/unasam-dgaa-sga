@@ -57,13 +57,13 @@ class CheckIfEncuestaLlena
                 if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                     return redirect(route('evaluaciones.actualizacion_datos.create'));
                 }
-
+                if (user()->dnis()->count() === 0) {
+                    return redirect(route('alumno.edit', user()->getId()));
+                }
 
             }
 
-            if (user()->dnis()->count() === 0) {
-                return redirect(route('alumno.edit', user()->getId()));
-            }
+          
             /*
             if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
                 return redirect('/evaluaciones/fe_retorno_clases/create');
