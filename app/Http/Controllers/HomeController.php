@@ -67,11 +67,11 @@ class HomeController extends Controller
                     return redirect(route('alumno.edit', user()->getId()));
                 }
             }
-
+/*
             if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
                 return redirect('/evaluaciones/fe_retorno_clases/create');
             }
-
+*/
             return redirect(route('alumno.show', user()->getId()));
         }
 
