@@ -27,8 +27,13 @@
 
 <li class="list-header">Reportes</li>
 
-@include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('alumno.reportes',
-user()), 'icon' => 'pli-pie-chart-3', 'text' => 'Todos los reportes', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', [
+    'id' => 'plan_index',
+    'url' => route('alumno.reportes', user()),
+    'icon' => 'pli-pie-chart-3',
+    'text' => 'Todos los reportes',
+    'is_title' => true,
+])
 
 <li>
     <a href="#">
@@ -52,7 +57,8 @@ user()), 'icon' => 'pli-pie-chart-3', 'text' => 'Todos los reportes', 'is_title'
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('alumno.consolidado_notas.show', [user()->getId(), config('settings')->semestre, 'tipo' => 'historico']) }}">Histórico</a>
+                    <a
+                       href="{{ route('alumno.consolidado_notas.show', [user()->getId(), config('settings')->semestre, 'tipo' => 'historico']) }}">Histórico</a>
                 </li>
             </ul>
         </li>
@@ -75,8 +81,13 @@ user()), 'icon' => 'pli-pie-chart-3', 'text' => 'Todos los reportes', 'is_title'
 </li>
 
 {{-- Curricula --}}
-@include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index',
-user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', [
+    'id' => 'plan_index',
+    'url' => route('escuela.plancurricular.index', user()->escuela),
+    'icon' => 'pli-bookmark',
+    'text' => 'Plan curricular',
+    'is_title' => true,
+])
 
 
 <li class="list-header">Procesos</li>
@@ -89,15 +100,16 @@ user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular', 'is_tit
 </li>
 
 @include('layout.sidebar._sidebar_item', ['id' => 'renovacion_datos_moviles', 'url' => '/evaluaciones/renovacion_datos_moviles/create', 'icon' => 'pli-check','text' => 'Renovación de datos móviles', 'is_title' => true]) --}}
-{{-- Prematricula--}}
-
-<li>
-    <a href="{{route('alumno.prematricula.create', user())}}">
-        <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Prematrícula 2021-2</span>
-        <!--span class="label label-success pull-right">N</span-->
-    </a>
-</li> 
+{{-- Prematricula --}}
+@if (config('settings.prematricula'))
+    <li>
+        <a href="{{ route('alumno.prematricula.create', user()) }}">
+            <i class="fa fa-newspaper-o"></i>
+            <span class="menu-title">Prematrícula {{ config('settings.semestre') }}</span>
+            <!--span class="label label-success pull-right">N</span-->
+        </a>
+    </li>
+@endif
 {{-- Sílabos --}}
 
 {{-- Horarios --}}
@@ -110,11 +122,11 @@ user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular', 'is_tit
 
 {{-- Encuesta --}}
 <li>
-    <a href="{{route('alumno.encuesta.index',[user()])}}">
+    <a href="{{ route('alumno.encuesta.index', [user()]) }}">
         <i class="fa fa-check-circle-o"></i>
         <span class="menu-title">Encuesta 2021-2</span>
     </a>
-</li> 
+</li>
 <li>
     <a href="#">
         <i class="fa fa-file-text-o"></i>
@@ -145,13 +157,24 @@ user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular', 'is_tit
 
 <li class="list-header">Tesorería</li>
 
-@include('layout.sidebar._sidebar_item', ['id' => 'alumno_voucher_create', 'url' => '/alumno/'.user()->getId().'/voucher/'.config('settings.semestre'), 'icon' => 'pli-receipt','text' => 'Registro de
-váuchers', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'alumno_voucher_index', 'url' => '/alumno/'.user()->getId().'/vouchers', 'icon' => 'pli-basket-coins','text' => 'Listado de váuchers', 'is_title' =>
-true])
+@include('layout.sidebar._sidebar_item', [
+    'id' => 'alumno_voucher_create',
+    'url' => '/alumno/' . user()->getId() . '/voucher/' . config('settings.semestre'),
+    'icon' => 'pli-receipt',
+    'text' => 'Registro de
+váuchers',
+    'is_title' => true,
+])
+@include('layout.sidebar._sidebar_item', [
+    'id' => 'alumno_voucher_index',
+    'url' => '/alumno/' . user()->getId() . '/vouchers',
+    'icon' => 'pli-basket-coins',
+    'text' => 'Listado de váuchers',
+    'is_title' => true,
+])
 
 
-{{--}}
+{{-- }}
 <li class="list-header">Trámites</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'tramites_alumno_solicitudes', 'url' => route('tramites.alumnos.solicitudes.create', user()->getId()), 'icon' => 'pli-notepad','text' =>
 'FUT', 'is_title' => true])
@@ -160,5 +183,4 @@ true])
 @include('layout.sidebar._sidebar_item', ['id' => 'tramites_alumno_retiro_semestre', 'url' => route('tramites.alumnos.retiro_semestre.create', user()->getId()), 'icon' => 'pli-inbox-out','text' =>
 'Retiro de semestre', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'tramites_alumno_retiro_semestre', 'url' => route('tramites.alumnos.academicos.index', user()->getId()), 'icon' => 'pli-folder-archive','text' =>
-'Administración académica', 'is_title' => true])
---}}
+'Administración académica', 'is_title' => true]) --}}
