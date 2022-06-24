@@ -191,7 +191,7 @@ class MatriculaController extends Controller
             if ($estado_alumno && !$estado_alumno->puede_matricularse) {
                 $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
                 $razon = $razon ? $razon->descripcion : '';
-                return view('errors.401', compact('alumno', 'razon'));A
+                return view('errors.401', compact('alumno', 'razon'));
             }
         }
 
