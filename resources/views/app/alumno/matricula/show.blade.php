@@ -21,7 +21,7 @@
                 <div class="text-right" style="font-size: 9px">
                     {{ Carbon::now() }}
                     <br>
-                    {{ user()->getId() }} - {{$alumno->id}}
+                    {{ user()->getId() }} - {{$alumno->id}} - {{$estado_alumno->id}}
                 </div>
             </div>
         </div>
@@ -110,7 +110,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="5"><span style="font-size: 8px; color: #FFFFFF">{{$alumno->NombreCompleto}} - {{$alumno->getId()}} - {{$alumno->id}}</span></td>
+                            <td colspan="5"><span style="font-size: 8px; color: #FFFFFF">{{$alumno->NombreCompleto}} - {{$alumno->getId()}} - {{$alumno->id}} - {{$estado_alumno->id}}</span></td>
                             <td colspan="2" class="text-bold">Costo total:</td>
                             <td class="text-bold text-right">
                                 S/. {{ $cursos->sum('costo') + $alumno->costo_matricula }}
