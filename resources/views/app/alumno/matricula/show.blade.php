@@ -18,10 +18,10 @@
                 @endif
             </div>
             <div class="col-xs-4 pull-right">
-                <div class="text-right" style="font-size: 10px">
+                <div class="text-right" style="font-size: 9px">
                     {{ Carbon::now() }}
                     <br>
-                    {{ user()->getId() }}
+                    {{ user()->getId() }} - {{$alumno->id}}
                 </div>
             </div>
         </div>
