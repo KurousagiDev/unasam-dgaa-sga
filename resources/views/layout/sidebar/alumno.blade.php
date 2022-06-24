@@ -97,9 +97,17 @@
         <i class="fa fa-newspaper-o"></i>
         <span class="menu-title">Matrícula 2020-2</span>
     </a>
-</li>
-
-@include('layout.sidebar._sidebar_item', ['id' => 'renovacion_datos_moviles', 'url' => '/evaluaciones/renovacion_datos_moviles/create', 'icon' => 'pli-check','text' => 'Renovación de datos móviles', 'is_title' => true]) --}}
+</li> --}}
+@if (user()->Activo && !in_array(user()->proceso_ingreso, ['2021-2', '2022-1']))
+    
+    @include('layout.sidebar._sidebar_item', [
+        'id' => 'evaluaciones_estudiantes',
+        'url' => '/evaluaciones/seguimiento/estudiantes',
+        'icon' => 'pli-check',
+        'text' => 'Cuestionario seguimiento',
+        'is_title' => true,
+    ])
+@endif
 {{-- Prematricula --}}
 @if (config('settings.prematricula'))
     <li>

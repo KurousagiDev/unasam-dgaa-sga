@@ -28,4 +28,6 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     
     Route::resource('fe_retorno_clases', 'FeRetornoClasesController');
 
+    Route::get('seguimiento/estudiantes', 'SeguimientoEstudiantesController@alumnos')->name('evaluaciones.seguimiento_estudiantes.alumnos.create');
+    Route::post('seguimiento/estudiantes', 'SeguimientoEstudiantesController@alumnosStore')->name('evaluaciones.seguimiento_estudiantes.alumnos.store');
 });

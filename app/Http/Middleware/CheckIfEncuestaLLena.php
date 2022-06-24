@@ -10,6 +10,7 @@ use DB;
 use App\Encuesta;
 use Closure;
 use Evaluacion\Models\FeRetornoClases;
+use Evaluacion\Models\SeguimientoEstudiante;
 use Evaluacion\Models\ServicioEducativoAlumno;
 use Evaluacion\Models\ServicioEducativoDocente;
 
@@ -60,15 +61,18 @@ class CheckIfEncuestaLlena
                 if (user()->dnis()->count() === 0) {
                     return redirect(route('alumno.edit', user()->getId()));
                 }
-
             }
 
-          
+
+            if (user()->Activo && !in_array(user()->proceso_ingreso, ['2021-2', '2022-1'])) {
+                if (SeguimientoEstudiante::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
+                    return redirect('/evaluaciones/seguimiento/estudiantes');
+                }
+            }
             /*
             if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
                 return redirect('/evaluaciones/fe_retorno_clases/create');
             }*/
-            
         }
         return $next($request);
     }
