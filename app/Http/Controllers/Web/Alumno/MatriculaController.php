@@ -127,7 +127,7 @@ class MatriculaController extends Controller
 
         }
         //$semestre = $this->inicializarSemestre($request);
-        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->firstOrFail();
 
 
         if (!user()->administrador()) {
@@ -185,7 +185,7 @@ class MatriculaController extends Controller
         }
 
 
-        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->firstOrFail();
 
         if (!user()->administrador()) {
             if ($estado_alumno && !$estado_alumno->puede_matricularse) {
