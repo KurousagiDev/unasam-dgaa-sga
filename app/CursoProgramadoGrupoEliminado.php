@@ -157,7 +157,7 @@ class CursoProgramadoGrupoEliminado extends Model
             'Sede' => $carga->Sede, 'Escuela' => $carga->Escuela, 'Curricula' => $carga->Curricula,
             'Curso' => $carga->Curso, 'Seccion' => $carga->Seccion, 'Grupo' => $carga->Grupo, 'Semestre' => $carga->Semestre,
             'Trabajador' => $carga->Trabajador, 'modificable' => $carga->modificable,
-            'programador_id' => $carga->programador_id, 'CursoProgramadoGrupo' => $carga->CursoProgramadoGrupo,
+            'programador_id' => $carga->programador_id, 'CursoProgramadoGrupo' => $carga->CursoProgramadoGrupo, 'FechaRegistro' => $carga->FechaRegistro,
             'eliminador_id' => user()->id, 'eliminador_type' => get_class(user()),
         ]);
     }
