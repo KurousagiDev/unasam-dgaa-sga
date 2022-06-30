@@ -23,7 +23,7 @@ class CursoProgramadoGrupoEliminado extends Model
 
     protected $fillable = [
         'Sede','Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'CursoProgramadoGrupo',
-        'Grupo' ,'Sede', 'modificable', 'programador_id', 'eliminador_id', 'eliminador_type'
+        'Grupo' ,'Sede', 'modificable', 'programador_id', 'eliminador_id', 'eliminador_type', 'FechaRegistro'
     ];
 
     public function datoscurso()
