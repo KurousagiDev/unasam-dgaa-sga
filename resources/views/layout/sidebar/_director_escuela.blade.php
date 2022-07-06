@@ -12,6 +12,8 @@
 {{-- PROCESOS --}}
 @include('layout.sidebar._director_escuela._procesos')
 
+{{-- REPORTES --}}
+@include('layout.sidebar._director_escuela._reportes')
 
 {{-- TRÁMITES 
 @include('layout.sidebar._director_escuela._tramites')
@@ -32,6 +34,3 @@
 <li class="list-header">Supervisiones</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s07.index'), 'text' => 'Formatos S07', 'is_title' => false])
 
-
-{{-- REPORTES --}}
-@include('layout.sidebar._director_escuela._reportes')

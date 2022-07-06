@@ -78,7 +78,7 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        @include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Solicitud de cursos', 'is_title' => true, 'class'=> 'bg-mint text-white-forced'])
+        @include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Solicitud de cursos', 'is_title' => true])
 
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher', 'icon' => 'pli-receipt','text' => 'Validación de váuchers', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/validacion_matricula', 'icon' => 'pli-receipt-2','text' => 'Validación de matrícula', 'is_title' => true])
@@ -88,10 +88,12 @@
 
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_curso_semestre_index', 'url' => route('escuela.curso_semestre.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Oferta de cursos', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_criticos_virtuales_index', 'url' => '/escuelas/'.user()->escuelas->first()->id.'/criticos_virtuales', 'icon' => 'pli-exclamation', 'text' => 'Cursos críticos', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'pli-gowalla', 'text' => 'Requerimiento de cursos', 'is_title' => true, 'class'=> 'bg-mint text-white-forced'])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'pli-gowalla', 'text' => 'Requerimiento de cursos', 'is_title' => true])
 
         {{--Escuelas--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_index', 'url' => route('escuela.index'), 'text' => 'Índice', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_egresados_index', 'url' => route('escuela.egresados.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Egresados', 'is_title' => true, 'new' => true])
+
         {{--Plan Curricular--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.reporte.consolidado.index', [user()->escuelas->first(),'semestre'=>'2019-1']),'icon' => 'ti-id-badge', 'text' => 'Reporte consolidado', 'is_title' => true])

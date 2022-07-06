@@ -123,7 +123,7 @@ Route::get('test2', 'TestController@test2');
 
 Route::resource('facultad', 'FacultadController');
 Route::resource('escuela', 'EscuelaController');
-Route::resource('egresados', 'Web\Escuela\EgresadosController');
+Route::get('egresados', 'ReporteController@egresados');
 
 /**
  * Econometria 2 - Economia - Desde 2014.

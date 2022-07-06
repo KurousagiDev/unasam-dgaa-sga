@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: Jorge
@@ -54,22 +55,24 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::get('escuela/{escuela}/constancia_no_presencial', 'Web\Escuela\AnalisisNoPresencialController@constancia');
     Route::post('escuela/{escuela}/constancia_no_presencial', 'Web\Escuela\AnalisisNoPresencialController@subirConstancia');
 
+
+    Route::resource('escuela.egresados', 'Web\Escuela\EgresadosController');
+
     /**
      * Evaluacion Recursos
      */
     Route::resource('escuela.evaluacion_recursos_digitales', 'Web\Escuela\EvaluacionRecursosDigitalesController');
 
 
-    Route::get('/escuelas/{escuela}/criticos_virtuales','Web\Escuela\CriticosVirtualesController@index');
-    Route::get('/api/escuelas/{escuela}/criticos_virtuales','Api\Escuela\CriticosVirtualesController@index');
-    Route::patch('/api/escuelas/{escuela}/criticos_virtuales/{critico_id}','Api\Escuela\CriticosVirtualesController@update');
+    Route::get('/escuelas/{escuela}/criticos_virtuales', 'Web\Escuela\CriticosVirtualesController@index');
+    Route::get('/api/escuelas/{escuela}/criticos_virtuales', 'Api\Escuela\CriticosVirtualesController@index');
+    Route::patch('/api/escuelas/{escuela}/criticos_virtuales/{critico_id}', 'Api\Escuela\CriticosVirtualesController@update');
 });
 
 
 Route::group(['middleware' => ['web', 'director_escuela']], function () {
     Route::get('escuela/{escuela}/carga/imprimir', 'Web\Escuela\CargaController@create_print')->name('escuela.carga.imprimir');
     Route::resource('escuela.carga', 'Web\Escuela\CargaController');
-
 });
 
 /**

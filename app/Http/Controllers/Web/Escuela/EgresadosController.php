@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web\Escuela;
 
+use App\Escuela;
 use App\Traits\AsignaVariables;
 use PDF;
 use DB;
@@ -19,18 +20,19 @@ class EgresadosController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Escuela $escuela)
     {
-        $semestre = $this->inicializarSemestre(request());
-        $por_facultad = request()->has('facultad') ? true : false;
-        if ($por_facultad) {
-            $escuelas = collect(DB::connection('sqlsrv')->select('EXEC kw_facultad_alumnos_egresados_general ?', [$semestre]));
-        } else {
-            $escuelas = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_alumnos_egresados_general ?', [$semestre]));
-        }
 
+        $this->authorizeForUser(user(), 'manage', $escuela);
+        $semestre = $this->inicializarSemestre();
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas('1978-1');
 
-        return PDF::loadView('app.escuela.egresados.index', compact('escuelas', 'semestre', 'por_facultad'))->stream('Lista de alumnos egresados por ' . ($por_facultad ? 'facultad' : 'programa de estudio') . ' - ' . $semestre . '.pdf');
+        $egresados = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_egresados ?, ?', [$semestre, $escuela->escuela_id]));
+        $egresados = $this->convierteConsultaAObjeto($egresados);
+
+        return view('app.escuela.egresados.index', compact('egresados', 'escuelas', 'semestres', 'escuela', 'semestre'));
+
+        // return PDF::loadView('app.escuela.egresados.index', compact('escuelas', 'semestre', 'por_facultad'))->stream('Lista de alumnos egresados por ' . ($por_facultad ? 'facultad' : 'programa de estudio') . ' - ' . $semestre . '.pdf');
 
     }
 

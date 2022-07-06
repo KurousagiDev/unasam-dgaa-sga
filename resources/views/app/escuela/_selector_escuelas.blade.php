@@ -22,4 +22,10 @@
            class="btn btn-default">Seleccionar
         </a>
     </div>
+    @if(isset($exportable) && $exportable)
+    <div class="col-md-4 text-right">
+        <h5>&nbsp;</h5>
+        <button class="btn btn-default" @click="iniciarTabla">Opciones de exportación</button>
+    </div>
+    @endif
 </div>

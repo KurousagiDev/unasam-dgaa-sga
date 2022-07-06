@@ -153,4 +153,19 @@ class ReporteController extends Controller
             'docentes_contratados' => $docentes->contratados
         ]);
     }
+
+    public function egresados()
+    {
+        $semestre = $this->inicializarSemestre(request());
+        $por_facultad = request()->has('facultad') ? true : false;
+        if ($por_facultad) {
+            $escuelas = collect(DB::connection('sqlsrv')->select('EXEC kw_facultad_alumnos_egresados_general ?', [$semestre]));
+        } else {
+            $escuelas = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_alumnos_egresados_general ?', [$semestre]));
+        }
+
+
+        return PDF::loadView('app.escuela.egresados.print', compact('escuelas', 'semestre', 'por_facultad'))->stream('Lista de alumnos egresados por ' . ($por_facultad ? 'facultad' : 'programa de estudio') . ' - ' . $semestre . '.pdf');
+
+    }
 }
