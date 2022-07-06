@@ -50,10 +50,10 @@
                                                 <td>{{ $egresado->codigo }}</td>
                                                 <td>{{ $egresado->nombre_completo }}</td>
                                                 <td>{{ $egresado->email }}</td>
-                                                <td class="text-center">{{ $egresado->creditos_obligatorios_aprobados }}</td>
-                                                <td class="text-center">{{ $egresado->creditos_electivos_aprobados }}</td>
-                                                <td class="text-center">{{ $egresado->creditos_obligatorios_necesarios }}</td>
-                                                <td class="text-center">{{ $egresado->creditos_electivos_necesarios }}</td>
+                                                <td class="text-center">{{ $egresado->obligatorios_aprobados }}</td>
+                                                <td class="text-center">{{ $egresado->electivos_aprobados }}</td>
+                                                <td class="text-center">{{ $egresado->obligatorios_necesarios }}</td>
+                                                <td class="text-center">{{ $egresado->electivos_necesarios }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
