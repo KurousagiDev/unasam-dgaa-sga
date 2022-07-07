@@ -91,13 +91,17 @@
 
 
 <li class="list-header">Procesos</li>
-{{-- Matricula
-<li>
-    <a href="{{route('alumno.matricula.create', user())}}">
-        <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matrícula 2020-2</span>
-    </a>
-</li> --}}
+{{-- Matricula--}}
+
+@if (config('settings.matricula'))
+    <li>
+        <a href="{{ route('alumno.matricula.create', user()) }}">
+            <i class="fa fa-newspaper-o"></i>
+            <span class="menu-title">Matrícula {{ config('settings.semestre') }}</span>
+            <!--span class="label label-success pull-right">N</span-->
+        </a>
+    </li>
+@endif
 @if (user()->Activo && !in_array(user()->proceso_ingreso, ['2021-2', '2022-1']))
     
     @include('layout.sidebar._sidebar_item', [

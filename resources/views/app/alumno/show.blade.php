@@ -162,6 +162,17 @@
                             </div>
                         </div>
                     @endif
+                    @if (config('settings.matricula'))
+                        <div class="panel">
+                            <div class="panel-body">
+                                <h2>La matrícula del ciclo {{config('settings.semestre')}} está activa:</h2>
+                                <a href="{{ route('alumno.matricula.create', [$alumno]) }}"
+                                   class="btn btn-sm btn-primary pull-right" type="submit"><i
+                                       class="psi-right-4 icon-fw"></i> Ir a la matrícula
+                                </a>
+                            </div>
+                        </div>
+                    @endif
                     {{-- Cursos matrículados
 					 @include('app.alumno._show.cursos', ['alumno' => $alumno]) --}}
 
