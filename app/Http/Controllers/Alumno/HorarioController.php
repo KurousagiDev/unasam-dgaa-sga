@@ -95,9 +95,9 @@ class HorarioController extends Controller
         }
 
         $semestre = Semestre::findOrFail($id);
-        $horario = DB::connection('sqlsrv')->selectOne("exec spIT_CAReporteHorarioAlumnoZet ?,?,?",
+       /* $horario = DB::connection('sqlsrv')->selectOne("exec spIT_CAReporteHorarioAlumnoZet ?,?,?",
             ['01', $semestre->Semestre, $alumno->getId()]);
-
+*/
         $horario = collect(DB::connection('sqlsrv')->select("exec kw_alumno_horario_personalizado ?,?",
             [$alumno->getId(), $semestre->Semestre]));
         $titulos = $horario->groupBy('Numero');
