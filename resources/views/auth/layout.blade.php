@@ -12,7 +12,7 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item"
+                <div class="item active"
                      style="background-image:url(/images/bg/bg_jornada_bienvenida_2022_1_1.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
