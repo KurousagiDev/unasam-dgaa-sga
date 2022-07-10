@@ -100,6 +100,7 @@ Route::group(['middleware' => ['auth:admin,alumno']], function () {
  */
 
 Route::group(['middleware' => ['auth:admin,docente']], function () {
+    Route::get('trabajador/{trabajador}/silabo/{alternativa}/copiar', 'Api\Trabajador\SilaboController@copiar');
     Route::resource('trabajador.silabo', 'Api\Trabajador\SilaboController');
 });
 

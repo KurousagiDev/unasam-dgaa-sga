@@ -25,7 +25,6 @@ class CheckIfEncuestaLlena
      */
     public function handle($request, Closure $next)
     {
-        //dd('docente');
         if (guard() == 'docente') {
 
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 27)->get()->isEmpty()) {
