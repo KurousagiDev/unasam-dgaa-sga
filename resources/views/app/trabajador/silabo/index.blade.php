@@ -492,7 +492,7 @@
                             curso_programado_id: self.carga.curso_programado_id
                         }).then(function(response) {
                             swal('Correcto', response.data.msg || 'Silabo copiado', 'success');
-                            //location.reload();
+                            location.reload();
                         }).catch(function(response) {
                             swal('Error', response.data.message, 'error');
                         });

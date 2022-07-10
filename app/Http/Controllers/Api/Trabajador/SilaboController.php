@@ -115,9 +115,10 @@ class SilaboController extends Controller
     {
         $carga_alternativa = CursoProgramado::findOrFail($alternativa);
         $carga_nueva = CursoProgramado::findOrFail($request->get('curso_programado_id'));
-
-        if ($carga_nueva->silabo) {
-            return response('Ya existe un silabo guardado, pase a editarlo', 401);
+        if (!!$carga_nueva->silaboCompetencia) {
+            return response([
+                'message' => 'Ya existe un silabo guardado, pase a editarlo'
+            ], 401);
         }
 
         $silabo = $carga_alternativa->silaboCompetencia;
