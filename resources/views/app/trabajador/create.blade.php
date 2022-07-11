@@ -55,7 +55,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="dni" class="control-label">Dni</label>
-                                    <input type="number" class="form-control" id="dni" min="10000000" max="99999999"
+                                    <input type="number" class="form-control" id="dni" min="00000000" max="99999999"
                                            placeholder="Dni" name="Dni" required>
                                 </div>
                             </div>
