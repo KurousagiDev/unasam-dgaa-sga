@@ -24,6 +24,11 @@ class VouchersController extends Controller
                 return $this->like($v->nombre_completo, $busqueda) || $this->like($v->codigo, $busqueda) || $this->like($v->numero, $busqueda);
             });
         }
+        if((int)request('exonerados') === 1){
+            $vouchers = $vouchers->filter(function ($v) use ($busqueda){
+                return $this->like($v->tipo, 'exonerado') || $this->like($v->tipo, 'hermanos');
+            });
+        }
 
         $alumnos = $vouchers->groupBy('alumno_id')->paginate(15);
 

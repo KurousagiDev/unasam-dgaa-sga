@@ -27,13 +27,19 @@
 						</select>
 						<input type="hidden" id="validos_value" value="{{ (int)request('validos')?:0 }}">
 					</div>
-					<div class="col-md-2">
+					<div class="col-md-3">
 						<label>&nbsp;</label><br>
-						<a :href="'/tesoreria/vouchers?semestre={{$semestre}}&validos='+validados+'&revisados='+revisados"
+						<input type="checkbox" class="labelauty" data-labelauty="Solo exonerados" name="exonerados" :true-value="1" :false-value="0" v-model="exonerados">	
+						<a :href="'/tesoreria/vouchers?semestre={{$semestre}}&validos='+validados+'&revisados='+revisados+'&exonerados='+exonerados"
 						   class="btn btn-default">Seleccionar
 						</a>
+						
+						<input type="hidden" id="exonerados_value" value="{{ (int)request('exonerados')?:0 }}">
 					</div>
-					<div class="col-md-4"><label>Búsqueda</label><br>
+					<div class="col-md-2">
+						
+					</div>
+					<div class="col-md-3"><label>Búsqueda</label><br>
 						<div class="input-group mar-btm">
 							<input class="form-control" id="busqueda" name="busqueda" v-model="busqueda" value="{{request('busqueda')?:''}}">
 							<span class="input-group-btn">
@@ -249,11 +255,22 @@
             vertical-align: middle !important;
         }
 
+		input.labelauty + label {
+            display: inline-block !important;
+        }
+
 	</style>
 	<link rel="stylesheet" href="{{asset('css/plugins/jquery.fancybox.css')}}">
+	<link rel="stylesheet" href="{{asset('css/plugins/labelauty.css')}}">
 
 @endsection
 @section('js')
 	<script src="{{asset('js/plugins/jquery.fancybox.js')}}"></script>
-	<script src="/js/addons/tesoreria/vouchers/index.js"></script>
+	<script src="{{asset('js/plugins/labelauty.js')}}"></script>
+	<script src="/js/addons/tesoreria/vouchers/index.js?1234"></script>
+	<script>
+		$(document).ready(function(){
+			$(".labelauty").labelauty(); 
+		})
+	</script>
 @endsection
