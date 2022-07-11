@@ -56,10 +56,6 @@ class HomeController extends Controller
     {
         if (guard() == 'alumno') {
             if (user()->encuestable) {
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 27)->get()->isEmpty()) {
-                    return redirect(route('encuesta.index'));
-                }
-
                 if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                     return redirect(route('evaluaciones.actualizacion_datos.create'));
                 }
@@ -71,6 +67,10 @@ class HomeController extends Controller
             if (user()->Activo && !in_array(user()->proceso_ingreso, ['2021-2', '2022-1'])) {
                 if (SeguimientoEstudiante::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
                     return redirect('/evaluaciones/seguimiento/estudiantes');
+                }
+                
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 28)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
                 }
             }
             
