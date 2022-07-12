@@ -295,7 +295,6 @@
                             </div> --}}
                         </div>
                     </div>
-                    @if(user()->administrador())
                     <hr v-if="carga.alternativas.length > 0 && (!carga.tiene_silabo && !carga.tiene_competencias)">
                     <div class="row" v-if="carga.alternativas.length > 0 && (!carga.tiene_silabo && !carga.tiene_competencias)">
                         <div class="col-md-12">
@@ -314,7 +313,6 @@
                             <button class="btn btn-primary" :disabled="alternativa === 0" @click="copiarSilabo(alternativa)">Copiar sílabo</button>
                         </div>
                     </div>
-                    @endif
 
                     <!--div class="row">
                             <div class="col-md-12">
