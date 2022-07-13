@@ -22,7 +22,7 @@ class AddAuditCookie
         if(!!$request->cookie('laravel_device')){
             return $next($request);
         }
-        (cookie()->forever('laravel_device', 'Uuid::generate()->string'));
+//(cookie()->forever('laravel_device', 'Uuid::generate()->string'));
         return $next($request);
     }
 }
