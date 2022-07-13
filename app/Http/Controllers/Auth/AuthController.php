@@ -70,7 +70,7 @@ class AuthController extends Controller
             return redirect('/');
         }
         Session::flash('message', 'Credenciales incorrectas');
-
+/*
         DB::connection('sqlsrv')->table('audit.usuario_ingresos')->create([
 'usuario_id' => 
 'usuario_type' => 
@@ -79,7 +79,7 @@ class AuthController extends Controller
 'nombre_usuario' => 
 'cliente' => 
         ]);
-
+*/
         return redirect('login');
 
     }
