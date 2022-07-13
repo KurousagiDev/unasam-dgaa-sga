@@ -17,11 +17,17 @@ class AddAuditCookie
     public function handle($request, Closure $next)
     {
         $response = new \Illuminate\Http\Response('laravel_device');
-        
-        if(!!$request->cookie('laravel_device')){
+
+        if(get_class($next($request)) === 'Symfony\Component\HttpFoundation\BinaryFileResponse'){
             return $next($request);
         }
-        
-        return $next($request)->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
+        if (!!$request->cookie('laravel_device')) {
+        }
+        $response = $next($request);
+
+        $response->headers->set('Access-Control-Allow-Origin', '*');
+        $response->headers->set('Access-Control-Allow-Methods', 'POST, GET, OPTIONS, PUT, DELETE');
+        $response->headers->set('Access-Control-Allow-Headers', 'Content-Type, Accept, Authorization, X-Requested-With, Application');
+        return $response->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
     }
 }
