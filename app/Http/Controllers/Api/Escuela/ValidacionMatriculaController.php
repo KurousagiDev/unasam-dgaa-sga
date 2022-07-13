@@ -79,10 +79,14 @@ class ValidacionMatriculaController extends Controller
 
         $this->authorizeForUser(user(), 'validarMatricula', [$alumno, $semestre]);
 
-        $alumno->matriculas()->delete();
+        $alumno->matriculas()->where('semestre', $semestre)->delete();
 
         $alumno->pago = false;
         $alumno->save();
+
+        $alumno->rendimientosSinCurricula($semestre->Semestre)->update([
+            'modificable' => true
+        ]);
 
         return response([
         ], 200);
