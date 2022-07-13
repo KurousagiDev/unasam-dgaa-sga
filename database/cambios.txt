@@ -1,0 +1,7 @@
+En silabos cambiar Editar por Guardar Avance.
+    Ponerle el docente de practica y la modalidad
+
+Reporte de horario por ambiente para docentes.
+
+
+En el indice de tutorados, agregar el correo institucional

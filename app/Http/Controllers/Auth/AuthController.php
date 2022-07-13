@@ -70,6 +70,16 @@ class AuthController extends Controller
             return redirect('/');
         }
         Session::flash('message', 'Credenciales incorrectas');
+
+        DB::connection('sqlsrv')->table('audit.usuario_ingresos')->create([
+'usuario_id' => 
+'usuario_type' => 
+'ip' => 
+'cookie' => 
+'nombre_usuario' => 
+'cliente' => 
+        ]);
+
         return redirect('login');
 
     }
