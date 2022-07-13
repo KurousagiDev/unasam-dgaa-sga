@@ -250,7 +250,7 @@
         var option = {
             title: {
                 text: 'Actividad Semestral',
-                subtext: '2017-1',
+                subtext: '{{config("settings.semestre")}}',
                 x: 'left'
             },
             tooltip: {
