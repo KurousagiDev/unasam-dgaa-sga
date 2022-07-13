@@ -67,6 +67,10 @@ class ValidacionMatriculaController extends Controller
         $alumno->pago = true;
         $alumno->save();
 
+        $alumno->rendimientosSinCurricula($semestre)->update([
+            'modificable' => false
+        ]);
+
         return response([
         ], 200);
     }
