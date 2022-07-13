@@ -20,7 +20,8 @@ class Configuracion extends Model
         'pedir_ficha' => 'boolean',
         'vouchers' => 'boolean',
         'numero_maximo_cursos' => 'integer',
-        'permitir_adelantar_cursos' => 'boolean'
+        'permitir_adelantar_cursos' => 'boolean',
+        'puede_matricular' => 'boolean',
     ];
 
     /**
