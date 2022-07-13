@@ -20,7 +20,7 @@ class Matricula extends Model
     ];
 
     protected $fillable = [
-        'validado', 'verificado', 'validador_id', 'validador_type',  'verificador_id', 'verificador_type', 'fecha_validacion', 'semestre', 'exonerado'
+        'validado', 'verificado', 'validador_id', 'validador_type',  'verificador_id', 'verificador_type', 'fecha_validacion', 'semestre', 'exonerado', 'uuid'
     ];
 
     /*

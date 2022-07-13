@@ -8,7 +8,7 @@
         <div class="row">
             <div class="col-xs-8">
                 @if ($alumno->pago)
-                    <h2>Ficha de Matricula
+                    <h2>Ficha de Matrícula
                         <small>{{ $semestre->Semestre }}</small>
                     </h2>
                 @else
@@ -21,7 +21,7 @@
                 <div class="text-right" style="font-size: 9px">
                     {{ Carbon::now() }}
                     <br>
-                    {{ user()->getId() }} - {{$alumno->id}} - {{$estado_alumno->id}}
+                    {{ user()->getId() }} - {{ $alumno->id }} - {{ $estado_alumno->id }}
                 </div>
             </div>
         </div>
@@ -54,7 +54,7 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <table class="table table-bordered" width="100%">
+                <table class="table table-bordered table-condensed" width="100%">
                     <thead>
                         <tr>
                             <th>N°</th>
@@ -74,9 +74,9 @@
                                 <td style="white-space: nowrap">{{ $curso->Curricula }} {{ $curso->Curso }}</td>
                                 <td>{{ $curso->Seccion }} - {{ $curso->Grupo }}</td>
                                 <td>{{ $curso ? $curso->curso->Nombre : '' }}</td>
-                                <td>{{ $curso ? $curso->curso->Ciclo : '' }}</td>
-                                <td>{{ $curso ? $curso->curso->NumeroCreditos : '' }}</td>
-                                <td>{{ $curso->veces }}</td>
+                                <td class="text-center">{{ $curso ? $curso->curso->Ciclo : '' }}</td>
+                                <td class="text-center">{{ $curso ? $curso->curso->NumeroCreditos : '' }}</td>
+                                <td class="text-center">{{ $curso->veces }}</td>
                                 @if ($semestre->Semestre == '2020-1')
                                     <td class="text-right">{{ $curso ? ($curso->costo = $curso->curso->NumeroCreditos * 0) : '' }}.00
 
@@ -110,7 +110,8 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="5"><span style="font-size: 8px; color: #FFFFFF">{{$alumno->NombreCompleto}} - {{$alumno->getId()}} - {{$alumno->id}} - {{$estado_alumno->id}}</span></td>
+                            <td colspan="5"><span style="font-size: 8px; color: #FFFFFF">{{ $alumno->NombreCompleto }} - {{ $alumno->getId() }} -
+                                    {{ $alumno->id }} - {{ $estado_alumno->id }}</span></td>
                             <td colspan="2" class="text-bold">Costo total:</td>
                             <td class="text-bold text-right">
                                 S/. {{ $cursos->sum('costo') + $alumno->costo_matricula }}
@@ -146,7 +147,6 @@
                 </div>
             </div>
         @else
-          
         @endif
         <div class="row">
             <div class="col-xs-12">
@@ -173,12 +173,17 @@
                 <h4 class="text-danger">Motivo: {{ utf8_encode($estado_alumno->detalle_estado->razon) }}</h4>
             </div>
         @endif
-        @if ($alumno->pago)
-            <!--div class="row">
-                <div class="col-xs-4 col-xs-offset-8 text-right">
-                    {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre])) !!}
+        @if ($validacion)
+            <div class="row">
+                <div class="col-xs-8 mt-5" style="font-size: 10px; margin-top: 50px">
+                    <p class="text-muted"><b> Puede verificar la validez de esta constancia en la siguiente url: </b>
+                        <br>
+                        <span class="text-muted">{{config('app.url').'/constancias/verificar/'.$validacion->uuid}}</span></p>
                 </div>
-            </div-->
+                <div class="col-xs-4 text-right">
+                    {!! QrCode::errorCorrection('M')->margin(0)->size(140)->generate(config('app.url') . '/constancias/verificar/' . $validacion->uuid) !!}
+                </div>
+            </div>
         @endif
     </div>
 @endsection

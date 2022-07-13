@@ -87,14 +87,16 @@ class CambioGruposController extends Controller
         $alumnos->map(function ($alumno) use ($request, $escuela, $semestre) {
             $alumno->nombre = utf8_encode($alumno->nombre);
             $alumno->veces = Rendimiento::where('Alumno', $alumno->codigo)->where('Escuela', $escuela->escuela_id)
-                    ->where('Curso', $request->get('curso'))->conAmnistia()->where('Promedio', '<', '11')
-                    ->where('Semestre', '<', $semestre)->count() + 1;
+                ->where('Curso', $request->get('curso'))->conAmnistia()->where('Promedio', '<', '11')
+                ->where('Semestre', '<', $semestre)->count() + 1;
             $alumno->seccion_seleccionada = $alumno->seccion . '-' . $alumno->grupo;
             $alumno->cargando = false;
             return $alumno;
         });
-        $secciones = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
-            ['01', $escuela->escuela_id, $request->get('curricula'), $request->get('curso'), $semestre, 'B']));
+        $secciones = collect(DB::connection('sqlsrv')->select(
+            'EXEC kw_secciones_programadas ?,?,?,?,?,?',
+            ['01', $escuela->escuela_id, $request->get('curricula'), $request->get('curso'), $semestre, 'B']
+        ));
 
 
         return response([
@@ -111,8 +113,6 @@ class CambioGruposController extends Controller
      */
     public function edit(Escuela $escuela, $id)
     {
-
-
     }
 
     /**
@@ -146,10 +146,15 @@ class CambioGruposController extends Controller
             ], 403);
         }
         if (!user()->administrador()) {
-          /*return response([
+            /*return response([
                 'message' => 'Periodo de cambio de grupos terminado'
             ], 403);
 */
+            if (!$rendimiento->modificable) {
+                return response([
+                    'message' => 'No se puede modificar, ya está validado'
+                ], 403);
+            }
         }
         /**
          * Actualiza el rendimiento

@@ -3,7 +3,7 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Uuid;
+use Faker\Provider\Uuid;
 
 class AddAuditCookie
 {
@@ -16,13 +16,12 @@ class AddAuditCookie
      */
     public function handle($request, Closure $next)
     {
-        //dd('A');
-        $response = new \Illuminate\Http\Response('Hello World');
+        $response = new \Illuminate\Http\Response('laravel_device');
         
         if(!!$request->cookie('laravel_device')){
             return $next($request);
         }
-//(cookie()->forever('laravel_device', 'Uuid::generate()->string'));
-        return $next($request);
+        
+        return $next($request)->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
     }
 }

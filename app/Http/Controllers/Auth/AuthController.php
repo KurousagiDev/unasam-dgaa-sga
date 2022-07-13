@@ -9,11 +9,12 @@ use App\User;
 use Auth;
 use Illuminate\Support\Facades\Session;
 use App\Alumno;
-use Symfony\Component\HttpFoundation\Request;
 use Validator;
 use Redirect;
 use App\Http\Controllers\Controller;
-
+use Carbon\Carbon;
+use DB;
+use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
@@ -67,21 +68,24 @@ class AuthController extends Controller
         }
         if (!is_null($usuario)) {
             $auth->login($usuario, $request->get('remember') == 1);
+
+            DB::connection('sqlsrv')->table('audit.usuario_ingresos')->insert([
+                'usuario_id' => $usuario->getId(),
+                'usuario_type' => get_class($usuario),
+                'ip' => $request->ip(),
+                'cookie' => $request->cookie('laravel_device') ?: 'Not set',
+                'nombre_usuario' => $usuario->getName(),
+                'cliente' => $request->header('User-Agent'),
+                'created_at' => Carbon::now()->toDateTimeString()
+            ]);
+
+
             return redirect('/');
         }
         Session::flash('message', 'Credenciales incorrectas');
-/*
-        DB::connection('sqlsrv')->table('audit.usuario_ingresos')->create([
-'usuario_id' => 
-'usuario_type' => 
-'ip' => 
-'cookie' => 
-'nombre_usuario' => 
-'cliente' => 
-        ]);
-*/
-        return redirect('login');
 
+
+        return redirect('login');
     }
 
     /**
@@ -93,5 +97,4 @@ class AuthController extends Controller
         Session::flush();
         return redirect('login');
     }
-
 }
