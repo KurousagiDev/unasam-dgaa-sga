@@ -15,6 +15,7 @@ use App\Http\Controllers\Controller;
 use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
+use Faker\Provider\Uuid;
 
 class AuthController extends Controller
 {
@@ -33,7 +34,7 @@ class AuthController extends Controller
      */
     public function showLoginForm()
     {
-        return view('auth.login');
+        return response(view('auth.login'))->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
     }
 
     /**

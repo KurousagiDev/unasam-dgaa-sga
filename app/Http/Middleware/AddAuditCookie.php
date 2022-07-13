@@ -16,6 +16,7 @@ class AddAuditCookie
      */
     public function handle($request, Closure $next)
     {
+        return $next($request);
         $response = new \Illuminate\Http\Response('laravel_device');
 
         if(get_class($next($request)) === 'Symfony\Component\HttpFoundation\BinaryFileResponse'){
@@ -24,7 +25,8 @@ class AddAuditCookie
         if (!!$request->cookie('laravel_device')) {
             return $next($request);
         }
+        $response = $next($request);
 
-        return $next($request)->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
+        return $response->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
     }
 }
