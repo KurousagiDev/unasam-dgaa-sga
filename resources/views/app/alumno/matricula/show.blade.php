@@ -7,7 +7,7 @@
         @include('auth._header')
         <div class="row">
             <div class="col-xs-8">
-                @if ($alumno->pago)
+                @if ($validacion)
                     <h2>Ficha de Matrícula
                         <small>{{ $semestre->Semestre }}</small>
                     </h2>
@@ -64,7 +64,7 @@
                             <th>Ciclo</th>
                             <th>Créditos</th>
                             <th>Vez</th>
-                            <th>Costo{{ !$alumno->pago || $semestre->Semestre != '2020-0' ? '.' : '' }}</th>
+                            <th>Costo{{ !$validacion || $semestre->Semestre != '2020-0' ? '.' : '' }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -135,7 +135,7 @@
             </div>
         @endif
 
-        @if ($alumno->pago)
+        @if ($validacion)
             <div class="row">
                 <div class="col-xs-12">
                     <p>
@@ -157,7 +157,7 @@
             </div>
         </div>
 
-        @if (!$alumno->pago)
+        @if (!$validacion)
             @if ($semestre->Semestre != '2020-0')
                 <div class="row">
                     <div class="col-xs-12">
