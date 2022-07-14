@@ -334,17 +334,20 @@ class AlumnoController extends Controller
         return view('pages.alumno.Inasistencias.index', compact('alumno', 'cursos', 'num_semana', 'inasistencias'));
     }
 
-    public function constancia(Alumno $alumno)
+    public function constancia(Alumno $alumno, Request $request)
     {
-        /*if (!user()->administrador()) {
-          //  abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
-        }*/
+        $re_emitir = false;
+        $uuid = Uuid::uuid();
+        if (!user()->administrador()) {
+            $re_emitir = $request->has('corregir');
+            $uuid = $request->get('uuid');
+        }
 
         $tipo = 'pronabec2022b';
 
         $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
 
-        if ($constancia_generada) {
+        if ($constancia_generada && !$re_emitir) {
             return redirect('/constancias/verificar/' . $constancia_generada->uuid);
         }
 
@@ -356,7 +359,7 @@ class AlumnoController extends Controller
         $numero = Constancia::where('tipo', $tipo)->get()->count();
 
         $constancia = Constancia::create([
-            'uuid' => Uuid::uuid(),
+            'uuid' => $uuid,
             'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp,
             'numero' => $numero + 1,
             'tipo' => $tipo,
