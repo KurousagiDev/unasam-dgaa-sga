@@ -359,7 +359,7 @@ class AlumnoController extends Controller
 
         $constancia = Constancia::create([
             'uuid' => $uuid,
-            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp,
+            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp . '-' . $numero . '-' . rand(1, 10),
             'numero' => $numero + 1,
             'tipo' => $tipo,
             'receptor_id' => $alumno->getId(),
@@ -374,13 +374,24 @@ class AlumnoController extends Controller
         return redirect('/constancias/verificar/' . $constancia->uuid);
     }
 
-    public function constanciaEspecial(Alumno $alumno)
+    public function constanciaEspecial(Alumno $alumno, Request $request)
     {
-        if ($alumno->codigo != '191.2503.059' && $alumno->codigo != '191.3503.023') {
-            abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
+        if (!user()->administrador()) {
+            if ($alumno->codigo != '191.2503.059' && $alumno->codigo != '191.3503.023') {
+                abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
+            }
         }
 
+        $re_emitir = false;
+        $uuid = Uuid::uuid();
         $tipo = 'pronabec2021E';
+
+        if (user()->administrador()) {
+            $re_emitir = $request->has('corregir');
+            $uuid = $request->get('uuid');
+            $tipo = 'pronabec2021';
+        }
+
 
         $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
 
@@ -395,8 +406,8 @@ class AlumnoController extends Controller
         $numero = Constancia::where('tipo', $tipo)->get()->count();
 
         $constancia = Constancia::create([
-            'uuid' => Uuid::uuid(),
-            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp,
+            'uuid' => $uuid,
+            'codigo' => 'C' . config('settings.semestre') . '-' . $tipo . '-' . Carbon::now()->timestamp . '-' . $numero . '-' . rand(1, 10),
             'numero' => $numero + 1,
             'tipo' => $tipo,
             'receptor_id' => $alumno->getId(),
@@ -446,8 +457,8 @@ class AlumnoController extends Controller
             'tipo' => $tipo,
             'receptor_id' => $alumno->getId(),
             'receptor_type' => get_class($alumno),
-            'emisor_id' => user()?user()->getId():$alumno->getId(),
-            'emisor_type' => get_class(user()?user():$alumno)
+            'emisor_id' => user() ? user()->getId() : $alumno->getId(),
+            'emisor_type' => get_class(user() ? user() : $alumno)
         ]);
 
         $pdf = PDF::loadView('certificaciones.alumno.pronabec_antiguo', compact('resultado', 'alumno', 'constancia'))
