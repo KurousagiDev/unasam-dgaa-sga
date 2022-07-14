@@ -338,7 +338,7 @@ class AlumnoController extends Controller
     {
         $re_emitir = false;
         $uuid = Uuid::uuid();
-        if (!user()->administrador()) {
+        if (user()->administrador()) {
             $re_emitir = $request->has('corregir');
             $uuid = $request->get('uuid');
         }
@@ -346,8 +346,6 @@ class AlumnoController extends Controller
         $tipo = 'pronabec2022b';
 
         $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
-
-        dd($re_emitir, $request->all());
 
         if ($constancia_generada && !$re_emitir) {
             return redirect('/constancias/verificar/' . $constancia_generada->uuid);
