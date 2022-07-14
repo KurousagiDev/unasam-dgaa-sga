@@ -213,7 +213,7 @@ class MatriculaController extends Controller
 
         $constancia = Constancia::create([
             'uuid' => Uuid::uuid(),
-            'codigo' => 'C' . config('settings.semestre') . '-MATRICULA-' . Carbon::now()->timestamp,
+            'codigo' => 'C' . config('settings.semestre') . '-MATRICULA-' . Carbon::now()->timestamp.'-'.$alumno->id,
             'numero' => $numero + 1,
             'tipo' => $tipo,
             'receptor_id' => $alumno->getId(),
