@@ -347,10 +347,11 @@ class AlumnoController extends Controller
 
         $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
 
+        dd($re_emitir, $request->all());
+
         if ($constancia_generada && !$re_emitir) {
             return redirect('/constancias/verificar/' . $constancia_generada->uuid);
         }
-        dd('A');
         $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?', ['2021-1', $alumno->getId()]);
         $resultados = $this->convierteConsultaAObjeto($resultados);
         $resultado = $resultados->first();
