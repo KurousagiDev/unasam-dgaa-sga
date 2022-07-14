@@ -395,7 +395,7 @@ class AlumnoController extends Controller
 
         $constancia_generada = Constancia::where('tipo', $tipo)->where('receptor_id', $alumno->getId())->where('receptor_type', get_class($alumno))->first();
 
-        if ($constancia_generada) {
+        if ($constancia_generada && !$re_emitir) {
             return redirect('/constancias/verificar/' . $constancia_generada->uuid);
         }
 
