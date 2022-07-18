@@ -12,20 +12,12 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item active"
-                     style="background-image:url(/images/bg/bg_jornada_bienvenida_2022_1_1.png);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
-                <div class="item"
-                     style="background-image:url(/images/bg/bg_jornada_bienvenida_2022_1_2.png);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
-                <a href="https://sisres.unasam.edu.pe/Resoluciones/RCUR/RCUR-451-2021-UNASAM.pdf" class="item"
-                     style="background-image:url(/images/bg/bg_tutoria_1.png);
+                <a href="https://bit.ly/3OeLgcS" class="item active"
+                     style="background-image:url(/images/bg/bg_docentes_20221_1.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
                 <div class="item"
-                     style="background-image:url(/images/bg/bg_tutoria_2.png);
+                     style="background-image:url(/images/bg/bg_docentes_20221_2.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
 
