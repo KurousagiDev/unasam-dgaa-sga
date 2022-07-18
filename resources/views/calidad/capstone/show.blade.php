@@ -49,6 +49,8 @@
 							<td class="text-center">@{{ curso.ciclo }}</td>
 							<td class="text-center" v-for="resultado in escuela.resultados">
 								<q-checkbox dense :val="resultado.id" v-model="curso.resultados_seleccionados" @click.native="agregarResultado(curso)"></q-checkbox>
+								
+								<q-tooltip>@{{ resultado.codigo }}</q-tooltip>
 							</td>
 							<td style="font-size: 10px">
 								<div class=" ellipsis-3-lines">
