@@ -10,7 +10,7 @@ class CapstoneController extends Controller
 {
     public function index()
     {
-        return Escuela::withCount('resultados')->get();
+        return $this->convierteModelosAObjeto(Escuela::withCount('resultados')->get());
     }
 
     public function show(Escuela $escuela)
