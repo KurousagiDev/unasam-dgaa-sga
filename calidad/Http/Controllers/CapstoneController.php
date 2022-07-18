@@ -37,6 +37,7 @@ class CapstoneController extends Controller
         $curso->resultados_seleccionados = $curso->resultados->pluck('id');
         $curso->nombre = utf8_encode($curso->nombre);
         $curso->sumilla = utf8_encode($curso->sumilla);
+        $curso->resultados = $this->convierteModelosAObjeto($curso->resultados);
         return $curso;
     }
 }
