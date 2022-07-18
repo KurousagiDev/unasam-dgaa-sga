@@ -35,6 +35,8 @@ class CapstoneController extends Controller
     {
         $curso->resultados()->sync($request->get('resultados_seleccionados'));
         $curso->resultados_seleccionados = $curso->resultados->pluck('id');
+        $curso->nombre = utf8_decode($curso->nombre);
+        $curso->sumilla = utf8_decode($curso->sumilla);
         return $curso;
     }
 }
