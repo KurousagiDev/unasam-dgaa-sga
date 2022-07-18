@@ -101,7 +101,7 @@
                 <p><b>1.8. Tipo de curso:</b></p>
             </div>
             <div class="col-xs-6">
-                {{ $cursoprogramado->datoscurso->Tipo === 'O' ? 'Obligatorio' : 'Electivo' }}
+                {{ $cursoprogramado->datoscurso->TipoCurso == 'O' ? 'Obligatorio' : 'Electivo' }}
             </div>
         </div>
         <div class="row mar-lft">
@@ -109,7 +109,7 @@
                 <p><b>1.9. Modalidad:</b></p>
             </div>
             <div class="col-xs-6">
-                {{ $cursoprogramado->datoscurso->virtual === 0 ? 'Presencial' : ($cursoprogramado->datoscurso->virtual === 1 ? 'No presencial' : 'Semipresencial') }}
+                {{ $cursoprogramado->datoscurso->virtual == 0 ? 'Presencial' : ($cursoprogramado->datoscurso->virtual == 1 ? 'No presencial' : 'Semipresencial') }}
             </div>
         </div>
         <div class="row mar-lft">
