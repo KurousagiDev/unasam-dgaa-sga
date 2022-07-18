@@ -98,7 +98,7 @@
                     <p><b>1.8. Tipo de curso:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{ $cursoprogramado->datoscurso->Tipo == 'O' ? 'Obligatorio' : 'Electivo' }}
+                    {{ $cursoprogramado->datoscurso->TipoCurso == 'O' ? 'Obligatorio' : 'Electivo' }}
                 </div>
             </div>
             <div class="row">
