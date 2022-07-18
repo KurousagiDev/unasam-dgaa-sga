@@ -16,7 +16,7 @@ class CapstoneController extends Controller
     public function show(Escuela $escuela)
     {
         //$cursos = $escuela->cursos()->orderBy('id', 'desc')->take(3)->get();
-        $cursos = $escuela->cursos()->whereIn('id', [11051,11114,11089,11558])->get();
+        $cursos = $escuela->cursos()->get();
         $cursos->map(function ($curso){
             $seleccionados = $curso->resultados()->get()->pluck('id')->toArray();
             return $curso->resultados_seleccionados = $seleccionados;

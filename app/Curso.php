@@ -12,6 +12,7 @@ use App\Models\Sga\ObservacionSumilla;
 use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanProblema;
 use App\Models\Sga\UnidadCompetencia;
+use Calidad\Models\Resultado;
 use Illuminate\Database\Eloquent\Model;
 
 class Curso extends Model
@@ -28,17 +29,17 @@ class Curso extends Model
         'Escuela' => 'string',
         'Curricula' => 'string',
         'NumeroCreditos' => 'integer',
-        'investigacion' =>'boolean',
-        'ciudadania' =>'boolean',
-        'responsabilidad' =>'boolean',
-        'experienciapre' =>'boolean',
+        'investigacion' => 'boolean',
+        'ciudadania' => 'boolean',
+        'responsabilidad' => 'boolean',
+        'experienciapre' => 'boolean',
     ];
 
     protected $guarded = [
-      //  'Curso', 'valor', 'ciclo', 'Mascara', 'Nombre'
+        //  'Curso', 'valor', 'ciclo', 'Mascara', 'Nombre'
     ];
 
-    public function getComponenteAttribute ()
+    public function getComponenteAttribute()
     {
         $componente = '';
         if ($this->investigacion) {
@@ -112,15 +113,26 @@ class Curso extends Model
         if (!is_string($semestre)) {
             $semestre = $semestre->Semestre;
         }
-        return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico', 'Curso.Ciclo as ciclo',
-            'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre', 'CursoProgramado.CursoProgramado',
-            'CursoProgramado.TrabajadorTeoria', 'CursoProgramado.Matriculado as matriculados', 'Trabajador.NombreCompleto as nombre_trabajador')
+        return $query->select(
+            'Curso.Nombre as nombre',
+            'Curso.Curso as curso',
+            'Curso.Escuela as escuela',
+            'Curso.DepartamentoAcademico',
+            'Curso.Ciclo as ciclo',
+            'Curso.Curricula as curricula',
+            'CursoProgramado.Seccion as seccion',
+            'CursoProgramado.Semestre as semestre',
+            'CursoProgramado.CursoProgramado',
+            'CursoProgramado.TrabajadorTeoria',
+            'CursoProgramado.Matriculado as matriculados',
+            'Trabajador.NombreCompleto as nombre_trabajador'
+        )
             ->join('CursoProgramado', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
                 $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
             })
-            ->join('Trabajador', 'Trabajador.Trabajador','=','CursoProgramado.TrabajadorTeoria')->where('CursoProgramado.Semestre', $semestre);
+            ->join('Trabajador', 'Trabajador.Trabajador', '=', 'CursoProgramado.TrabajadorTeoria')->where('CursoProgramado.Semestre', $semestre);
     }
 
 
@@ -155,46 +167,62 @@ class Curso extends Model
             ->where('curricula', $this->curricula);
     }
 
-    public function prerequisitos(){
-        return $this->hasMany(PreRequisito::class,'Curso','Curso')
+    public function prerequisitos()
+    {
+        return $this->hasMany(PreRequisito::class, 'Curso', 'Curso')
             ->where('Curricula', $this->Curricula)
             ->where('Escuela', $this->Escuela);
     }
 
-    public function capacidades(){
-        return $this->hasMany(PlanCapacidad::class,'curso_id','id');
+    public function capacidades()
+    {
+        return $this->hasMany(PlanCapacidad::class, 'curso_id', 'id');
     }
-    public function problemas(){
-        return $this->hasMany(PlanProblema::class,'curso_id','id');
+    public function problemas()
+    {
+        return $this->hasMany(PlanProblema::class, 'curso_id', 'id');
     }
-    public function unidadescompetencias(){
-        return $this->belongsTo(UnidadCompetencia::class,'unidad_competencia_id','id');
+    public function unidadescompetencias()
+    {
+        return $this->belongsTo(UnidadCompetencia::class, 'unidad_competencia_id', 'id');
     }
-    public function unidad_competencia(){
-        return $this->belongsTo(UnidadCompetencia::class,'unidad_competencia_id','id');
+    public function unidad_competencia()
+    {
+        return $this->belongsTo(UnidadCompetencia::class, 'unidad_competencia_id', 'id');
     }
-    public function observaciones_sumilla(){
-        return $this->hasMany(ObservacionSumilla::class,'curso_id','id');
+    public function observaciones_sumilla()
+    {
+        return $this->hasMany(ObservacionSumilla::class, 'curso_id', 'id');
     }
-    public function area_formativa(){
-        return $this->belongsTo(CursoAreaFormativa::class,'curso_area_formativa_id','id');
+    public function area_formativa()
+    {
+        return $this->belongsTo(CursoAreaFormativa::class, 'curso_area_formativa_id', 'id');
     }
-    public function evaluaciones_coherencia(){
-        return $this->hasMany(EvaluacionCoherencia::class,'curso_id','id');
+    public function evaluaciones_coherencia()
+    {
+        return $this->hasMany(EvaluacionCoherencia::class, 'curso_id', 'id');
     }
-    public function evaluaciones_coherencia_genericas(){
-        return $this->hasMany(EvaluacionCoherencia::class,'curso_id','id')->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica');
+    public function evaluaciones_coherencia_genericas()
+    {
+        return $this->hasMany(EvaluacionCoherencia::class, 'curso_id', 'id')->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica');
     }
-    public function evaluaciones_coherencia_especificas(){
-        return $this->hasMany(EvaluacionCoherencia::class,'curso_id','id')->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica');
+    public function evaluaciones_coherencia_especificas()
+    {
+        return $this->hasMany(EvaluacionCoherencia::class, 'curso_id', 'id')->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica');
     }
 
 
-    public function analisis_no_presencial(){
-        return $this->hasMany(AnalisisNoPresencial::class,'curso_id','id');
+    public function analisis_no_presencial()
+    {
+        return $this->hasMany(AnalisisNoPresencial::class, 'curso_id', 'id');
     }
-    public function adaptaciones_no_presencial(){
-        return $this->hasMany(AdaptacionNoPresencial::class,'curso_id','id');
+    public function adaptaciones_no_presencial()
+    {
+        return $this->hasMany(AdaptacionNoPresencial::class, 'curso_id', 'id');
     }
 
+    public function resultados()
+    {
+        return $this->belongsToMany(Resultado::class, 'calidad.curso_resultado');
+    }
 }
