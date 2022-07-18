@@ -223,6 +223,7 @@ class Curso extends Model
 
     public function resultados()
     {
+        $this->primaryKey = 'id';
         return $this->belongsToMany(Resultado::class, 'calidad.curso_resultado');
     }
 }

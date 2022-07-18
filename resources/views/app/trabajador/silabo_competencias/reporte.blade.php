@@ -1,7 +1,7 @@
 @extends('layout.principal')
 @section('pagetitle', 'Silabo por Competencias')
 
-{{--Cabecera--}}
+{{-- Cabecera --}}
 @section('title')
 
     <div class="panel panel-bordered-primary">
@@ -11,7 +11,7 @@
                     <div class="input-group text-right">
                         <span class="input-group-btn">
                             <a target="_blank"
-                               href="{{route('trabajador.silabo_competencias.show',[$trabajador->Trabajador,$cursoprogramado->CursoProgramado,'pdf'=>true])}}"
+                               href="{{ route('trabajador.silabo_competencias.show', [$trabajador->Trabajador, $cursoprogramado->CursoProgramado, 'pdf' => true]) }}"
                                class="btn btn-primary" type="button"><i class="fa fa-print"> </i> Imprimir</a>
                         </span>
                     </div>
@@ -22,14 +22,16 @@
                     <img src="/images/unasam-logo2.png" style="height: 55px;">
                 </div>
                 <div class="col-md-8" align="center">
-                    <p><b><h5 style="color: midnightblue">UNIVERSIDAD NACIONAL SANTIAGO ANTÚNEZ DE MAYOLO</h5></b></p>
-                    <p><b>FACULTAD DE {{$cursoprogramado->escuela->facultad->nombre}}</b></p>
+                    <p><b>
+                            <h5 style="color: midnightblue">UNIVERSIDAD NACIONAL SANTIAGO ANTÚNEZ DE MAYOLO</h5>
+                        </b></p>
+                    <p><b>FACULTAD DE {{ $cursoprogramado->escuela->facultad->nombre }}</b></p>
                 </div>
             </div>
             <hr>
             <div class="row">
                 <div class="col-md-12" align="center">
-                    <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
+                    <p><b>SILABO DE {{ utf8_encode($cursoprogramado->datoscurso->Nombre) }}</b></p>
                 </div>
             </div>
             <div class="row">
@@ -37,117 +39,160 @@
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.1. Escuela Profesional:</b></p>
+                    <p><b>1.1. Facultad:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{utf8_encode($cursoprogramado->escuela->nombre)}}
+                    {{ utf8_encode($cursoprogramado->escuela->facultad->nombre) }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.2. Semestre Académico:</b></p>
+                    <p><b>1.2. Escuela Profesional:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$cursoprogramado->Semestre}}
+                    {{ utf8_encode($cursoprogramado->escuela->nombre) }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.3. Ciclo Académico:</b></p>
+                    <p><b>1.3. Semestre Académico:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$cursoprogramado->datoscurso->ciclo->Ciclo}}
+                    {{ $cursoprogramado->Semestre }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.4. Código del curso:</b></p>
+                    <p><b>1.4. Plan de estudios:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$cursoprogramado->datoscurso->Curso}}
+                    {{ $cursoprogramado->datoscurso->Curricula }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.5. Créditos:</b></p>
+                    <p><b>1.5. Ciclo Académico:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$cursoprogramado->datoscurso->NumeroCreditos}}
+                    {{ $cursoprogramado->datoscurso->ciclo->Ciclo }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.6. Requisito(s):</b></p>
+                    <p><b>1.6. Código del curso:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{implode($cursoprogramado->datoscurso->prerequisitos->pluck('CursoPre')->toArray(), ', ')}}                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-3">
-                    <p><b>1.7. Extensión horaria:</b></p>
-                </div>
-                <div class="col-md-6">
-                    Teoría : {{$cursoprogramado->datoscurso->HorasTeoria}}
-                    Practica: {{$cursoprogramado->datoscurso->HorasPractica}}
+                    {{ $cursoprogramado->datoscurso->Curso }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.8. Duración:</b></p>
+                    <p><b>1.7. Créditos:</b></p>
                 </div>
                 <div class="col-md-6">
-                    Fecha de inicio: {{$duracion->fecha_inicio}}
-                    Fecha de término: {{$duracion->fecha_fin}}
+                    {{ $cursoprogramado->datoscurso->NumeroCreditos }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.9. Sección:</b></p>
+                    <p><b>1.8. Tipo de curso:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$cursoprogramado->Seccion}}
+                    {{ $cursoprogramado->datoscurso->Tipo === 'O' ? 'Obligatorio' : 'Electivo' }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.10. Docente:</b></p>
+                    <p><b>1.9. Modalidad:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{utf8_encode($trabajador->NombreCompleto)}}
+                    {{ $cursoprogramado->datoscurso->virtual === 0 ? 'Presencial' : ($cursoprogramado->datoscurso->virtual === 1 ? 'No presencial' : 'Semipresencial') }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.11. Condición:</b></p>
+                    <p><b>1.10. Requisito(s):</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$trabajador->condicion->Descripcion}}
+                    {{ implode($cursoprogramado->datoscurso->prerequisitos->pluck('CursoPre')->toArray(), ', ') }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.12. Categoría:</b></p>
+                    <p><b>1.11. Extensión horaria:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$trabajador->categoria->Descripcion}}
+                    Teoría : {{ $cursoprogramado->datoscurso->HorasTeoria }}
+                    Practica: {{ $cursoprogramado->datoscurso->HorasPractica }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.13. Dedicación:</b></p>
+                    <p><b>1.12. Duración:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$trabajador->dedicacion->Descripcion}}
+                    Fecha de inicio: {{ $duracion->fecha_inicio }}
+                    Fecha de término: {{ $duracion->fecha_fin }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-3">
-                    <p><b>1.14. Email:</b></p>
+                    <p><b>1.13. Sección:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$trabajador->Email}}
+                    {{ $cursoprogramado->Seccion }}
                 </div>
             </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <p><b>1.14. Docente:</b></p>
+                </div>
+                <div class="col-md-6">
+                    {{ utf8_encode($trabajador->NombreCompleto) }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <p><b>1.15. Condición:</b></p>
+                </div>
+                <div class="col-md-6">
+                    {{ $trabajador->condicion->Descripcion }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <p><b>1.16. Categoría:</b></p>
+                </div>
+                <div class="col-md-6">
+                    {{ $trabajador->categoria->Descripcion }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <p><b>1.17. Dedicación:</b></p>
+                </div>
+                <div class="col-md-6">
+                    {{ $trabajador->dedicacion->Descripcion }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <p><b>1.18. Email:</b></p>
+                </div>
+                <div class="col-md-6">
+                    {{ $trabajador->Email }}
+                </div>
+            </div>
+            @if ($cursoprogramado->datoscurso->resultados->count() > 0)
+                <div class="row">
+                    <div class="col-md-3">
+                        <p><b>1.19. Resultado del estudiante:</b></p>
+                    </div>
+                    <div class="col-md-6">
+                        {{ implode($cursoprogramado->datoscurso->resultados->pluck('codigo')->toArray(), ', ') }}
+                    </div>
+                </div>
+            @endif
             <div class="row">
                 <p><b>II. SUMILLA</b></p>
             </div>
@@ -156,7 +201,7 @@
                     <p><b>2.1. Resumen</b></p>
                 </div>
                 <div class="col-md-12">
-                    {{$cursoprogramado->silaboCompetencia->sumilla->resumen}}
+                    {{ $cursoprogramado->silaboCompetencia->sumilla->resumen }}
                 </div>
             </div>
             <div class="row">
@@ -167,22 +212,22 @@
                     <p><b>2.2.1. Competencia genérica o específica</b></p>
                 </div>
                 <div class="col-md-12">
-                    {{$cursoprogramado->silaboCompetencia->sumilla->competencia}}
+                    {{ $cursoprogramado->silaboCompetencia->sumilla->competencia }}
                 </div>
                 <div class="col-md-12">
                     <p><b>2.2.2. Unidad de competencia</b></p>
                 </div>
                 <div class="col-md-12">
-                    {{$cursoprogramado->silaboCompetencia->sumilla->unidadCompetencia}}
+                    {{ $cursoprogramado->silaboCompetencia->sumilla->unidadCompetencia }}
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
                     <p><b>2.3. Capacidades</b></p>
                 </div>
-                @foreach($cursoprogramado->silaboCompetencia->sumilla->sumilla_capacidades as $capacidad)
+                @foreach ($cursoprogramado->silaboCompetencia->sumilla->sumilla_capacidades as $capacidad)
                     <div class="col-md-12">
-                        - {{$capacidad->capacidad}}
+                        - {{ $capacidad->capacidad }}
                     </div>
                 @endforeach
             </div>
@@ -190,9 +235,9 @@
                 <div class="col-md-12">
                     <p><b>2.4. Problemas</b></p>
                 </div>
-                @foreach($cursoprogramado->silaboCompetencia->sumilla->sumilla_problemas as $problema)
+                @foreach ($cursoprogramado->silaboCompetencia->sumilla->sumilla_problemas as $problema)
                     <div class="col-md-12">
-                        - {{$problema->problema}}
+                        - {{ $problema->problema }}
                     </div>
                 @endforeach
             </div>
@@ -206,31 +251,31 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    @foreach($cursoprogramado->silaboCompetencia->unidades as $unidad)
+                    @foreach ($cursoprogramado->silaboCompetencia->unidades as $unidad)
                         <table class="table table-responsive table-bordered">
                             <thead>
-                            <tr><b>Unidad Didáctica {{$unidad->numeroUnidad}}: {{$unidad->nombreUnidad}}</b>
-                            </tr>
-                            <tr>
-                                <th width="10%">Semana</th>
-                                <th width="15%">Saber</th>
-                                <th width="15%">Saber hacer</th>
-                                <th width="15%">Saber ser</th>
-                                <th width="22%">Actividad(es) de aprendizaje</th>
-                                <th width="22%">Recurso(s)</th>
-                            </tr>
+                                <tr><b>Unidad Didáctica {{ $unidad->numeroUnidad }}: {{ $unidad->nombreUnidad }}</b>
+                                </tr>
+                                <tr>
+                                    <th width="10%">Semana</th>
+                                    <th width="15%">Saber</th>
+                                    <th width="15%">Saber hacer</th>
+                                    <th width="15%">Saber ser</th>
+                                    <th width="22%">Actividad(es) de aprendizaje</th>
+                                    <th width="22%">Recurso(s)</th>
+                                </tr>
                             </thead>
                             <tbody>
-                            @foreach($unidad->unidad_semanas as $semana)
-                                <tr>
-                                    <td>{{$semana->semana}}</td>
-                                    <td>{{$semana->saber}}</td>
-                                    <td>{{$semana->saberHacer}}</td>
-                                    <td>{{$semana->saberSer}}</td>
-                                    <td>{{$semana->actividad}}</td>
-                                    <td>{{$semana->recurso}}</td>
-                                </tr>
-                            @endforeach
+                                @foreach ($unidad->unidad_semanas as $semana)
+                                    <tr>
+                                        <td>{{ $semana->semana }}</td>
+                                        <td>{{ $semana->saber }}</td>
+                                        <td>{{ $semana->saberHacer }}</td>
+                                        <td>{{ $semana->saberSer }}</td>
+                                        <td>{{ $semana->actividad }}</td>
+                                        <td>{{ $semana->recurso }}</td>
+                                    </tr>
+                                @endforeach
                             </tbody>
                         </table>
                     @endforeach
@@ -243,26 +288,26 @@
                         <div class="col-md-12">
                             <table class="table table-responsive table-bordered">
                                 <thead>
-                                <tr>
-                                    <th width="10%">Unidad</th>
-                                    <th width="20%">Indicadores de Evaluación</th>
-                                    <th width="20%">Instrumento(s)</th>
-                                    <th width="20%">Procedimiento</th>
-                                    <th width="20%">Evidencia</th>
-                                    <th width="15%">Peso</th>
-                                </tr>
+                                    <tr>
+                                        <th width="10%">Unidad</th>
+                                        <th width="20%">Indicadores de Evaluación</th>
+                                        <th width="20%">Instrumento(s)</th>
+                                        <th width="20%">Procedimiento</th>
+                                        <th width="20%">Evidencia</th>
+                                        <th width="15%">Peso</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($cursoprogramado->silaboCompetencia->unidades as $unidad)
-                                    <tr>
-                                        <td>{{$unidad->numeroUnidad}}</td>
-                                        <td>{{$unidad->indicador}}</td>
-                                        <td>{{$unidad->instrumento}}</td>
-                                        <td>{{$unidad->procedimiento}}</td>
-                                        <td>{{$unidad->evidencia}}</td>
-                                        <td>{{$unidad->peso}}</td>
-                                    </tr>
-                                @endforeach
+                                    @foreach ($cursoprogramado->silaboCompetencia->unidades as $unidad)
+                                        <tr>
+                                            <td>{{ $unidad->numeroUnidad }}</td>
+                                            <td>{{ $unidad->indicador }}</td>
+                                            <td>{{ $unidad->instrumento }}</td>
+                                            <td>{{ $unidad->procedimiento }}</td>
+                                            <td>{{ $unidad->evidencia }}</td>
+                                            <td>{{ $unidad->peso }}</td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -279,15 +324,17 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <p class="text-center text-bold">PF:
-                                    <ins>@foreach($formulas as $key=>$formula)
-                                            @if($key==0)
-                                                {{sprintf('%0.2f',$formula->peso)}}*{{$formula->variable}}
+                                    <ins>
+                                        @foreach ($formulas as $key => $formula)
+                                            @if ($key == 0)
+                                                {{ sprintf('%0.2f', $formula->peso) }}*{{ $formula->variable }}
                                             @else
-                                                + {{sprintf('%0.2f',$formula->peso)}}*{{$formula->variable}}
+                                                + {{ sprintf('%0.2f', $formula->peso) }}*{{ $formula->variable }}
                                             @endif
-                                        @endforeach</ins>
+                                        @endforeach
+                                    </ins>
                                     <br>
-                                    {{$formulas->sum('peso')}}
+                                    {{ $formulas->sum('peso') }}
 
                                 </p>
                             </div>
@@ -295,20 +342,21 @@
 
                         <div class="row">
                             <div class="col-md-6 espacio2">
-                                @foreach($formulas as $formula)
-                                    <b>{{$formula->variable}}:</b> {{$formula->descripcion}} <br>
-                                    @if($formula->detalle->count() !=0)
+                                @foreach ($formulas as $formula)
+                                    <b>{{ $formula->variable }}:</b> {{ $formula->descripcion }} <br>
+                                    @if ($formula->detalle->count() != 0)
                                         <p class="text-center text-bold">
-                                            <ins> @foreach($formula->detalle as $key=>$detalle)
-                                                    @if($key==0)
-                                                        {{$detalle->peso}}*{{$detalle->variable}}
+                                            <ins>
+                                                @foreach ($formula->detalle as $key => $detalle)
+                                                    @if ($key == 0)
+                                                        {{ $detalle->peso }}*{{ $detalle->variable }}
                                                     @else
-                                                        +  {{$detalle->peso}}*{{$detalle->variable}}
+                                                        + {{ $detalle->peso }}*{{ $detalle->variable }}
                                                     @endif
                                                 @endforeach
                                             </ins>
                                             <br>
-                                            {{$formula->detalle->sum('peso')}}<br>
+                                            {{ $formula->detalle->sum('peso') }}<br>
                                         </p>
                                     @endif
                                 @endforeach
@@ -321,7 +369,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {{$cursoprogramado->silaboCompetencia->investigacion}}
+                            {{ $cursoprogramado->silaboCompetencia->investigacion }}
                         </div>
                     </div>
                     <div class="row">
@@ -329,7 +377,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {{$cursoprogramado->silaboCompetencia->responsabilidad}}
+                            {{ $cursoprogramado->silaboCompetencia->responsabilidad }}
                         </div>
                     </div>
                     <div class="row">
@@ -337,21 +385,21 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {{$cursoprogramado->silaboCompetencia->consejeria}}
+                            {{ $cursoprogramado->silaboCompetencia->consejeria }}
                         </div>
                     </div>
                     <div class="row">
                         <p><b>VII. REFERENCIAS BIBLIOGRÁFICAS</b></p>
                     </div>
                     <div class="row">
-                        @foreach($cursoprogramado->silaboCompetencia->bibliografias as $bibliografia)
-                            @if($bibliografia->tipoReferencia=='libro')
+                        @foreach ($cursoprogramado->silaboCompetencia->bibliografias as $bibliografia)
+                            @if ($bibliografia->tipoReferencia == 'libro')
                                 <div class="col-md-12">
-                                    - {{$bibliografia->referencia}}.
+                                    - {{ $bibliografia->referencia }}.
                                 </div>
                             @else
                                 <div class="col-md-12">
-                                    - {{$bibliografia->referenciaelectronica}}.
+                                    - {{ $bibliografia->referenciaelectronica }}.
                                 </div>
                             @endif
                         @endforeach
