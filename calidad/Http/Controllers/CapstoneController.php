@@ -34,10 +34,9 @@ class CapstoneController extends Controller
     public function update (Curso $curso, Request $request)
     {
         $curso->resultados()->sync($request->get('resultados_seleccionados'));
-        $curso->resultados_seleccionados = $curso->resultados->pluck('id');
+        $curso->resultados_seleccionados = $curso->resultados()->get()->pluck('id');
         $curso->nombre = utf8_encode($curso->nombre);
         $curso->sumilla = utf8_encode($curso->sumilla);
-        $curso->resultados = $this->convierteModelosAObjeto($curso->resultados);
         return $curso;
     }
 }
