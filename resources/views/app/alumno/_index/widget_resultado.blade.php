@@ -62,6 +62,10 @@
                        class="btn btn-sm btn-default"><i
                                 class="pli-pen-5 icon-lg icon-fw"></i>
                         Certificados</a-->
+                    <a href="/alumno/{{$resultado->alumno}}/voucher/{{config('settings.semestre')}}"
+                       class="btn btn-sm btn-default"><i
+                                class="pli-pen-5 icon-lg icon-fw"></i>
+                        Vouchers</a>
                 @endif
             </div>
         </div>
