@@ -16,7 +16,7 @@
 @section('content')
 	<q-tab-panels v-model="tab" animated>
 		<q-tab-panel name="propuesta" class="q-pa-none">
-			<div class="q-markup-table q-table--flat q-table__container q-table--cell-separator border-bottom">
+			<div class="q-markup-table q-table--flat q-table__card--dark q-dark q-table--dark q-table__container q-table--cell-separator border-bottom">
 				<div class="q-table__top relative-position row items-center">
 					<div class="col-12 text-center">
 						<div class="q-table__title">
