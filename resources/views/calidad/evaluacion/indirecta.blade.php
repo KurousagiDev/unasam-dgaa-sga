@@ -17,7 +17,8 @@
 @section('content')
 	<q-tab-panels v-model="tab" animated>
 		<q-tab-panel v-for="resultado in curso.resultados" :name="resultado.codigo" class="q-pa-none">
-			<div v-if="alumno.id !== 0" class="q-markup-table q-table--flat q-table--flat q-table__container q-table--cell-separator border-bottom">
+			<div v-if="alumno.id !== 0" class="q-markup-table q-table--flat q-table--flat q-table__container q-table--cell-separator border-bottom"
+            :class="$q.dark.isActive?'q-table__card--dark q-dark q-table--dark':''">
 				<div class="q-table__top relative-position row items-center">
 					<div class="col-12 text-center">
 						<div class="q-table__title">
