@@ -23,10 +23,9 @@ class CapstoneController extends Controller
         });
         $escuela->load('resultados');
         $escuela = $this->convierteModeloAObjeto(collect($escuela));
-        $escuela['cursos'] = $this->convierteModelosAObjeto($cursos);
+        $escuela['cursos'] = $this->convierteModelosAObjeto($cursos->sortBy('ciclo_id'));
         return [
             'escuela' => $escuela,
-
         ];
 
     }
