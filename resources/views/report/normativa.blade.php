@@ -81,7 +81,7 @@
                         <div class="col-md-6">
                             <h4 class="text-thin">Reglamento de gestión documentaria académica</h4>
 
-                            <a href="/manuales/manual_gestion_documentaria.pdf" target="_blank"
+                            <a href="/res/manuales/manual_gestion_documentaria.pdf" target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER REGLAMENTO</a>
                         </div>
