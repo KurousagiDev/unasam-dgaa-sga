@@ -68,9 +68,9 @@ class HomeController extends Controller
                 if (SeguimientoEstudiante::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
                     return redirect('/evaluaciones/seguimiento/estudiantes');
                 }
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 30)->get()->isEmpty()) {
+             /*   if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 30)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
-                }
+                }*/
             }
             
 /*

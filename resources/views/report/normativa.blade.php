@@ -7,14 +7,14 @@
                     <h3 class="pad-btm">Normatividad vigente</h3>
                     <div class="row">
                         <div class="col-md-6">
-                            <h4 class="text-thin">Cronograma {{$semestre}}</h4>
-                            <a href="/res/cronogramas/{{$semestre}}.pdf" target="_blank"
+                            <h4 class="text-thin">Cronograma {{ $semestre }}</h4>
+                            <a href="/res/cronogramas/{{ $semestre }}.pdf" target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER CRONOGRAMA ADECUADO</a>
                         </div>
                         <div class="col-md-6">
-                            <h4 class="text-thin">Directiva {{$semestre}}</h4>
-                            <a href="/res/cronogramas/directiva_{{$semestre}}.pdf"
+                            <h4 class="text-thin">Directiva {{ $semestre }}</h4>
+                            <a href="/res/cronogramas/directiva_{{ $semestre }}.pdf"
                                target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER DIRECTIVA</a>
@@ -53,6 +53,27 @@
                                     <li><a href="/res/protocolos/FCA.rar">Facultad de Ciencias Agrarias</a></li>
                                     <li><a href="/res/protocolos/FCAM.rar">Facultad de Ciencias del Ambiente</a></li>
                                 </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mar-top pad-top">
+                        <div class="col-md-6">
+                            <h4 class="text-thin">
+                                PROTOCOLO DE LA GESTIÓN ACADÉMICA OPERATIVA PARA EL RETORNO GRADUAL A LA PRESENCIALIDAD Y/O SEMIPRESENCIALIDAD DEL SERVICIO
+                                EDUCATIVO</h4>
+
+                            <div class="btn-group dropdown">
+                                <a href="/manual/reglamento_semipresencialidad.pdf" target="_blank"
+                                   class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                    VER REGLAMENTO</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-thin">REGLAMENTO GENERAL DE TUTORÍA UNIVERSITARIA</h4>
+                            <div class="btn-group dropdown">
+                                <a href="/manual/reglamento_tutoria.pdf" target="_blank"
+                                   class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                    DESCARGAR PROTOCOLOS</a>
                             </div>
                         </div>
                     </div>

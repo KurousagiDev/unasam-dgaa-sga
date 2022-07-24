@@ -62,9 +62,9 @@ class CheckIfEncuestaLlena
                     return redirect('/evaluaciones/seguimiento/estudiantes');
                 }
                 
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 30)->get()->isEmpty()) {
+               /* if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 30)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
-                }
+                }*/
             }
             /*
             if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
