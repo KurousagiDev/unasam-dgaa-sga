@@ -59,8 +59,8 @@
                     <div class="row mar-top pad-top">
                         <div class="col-md-6">
                             <h4 class="text-thin">
-                                PROTOCOLO DE LA GESTIÓN ACADÉMICA OPERATIVA PARA EL RETORNO GRADUAL A LA PRESENCIALIDAD Y/O SEMIPRESENCIALIDAD DEL SERVICIO
-                                EDUCATIVO</h4>
+                                Protocolo de la gestión académica operativa para el retorno gradual a la presencialidad y/o semipresencialidad sel servicio educativo
+                             </h4>
 
                             <div class="btn-group dropdown">
                                 <a href="/manual/reglamento_semipresencialidad.pdf" target="_blank"
@@ -69,7 +69,7 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <h4 class="text-thin">REGLAMENTO GENERAL DE TUTORÍA UNIVERSITARIA</h4>
+                            <h4 class="text-thin">Reglamento General de tutoría universitaria</h4>
                             <div class="btn-group dropdown">
                                 <a href="/manual/reglamento_tutoria.pdf" target="_blank"
                                    class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
