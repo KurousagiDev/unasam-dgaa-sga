@@ -30,4 +30,7 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
 
     Route::get('seguimiento/estudiantes', 'SeguimientoEstudiantesController@alumnos')->name('evaluaciones.seguimiento_estudiantes.alumnos.create');
     Route::post('seguimiento/estudiantes', 'SeguimientoEstudiantesController@alumnosStore')->name('evaluaciones.seguimiento_estudiantes.alumnos.store');
+
+    Route::get('seguimiento/ingresantes', 'SeguimientoIngresantesController@alumnos')->name('evaluaciones.seguimiento_ingresantes.alumnos.create');
+    Route::post('seguimiento/ingresantes', 'SeguimientoIngresantesController@alumnosStore')->name('evaluaciones.seguimiento_ingresantes.alumnos.store');
 });

@@ -30,6 +30,7 @@ use Session;
 use App\Http\Controllers\Controller;
 use Evaluacion\Models\FeRetornoClases;
 use Evaluacion\Models\SeguimientoEstudiante;
+use Evaluacion\Models\SeguimientoIngresante;
 use Evaluacion\Models\ServicioEducativoAlumno;
 use Evaluacion\Models\ServicioEducativoDocente;
 
@@ -68,12 +69,17 @@ class HomeController extends Controller
                 if (SeguimientoEstudiante::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
                     return redirect('/evaluaciones/seguimiento/estudiantes');
                 }
-             /*   if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 30)->get()->isEmpty()) {
+                /*   if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 30)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }*/
             }
-            
-/*
+            if (user()->Activo && in_array(user()->proceso_ingreso, ['2021-2', '2022-1'])) {
+                if (SeguimientoIngresante::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
+                    return redirect('/evaluaciones/seguimiento/ingresantes');
+                }
+            }
+
+            /*
             if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
                 return redirect('/evaluaciones/fe_retorno_clases/create');
             }

@@ -19,11 +19,11 @@ class CreateSeguimientoIngresantesTable extends Migration
             $table->string('encuestado_type');
 
             // Pregunta 1
-            $table->integer('trabaja');
+            $table->string('trabaja');
             // Pregunta 2
             $table->boolean('recibe_pago')->default(false);
             $table->boolean('empleo_formal')->default(false);
-            $table->integer('horas_trabajo_semana');
+            $table->string('horas_trabajo_semana');
             // Pregunta 3
             $table->boolean('tiene_personas_cargo')->default(false);
             // Pregunta 4
@@ -59,7 +59,7 @@ class CreateSeguimientoIngresantesTable extends Migration
             // Pregunta 11
             $table->string('actitudes')->nullable();
             // Pregunta 12
-            $table->integer('horas_trabajo_global');
+            $table->string('horas_trabajo_global');
             // Pregunta 13
             $table->string('lectura');
             $table->string('culturales');
@@ -67,11 +67,11 @@ class CreateSeguimientoIngresantesTable extends Migration
             $table->string('medio_ambiente');
             $table->string('artisticas');
             // Pregunta 14
-            $table->integer('actividades_ocio');
+            $table->string('actividades_ocio');
             // Pregunta 15
-            $table->integer('actividve_futuroades_ocio');
+            $table->string('actividve_futuroades_ocio');
             // Pregunta 16
-            $table->integer('tiene_internet');
+            $table->string('tiene_internet');
             // Pregunta 17
             $table->string('word');
             $table->string('excel');
@@ -84,13 +84,13 @@ class CreateSeguimientoIngresantesTable extends Migration
             $table->string('moodle_sva');
             $table->string('microsoft_teams');
             // Pregunta 20
-            $table->integer('financia_gastos');
+            $table->string('financia_gastos');
             // Pregunta 21
-            $table->integer('salud_emocional');
+            $table->string('salud_emocional');
             // Pregunta 22
-            $table->integer('dificultad_emocional');
+            $table->string('dificultad_emocional');
             // Pregunta 23
-            $table->integer('motivos_abandono');
+            $table->string('motivos_abandono');
 
             $table->timestamps();
             $table->softDeletes();
