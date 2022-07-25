@@ -32,7 +32,7 @@
                             <div class="col-md-3">
                                 <b>1. ¿Trabajas?</b>
                             </div>
-                            <div class="col-md-9" v-if="trabaja == 'si'">
+                            <div class="col-md-9" v-show="trabaja == 'si'">
                                 <b>2. En caso de trabajar</b>
                             </div>
                         </div>
@@ -47,7 +47,7 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <div class="form-group" v-if="trabaja == 'si'">
+                                <div class="form-group" v-show="trabaja == 'si'">
                                     <label for="recibe_pago">¿Recibes pago por tu trabajo?</label>
                                     <select name="recibe_pago" id="recibe_pago" v-model="recibe_pago" class="form-control">
                                         <option :value="0">No</option>
@@ -56,7 +56,7 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <div class="form-group" v-if="trabaja == 'si'">
+                                <div class="form-group" v-show="trabaja == 'si'">
                                     <label for="empleo_formal">¿Se trata de un empleo formal?</label>
                                     <select name="empleo_formal" id="empleo_formal" v-model="empleo_formal" class="form-control">
                                         <option :value="0">No</option>
@@ -65,7 +65,7 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <div class="form-group" v-if="trabaja == 'si'">
+                                <div class="form-group" v-show="trabaja == 'si'">
                                     <label for="horas_trabajo_semana">¿Cuántas horas por semana trabajas?</label>
                                     <select name="horas_trabajo_semana" id="horas_trabajo_semana" v-model="horas_trabajo_semana" class="form-control">
                                         <option value="hasta_10">Hasta 10 horas</option>
