@@ -79,8 +79,8 @@ class MatriculaController extends Controller
             'curricula' => $curricula_vigente ? $curricula_vigente->Curricula : '--'
         ];
 
-        $justificacion = $alumno->justificaciones_matricula_especial()->select('id',DB::raw('CAST(justificacion AS VARCHAR(1000)) AS justificacion'))->first();
-        $justificacion = $justificacion?utf8_encode($justificacion->justificacion):'';
+        $justificacion = $alumno->justificaciones_matricula_especial()->select('id', DB::raw('CAST(justificacion AS VARCHAR(1000)) AS justificacion'))->first();
+        $justificacion = $justificacion ? utf8_encode($justificacion->justificacion) : '';
 
 
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno', 'curricula', 'justificacion');
@@ -118,7 +118,7 @@ class MatriculaController extends Controller
         /**
          * No revisar la capacidad para estos alumnos
          */
-        if (guard()=='admin') {
+        if (guard() == 'admin') {
             /*if (user()->id == 25) {
               $sin_restricciones_capacidad = true;
             }*/
@@ -206,10 +206,10 @@ class MatriculaController extends Controller
             }
         }
 */
-        $extra = $sin_restricciones_capacidad?'Sin restriccion capacidad. ':'';
-        $extra = $extra . ($sin_restricciones_horario?'Sin restriccion horario. ':'');
+        $extra = $sin_restricciones_capacidad ? 'Sin restriccion capacidad. ' : '';
+        $extra = $extra . ($sin_restricciones_horario ? 'Sin restriccion horario. ' : '');
 
-/*
+        /*
         $paralelos = $alumno->rendimientos()->where('Semestre', $semestre)->where('Observaciones','LIKE','Paralel%')->count();
 
         if ($paralelos > 0 && $request->has('paralelo')){
@@ -271,7 +271,6 @@ class MatriculaController extends Controller
      */
     public function edit(Alumno $alumno, $semestre)
     {
-
     }
 
     /**
@@ -302,22 +301,21 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-          return response([
+            return response([
                 'message' => 'La matrícula no está en las fechas permitidas'
-          ], 403);
-          
+            ], 403);
         }
 
-        if(guard() === 'alumno'){
+        if (guard() === 'alumno') {
             abort(403);
         }
         $rendimiento = Rendimiento::findOrFail($id);
-          if ($alumno->pago == 1) {
+        if ($alumno->pago == 1) {
             /*  return response([
                   'message' => 'No se puede modificar, ya está validado'
               ], 401);
             */
-          }
+        }
 
 
         $rendimiento_audit = $rendimiento->toArray();
@@ -377,8 +375,8 @@ class MatriculaController extends Controller
             //if (user()->getId() != 69)
 
         }
-/*
-        if (user()->administrador()) {
+
+      //  if (user()->administrador()) {
             $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
             $rendimiento->delete();
@@ -396,23 +394,20 @@ class MatriculaController extends Controller
                 'minimo' => $minimo,
                 'matriculados' => $matriculados
             ], 200);
-        }
-        */
-/*
-             
-*/
-        
-                $curso->veces = $alumno->rendimientosSinCurricula()
-                    ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
-                    ->where('Semestre', '!=', '2017-0')
-                    ->where('Semestre', '!=', '2018-0')
-                    ->where('Semestre', '!=', '2019-0')
-                    ->where('Semestre', '!=', '2020-0')
-                    ->where('Semestre', '!=', '2021-0')
-                    ->where('Semestre', '!=', '2022-0')
-                    ->count();
+      //  }
 
 
+        $curso->veces = $alumno->rendimientosSinCurricula()
+            ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+            ->where('Semestre', '!=', '2017-0')
+            ->where('Semestre', '!=', '2018-0')
+            ->where('Semestre', '!=', '2019-0')
+            ->where('Semestre', '!=', '2020-0')
+            ->where('Semestre', '!=', '2021-0')
+            ->where('Semestre', '!=', '2022-0')
+            ->count();
+
+        /*
                 if ($curso->veces >= 3) {
 
                     $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
@@ -433,15 +428,13 @@ class MatriculaController extends Controller
                     ], 200);
 
                 }
-
+*/
         return response([
-           // 'msg' => 'No se puede eliminar, no está en riesgo académico.',
+            // 'msg' => 'No se puede eliminar, no está en riesgo académico.',
             'msg' => 'No se puede eliminar.',
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 401);
-
-
     }
 
     private function checkIfMatriculaHabilitada($alumno)
@@ -455,7 +448,6 @@ class MatriculaController extends Controller
      */
     private function getPromedioAnterior(Alumno $alumno, $semestre)
     {
-
     }
 
     private function obtenCursosDisponibles(Alumno $alumno, $semestre)
@@ -494,8 +486,10 @@ class MatriculaController extends Controller
 
             $curso->grupos = collect([]);
             if ($curso->llevable || user()->administrador()) {
-                $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
-                    [$curso->curso->id, $semestre]));
+                $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select(
+                    'EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
+                    [$curso->curso->id, $semestre]
+                ));
                 if ($curso->grupos->count() == 0) {
                     $curso->llevable = false;
                     $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
@@ -518,7 +512,7 @@ class MatriculaController extends Controller
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
         $ciclo_maximo_consulta = DB::connection('sqlsrv')->selectOne('EXEC sga.kw_alumno_matricula_ciclo_maximo_consecutivo ?, ?', [$alumno->getId(), $semestre]);
         $ciclo_maximo_consecutivo = 12;
-        if ($ciclo_maximo_consulta){
+        if ($ciclo_maximo_consulta) {
             $ciclo_maximo_consecutivo = $ciclo_maximo_consulta->maximo;
         }
         /*
@@ -653,7 +647,7 @@ class MatriculaController extends Controller
 
     public function guardarJustificacionEspecial(Alumno $alumno, Request $request)
     {
-        if(guard() != 'admin'){
+        if (guard() != 'admin') {
             abort(403);
         }
 
