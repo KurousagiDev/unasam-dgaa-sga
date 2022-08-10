@@ -44,7 +44,7 @@
 
         <div class="text-center pad-to">
             <div class="btn-group">
-                @if (config('settings.matricula'))
+                @if (config('settings.matricula') || config('settings.retiro_matricula'))
                     <a href="{{ route('alumno.matricula.create', [$resultado->alumno, config('settings.semestre')]) }}"
                        class="btn btn-sm btn-default"><i
                            class="pli-consulting icon-lg icon-fw"></i> Matrícula</a>
