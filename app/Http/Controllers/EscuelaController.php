@@ -25,7 +25,8 @@ class EscuelaController extends Controller
         $escuelas = Escuela::where('activo', '1')->get();
         $semestre = $this->inicializarSemestre(request());
 
-        $escuelas = DB::connection('sqlsrv')->select("SELECT F.Descripcion AS 'facultad', E.Descripcion AS 'escuela', COUNT(DISTINCT R.Alumno) AS 'alumnos' FROM Rendimiento R INNER JOIN Escuela E ON E.Escuela = R.Escuela
+        $escuelas = DB::connection('sqlsrv')->select("SELECT F.Descripcion AS 'facultad', E.Descripcion AS 'escuela', COUNT(DISTINCT R.Alumno) AS 'alumnos'
+        FROM Rendimiento R INNER JOIN Escuela E ON E.Escuela = R.Escuela
 INNER JOIN Facultad F ON F.Facultad = E.Facultad
 WHERE R.Semestre = ? AND R.TipoAprobado = ?
 GROUP BY F.Descripcion, E.Descripcion ORDER BY F.Descripcion, E.Descripcion", [$semestre, 'M']);
@@ -112,5 +113,9 @@ GROUP BY F.Descripcion, E.Descripcion ORDER BY F.Descripcion, E.Descripcion", [$
     public function destroy($id)
     {
         //
+    }
+    public function bi()
+    {
+        return view('app.escuelas.reportesbi');
     }
 }

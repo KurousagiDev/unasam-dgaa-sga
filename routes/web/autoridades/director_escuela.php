@@ -58,6 +58,9 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
 
     Route::resource('escuela.egresados', 'Web\Escuela\EgresadosController');
 
+
+    Route::get('escuelas/bi', 'EscuelaController@bi');
+
     /**
      * Evaluacion Recursos
      */
