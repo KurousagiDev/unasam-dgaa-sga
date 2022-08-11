@@ -116,6 +116,6 @@ GROUP BY F.Descripcion, E.Descripcion ORDER BY F.Descripcion, E.Descripcion", [$
     }
     public function bi()
     {
-        return view('app.escuelas.reportesbi');
+        return view('app.escuela.reportesbi');
     }
 }
