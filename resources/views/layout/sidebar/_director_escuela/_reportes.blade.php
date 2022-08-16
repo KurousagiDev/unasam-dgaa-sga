@@ -9,5 +9,6 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_equivalencias_index', 'url' => route('escuela.equivalencias.index', user()->escuelas->first()),'icon' => 'ti-notepad', 'text' => 'Reportes curriculares', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()),'icon' => 'ti-printer', 'text' => 'Impresión de preactas', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_s03_index', 'url' => route('escuela.s03.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Reportes de asistencia', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_egresados_index', 'url' => route('escuela.egresados.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Egresados', 'is_title' => true, 'new' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_egresados_index', 'url' => route('escuela.egresados.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Egresados', 'is_title' => true, 'new' => false])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_bi', 'url' => '/escuelas/bi', 'icon' => 'pli-check-2','text' => 'Reportes estadísticos', 'is_title' => true, 'new' => true])
 
