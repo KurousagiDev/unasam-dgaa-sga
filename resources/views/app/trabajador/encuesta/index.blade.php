@@ -62,9 +62,10 @@
                                             {{csrf_field()}}
 
                                             <input type="hidden" name="pdf" value="true">
+                                            <input type="hidden"  value="{{json_encode($curso)}}" name="curso">
                                             <button type="submit" class="btn btn-mint btn-xs btn-icon fa fa-file-pdf-o"
                                                     title="Ver en pdf"
-                                                    value="{{json_encode($curso)}}" name="curso">
+                                                   >
                                             </button>
                                         </form>
                                     </td>
