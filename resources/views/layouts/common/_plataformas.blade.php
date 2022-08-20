@@ -5,6 +5,15 @@
 @if(!isset($sga) || $sga)
 	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sga', 'url' => '/', 'icon' => 'pli-tablet-2', 'text' => 'SGA UNASAM', 'is_title' => true, 'class'=> ''])
 @endif
+@if(!isset($biblioteca) || $biblioteca)
+	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_biblioteca', 'url' => 'https://biblioteca.unasam.edu.pe/', 'icon' => 'pli-book', 'text' => 'Biblioteca', 'is_title' => true, 'class'=> ''])
+@endif
+@if(!isset($repositorio) || $repositorio)
+	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_repositorio', 'url' => 'http://repositorio.unasam.edu.pe/', 'icon' => 'pli-cloud', 'text' => 'Repositorio', 'is_title' => true, 'class'=> ''])
+@endif
+@if(!isset($correo) || $correo)
+	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_correo', 'url' => 'https://outlook.com', 'icon' => 'pli-mail', 'text' => 'Correo institucional', 'is_title' => true, 'class'=> ''])
+@endif
 @if(!isset($tutoria) || $tutoria)
 	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria', 'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
 @endif
