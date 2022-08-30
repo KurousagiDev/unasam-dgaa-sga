@@ -136,7 +136,7 @@
 <li>
     <a href="{{ route('alumno.encuesta.index', [user()]) }}">
         <i class="fa fa-check-circle-o"></i>
-        <span class="menu-title">Encuesta 2021-2</span>
+        <span class="menu-title">Encuesta académica</span>
     </a>
 </li>
 <li>
