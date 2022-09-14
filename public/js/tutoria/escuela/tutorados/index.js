@@ -11,7 +11,7 @@ new Vue({
         alumnos: [],
         tutores: [],
         columnas: [
-            {name: 'codigo', align: 'left', label: 'Código', field: 'codigo', sortable: true, exportable: true},
+            { name: 'codigo', align: 'left', label: 'Código', field: 'codigo', sortable: true, exportable: true },
             {
                 name: 'nombre_completo',
                 align: 'left',
@@ -28,7 +28,7 @@ new Vue({
                 sortable: true,
                 exportable: true
             },
-            {name: 'sexo', align: 'center', label: 'Sexo', field: 'sexo', sortable: true, exportable: true},
+            { name: 'sexo', align: 'center', label: 'Sexo', field: 'sexo', sortable: true, exportable: true },
             {
                 name: 'vez_maxima',
                 align: 'right',
@@ -53,29 +53,28 @@ new Vue({
                 sortable: true,
                 exportable: true
             },
-            {name: 'tutor_id', align: 'center', label: 'Tutor', field: 'nombre_tutor', sortable: true, exportable: true}
+            { name: 'tutor_id', align: 'center', label: 'Tutor', field: 'nombre_tutor', sortable: true, exportable: true }
         ],
         exportar: false,
         ver_tabla_exportar: false,
         filtro: '',
-        pagination: {rowsPerPage: 25}
+        pagination: { rowsPerPage: 25 }
     },
-    created: function () {
-        this.obtenerAlumnos();
-    },
-    mounted: function () {
+    created: function() {
         this.escuela_id = $("#escuela_id").val();
         this.semestre = $("#semestre").val();
         this.semestre_seleccionado = $("#semestre").val();
+        this.obtenerAlumnos();
     },
+    mounted: function() {},
     methods: {
-        obtenerAlumnos: function () {
+        obtenerAlumnos: function() {
             this.loading = true;
             this.$http.get($("#ruta_index").val(), {
                 params: {
-                    semestre: this.semestre
+                    semestre: this.semestre_seleccionado
                 }
-            }).then(function (response) {
+            }).then(function(response) {
                 this.escuelas = response.data.escuelas;
                 this.escuela_id = response.data.escuela;
                 this.semestres = response.data.semestres;
@@ -83,28 +82,28 @@ new Vue({
                 this.alumnos = response.data.alumnos;
                 this.tutores = response.data.tutores;
                 this.loading = false;
-            }).catch(function (response) {
+            }).catch(function(response) {
                 this.loading = false;
             });
         },
-        asignarTutor: function (docente) {
+        asignarTutor: function(docente) {
             this.loading = true;
             this.$http.patch($("#ruta_index").val() + '/' + docente.id, {
                 semestre: this.semestre_seleccionado,
                 tutor_id: docente.tutor_id
-            }).then(function (response) {
+            }).then(function(response) {
                 docente.nombre_tutor = response.data.tutor;
                 this.loading = false;
-            }).catch(function (response) {
+            }).catch(function(response) {
                 this.loading = false;
             });
         },
-        cancelarDesignacion: function (docente, docente_inicial) {
+        cancelarDesignacion: function(docente, docente_inicial) {
             docente.tutor_id = 0;
         }
     },
     computed: {
-        visibleColumns: function () {
+        visibleColumns: function() {
             let columns = ['codigo', 'nombre_completo', 'curricula', 'sexo', 'vez_maxima', 'cursos_matriculados', 'creditos_matriculados', 'tutor_id'];
             if (!this.$q.screen.gt.xs) {
                 columns = ['nombre_completo', 'tutor_id'];
