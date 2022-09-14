@@ -15,7 +15,7 @@
         <q-btn type="a" :href="{{$ruta}}" flat color="primary">Seleccionar</q-btn>
     </div>
     @if(isset($printable) && $printable)
-        <div class="col-md-2 col-sm-2 col-xs-2">
+        <div class="col-md-2 col-sm-2 col-xs-2 text-right">
             <form action="{{request()->url()}}/{{$semestre}}" target="_blank">
                 <q-btn type="submit" name="pdf" value="1" flat color="primary" icon="print"
                        :label="$q.screen.gt.sm?'Imprimir':''"></q-btn>
