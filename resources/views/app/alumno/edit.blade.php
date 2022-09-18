@@ -16,16 +16,22 @@
                     <form action="{{route('alumno.update',$alumno)}}" method="POST" v-ajax complete="Datos modificados">
                         {{method_field('PATCH')}}
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label for="Dni" class="control-label">Dni <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="Dni" v-model="Dni" placeholder="Dni"
                                        value="{{$alumno->Dni}}" required maxlength="8">
                             </div>
-                            <div class="col-md-6">
-                                <label for="Email" class="control-label">Email <span
+                            <div class="col-md-4">
+                                <label for="Email" class="control-label">Correo personal <span
                                             class="text-danger">*</span></label>
                                 <input type="email" class="form-control" id="Email" v-model="Email" placeholder="Email"
                                        value="{{$alumno->Email}}">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="Email" class="control-label">Correo institucional <span
+                                            class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="correo_institucional" v-model="correo_institucional" placeholder="correo_institucional"
+                                       value="{{$alumno->correo_institucional}}">
                             </div>
                         </div>
                         <div class="row">
@@ -152,6 +158,7 @@
                 Celular: '',
                 FechaNacimiento: '',
                 Email: '',
+                correo_institucional: '',
                 PaginaWeb: '',
                 dropzone: ''
             },
