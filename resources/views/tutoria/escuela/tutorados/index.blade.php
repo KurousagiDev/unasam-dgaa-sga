@@ -19,7 +19,7 @@
             <q-card square>
                 <q-card-section>
                     @include('tutoria.escuela._selector_escuelas', [
-                    "ruta" => "'/tutoria/escuela/'+escuela_id.id+'/tutorados?semestre='+semestre", "printable" => true
+                    "ruta" => "'/tutoria/escuela/'+escuela_id+'/tutorados?semestre='+semestre", "printable" => true
                     ])
                 </q-card-section>
                 <q-separator inset></q-separator>
