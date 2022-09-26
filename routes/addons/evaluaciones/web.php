@@ -33,4 +33,7 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
 
     Route::get('seguimiento/ingresantes', 'SeguimientoIngresantesController@alumnos')->name('evaluaciones.seguimiento_ingresantes.alumnos.create');
     Route::post('seguimiento/ingresantes', 'SeguimientoIngresantesController@alumnosStore')->name('evaluaciones.seguimiento_ingresantes.alumnos.store');
+
+    Route::get('actualizacion_perfil', 'ActualizacionPerfilController@create')->name('evaluaciones.actualizacion_perfil.create');
+    Route::post('actualizacion_perfil', 'ActualizacionPerfilController@store')->name('evaluaciones.actualizacion_perfil.store');
 });

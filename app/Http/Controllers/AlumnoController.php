@@ -431,6 +431,7 @@ class AlumnoController extends Controller
         $archivo = storage_path('app/public/constancias/' . $constancia->tipo . '/' . $constancia->codigo . '.pdf');
         return response()->file($archivo);
     }
+    
     public function constanciaVerificaPronabecAntiguo($orden)
     {
 

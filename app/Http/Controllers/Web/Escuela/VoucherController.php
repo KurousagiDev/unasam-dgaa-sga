@@ -19,7 +19,6 @@ class VoucherController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
-        //abort(403, 'Proceso de validación finalizado');
         $this->authorizeForUser(user(), 'validarVouchers', $escuela);
 
         $escuelas = user()->escuelas()->orderBy('nombre')->get();
