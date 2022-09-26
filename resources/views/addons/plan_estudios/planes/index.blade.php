@@ -11,42 +11,52 @@
                         <div class="col-md-12">
                             <table class="table">
                                 <thead>
-                                <tr>
-                                    <th>N°</th>
-                                    <th>Escuela</th>
-                                    <th>Currícula</th>
-                                    <th>Denominación</th>
-                                    <th></th>
-                                </tr>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Escuela</th>
+                                        <th>Currícula</th>
+                                        <th>Denominación</th>
+                                        <th></th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($planes as $key=>$plan)
-                                    <tr>
-                                        <td>{{$key + 1}}</td>
-                                        <td>{{$plan->escuela->nombre}}</td>
-                                        <td>{{$plan->curricula}}</td>
-                                        <td>{{$plan->denominacion}}</td>
-                                        <td>
-                                            @if($plan->id < 30)
-                                                <ui-button color="green" icon="edit" href="{{route('plan_estudios.plan.edit', [$plan, 'old' => 1])}}">Modificar</ui-button>
-                                            @else
-                                                @if(user()->can('edit', $plan))
-                                                <ui-button color="primary" icon="edit" href="{{route('plan_estudios.plan.edit', [$plan])}}">Modificar</ui-button>
-                                                <!--ui-button color="green" type="secondary" href="/escuela/{{$plan->escuela_id}}/plan_estudios" icon="edit">Modificar con formato antiguo</ui-button-->
+                                    @foreach ($planes as $key => $plan)
+                                        <tr>
+                                            <td>{{ $key + 1 }}</td>
+                                            <td>{{ $plan->escuela->nombre }}</td>
+                                            <td>{{ $plan->curricula }}</td>
+                                            <td>{{ $plan->denominacion }}</td>
+                                            <td>
+                                                @if ($plan->id < 30)
+                                                    <ui-button color="green" icon="edit" href="{{ route('plan_estudios.plan.edit', [$plan, 'old' => 1]) }}">
+                                                        Modificar</ui-button>
+                                                @else
+                                                    @if (user()->can('edit', $plan))
+                                                        <ui-button color="primary" icon="edit" href="{{ route('plan_estudios.plan.edit', [$plan]) }}">Modificar
+                                                        </ui-button>
+                                                        <!--ui-button color="green" type="secondary" href="/escuela/{{ $plan->escuela_id }}/plan_estudios" icon="edit">Modificar con formato antiguo</ui-button-->
+                                                    @endif
                                                 @endif
-                                            @endif
-                                            @if(user()->esPlanesEstudios())
-                                                <ui-button color="green" icon="edit" href="{{route('plan_estudios.plan.observaciones', $plan)}}">Observaciones</ui-button>
-                                            @endif
-                                            @if($plan->id < 30)
-                                                <ui-button color="green" type="secondary" href="/escuela/{{$plan->escuela_id}}/verplan" icon="list">Ver plan</ui-button>
-                                            @else
-                                                <ui-button color="primary" type="secondary" href="{{route('plan_estudios.plan.show', $plan)}}" icon="list">Resumen</ui-button>
-                                            @endif
+                                                @if (user()->esPlanesEstudios())
+                                                    <ui-button color="green" icon="edit" href="{{ route('plan_estudios.plan.observaciones', $plan) }}">
+                                                        Observaciones</ui-button>
+                                                @endif
+                                                @if ($plan->id < 30)
+                                                    <ui-button color="green" type="secondary" href="/escuela/{{ $plan->escuela_id }}/verplan" icon="list">Ver
+                                                        plan</ui-button>
+                                                @else
+                                                    <ui-button color="primary" type="secondary" href="{{ route('plan_estudios.plan.show', $plan) }}" icon="list">
+                                                        Resumen</ui-button>
+                                                    @if (user()->administrador)
+                                                        <ui-button color="primary" type="secondary"
+                                                                   href="{{ route('plan_estudios.plan.show', [$plan, 'download' => true]) }}"
+                                                                   icon="list">Resumen</ui-button>
+                                                    @endif
+                                                @endif
 
-                                        </td>
-                                    </tr>
-                                @endforeach
+                                            </td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>

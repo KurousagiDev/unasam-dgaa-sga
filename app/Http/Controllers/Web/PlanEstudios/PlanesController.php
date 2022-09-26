@@ -116,8 +116,12 @@ class PlanesController extends Controller
         if (user()->administrador() && $request->has('pdf')) {
             return view('addons.plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'));
         }
+        if ($request->has('download')) {
+            return PDF::loadview('addons.plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
+            ->setPaper('A4')->download('Plan 2020 - ' . $plan->escuela->nombre . '.pdf');
+        }
         return PDF::loadview('addons.plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
-            ->setPaper('A4')->stream();
+            ->setPaper('A4')->stream('Plan 2020 - ' . $plan->escuela->nombre . '.pdf');
     }
 
     public function show_test($plan)
@@ -160,7 +164,6 @@ class PlanesController extends Controller
             }
             $pdfs[$var]->save(storage_path('app/public/planes/' . $plan->escuela_id . '-' . $plan->curricula . '/' . $var . '.pdf'));
             $pdf->addPDF(storage_path('app/public/planes/' . $plan->escuela_id . '-' . $plan->curricula . '/' . $var . '.pdf'), 'all');
-
         }
 
         // Merge the files and retrieve its PDF binary content
@@ -471,6 +474,4 @@ class PlanesController extends Controller
 
         return view('addons.plan_estudios.planes.7_graduacion', compact('plan'));
     }
-
-
 }
