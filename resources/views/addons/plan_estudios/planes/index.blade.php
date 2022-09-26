@@ -47,10 +47,10 @@
                                                 @else
                                                     <ui-button color="primary" type="secondary" href="{{ route('plan_estudios.plan.show', $plan) }}" icon="list">
                                                         Resumen</ui-button>
-                                                    @if (user()->administrador)
+                                                    @if (user()->administrador())
                                                         <ui-button color="primary" type="secondary"
-                                                                   href="{{ route('plan_estudios.plan.show', [$plan, 'download' => true]) }}"
-                                                                   icon="list">Resumen</ui-button>
+                                                                   href="{{ route('plan_estudios.plan.show', [$plan, 'download' => '1']) }}"
+                                                                   icon="list">Descargar</ui-button>
                                                     @endif
                                                 @endif
 
