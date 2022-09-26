@@ -9,6 +9,7 @@ use Evaluacion\Models\RenovacionDatosMoviles;
 use DB;
 use App\Encuesta;
 use Closure;
+use Evaluacion\Models\ActualizacionPerfil;
 use Evaluacion\Models\FeRetornoClases;
 use Evaluacion\Models\SeguimientoEstudiante;
 use Evaluacion\Models\SeguimientoIngresante;
@@ -48,10 +49,12 @@ class CheckIfEncuestaLlena
             return $next($request);
         }
         if (guard() == 'alumno') {
+
+            if (ActualizacionPerfil::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.actualizacion_perfil.create'));
+            }
+
             if (user()->encuestable) {
-                if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                    return redirect(route('evaluaciones.actualizacion_datos.create'));
-                }
                 if (user()->dnis()->count() === 0) {
                     return redirect(route('alumno.edit', user()->getId()));
                 }

@@ -28,6 +28,7 @@ use Auth;
 use DB;
 use Session;
 use App\Http\Controllers\Controller;
+use Evaluacion\Models\ActualizacionPerfil;
 use Evaluacion\Models\FeRetornoClases;
 use Evaluacion\Models\SeguimientoEstudiante;
 use Evaluacion\Models\SeguimientoIngresante;
@@ -56,11 +57,13 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (user()->encuestable) {
-                if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                    return redirect(route('evaluaciones.actualizacion_datos.create'));
-                }
+            
+            if (ActualizacionPerfil::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.actualizacion_perfil.create'));
+            }
 
+            if (user()->encuestable) {
+            
                 if (user()->dnis()->count() === 0) {
                     return redirect(route('alumno.edit', user()->getId()));
                 }
