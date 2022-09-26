@@ -301,7 +301,7 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-          /*  return response([
+            /*  return response([
                 'message' => 'La matrícula no está en las fechas permitidas'
             ], 403);*/
         }
@@ -376,7 +376,7 @@ class MatriculaController extends Controller
 
         }
 
-      //  if (user()->administrador()) {
+        if (user()->administrador()) {
             $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
             $rendimiento->delete();
@@ -386,7 +386,7 @@ class MatriculaController extends Controller
                 'retirador_type' => get_class(user()),
                 'semestre' => $rendimiento_audit->Semestre,
                 'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-                'motivo' => 'Retiro de materias, 4ta semana.'
+                'motivo' => 'Retiro de materias, 10ma semana.'
             ]);
 
             return response([
@@ -394,7 +394,7 @@ class MatriculaController extends Controller
                 'minimo' => $minimo,
                 'matriculados' => $matriculados
             ], 200);
-      //  }
+        }
 
 
         $curso->veces = $alumno->rendimientosSinCurricula()
@@ -407,28 +407,27 @@ class MatriculaController extends Controller
             ->where('Semestre', '!=', '2022-0')
             ->count();
 
-        /*
-                if ($curso->veces >= 3) {
 
-                    $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
-                    $rendimiento->delete();
+        if ($curso->veces >= 3) {
 
-                    $alumno->retiros_materia()->create([
-                        'retirador_id' => user()->getId(),
-                        'retirador_type' => get_class(user()),
-                        'semestre' => $rendimiento_audit->Semestre,
-                        'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-                        'motivo' => 'Retiro de materias, 10ma semana.'
-                    ]);
+            $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
+            $rendimiento->delete();
 
-                    return response([
-                        'msg' => 'Eliminado.',
-                        'minimo' => $minimo,
-                        'matriculados' => $matriculados
-                    ], 200);
+            $alumno->retiros_materia()->create([
+                'retirador_id' => user()->getId(),
+                'retirador_type' => get_class(user()),
+                'semestre' => $rendimiento_audit->Semestre,
+                'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
+                'motivo' => 'Retiro de materias, 10ma semana.'
+            ]);
 
-                }
-*/
+            return response([
+                'msg' => 'Eliminado.',
+                'minimo' => $minimo,
+                'matriculados' => $matriculados
+            ], 200);
+        }
+
         return response([
             // 'msg' => 'No se puede eliminar, no está en riesgo académico.',
             'msg' => 'No se puede eliminar.',
