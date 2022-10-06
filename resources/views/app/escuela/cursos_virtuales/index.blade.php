@@ -91,10 +91,10 @@
                                     <th rowspan="2">Solicitar</th>
                                 </tr>
                                 <tr>
-                                    <th class="text-center">2019-1</th>
-                                    <th class="text-center">2020-1</th>
-                                    <th class="text-center">2021-1</th>
+                                    <th class="text-center">2019-2</th>
+                                    <th class="text-center">2020-2</th>
                                     <th class="text-center">2021-2</th>
+                                    <th class="text-center">2022-1</th>
                                 </tr>
                             </thead>
                             <tbody>
