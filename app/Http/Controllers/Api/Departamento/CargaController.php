@@ -572,7 +572,7 @@ class CargaController extends Controller
         // $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
 
         $docentes_semestre = DB::connection('sqlsrv')->table('sga.semestre_trabajador')->select('trabajador_id')
-            ->where('semestre_id', config('settings.semestre'))->pluck('trabajador_id');
+            ->where('semestre_id', semestre_adelanto())->pluck('trabajador_id');
 
         $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->whereIn('id', $docentes_semestre)->get();
         /*
