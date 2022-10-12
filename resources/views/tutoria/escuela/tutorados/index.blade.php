@@ -85,4 +85,4 @@
 @endsection
 @section('js')
     <script src="{{asset('js/tutoria/escuela/tutorados/index.js?34')}}"></script>
-@endsection0
+@endsection
