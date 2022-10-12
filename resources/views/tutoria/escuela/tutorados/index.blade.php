@@ -84,5 +84,5 @@
                     nombre_archivo="Tutorados por escuela {{$escuela->nombre}}, {{$semestre}}"></usako-exportar>
 @endsection
 @section('js')
-    <script src="{{asset('js/tutoria/escuela/tutorados/index.js?34')}}"></script>
+    <script src="{{asset('js/tutoria/escuela/tutorados/index.js?12221')}}"></script>
 @endsection
