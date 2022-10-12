@@ -187,8 +187,8 @@
                         requerimiento_id: curso.requerimiento_id,
                         solicitar: true
                     }).then(function(response) {
-                        curso.atendible = response.data.requerimiento.solicitado;
-                        curso.requerimiento_id = response.data.requerimiento.id;
+                        curso.atendible = response.data.solicitado;
+                        curso.requerimiento_id = response.data.requerimiento_id;
                         $("#panel_cursos").niftyOverlay('hide');
                     }).catch(function(response) {
                         swal('Error', response.data ? response.data.mensaje : 'Proceso de requerimientos terminado', 'error');
@@ -201,8 +201,8 @@
                         requerimiento_id: curso.requerimiento_id,
                         solicitar: false
                     }).then(function(response) {
-                        curso.atendible = response.data.requerimiento.solicitado;
-                        curso.requerimiento_id = response.data.requerimiento.id;
+                        curso.atendible = response.data.solicitado;
+                        curso.requerimiento_id = response.data.requerimiento_id;
                         $("#panel_cursos").niftyOverlay('hide');
                     }).catch(function(response) {
                         swal('Error', response.data ? response.data.mensaje : 'Proceso de requerimientos terminado', 'error');

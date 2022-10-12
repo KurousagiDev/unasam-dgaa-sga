@@ -63,7 +63,7 @@ class RequerimientoMateriaController extends Controller
             $departamento->id, $semestre->Semestre
         ]));
         $cursos = $this->convierteConsultaAObjeto($cursos);
-        
+
         $escuelas = $cursos->pluck('escuela', 'escuela_id')->values();
         return compact('cursos', 'escuelas');
     }
@@ -96,9 +96,10 @@ class RequerimientoMateriaController extends Controller
         $requerimiento->updated_by = user()->getId();
         $requerimiento->save();
 
-        $requerimiento->atendible = $request->get('solicitar');
+        $solicitado = $request->get('solicitar');
+        $requerimiento_id = $requerimiento->id;
 
-        return compact('requerimiento');
+        return compact('solicitado', 'requerimiento_id');
     }
 
     /**
