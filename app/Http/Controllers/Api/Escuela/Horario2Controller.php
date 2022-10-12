@@ -144,7 +144,7 @@ class Horario2Controller extends Controller
                 ->distinct('CargaLectivaZet.Horario')
                 ->get()
                 ->count();
-            if ($horas_por_dia + 1 > 6) {
+            if ($horas_por_dia + 1 > 5) {
                 $sin_errores = false;
                 $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.';
             }

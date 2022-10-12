@@ -12,7 +12,8 @@ class Semestre extends Model
     public $timestamps = false;
 
     protected $casts = [
-        'Semestre' => 'string'
+        'Semestre' => 'string',
+        'tiene_ingresantes' => 'boolean'
     ];
 
     protected $visible = [

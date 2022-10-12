@@ -14,7 +14,7 @@ class RequerimientoMateria extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'curso_id', 'semestre', 'solicitante_type', 'solicitante_id', 'solicitado'
+        'curso_id', 'semestre', 'solicitante_type', 'solicitante_id', 'solicitado', 'updated_by'
     ];
 
     /**

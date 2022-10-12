@@ -11,6 +11,7 @@ use App\Http\Requests\DepartamentoRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Models\RequerimientoMateria;
 
 class RequerimientoMateriaController extends Controller
 {
@@ -62,8 +63,8 @@ class RequerimientoMateriaController extends Controller
             $departamento->id, $semestre->Semestre
         ]));
         $cursos = $this->convierteConsultaAObjeto($cursos);
-
-        $escuelas = $cursos->pluck('escuela', 'escuela_id');
+        
+        $escuelas = $cursos->pluck('escuela', 'escuela_id')->values();
         return compact('cursos', 'escuelas');
     }
 
@@ -85,9 +86,19 @@ class RequerimientoMateriaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update($departamento, $semestre, Request $request)
     {
-        //
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $semestre = Semestre::findOrFail($semestre);
+
+        $requerimiento = RequerimientoMateria::findOrFail($request->get('requerimiento_id'));
+        $requerimiento->solicitado = $request->get('solicitar');
+        $requerimiento->updated_by = user()->getId();
+        $requerimiento->save();
+
+        $requerimiento->atendible = $request->get('solicitar');
+
+        return compact('requerimiento');
     }
 
     /**

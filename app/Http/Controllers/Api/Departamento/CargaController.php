@@ -105,21 +105,21 @@ class CargaController extends Controller
         $docente = Trabajador::find($seccion->Trabajador);
 
 
-            if ($tipo == 'T') {
-                $docente = Trabajador::find($seccion->TrabajadorTeoria);
-                if($docente){
-                    
-                     $cursos_con_docente = $docente->cursoprogramadosinhijos($semestre)->distinct()->count();
-                     $cursos_maximos_docente = 200;
-                     if(user()->administrador()){
-                         $cursos_maximos_docente = 500;
-                     }
-                     if ($cursos_con_docente >= $cursos_maximos_docente) {
-                         /**return response([
+        if ($tipo == 'T') {
+            $docente = Trabajador::find($seccion->TrabajadorTeoria);
+            if ($docente) {
+
+                $cursos_con_docente = $docente->cursoprogramadosinhijos($semestre)->distinct()->count();
+                $cursos_maximos_docente = 200;
+                if (user()->administrador()) {
+                    $cursos_maximos_docente = 500;
+                }
+                if ($cursos_con_docente >= $cursos_maximos_docente) {
+                    /**return response([
                              'mensaje' => 'No puede asignar más +de 2 cursos a un docente.'
                          ], 401);**/
-                     }
-                     /*if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
+                }
+                /*if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
                          $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                              ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
                              ->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)
@@ -133,9 +133,8 @@ class CargaController extends Controller
                              ], 401);
                          }
                      }*/
-                 
-                }
             }
+        }
 
 
 
@@ -145,8 +144,6 @@ class CargaController extends Controller
         if ($tipo == 'P') {
             return $this->guardarGrupo($seccion, $sede, $curso, $semestre);
         }
-
-
     }
 
     /**
@@ -186,7 +183,6 @@ class CargaController extends Controller
                 'grupos' => $secciones
             ], 200);
         }
-
     }
 
     /**
@@ -210,20 +206,21 @@ class CargaController extends Controller
                     ], 403);
                 }
             }
-           $datos_originales = [
-               'trabajador' => $curso->Trabajador,
-               'trabajador_teoria' => $curso->TrabajadorTeoria,
-               'seccion' => $curso->Seccion,
-               'grupo' => $curso->Grupo,
-               'tipo' => $curso->tipo
-           ];
+            $datos_originales = [
+                'trabajador' => $curso->Trabajador,
+                'trabajador_teoria' => $curso->TrabajadorTeoria,
+                'seccion' => $curso->Seccion,
+                'grupo' => $curso->Grupo,
+                'tipo' => $curso->tipo
+            ];
 
             $datos = $request->get('seccion');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
                     AND c.curso=? AND c.seccion=? AND c.semestre=? AND c.tipohora='T' AND c.horario in
                     (SELECT horario FROM cargalectivazet WHERE sede=? AND semestre=?
-                    AND Trabajador=?)", array($curso->Sede,
+                    AND Trabajador=?)", array(
+                $curso->Sede,
                 $curso->Escuela,
                 $curso->Curricula,
                 $curso->Curso,
@@ -231,7 +228,8 @@ class CargaController extends Controller
                 $curso->Semestre,
                 $curso->Sede,
                 $curso->Semestre,
-                $request->get('seccion')['TrabajadorTeoria']));
+                $request->get('seccion')['TrabajadorTeoria']
+            ));
 
 
             $existeCruze = false;
@@ -247,7 +245,7 @@ class CargaController extends Controller
             }
 
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
-            if($docente){
+            if ($docente) {
                 $cursos_con_docente = $docente->cursoprogramadosinhijos($curso->Semestre)->distinct()->count();
                 /*
                 $cursos_maximos_docente = 200;
@@ -286,22 +284,22 @@ class CargaController extends Controller
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
             $curso->update($datos);
 
-                CargaModificada::create([
-                    'curso_programado_id' => $curso->CursoProgramado,
-                    'curso_programado_type' => 'App\CursoProgramado',
-                    'docente' => $datos_originales['trabajador_teoria'],
-                    'seccion' => $datos_originales['seccion'],
-                    'grupo' => null,
-                    'tipo' => $datos_originales['tipo'],
-                    'docente_acta' => $datos_originales['trabajador'],
-                    'docente_nuevo' => $datos['TrabajadorTeoria'],
-                    'seccion_nuevo' => $datos['Seccion'],
-                    'grupo_nuevo' => null,
-                    'tipo_nuevo' =>  $curso->tipo,
-                    'modificador_type' =>  get_class(user()),
-                    'modificador_id' =>  user()->getId(),
-                    'docente_acta_nuevo' => $datos['Trabajador']
-                ]);
+            CargaModificada::create([
+                'curso_programado_id' => $curso->CursoProgramado,
+                'curso_programado_type' => 'App\CursoProgramado',
+                'docente' => $datos_originales['trabajador_teoria'],
+                'seccion' => $datos_originales['seccion'],
+                'grupo' => null,
+                'tipo' => $datos_originales['tipo'],
+                'docente_acta' => $datos_originales['trabajador'],
+                'docente_nuevo' => $datos['TrabajadorTeoria'],
+                'seccion_nuevo' => $datos['Seccion'],
+                'grupo_nuevo' => null,
+                'tipo_nuevo' =>  $curso->tipo,
+                'modificador_type' =>  get_class(user()),
+                'modificador_id' =>  user()->getId(),
+                'docente_acta_nuevo' => $datos['Trabajador']
+            ]);
 
 
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
@@ -324,7 +322,6 @@ class CargaController extends Controller
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
                 }
-
             }
             $datos_originales = [
                 'trabajador' => $curso->Trabajador,
@@ -338,7 +335,8 @@ class CargaController extends Controller
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
                     AND c.curso=? AND c.seccion=? AND C.Grupo = ? AND c.semestre=? AND c.tipohora='P' AND c.horario in
                     (SELECT horario FROM cargalectivazet WHERE sede=? AND semestre=?
-                    AND Trabajador=?)", array($curso->Sede,
+                    AND Trabajador=?)", array(
+                $curso->Sede,
                 $curso->Escuela,
                 $curso->Curricula,
                 $curso->Curso,
@@ -347,7 +345,8 @@ class CargaController extends Controller
                 $curso->Semestre,
                 $curso->Sede,
                 $curso->Semestre,
-                $request->get('grupo')['Trabajador']));
+                $request->get('grupo')['Trabajador']
+            ));
 
 
             $existeCruze = false;
@@ -362,7 +361,7 @@ class CargaController extends Controller
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
 
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
-/*
+            /*
 
             if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
                 $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
@@ -383,22 +382,22 @@ class CargaController extends Controller
 
             $curso->update($datos);
 
-                CargaModificada::create([
-                    'curso_programado_id' => $curso->CursoProgramadoGrupo,
-                    'curso_programado_type' => 'App\CursoProgramadoGrupo',
-                    'docente' => $datos_originales['trabajador'],
-                    'seccion' => $datos_originales['seccion'],
-                    'grupo' => $datos_originales['grupo'],
-                    'tipo' => null,
-                    'docente_acta' => null,
-                    'docente_nuevo' => $datos['Trabajador'],
-                    'seccion_nuevo' => $datos['Seccion'],
-                    'grupo_nuevo' => $datos['Grupo'],
-                    'tipo_nuevo' =>  null,
-                    'modificador_type' =>  get_class(user()),
-                    'modificador_id' =>  user()->getId(),
-                    'docente_acta_nuevo' => null
-                ]);
+            CargaModificada::create([
+                'curso_programado_id' => $curso->CursoProgramadoGrupo,
+                'curso_programado_type' => 'App\CursoProgramadoGrupo',
+                'docente' => $datos_originales['trabajador'],
+                'seccion' => $datos_originales['seccion'],
+                'grupo' => $datos_originales['grupo'],
+                'tipo' => null,
+                'docente_acta' => null,
+                'docente_nuevo' => $datos['Trabajador'],
+                'seccion_nuevo' => $datos['Seccion'],
+                'grupo_nuevo' => $datos['Grupo'],
+                'tipo_nuevo' =>  null,
+                'modificador_type' =>  get_class(user()),
+                'modificador_id' =>  user()->getId(),
+                'docente_acta_nuevo' => null
+            ]);
 
 
             $curso->Nombredocente = $docente;
@@ -423,14 +422,14 @@ class CargaController extends Controller
             $curso = CursoProgramado::findOrFail($id);
 
             if (!user()->administrador()) {
-               if (!$curso->modificable) {
+                if (!$curso->modificable) {
                     return response([
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
                 }
             }
 
-            if(user()->id == 49){
+            if (user()->id == 49) {
                 Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
             }
@@ -509,14 +508,28 @@ class CargaController extends Controller
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
             $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
-           // $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
+            // $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
             $curso->pre_matriculados = (int)$curso->pre_matriculados;
             $curso->ingresantes = (int)$curso->ingresantes;
             $curso->prediccion_matriculados = (int)$curso->prediccion_matriculados;
             $curso->pre_matriculados_con_pago = (int)$curso->pre_matriculados_con_pago;
-            $curso->critico = $curso->critico_boolean==1;
+            $curso->critico = $curso->critico_boolean == 1;
 
-            $curso->secciones = CursoProgramado::select('Sede', 'Escuela','CursoProgramado', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id'
+            $curso->secciones = CursoProgramado::select(
+                'Sede',
+                'Escuela',
+                'CursoProgramado',
+                'Curricula',
+                'Curso',
+                'Seccion',
+                'Semestre',
+                'Trabajador',
+                'TrabajadorTeoria',
+                'Nombredocente',
+                'tipo',
+                'Capacidad',
+                'modificable',
+                'programador_id'
             )->where('Semestre', $semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
@@ -556,14 +569,23 @@ class CargaController extends Controller
      */
     private function fetchDocentes($departamento)
     {
-       // $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
-        $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
+        // $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
 
-        if(user()->administrador()) {
+        $docentes_semestre = DB::connection('sqlsrv')->table('sga.semestre_trabajador')->select('trabajador_id')
+            ->where('semestre_id', config('settings.semestre'))->pluck('trabajador_id');
+
+        $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->whereIn('id', $docentes_semestre)->get();
+        /*
+         $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->where(function ($q){
+            return $q->where('Condicion', '01')->orWhere('ApellidoPaterno', 'CONTRATO');
+        })->get();
+        */
+        /*->whereNotIn('Categoria', ['04','05'])->where('NombreCompleto','NOT LIKE','%CONTRA%')*/
+
+        if (user()->administrador()) {
             $docentes = Trabajador::select('Trabajador', 'NombreCompleto')->get();
         }
 
-            /*->whereNotIn('Categoria', ['04','05'])->where('NombreCompleto','NOT LIKE','%CONTRA%')*/
         $docentes->map(function ($docente) {
             return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
         });

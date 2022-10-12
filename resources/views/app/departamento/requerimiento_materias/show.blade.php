@@ -38,8 +38,8 @@
                                         <select v-model="escuela_id" id="escuela" class="form-control"
                                                 name="escuela_id">
                                             <option value="" selected>Todas las escuelas</option>
-                                            <option v-for="(id, nombre) in escuelas | orderBy true"
-                                                    :value="id">@{{ nombre }}</option>
+                                            <option v-for="(id, escuela) in escuelas"
+                                                    :value="id">@{{ escuela.nombre }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -47,11 +47,11 @@
                                     <label class="control-label text-bold">Estado:</label>
                                     <div class="checkbox">
                                         <input id="solo_solicitados" class="magic-checkbox" type="checkbox"
-                                                :value="true"
+                                               :value="true"
                                                v-model="solo_solicitados">
                                         <label for="solo_solicitados">Ver solo las materias solicitadas</label>
                                     </div>
-                                    <input type="hidden" :value="solo_solicitados?1:0" name="solo_solicitados">
+                                    <input type="hidden" :value="solo_solicitados ? 1 : 0" name="solo_solicitados">
                                 </div>
                                 <div class="col-md-4">
                                     <label class="control-label text-bold">&nbsp;</label><br>
@@ -83,16 +83,22 @@
                                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
                                                 <th class="text-center">Predicción <br> de matriculados</th>
                                             @else
-                                                <th class="text-center">Prematriculados</th>
+                                                <th class="text-center">Premat.</th>
                                             @endif
-                                            <th>Ingresantes</th>
-                                            <th>Estado</th>
+                                            @if ($semestre->tiene_ingresantes)
+                                                <th>Ingresantes</th>
+                                            @endif
+                                            @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
+                                                <th>Atendible</th>
+                                            @endif
+                                            <!--th>Estado</th-->
                                             <th>Solicitado</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr v-for="curso in cursos | filterBy escuela_id in 'escuela_id'" v-if="(solo_solicitados && curso.solicitado) || !solo_solicitados">
-                                            <td>@{{ curso.escuela }}</td>
+                                        <tr v-for="curso in cursos | filterBy escuela_id in 'escuela_id'"
+                                            v-if="(solo_solicitados && curso.solicitado) || !solo_solicitados">
+                                            <td>@{{ curso.escuela.abreviatura }}</td>
                                             <td>@{{ curso.curricula_id }}</td>
                                             <td style="white-space: nowrap">@{{ curso.curso_id }}</td>
                                             <td>@{{ curso.curso }}</td>
@@ -106,10 +112,24 @@
                                             @else
                                                 <td class="text-center">@{{ curso.alumnos_count }}</td>
                                             @endif
-                                            <td class="text-center">@{{ curso.ingresantes_count }}</td>
-                                            <td class="text-center">
-                                                <span class="label label-danger" v-if="curso.critico">Crítico</span>
-                                            </td>
+                                            @if ($semestre->tiene_ingresantes)
+                                                <td class="text-center">@{{ curso.ingresantes_count }}</td>
+                                            @endif
+                                            <!--td-- class="text-center">
+                                                            <span class="label label-danger" v-if="curso.critico">Crítico</span>
+                                                        </-td-->
+                                            @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
+                                                <td>
+                                                    <button v-if="curso.atendible" class="btn btn-xs btn-success"
+                                                            @click="eliminarSolicitud(curso)">
+                                                        <i class=" fa fa-check"></i> Atendible
+                                                    </button>
+                                                    <button v-else class="btn btn-xs btn-bordered-danger bord-no"
+                                                            @click="solicitarCurso(curso)">
+                                                        <i class=" fa fa-edit"></i> No atendible
+                                                    </button>
+                                                </td>
+                                            @endif
                                             <td>
                                                 <div class="label label-success" v-if="curso.solicitado">Solicitado</div>
                                                 <div class="label label-danger" v-else>No</div>
@@ -131,27 +151,61 @@
             el: "#app",
             data: {
                 cursos: [],
+                escuelas: [],
                 escuela_id: '',
+                ruta_requerimientos_show: '',
                 solo_solicitados: true
             },
             ready: function() {
                 $("#panel_cursos").niftyOverlay();
-                this.obtenerCursos();
-
+                this.ruta_requerimientos_show = $("#requerimientos_show").val();
+            },
+            watch: {
+                ruta_requerimientos_show: function() {
+                    this.obtenerCursos();
+                }
             },
             methods: {
                 obtenerCursos: function() {
                     $("#panel_cursos").niftyOverlay('show');
-                    var ruta_requerimientos_show = $("#requerimientos_show").val();
-                    this.$http.get(ruta_requerimientos_show).then(function(response) {
-                        this.cursos = response.data.cursos;
+                    this.$http.get(this.ruta_requerimientos_show).then(function(response) {
                         this.escuelas = response.data.escuelas;
+                        this.cursos = response.data.cursos;
                         $("#panel_cursos").niftyOverlay('hide');
                         Vue.nextTick(function() {
                             //  $("#tabla").DataTable()
                         });
                     }).catch(function() {
                         swal('Error', 'No se pudo cargar', 'error');
+                        $("#panel_cursos").niftyOverlay('hide');
+                    });
+                },
+                solicitarCurso: function(curso) {
+                    $("#panel_cursos").niftyOverlay('show');
+
+                    this.$http.patch(this.ruta_requerimientos_show, {
+                        requerimiento_id: curso.requerimiento_id,
+                        solicitar: true
+                    }).then(function(response) {
+                        curso.atendible = response.data.requerimiento.solicitado;
+                        curso.requerimiento_id = response.data.requerimiento.id;
+                        $("#panel_cursos").niftyOverlay('hide');
+                    }).catch(function(response) {
+                        swal('Error', response.data ? response.data.mensaje : 'Proceso de requerimientos terminado', 'error');
+                        $("#panel_cursos").niftyOverlay('hide');
+                    });
+                },
+                eliminarSolicitud: function(curso) {
+                    $("#panel_cursos").niftyOverlay('show');
+                    this.$http.patch(this.ruta_requerimientos_show, {
+                        requerimiento_id: curso.requerimiento_id,
+                        solicitar: false
+                    }).then(function(response) {
+                        curso.atendible = response.data.requerimiento.solicitado;
+                        curso.requerimiento_id = response.data.requerimiento.id;
+                        $("#panel_cursos").niftyOverlay('hide');
+                    }).catch(function(response) {
+                        swal('Error', response.data ? response.data.mensaje : 'Proceso de requerimientos terminado', 'error');
                         $("#panel_cursos").niftyOverlay('hide');
                     });
                 }
