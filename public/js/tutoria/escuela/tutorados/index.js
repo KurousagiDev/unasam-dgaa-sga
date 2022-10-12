@@ -76,12 +76,13 @@ new Vue({
                 }
             }).then(function(response) {
                 this.escuelas = response.data.escuelas;
-                this.escuela_id = isset(response.data.escuelas[0]) ? response.data.escuelas[0].id : 0;
                 this.semestres = response.data.semestres;
                 this.semestre = response.data.semestre;
                 this.alumnos = response.data.alumnos;
                 this.tutores = response.data.tutores;
                 this.loading = false;
+                this.escuela_id = isset(response.data.escuelas[0]) ? response.data.escuelas[0].id : 0;
+
             }).catch(function(response) {
                 this.loading = false;
             });
