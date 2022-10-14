@@ -91,10 +91,10 @@
                                     <th rowspan="2">Solicitar</th>
                                 </tr>
                                 <tr>
-                                    <th class="text-center">2019-2</th>
-                                    <th class="text-center">2020-2</th>
-                                    <th class="text-center">2021-2</th>
-                                    <th class="text-center">2022-1</th>
+                                    <th class="text-center" colspan="2">2019-2</th>
+                                    <th class="text-center" colspan="2">2020-2</th>
+                                    <th class="text-center" colspan="2">2021-2</th>
+                                    <th class="text-center" colspan="2">2022-1</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -108,9 +108,13 @@
                                     <td>@{{ curso.tipo }}</td>
                                     <td>@{{ curso.departamento.nombre }}</td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2019 }}</b></td>
+                                    <td class="text-center"><span class="badge badge-primary">@{{curso.porcentaje_2019 }}</span></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2020 }}</b></td>
+                                    <td class="text-center"><span class="badge badge-primary">@{{curso.porcentaje_2020 }}</span></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021 }}</b></td>
+                                    <td class="text-center"><span class="badge badge-primary">@{{curso.porcentaje_2021 }}</span></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021_2 }}</b></td>
+                                    <td class="text-center"><span class="badge badge-primary">@{{curso.porcentaje_2021_2 }}</span></td>
                                     <td class="text-center"><b>@{{ curso.ingresantes }}</b></td>
                                     <td class="text-center pad-no">
                                         <select :disabled="curso.loading || validado" class="form-control input-sm" id="virtual" name="virtual"
