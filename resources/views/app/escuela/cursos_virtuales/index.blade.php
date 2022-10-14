@@ -108,13 +108,13 @@
                                     <td>@{{ curso.tipo }}</td>
                                     <td>@{{ curso.departamento.nombre }}</td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2019 }}</b></td>
-                                    <td class="text-center"><span class="badge badge-default">@{{ curso.porcentaje _2019 }}%</span></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2019" class="add-tooltip badge badge-default" :data-original-title="curso.alumnos_aprobados_2019 + ' aprobados de ' + curso.alumnos_2019 + ' matriculados'">@{{ curso.porcentaje_2019 }}%</span></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2020 }}</b></td>
-                                    <td class="text-center"><span class="badge badge-default">@{{curso.porcentaje_2020 }}%</span></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2020" class="add-tooltip badge badge-default" :data-original-title="curso.alumnos_aprobados_2020 + ' aprobados de ' + curso.alumnos_2020 + ' matriculados'">@{{curso.porcentaje_2020 }}%</span></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021 }}</b></td>
-                                    <td class="text-center"><span class="badge badge-default">@{{curso.porcentaje_2021 }}%</span></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2021" class="add-tooltip badge badge-default" :data-original-title="curso.alumnos_aprobados_2021 + ' aprobados de ' + curso.alumnos_2021 + ' matriculados'">@{{curso.porcentaje_2021 }}%</span></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021_2 }}</b></td>
-                                    <td class="text-center"><span class="badge badge-default">@{{curso.porcentaje_2021_2 }}%</span></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2021_2" class="add-tooltip badge badge-default" :data-original-title="curso.alumnos_aprobados_2021_2 + ' aprobados de ' + curso.alumnos_2021_2 + ' matriculados'">@{{curso.porcentaje_2021_2 }}%</span></td>
                                     <td class="text-center"><b>@{{ curso.ingresantes }}</b></td>
                                     <td class="text-center pad-no">
                                         <select :disabled="curso.loading || validado" class="form-control input-sm" id="virtual" name="virtual"
