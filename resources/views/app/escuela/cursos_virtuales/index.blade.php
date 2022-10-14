@@ -83,7 +83,7 @@
                                     <th rowspan="2">Créd.</th>
                                     <th rowspan="2">Tipo</th>
                                     <th rowspan="2">Departamento</th>
-                                    <th colspan="4" class="text-center">Matriculados</th>
+                                    <th colspan="8" class="text-center">Matriculados</th>
                                     <th rowspan="2" class="text-center">Ingresantes</th>
                                     <th rowspan="2">Modalidad</th>
                                     <!--th>Formato</th-->
@@ -108,7 +108,7 @@
                                     <td>@{{ curso.tipo }}</td>
                                     <td>@{{ curso.departamento.nombre }}</td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2019 }}</b></td>
-                                    <td class="text-center"><span class="badge badge-primary">@{{curso.porcentaje_2019 }}</span></td>
+                                    <td class="text-center"><span class="badge badge-primary">@{{ curso.porcentaje_2019 }}</span></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2020 }}</b></td>
                                     <td class="text-center"><span class="badge badge-primary">@{{curso.porcentaje_2020 }}</span></td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021 }}</b></td>
