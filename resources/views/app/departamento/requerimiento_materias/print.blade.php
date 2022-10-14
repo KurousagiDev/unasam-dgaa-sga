@@ -75,7 +75,7 @@
                     <tbody>
                         @foreach ($cursos as $curso)
                             <tr>
-                                <td>{{ ($curso->escuela) }}</td>
+                                <td>{{ $curso->escuela->abreviatura }}</td>
                                 <td>{{ $curso->curricula_id }}</td>
                                 <td style="white-space: nowrap">{{ $curso->curso_id }}</td>
                                 <td>{{ ($curso->curso) }}</td>

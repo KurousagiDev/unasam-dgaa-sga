@@ -79,7 +79,6 @@ class RequerimientoMateriaController extends Controller
             ]));
             $filtro_escuela = $this->asignarVariable('escuela_id', '', $request);
             $filtro_solicitados = $this->asignarVariable('solo_solicitados', 0, $request);
-
             $cursos = $this->convierteConsultaAObjeto($cursos);
 
             if ($filtro_escuela != '') {
