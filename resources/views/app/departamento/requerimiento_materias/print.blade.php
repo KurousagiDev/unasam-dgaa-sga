@@ -55,7 +55,7 @@
                             <th rowspan="2" class="text-center">HT</th>
                             <th rowspan="2" class="text-center">HP</th>
                             <th rowspan="2" class="text-center">Ciclo</th>
-                            <th colspan="7" class="text-center">Matriculados</th>
+                            <th colspan="7" class="text-center">Matriculados (Porcentaje de desaprobados)</th>
 
                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
                                 <th rowspan="2" class="text-center">Predicción <br> de matriculados</th>
@@ -103,7 +103,7 @@
                                 <td class="text-center">{{ $curso->alumnos_count }}</td>
                                 @endif
                                 <td class="text-center">{{ $curso->ingresantes_count }}</td>
-                                
+
                                 <td>
                                     @if ($curso->solicitado)
                                         <div class="label label-success">Solicitado</div>
