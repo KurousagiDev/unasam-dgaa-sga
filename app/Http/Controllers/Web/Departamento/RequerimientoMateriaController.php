@@ -92,6 +92,7 @@ class RequerimientoMateriaController extends Controller
 
 
             return PDF::loadView('app.departamento.requerimiento_materias.print', compact('semestre', 'departamento', 'cursos'))
+                ->setOrientation('landscape')
                 ->stream('Requerimientos de materias - ' . $departamento->nombre . ' - ' . $semestre->Semestre . '.pdf');
         }
         return view('app.departamento.requerimiento_materias.show', compact('semestre', 'departamento'));

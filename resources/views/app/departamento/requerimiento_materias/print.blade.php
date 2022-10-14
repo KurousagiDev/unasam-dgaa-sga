@@ -44,7 +44,7 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <table class="table table-condensed table-hover" style="font-size: 12px">
+                <table class="table table-bordered table-condensed table-hover" style="font-size: 12px">
                     <thead>
                         <tr>
                             <th rowspan="2" class="text-center">Escuela</th>
