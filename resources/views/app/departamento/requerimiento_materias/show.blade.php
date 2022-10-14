@@ -72,27 +72,34 @@
                                 <table id="tabla" class="table table-condensed table-hover" style="font-size: 12px">
                                     <thead>
                                         <tr>
-                                            <th>Escuela</th>
-                                            <th>Currícula</th>
-                                            <th>Código</th>
-                                            <th>Curso</th>
-                                            <th>Créd.</th>
-                                            <th>HT</th>
-                                            <th>HP</th>
-                                            <th>Ciclo</th>
+                                            <th rowspan="2">Escuela</th>
+                                            <th rowspan="2">Currícula</th>
+                                            <th rowspan="2">Código</th> 
+                                            <th rowspan="2">Curso</th>
+                                            <th rowspan="2">Créd.</th>
+                                            <th rowspan="2">HT</th>
+                                            <th rowspan="2">HP</th>
+                                            <th rowspan="2">Ciclo</th>
+                                            <th colspan="7" class="text-center">Matriculados</th>
                                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
-                                                <th class="text-center">Predicción <br> de matriculados</th>
+                                                <th rowspan="2" class="text-center">Predicción <br> de matriculados</th>
                                             @else
-                                                <th class="text-center">Premat.</th>
+                                                <th rowspan="2" class="text-center">Premat.</th>
                                             @endif
                                             @if ($semestre->tiene_ingresantes)
-                                                <th>Ingresantes</th>
+                                                <th rowspan="2">Ingresantes</th>
                                             @endif
                                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
-                                                <th>Atendible</th>
+                                                <th rowspan="2">Atendible</th>
                                             @endif
                                             <!--th>Estado</th-->
-                                            <th>Solicitado</th>
+                                            <th rowspan="2">Solicitado</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center" colspan="2">2019-2</th>
+                                            <th class="text-center" colspan="2">2020-2</th>
+                                            <th class="text-center" colspan="2">2021-2</th>
+                                            <th class="text-center">2022-1</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -107,6 +114,21 @@
                                             <td class="text-center">@{{ curso.horas_practica }}(@{{ curso.horas_reales }})
                                             </td>
                                             <td class="text-center">@{{ curso.ciclo_romano }}</td>
+
+                                            <td class="text-center"><b>@{{ curso.alumnos_2019 }}</b></td>
+                                            <td class="text-center"><span v-if="curso.alumnos_2019" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                                      :data-original-title="curso.alumnos_aprobados_2019 + ' aprobados de ' + curso.alumnos_2019 + ' matriculados'">@{{ curso.porcentaje_2019 }}%</span>
+                                            </td>
+                                            <td class="text-center"><b>@{{ curso.alumnos_2020 }}</b></td>
+                                            <td class="text-center"><span v-if="curso.alumnos_2020" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                                      :data-original-title="curso.alumnos_aprobados_2020 + ' aprobados de ' + curso.alumnos_2020 + ' matriculados'">@{{ curso.porcentaje_2020 }}%</span>
+                                            </td>
+                                            <td class="text-center"><b>@{{ curso.alumnos_2021 }}</b></td>
+                                            <td class="text-center"><span v-if="curso.alumnos_2021" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                                      :data-original-title="curso.alumnos_aprobados_2021 + ' aprobados de ' + curso.alumnos_2021 + ' matriculados'">@{{ curso.porcentaje_2021 }}%</span>
+                                            </td>
+                                            <td class="text-center"><b>@{{ curso.alumnos_2021_2 }}</b></td>
+
                                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
                                                 <td class="text-center">@{{ curso.alumnos_prediccion_count }}</td>
                                             @else
@@ -172,8 +194,8 @@
                         this.escuelas = response.data.escuelas;
                         this.cursos = response.data.cursos;
                         $("#panel_cursos").niftyOverlay('hide');
-                        Vue.nextTick(function() {
-                            //  $("#tabla").DataTable()
+                         this.$nextTick(function() {
+                            $('[data-toggle="tooltip"]').tooltip();
                         });
                     }).catch(function() {
                         swal('Error', 'No se pudo cargar', 'error');
