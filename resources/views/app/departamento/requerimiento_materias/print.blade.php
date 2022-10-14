@@ -47,21 +47,29 @@
                 <table class="table table-condensed table-hover" style="font-size: 12px">
                     <thead>
                         <tr>
-                            <th>Escuela</th>
-                            <th>Currícula</th>
-                            <th>Código</th>
-                            <th>Curso</th>
-                            <th>Créd.</th>
-                            <th>HT</th>
-                            <th>HP</th>
-                            <th>Ciclo</th>
+                            <th rowspan="2" class="text-center">Escuela</th>
+                            <th rowspan="2" class="text-center">Currícula</th>
+                            <th rowspan="2" class="text-center">Código</th>
+                            <th rowspan="2" class="text-center">Curso</th>
+                            <th rowspan="2" class="text-center">Créd.</th>
+                            <th rowspan="2" class="text-center">HT</th>
+                            <th rowspan="2" class="text-center">HP</th>
+                            <th rowspan="2" class="text-center">Ciclo</th>
+                            <th colspan="7" class="text-center">Matriculados</th>
+
                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
-                                <th class="text-center">Predicción <br> de matriculados</th>
+                                <th rowspan="2" class="text-center">Predicción <br> de matriculados</th>
                             @else
-                                <th class="text-center">Prematriculados</th>
+                                <th rowspan="2" class="text-center">Prematriculados</th>
                             @endif
-                            <th>Ingresantes</th>
-                            <th>Solicitado</th>
+                            <th rowspan="2" class="text-center">Ingresantes</th>
+                            <th rowspan="2" class="text-center">Solicitado</th>
+                        </tr>
+                        <tr>
+                            <th class="text-center" colspan="2">2019-2</th>
+                            <th class="text-center" colspan="2">2020-2</th>
+                            <th class="text-center" colspan="2">2021-2</th>
+                            <th class="text-center">2022-1</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -82,6 +90,17 @@
                                 <td class="text-center">{{ $curso->alumnos_count }}</td>
                                 @endif
                                 <td class="text-center">{{ $curso->ingresantes_count }}</td>
+
+                                <td class="text-center"><b>{{ $curso->alumnos_2019 }}</b></td>
+                                <td class="text-center">@if($curso->alumno_2019) <span class="badge badge-default">{{ $curso->porcentaje_2019 }}%</span> @endif
+                                </td>
+                                <td class="text-center"><b>{{ $curso->alumnos_2020 }}</b></td>
+                                <td class="text-center">@if($curso->alumno_2020) <span class="badge badge-default">{{ $curso->porcentaje_2020 }}%</span> @endif
+                                </td>
+                                <td class="text-center"><b>{{ $curso->alumnos_2021 }}</b></td>
+                                <td class="text-center">@if($curso->alumno_2021) <span class="badge badge-default">{{ $curso->porcentaje_2021 }}%</span> @endif
+                                </td>
+                                <td class="text-center"><b>{{ $curso->alumnos_2021_2 }}</b></td>
 
                                 <td>
                                     @if ($curso->solicitado)
