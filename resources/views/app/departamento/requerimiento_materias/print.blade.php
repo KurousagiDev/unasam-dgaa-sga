@@ -92,13 +92,13 @@
                                 <td class="text-center">{{ $curso->ingresantes_count }}</td>
 
                                 <td class="text-center"><b>{{ $curso->alumnos_2019 }}</b></td>
-                                <td class="text-center">@if($curso->alumno_2019) <span class="badge badge-default">{{ $curso->porcentaje_2019 }}%</span> @endif
+                                <td class="text-center">@if($curso->alumnos_2019) <span class="badge badge-default">{{ $curso->porcentaje_2019 }}%</span> @endif
                                 </td>
                                 <td class="text-center"><b>{{ $curso->alumnos_2020 }}</b></td>
-                                <td class="text-center">@if($curso->alumno_2020) <span class="badge badge-default">{{ $curso->porcentaje_2020 }}%</span> @endif
+                                <td class="text-center">@if($curso->alumnos_2020) <span class="badge badge-default">{{ $curso->porcentaje_2020 }}%</span> @endif
                                 </td>
                                 <td class="text-center"><b>{{ $curso->alumnos_2021 }}</b></td>
-                                <td class="text-center">@if($curso->alumno_2021) <span class="badge badge-default">{{ $curso->porcentaje_2021 }}%</span> @endif
+                                <td class="text-center">@if($curso->alumnos_2021) <span class="badge badge-default">{{ $curso->porcentaje_2021 }}%</span> @endif
                                 </td>
                                 <td class="text-center"><b>{{ $curso->alumnos_2021_2 }}</b></td>
 
