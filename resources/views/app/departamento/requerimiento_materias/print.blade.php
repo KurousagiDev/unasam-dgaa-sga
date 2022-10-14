@@ -84,12 +84,7 @@
                                 <td class="text-center">{{ $curso->horas_practica }}({{ $curso->horas_reales }})
                                 </td>
                                 <td class="text-center">{{ $curso->ciclo_romano }}</td>
-                                @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
-                                <td class="text-center">{{ $curso->alumnos_prediccion_count }}</td>
-                                @else
-                                <td class="text-center">{{ $curso->alumnos_count }}</td>
-                                @endif
-                                <td class="text-center">{{ $curso->ingresantes_count }}</td>
+                            
 
                                 <td class="text-center"><b>{{ $curso->alumnos_2019 }}</b></td>
                                 <td class="text-center">@if($curso->alumnos_2019) <span class="badge badge-default">{{ $curso->porcentaje_2019 }}%</span> @endif
@@ -102,6 +97,13 @@
                                 </td>
                                 <td class="text-center"><b>{{ $curso->alumnos_2021_2 }}</b></td>
 
+                                @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
+                                <td class="text-center">{{ $curso->alumnos_prediccion_count }}</td>
+                                @else
+                                <td class="text-center">{{ $curso->alumnos_count }}</td>
+                                @endif
+                                <td class="text-center">{{ $curso->ingresantes_count }}</td>
+                                
                                 <td>
                                     @if ($curso->solicitado)
                                         <div class="label label-success">Solicitado</div>
