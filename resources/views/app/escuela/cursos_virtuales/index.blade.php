@@ -19,7 +19,8 @@
                         <div class="alert alert-info">
 
                             <h4>Registro y selección de cursos para el retorno gradual.</h4>
-                            RVM N°015 -2022-MINEDU "Orientaciones para la implementación del retorno gradual a la presencialidad y/o semipresencialidad del servicio educativo superior universitario en el
+                            RVM N°015 -2022-MINEDU "Orientaciones para la implementación del retorno gradual a la presencialidad y/o semipresencialidad del servicio
+                            educativo superior universitario en el
                             marco de la emergencia sanitaria por la Covid-19
                         </div>
                     </div>
@@ -108,13 +109,21 @@
                                     <td>@{{ curso.tipo }}</td>
                                     <td>@{{ curso.departamento.nombre }}</td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2019 }}</b></td>
-                                    <td class="text-center"><span v-if="curso.alumnos_2019" class="add-tooltip badge badge-default" :data-original-title="curso.alumnos_aprobados_2019 + ' aprobados de ' + curso.alumnos_2019 + ' matriculados'">@{{ curso.porcentaje_2019 }}%</span></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2019" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                              :data-original-title="curso.alumnos_aprobados_2019 + ' aprobados de ' + curso.alumnos_2019 + ' matriculados'">@{{ curso.porcentaje_2019 }}%</span>
+                                    </td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2020 }}</b></td>
-                                    <td class="text-center"><span v-if="curso.alumnos_2020" class="add-tooltip badge badge-default" :data-original-title="curso.alumnos_aprobados_2020 + ' aprobados de ' + curso.alumnos_2020 + ' matriculados'">@{{curso.porcentaje_2020 }}%</span></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2020" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                              :data-original-title="curso.alumnos_aprobados_2020 + ' aprobados de ' + curso.alumnos_2020 + ' matriculados'">@{{ curso.porcentaje_2020 }}%</span>
+                                    </td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021 }}</b></td>
-                                    <td class="text-center"><span v-if="curso.alumnos_2021" class="add-tooltip badge badge-default" :data-original-title="curso.alumnos_aprobados_2021 + ' aprobados de ' + curso.alumnos_2021 + ' matriculados'">@{{curso.porcentaje_2021 }}%</span></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2021" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                              :data-original-title="curso.alumnos_aprobados_2021 + ' aprobados de ' + curso.alumnos_2021 + ' matriculados'">@{{ curso.porcentaje_2021 }}%</span>
+                                    </td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021_2 }}</b></td>
-                                    <td class="text-center"><span v-if="curso.alumnos_2021_2" class="add-tooltip badge badge-default" :data-original-title="curso.alumnos_aprobados_2021_2 + ' aprobados de ' + curso.alumnos_2021_2 + ' matriculados'">@{{curso.porcentaje_2021_2 }}%</span></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2021_2" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                              :data-original-title="curso.alumnos_aprobados_2021_2 + ' aprobados de ' + curso.alumnos_2021_2 + ' matriculados'">@{{ curso.porcentaje_2021_2 }}%</span>
+                                    </td>
                                     <td class="text-center"><b>@{{ curso.ingresantes }}</b></td>
                                     <td class="text-center pad-no">
                                         <select :disabled="curso.loading || validado" class="form-control input-sm" id="virtual" name="virtual"
@@ -125,7 +134,8 @@
                                         </select>
                                     </td>
                                     <td class="text-center" style="padding: 0 10px">
-                                        <input v-if="!validado" :disabled="curso.loading" type="number" class="form-control input-sm" v-model.lazy="curso.prediccion_matriculados"
+                                        <input v-if="!validado" :disabled="curso.loading" type="number" class="form-control input-sm"
+                                               v-model.lazy="curso.prediccion_matriculados"
                                                @change="actualizaEstadoCurso(curso)">
                                         <span v-else>@{{ curso.prediccion_matriculados }}</span>
                                     </td>
@@ -173,6 +183,9 @@
                     this.$http.get('/api/escuela/' + this.escuela_id + '/virtuales/' + this.curricula_id).then(function(response) {
                         this.cursos = response.data.cursos;
                         this.validado = response.data.validado;
+                        this.$nextTick(function() {
+                            $('[data-toggle="tooltip"]').tooltip();
+                        });
                     });
                 },
                 actualizaEstadoCurso(curso) {
@@ -258,6 +271,5 @@
         td {
             vertical-align: middle !important;
         }
-
     </style>
 @endsection
