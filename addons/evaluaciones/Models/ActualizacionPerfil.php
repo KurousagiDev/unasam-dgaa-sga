@@ -20,4 +20,12 @@ class ActualizacionPerfil extends Model
         'email_institucional', 'imagen_dni',
     ];
 
+    protected $casts = [
+        'descargable' => 'boolean'
+    ];
+
+    public function scopeDescargables($q)
+    {
+        return $q->where('descargable', true);
+    }
 }

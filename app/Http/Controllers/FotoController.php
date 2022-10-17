@@ -180,7 +180,7 @@ class FotoController extends Controller
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
 
-        $actualizaciones = ActualizacionPerfil::get();
+        $actualizaciones = ActualizacionPerfil::descargables()->get();
 
         $nombres = collect();
 
