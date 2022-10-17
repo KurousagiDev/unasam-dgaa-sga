@@ -60,10 +60,10 @@ class EncuestaController extends Controller
     public function store(Alumno $alumno, EncuestaRequest $request)
     {
 
-        if (!user()->administrador()) {
+        if (!user()->administrador()) {/*
             return response([
                 'message' => 'Fechas terminadas'
-            ], 403);
+            ], 403);*/
             
         }
         $this->validate($request, [
