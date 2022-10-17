@@ -301,9 +301,9 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-            /*  return response([
+              return response([
                 'message' => 'La matrícula no está en las fechas permitidas'
-            ], 403);*/
+            ], 403);
         }
 
         if (guard() === 'alumno') {

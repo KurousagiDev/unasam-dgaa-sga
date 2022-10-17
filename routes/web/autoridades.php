@@ -68,6 +68,7 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
 Route::get('actividad_semestral/departamento', 'ActividadSemestralController@indexDepartamento')->name('actividad_semestral.index');
 Route::get('actividad_semestral/departamento/{departamento}', 'ActividadSemestralController@showDepartamento');
 Route::get('actividad_semestral/{semestre}', 'ActividadSemestralController@showAll');
+Route::get('download/dni', 'FotoController@downloadDni')->name('alumno.dni.export');
 
 
 Route::resource('prorateo', 'ProrateoController');

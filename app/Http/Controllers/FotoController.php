@@ -17,6 +17,8 @@ use ZipArchive;
 use DB;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
+use Evaluacion\Models\ActualizacionPerfil;
+use Exception;
 
 class FotoController extends Controller
 {
@@ -117,10 +119,10 @@ class FotoController extends Controller
         //  $fotos = Foto::where('revisado', 0)->get();
         $semestre = $this->inicializarSemestre($request);
         $fotos = Foto::select('sga.fotos.id', 'sga.fotos.alumno_id', 'Alumno.Dni AS dni', 'Escuela.Abreviatura AS escuela')->join('Alumno', 'Alumno.Alumno', '=', 'sga.fotos.alumno_id')
-        ->join('Escuela', 'Escuela.Escuela', '=', 'Alumno.Escuela')
-        ->where('foto_correcta', 1)->get();
-        
-    
+            ->join('Escuela', 'Escuela.Escuela', '=', 'Alumno.Escuela')
+            ->where('foto_correcta', 1)->get();
+
+
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
 
@@ -166,6 +168,49 @@ class FotoController extends Controller
         Zipper::make('res/fotos/alumnos/' . $name . '/new/' . $name . '.zip')->add($files)->close();
 
         return redirect('res/fotos/alumnos/' . $name . '/new/' . $name . '.zip');
+        // return Response::download($path, 'fotos.zip', $headers);
+
+    }
+
+
+    public function downloadDni(Semestre $semestre, Request $request)
+    {
+
+        $storage = Storage::disk('dnis_actualizados');
+        $archivos = $storage->allFiles('new');
+        $storage->delete($archivos);
+
+        $actualizaciones = ActualizacionPerfil::get();
+
+        $nombres = collect();
+
+        foreach ($actualizaciones as $foto) {
+            $codigo = $foto->alumno_id;
+
+            try {
+                if ($nombres->filter(function ($q) use ($codigo) {
+                    return $q == $codigo;
+                })->count() > 0) {
+                    $codigo = $codigo . '(' . $nombres->filter(function ($q) use ($codigo) {
+                        return Str::startsWith($q, $codigo);
+                    })->count() . ')';
+                }
+                $nombres->push($codigo);
+
+                if ($storage->exists($foto->imagen_dni)) {
+                    $storage->copy($foto->imagen_dni, 'new/' . $foto->usuario_id . '-' . $foto->imagen_dni);
+                }
+            } catch (Exception $e) {
+            }
+        }
+        $name = $request->has('name') ? $request->get('name') : 'dnis_' . Carbon::now()->timestamp;
+
+        $files = glob('res/dnis_actualizados/new');
+        // $path = public_path() . "/res/fotos/new/fotos.zip";
+        //  $headers = [ 'Content-Type' => 'application/octet-stream' ];
+        Zipper::make('res/dnis_actualizados/new/' . $name . '.zip')->add($files)->close();
+
+        return redirect('res/dnis_actualizados/new/' . $name . '.zip');
         // return Response::download($path, 'fotos.zip', $headers);
 
     }
