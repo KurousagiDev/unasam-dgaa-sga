@@ -31,3 +31,5 @@ Route::group(['prefix' => 'asistencia'], function () {
     Route::get('/api/indicadores/tutoria_consejeria/departamento/{numero}', 'Web\Indicadores\Calidad\TutoriaConsejeriaController@departamento');
     Route::get('/api/indicadores/tutoria_consejeria/escuela/{numero}', 'Web\Indicadores\Calidad\TutoriaConsejeriaController@escuela');
     Route::get('/api/indicadores/tutoria_consejeria/facultad/{numero}', 'Web\Indicadores\Calidad\TutoriaConsejeriaController@facultad');
+
+    Route::get('/api/indicadores/extra/indicadores/06/{numero}', 'Web\Indicadores\Calidad\ExtraController@indicador');
