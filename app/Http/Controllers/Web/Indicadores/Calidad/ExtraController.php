@@ -21,7 +21,7 @@ class ExtraController extends Controller
         $url = substr($request->url(), strlen(config('app.url')), strlen($request->url()));
         $indicador = Requerimiento::where('url', $url)->first();
 
-        $resultados = rand(10, 200);
+        $resultados = rand(100, 300);
 
         if ($indicador && $indicador->implementado) {
             if ($indicador->salida === 'object') {
