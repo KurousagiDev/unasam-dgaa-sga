@@ -13,7 +13,7 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_habilidades_blandas.jpg);
+                     style="background-image:url(/images/bg/bg_ingreso_notas_2022-1.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
 
