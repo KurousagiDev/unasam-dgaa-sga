@@ -29,6 +29,20 @@ class EncuestaDocenteController extends Controller
             return view('pages.encuesta_admin');
         }
         return view('pages.encuesta');
+    } 
+    public function index2()
+    {
+        if (guard() == 'alumno') {
+            return view('pages.encuesta_alumno2');
+            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.tecnologias.index'));
+            }
+            return redirect('/');
+        }
+        if (guard() == 'admin') {
+            return view('pages.encuesta_admin');
+        }
+        return view('pages.encuesta');
     }
 
     /**

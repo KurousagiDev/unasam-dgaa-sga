@@ -29,7 +29,7 @@ class CheckIfEncuestaLlena
     {
         if (guard() == 'docente') {
 
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 30)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 31)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             /*
@@ -55,27 +55,18 @@ class CheckIfEncuestaLlena
             }
 
             if (user()->encuestable) {
-                if (user()->dnis()->count() === 0) {
-                    return redirect(route('alumno.edit', user()->getId()));
-                }
-            }
-
-
-            if (user()->Activo && !in_array(user()->proceso_ingreso, ['2021-2', '2022-1'])) {
-                if (SeguimientoEstudiante::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
-                    return redirect('/evaluaciones/seguimiento/estudiantes');
-                }
-
-                /* if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 30)->get()->isEmpty()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 31)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
-                }*/
-            }
-            
-            if (user()->Activo && in_array(user()->proceso_ingreso, ['2021-2', '2022-1'])) {
-                if (SeguimientoIngresante::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
-                    return redirect('/evaluaciones/seguimiento/ingresantes');
                 }
             }
+            else {
+                  if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 32)->get()->isEmpty()) {
+                    return redirect(route('encuesta2.index'));
+                }
+            }
+
+
+            
             /*
             if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
                 return redirect('/evaluaciones/fe_retorno_clases/create');

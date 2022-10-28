@@ -56,6 +56,7 @@ Route::get('dashboard/coordinador','Web\DashboardController@coordinador')->name(
  * Temporales
  */
 Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
+    Route::get('encuesta2', 'EncuestaDocenteController@index2');
     Route::resource('encuesta', 'EncuestaDocenteController');
     Route::resource('reforzamiento.horario', 'Web\Reforzamiento\HorarioController');
 });
