@@ -59,6 +59,7 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::get('encuesta2', 'EncuestaDocenteController@index2')->name('encuesta2.index');
     Route::resource('encuesta', 'EncuestaDocenteController');
     Route::resource('reforzamiento.horario', 'Web\Reforzamiento\HorarioController');
+    //
 });
 
 Route::resource('escuela.plancurricular', 'PlanCurricularController');

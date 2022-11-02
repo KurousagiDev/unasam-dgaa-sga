@@ -68,7 +68,7 @@ class HomeController extends Controller
                 }
             }
             else {
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 32)->get()->isEmpty()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 33)->get()->isEmpty()) {
                     return redirect(route('encuesta2.index'));
                 }
             }
