@@ -55,9 +55,9 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno' || guard() == 'admin') {
-            
+
             if (!user()->administrador()) {
-                if(!config('settings.intencion_matricula')){
+                if (!config('settings.intencion_matricula')) {
                     if ($alumno->escuela->horario()) {
                         if (!$alumno->escuela->horario()->validado) {
                             abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
@@ -216,7 +216,7 @@ class MatriculaController extends Controller
 
         $constancia = Constancia::create([
             'uuid' => Uuid::uuid(),
-            'codigo' => 'C' . $semestre->Semestre . '-MATRICULA-' . Carbon::now()->timestamp.'-'.$alumno->id,
+            'codigo' => 'C' . $semestre->Semestre . '-MATRICULA-' . Carbon::now()->timestamp . '-' . $alumno->id,
             'numero' => $numero + 1,
             'tipo' => $tipo,
             'receptor_id' => $alumno->getId(),
@@ -224,7 +224,7 @@ class MatriculaController extends Controller
             'emisor_id' => user()->getId(),
             'emisor_type' => get_class(user())
         ]);
-       
+
 
         $validacion->uuid = $constancia->uuid;
         $validacion->save();
@@ -235,8 +235,8 @@ class MatriculaController extends Controller
 
 
         $pdf = PDF::loadView('app.alumno.matricula.show',  compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))
-        ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
-        
+            ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
+
         return redirect('/constancias/verificar/' . $constancia->uuid);
 
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
@@ -365,12 +365,14 @@ class MatriculaController extends Controller
             ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
 
         if (!user()->administrador()) {
-            if ($matriculados - 1 < (int)$minimo) {
-                return response([
-                    'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
-                    'minimo' => $minimo,
-                    'matriculados' => $matriculados
-                ], 401);
+            if (!config('settings.intencion_matricula')) {
+                if ($matriculados - 1 < (int)$minimo) {
+                    return response([
+                        'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
+                        'minimo' => $minimo,
+                        'matriculados' => $matriculados
+                    ], 401);
+                }
             }
             /* if (user()->getId() != 69)
 
