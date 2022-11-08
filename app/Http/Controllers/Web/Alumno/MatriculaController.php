@@ -145,7 +145,7 @@ class MatriculaController extends Controller
          * TODO
          * Generalizar para todos los ciclos de nivelación
          */
-        if ($semestre == '2022-0') {
+        if ($semestre == '2022-2') {
             if (!user()->administrador()) {
                 abort(403, 'No se puede imprimir una ficha para la prematrícula');
             }

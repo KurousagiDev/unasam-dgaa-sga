@@ -97,7 +97,7 @@
     <li>
         <a href="{{ route('alumno.matricula.create', user()) }}">
             <i class="fa fa-newspaper-o"></i>
-            <span class="menu-title">Matrícula {{ config('settings.semestre') }}</span>
+            <span class="menu-title">Intención de matrícula {{ config('settings.semestre') }}</span>
             <!--span class="label label-success pull-right">N</span-->
         </a>
     </li>

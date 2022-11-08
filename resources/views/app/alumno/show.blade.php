@@ -165,7 +165,7 @@
                     @if (config('settings.matricula'))
                         <div class="panel">
                             <div class="panel-body">
-                                <h2>La matrícula del ciclo {{config('settings.semestre')}} está activa:</h2>
+                                <h2>La intención de matrícula del ciclo {{config('settings.semestre')}} está activa:</h2>
                                 <a href="{{ route('alumno.matricula.create', [$alumno]) }}"
                                    class="btn btn-sm btn-primary pull-right" type="submit"><i
                                        class="psi-right-4 icon-fw"></i> Ir a la matrícula

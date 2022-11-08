@@ -2,7 +2,7 @@
 
 {{--Titulo--}}
 @section('title')
-	<h1 class="page-header text-overflow">Registro de matrícula {{$semestre}}</h1>
+	<h1 class="page-header text-overflow">Registro de intención de matrícula {{$semestre}}</h1>
 	<p class="text-light">{{$alumno->NombreCompleto}}</p>
 @endsection
 @section('pagetitle','Matrícula ' . $semestre)
@@ -14,7 +14,7 @@
 			<div class="panel" id="panel_matricula" data-target="#panel_matricula">
 				<!--Panel heading-->
 				<div class="panel-heading">
-					<h3 class="panel-title">Proceso de matrícula {{$semestre}}</h3>
+					<h3 class="panel-title">Proceso de intención de matrícula {{$semestre}}</h3>
 				</div>
 
 				<!--Panel body-->
