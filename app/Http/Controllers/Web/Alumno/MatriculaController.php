@@ -55,13 +55,16 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno' || guard() == 'admin') {
+            
             if (!user()->administrador()) {
-                if ($alumno->escuela->horario()) {
-                    if (!$alumno->escuela->horario()->validado) {
+                if(!config('settings.intencion_matricula')){
+                    if ($alumno->escuela->horario()) {
+                        if (!$alumno->escuela->horario()->validado) {
+                            abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+                        }
+                    } else {
                         abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
                     }
-                } else {
-                    abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
                 }
             }
         }

@@ -16,6 +16,7 @@ class Configuracion extends Model
     protected $casts = [
         'prematricula' => 'boolean',
         'matricula' => 'boolean',
+        'intencion_matricula' => 'boolean',
         'actas' => 'boolean',
         'pedir_ficha' => 'boolean',
         'vouchers' => 'boolean',
