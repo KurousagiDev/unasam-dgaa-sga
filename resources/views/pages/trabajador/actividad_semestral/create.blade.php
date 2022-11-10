@@ -10,7 +10,7 @@
         <div class="panel  panel-bordered-primary">
             <div class="panel-heading">
                 <h3 class="panel-title">Declaración de actividad semestral del docente -
-                    Semestre {{config('settings')->semestre}}</h3>
+                    Semestre {{$semestre}}</h3>
             </div>
             <div class="panel-body">
                 <h4>I. Datos actualizados del docente <a href="../edit"
