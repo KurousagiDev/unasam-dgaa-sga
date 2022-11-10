@@ -80,7 +80,10 @@ class ActividadSemestralController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
-        ActividadSemestral::where('trabajador_id', $trabajador->getId())->delete();
+        $semestre = $this->inicializarSemestre($request);
+        $semestre = '2022-1';
+
+        ActividadSemestral::where('semestre', $semestre)->where('trabajador_id', $trabajador->getId())->delete();
         ActividadSemestral::create([
             'trabajador_id' => $trabajador->getId(),
             'semestre' => config('settings.semestre'),
