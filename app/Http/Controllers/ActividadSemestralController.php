@@ -66,7 +66,7 @@ class ActividadSemestralController extends Controller
             //dd(ActividadSemestral::where('trabajador_id', $trabajador->getId())->get());
             return ActividadSemestral::where('semestre', $semestre)->where('trabajador_id', $trabajador->getId())->first();
         }
-        return view('pages.trabajador.actividad_semestral.create', compact('trabajador', 'cursos', 'actividades', 'cargas'));
+        return view('pages.trabajador.actividad_semestral.create', compact('trabajador', 'cursos', 'actividades', 'cargas', 'semestre'));
     }
 
     /**
