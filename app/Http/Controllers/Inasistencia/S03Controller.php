@@ -34,6 +34,8 @@ class S03Controller extends Controller
             'tipo' => 'required'
         ]);
 
+        abort(403, 'No se puede obtener este reporte');
+
         $tipo = $request->get('tipo');
         if ($tipo == 'T') {
             $curso = CursoProgramado::findOrFail($curso_programado);
