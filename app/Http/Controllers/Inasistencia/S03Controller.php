@@ -61,8 +61,8 @@ class S03Controller extends Controller
         $clases_flat = $clases->flatten();
 
         $asistencias = [];
-        foreach ($clases_flat as $clase_flat){
-            if(!$clase_flat->asistencias->isEmpty()){
+        foreach ($clases_flat as $clase_flat) {
+            if (!$clase_flat->asistencias->isEmpty()) {
                 $asistencias = $clase_flat->asistencias->pluck('alumno');
             }
         }
@@ -157,82 +157,93 @@ class S03Controller extends Controller
     {
         Inasistencias::findOrFail($id)->delete();
     }
-    public function mostrar($curso,Request $request){
+    public function mostrar($curso, Request $request)
+    {
 
-        $seccion=$request->get('seccion');
+        if (!user()->administrador()) {
+            abort(403, 'No se puede obtener este reporte');
+        }
 
-        $curricula=$request->get('curricula');
-        $escuela_id=$request->get('escuela');
-        $semestre=$request->get('semestre');
-        $nombre_curso=Curso::where('Escuela',$escuela_id)->where('Curricula',$curricula)->where('Curso',$curso)->firstOrFail();
+        $seccion = $request->get('seccion');
 
-        $nombre_esc=Escuela::findOrFail($escuela_id);
-        $grupo=$request->get('grupo');
+        $curricula = $request->get('curricula');
+        $escuela_id = $request->get('escuela');
+        $semestre = $request->get('semestre');
+        $nombre_curso = Curso::where('Escuela', $escuela_id)->where('Curricula', $curricula)->where('Curso', $curso)->firstOrFail();
 
-        $num_semana=Clases::select('clases.numero_semana')->join('asistencia.sesiones','clases.sesion_id','=','sesiones.id')
-            ->where('Semestre',$semestre)->groupBy('clases.numero_semana')->orderBy('clases.numero_semana')->get();
+        $nombre_esc = Escuela::findOrFail($escuela_id);
+        $grupo = $request->get('grupo');
 
-        $alumnos=Rendimiento::select('Rendimiento.Rendimiento','Alumno.Alumno','Alumno.NombreCompleto')->where('Rendimiento.Semestre',$semestre)->where('Rendimiento.Curso',$curso)->where('Rendimiento.Seccion',$seccion)->
-        where('Rendimiento.Curricula',$curricula)->where('Rendimiento.Sede','01')->where('Rendimiento.Escuela',$escuela_id)->where('Rendimiento.grupo',$grupo)->where('Rendimiento.TipoAprobado','M')
-            ->join('alumno','rendimiento.alumno','=','alumno.alumno')->orderBy('Alumno.NombreCompleto','ASC')->get();
-        $alumnos=collect($alumnos);
+        $num_semana = Clases::select('clases.numero_semana')->join('asistencia.sesiones', 'clases.sesion_id', '=', 'sesiones.id')
+            ->where('Semestre', $semestre)->groupBy('clases.numero_semana')->orderBy('clases.numero_semana')->get();
 
-        foreach ($alumnos as $rendimiento){
-            $rendimiento->sesiones=collect(DB::connection('sqlsrv')->select("exec asistencia.ck_num_sesiones ?", [$rendimiento->Rendimiento]));
-            $rendimiento->inasistencias=collect(DB::connection('sqlsrv')->select("exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?", [$rendimiento->Alumno,$semestre]));
-            $rendimiento->clasesdictadas= $rendimiento->inasistencias->whereLoose('Rendimiento',$rendimiento->Rendimiento)->whereInLoose('estado',['P','A'])->count();
+        $alumnos = Rendimiento::select('Rendimiento.Rendimiento', 'Alumno.Alumno', 'Alumno.NombreCompleto')->where('Rendimiento.Semestre', $semestre)->where('Rendimiento.Curso', $curso)->where('Rendimiento.Seccion', $seccion)->where('Rendimiento.Curricula', $curricula)->where('Rendimiento.Sede', '01')->where('Rendimiento.Escuela', $escuela_id)->where('Rendimiento.grupo', $grupo)->where('Rendimiento.TipoAprobado', 'M')
+            ->join('alumno', 'rendimiento.alumno', '=', 'alumno.alumno')->orderBy('Alumno.NombreCompleto', 'ASC')->get();
+        $alumnos = collect($alumnos);
+
+        foreach ($alumnos as $rendimiento) {
+            $rendimiento->sesiones = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_num_sesiones ?", [$rendimiento->Rendimiento]));
+            $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?", [$rendimiento->Alumno, $semestre]));
+            $rendimiento->clasesdictadas = $rendimiento->inasistencias->whereLoose('Rendimiento', $rendimiento->Rendimiento)->whereInLoose('estado', ['P', 'A'])->count();
 
             /*$rendimiento->clase_id=Clases::lists('id')->where('numero_semana',$num_semana)->where('sesion_id',$rendimiento->sesiones->id)->all();
 
-            */}
-        $total_clases=($num_semana->count())*(count($alumnos->first()->sesiones));
+            */
+        }
+        $total_clases = ($num_semana->count()) * (count($alumnos->first()->sesiones));
 
-        $trabajador=CursoProgramado::select('TrabajadorTeoria')->where('CursoProgramado.Semestre',$semestre)->where('CursoProgramado.Curso',$curso)->where('CursoProgramado.Seccion',$seccion)->
-        where('CursoProgramado.Curricula',$curricula)->where('CursoProgramado.Sede','01')->where('CursoProgramado.Escuela',$escuela_id)->first();
+        $trabajador = CursoProgramado::select('TrabajadorTeoria')->where('CursoProgramado.Semestre', $semestre)->where('CursoProgramado.Curso', $curso)->where('CursoProgramado.Seccion', $seccion)->where('CursoProgramado.Curricula', $curricula)->where('CursoProgramado.Sede', '01')->where('CursoProgramado.Escuela', $escuela_id)->first();
 
         if ($request->has('pdf')) {
-            return PDF::Loadview('asistencia.docente.reportes.s03_print',
-                compact('alumnos','num_semana','trabajador','nombre_curso','total_clases','nombre_esc','curso','seccion','curricula','semestre'))
+            return PDF::Loadview(
+                'asistencia.docente.reportes.s03_print',
+                compact('alumnos', 'num_semana', 'trabajador', 'nombre_curso', 'total_clases', 'nombre_esc', 'curso', 'seccion', 'curricula', 'semestre')
+            )
                 ->setOrientation('landscape')
                 ->stream('Reporte S03.pdf');
         }
 
-        return view('asistencia.docente.reportes.s03',
-            compact('alumnos','num_semana','trabajador','nombre_curso','total_clases','nombre_esc','curso','seccion','curricula','semestre','grupo'));
+        return view(
+            'asistencia.docente.reportes.s03',
+            compact('alumnos', 'num_semana', 'trabajador', 'nombre_curso', 'total_clases', 'nombre_esc', 'curso', 'seccion', 'curricula', 'semestre', 'grupo')
+        );
     }
 
 
 
-    public function ant_s03($curso,Request $request){
+    public function ant_s03($curso, Request $request)
+    {
 
 
-        $seccion=$request->get('seccion');
-        $curricula=$request->get('curricula');
-        $escuela_id=$request->get('escuela');
-        $semestre=$request->get('semestre');
-        $nombre_curso=Curso::findOrFail($curso);
-        $datos_curso=Curso::where('Curso',$nombre_curso->Curso)->where('Escuela',$escuela_id)->where('Curricula',$curricula)->first();
-        $nombre_esc=Escuela::findOrFail($escuela_id);
-        $tipo=$request->get('tipo');
-        $trabajador=$request->get('trabajador');
+        $seccion = $request->get('seccion');
+        $curricula = $request->get('curricula');
+        $escuela_id = $request->get('escuela');
+        $semestre = $request->get('semestre');
+        $nombre_curso = Curso::findOrFail($curso);
+        $datos_curso = Curso::where('Curso', $nombre_curso->Curso)->where('Escuela', $escuela_id)->where('Curricula', $curricula)->first();
+        $nombre_esc = Escuela::findOrFail($escuela_id);
+        $tipo = $request->get('tipo');
+        $trabajador = $request->get('trabajador');
 
-        if($request->get('tipo_integracion')=='H'){
-           DB::connection('sqlsrv')->update("exec asistencia.cr_llenar_datos_curso_hijo ?,?,?,?,?,?", [$semestre,
-               $escuela_id,$curricula,$nombre_curso->Curso,$seccion,$trabajador]);
+        if ($request->get('tipo_integracion') == 'H') {
+            DB::connection('sqlsrv')->update("exec asistencia.cr_llenar_datos_curso_hijo ?,?,?,?,?,?", [
+                $semestre,
+                $escuela_id, $curricula, $nombre_curso->Curso, $seccion, $trabajador
+            ]);
         }
 
-        if($tipo=='App\CursoProgramado')
-        $grupo=CursoProgramadoGrupo::where('Sede','01')->where('Escuela',$escuela_id)->where('Curricula',$curricula)
-            ->where('Curso',$nombre_curso->Curso)->where('Semestre',$semestre)->where('Seccion',$seccion)->get();
+        if ($tipo == 'App\CursoProgramado')
+            $grupo = CursoProgramadoGrupo::where('Sede', '01')->where('Escuela', $escuela_id)->where('Curricula', $curricula)
+                ->where('Curso', $nombre_curso->Curso)->where('Semestre', $semestre)->where('Seccion', $seccion)->get();
 
-        if($tipo=='App\CursoProgramadoGrupo')
-            $grupo=CursoProgramadoGrupo::where('Sede','01')->where('Escuela',$escuela_id)->where('Curricula',$curricula)
-                ->where('Curso',$nombre_curso->Curso)->where('Semestre',$semestre)->where('Seccion',$seccion)
-                ->where('Trabajador',$trabajador)->get();
+        if ($tipo == 'App\CursoProgramadoGrupo')
+            $grupo = CursoProgramadoGrupo::where('Sede', '01')->where('Escuela', $escuela_id)->where('Curricula', $curricula)
+                ->where('Curso', $nombre_curso->Curso)->where('Semestre', $semestre)->where('Seccion', $seccion)
+                ->where('Trabajador', $trabajador)->get();
 
-        return view('asistencia.docente.reportes.ant_s03',
-            compact('grupo','datos_curso','nombre_esc'));
-
+        return view(
+            'asistencia.docente.reportes.ant_s03',
+            compact('grupo', 'datos_curso', 'nombre_esc')
+        );
     }
-
 }
