@@ -177,13 +177,25 @@ class S03Controller extends Controller
         $num_semana = Clases::select('clases.numero_semana')->join('asistencia.sesiones', 'clases.sesion_id', '=', 'sesiones.id')
             ->where('Semestre', $semestre)->groupBy('clases.numero_semana')->orderBy('clases.numero_semana')->get();
 
-        $alumnos = Rendimiento::select('Rendimiento.Rendimiento', 'Alumno.Alumno', 'Alumno.NombreCompleto')->where('Rendimiento.Semestre', $semestre)->where('Rendimiento.Curso', $curso)->where('Rendimiento.Seccion', $seccion)->where('Rendimiento.Curricula', $curricula)->where('Rendimiento.Sede', '01')->where('Rendimiento.Escuela', $escuela_id)->where('Rendimiento.grupo', $grupo)->where('Rendimiento.TipoAprobado', 'M')
+        $alumnos = Rendimiento::select('Rendimiento.Rendimiento', 'Alumno.Alumno', 'Alumno.NombreCompleto')
+            ->where('Rendimiento.Semestre', $semestre)
+            ->where('Rendimiento.Curso', $curso)
+            ->where('Rendimiento.Seccion', $seccion)
+            ->where('Rendimiento.Curricula', $curricula)
+            ->where('Rendimiento.Sede', '01')
+            ->where('Rendimiento.Escuela', $escuela_id)
+            ->where('Rendimiento.grupo', $grupo)
+            ->where('Rendimiento.TipoAprobado', 'M')
             ->join('alumno', 'rendimiento.alumno', '=', 'alumno.alumno')->orderBy('Alumno.NombreCompleto', 'ASC')->get();
         $alumnos = collect($alumnos);
 
         foreach ($alumnos as $rendimiento) {
             $rendimiento->sesiones = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_num_sesiones ?", [$rendimiento->Rendimiento]));
-            $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?", [$rendimiento->Alumno, $semestre]));
+            if ($request->has('alt')) {
+                $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.kw_inasistencia_por_estudiante_por_clase ?,?", [$rendimiento->Rendimiento]));
+            } else {
+                $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?", [$rendimiento->Alumno, $semestre]));
+            }
             $rendimiento->clasesdictadas = $rendimiento->inasistencias->whereLoose('Rendimiento', $rendimiento->Rendimiento)->whereInLoose('estado', ['P', 'A'])->count();
 
             /*$rendimiento->clase_id=Clases::lists('id')->where('numero_semana',$num_semana)->where('sesion_id',$rendimiento->sesiones->id)->all();
