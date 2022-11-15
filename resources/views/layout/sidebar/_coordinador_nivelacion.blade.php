@@ -10,14 +10,12 @@
 <li class="list-header">Procesos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digitales_index', 'url' => route('escuela.evaluacion_recursos_digitales.index', [user()->escuelas->first()]),'icon' => 'pli-check-2', 'text' => 'Evaluación de recursos digitales', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'cursos_no_presenciales_index', 'url' => route('escuela.no_presenciales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Registro de no presenciales', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_matricula.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Validación de matrículas',  'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_matricula.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Validación de matrículas',  'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true])
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
-        'url' => route('departamento.cumplimiento.index2', user()->departamentos()->first()),
-        'icon' => 'ti-check-box', 'text' => 'Indicadores del desempeño docente', 'is_title' => true, 'new' => true, 'class' => 'bg-pink'])
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index', 'url' => route('departamento.cumplimiento.index2', user()->departamentos()->first()), 'icon' => 'ti-check-box', 'text' => 'Indicadores del desempeño docente', 'is_title' => true])
 <!--li id="docente_index3">
     <a href="{{route('prorateo.index', [user()->escuelas()->first()->getId(), 'semestre' => '2019-0'])}}" class="active">
 
@@ -30,7 +28,7 @@
     </a>
 </li-->
 
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Requerimientos prematrícula', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Requerimientos', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.alumnos.index', user()->escuelas->first()),'icon' => 'ti-id-badge', 'text' => 'Reporte de matriculados', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_equivalencias_index', 'url' => route('escuela.equivalencias.index', user()->escuelas->first()),'icon' => 'ti-notepad', 'text' => 'Reportes curriculares', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()),'icon' => 'ti-printer', 'text' => 'Impresión de preactas', 'is_title' => true])
