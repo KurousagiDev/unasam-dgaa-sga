@@ -192,7 +192,7 @@ class S03Controller extends Controller
         foreach ($alumnos as $rendimiento) {
             $rendimiento->sesiones = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_num_sesiones ?", [$rendimiento->Rendimiento]));
             if ($request->has('alt')) {
-                $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.kw_inasistencia_por_estudiante_por_clase ?,?", [$rendimiento->Rendimiento]));
+                $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.kw_inasistencia_por_estudiante_por_clase ?", [$rendimiento->Rendimiento]));
             } else {
                 $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?", [$rendimiento->Alumno, $semestre]));
             }
