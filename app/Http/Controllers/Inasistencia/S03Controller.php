@@ -160,6 +160,10 @@ class S03Controller extends Controller
     public function mostrar($curso, Request $request)
     {
 
+        if (!user()->administrador()) {
+            abort(403, 'No se puede obtener este reporte');
+        }
+
         $seccion = $request->get('seccion');
 
         $curricula = $request->get('curricula');
