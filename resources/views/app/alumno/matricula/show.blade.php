@@ -114,7 +114,7 @@
                             <td colspan="2" class="text-bold">Costo total:</td>
                             <td class="text-bold text-right">
                                 S/. {{ $cursos->sum('costo') + $alumno->costo_matricula }}
-                                .00 {{ $semestre->Semestre == '2020-0' ? '**' : '' }}
+                                .00 {{ $semestre->Semestre == '20221R' ? '**' : '' }}
                                 @if (user()->administrador())
                                     -
                                 @endif
@@ -124,7 +124,7 @@
                 </table>
             </div>
         </div>
-        @if ($semestre->Semestre == '2020-0')
+        @if ($semestre->Semestre == '20221R')
             <div class="row">
                 <div class="col-xs-12">
                     <p>
