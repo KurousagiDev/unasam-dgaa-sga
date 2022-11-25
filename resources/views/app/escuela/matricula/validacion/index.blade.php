@@ -60,13 +60,22 @@
 								</td>
 								<td class="text-center" v-else>
                                     <button v-if="!alumno.validado" class="btn btn-xs btn-bordered-warning btn-labeled fa fa-check" @click="validar(alumno, true)"
+											:disabled="alumno.loading">Validar
+									</button>
+                                    <button v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)" :disabled="alumno.loading">Quitar
+										validación
+									</button>
+									<!--div class="label label-default">No subió váuchers</div-->
+								</td>{{--
+								<td class="text-center" v-else>
+                                    <button v-if="!alumno.validado" class="btn btn-xs btn-bordered-warning btn-labeled fa fa-check" @click="validar(alumno, true)"
 											:disabled="alumno.loading">Validar como exonerado
 									</button>
                                     <button v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)" :disabled="alumno.loading">Quitar
 										exoneración
 									</button>
 									<!--div class="label label-default">No subió váuchers</div-->
-								</td>
+								</td>--}}
 							</tr>
 							</tbody>
 						</table>
