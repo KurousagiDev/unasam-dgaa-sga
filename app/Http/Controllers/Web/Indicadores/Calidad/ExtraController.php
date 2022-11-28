@@ -37,7 +37,7 @@ class ExtraController extends Controller
         return $resultados;
     }
 
-    public function indicador36($numero, Request $request)
+    public function indicador36(Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
 
@@ -60,7 +60,7 @@ class ExtraController extends Controller
         return $resultados;
     }
 
-    public function indicador37($numero, Request $request)
+    public function indicador37(Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
 
