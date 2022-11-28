@@ -36,4 +36,50 @@ class ExtraController extends Controller
 
         return $resultados;
     }
+
+    public function indicador36($numero, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+
+        $url = substr($request->url(), strlen(config('app.url')), strlen($request->url()));
+        $indicador = Requerimiento::where('url', $url)->first();
+
+        $resultados = '';
+
+        if ($indicador && $indicador->implementado) {
+            if ($indicador->salida === 'object') {
+                $resultados = DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_extra_' . $numero . ' ?, ?', [$semestre, $request->get('alumno')]);
+                $resultados = $this->convierteConsultaAObjeto($resultados);
+            } else {
+                $resultados = DB::connection('sqlsrv')->selectOne('EXEC indicadores.kw_calidad_extra_' . $numero . ' ?, ?', [$semestre, $request->get('alumno')]);
+                $resultados = $this->convierteModeloAObjeto($resultados);
+                $resultados = isset($resultados['cantidad']) ? $resultados['cantidad'] : 'No registrado';
+            }
+        }
+
+        return $resultados;
+    }
+
+    public function indicador37($numero, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+
+        $url = substr($request->url(), strlen(config('app.url')), strlen($request->url()));
+        $indicador = Requerimiento::where('url', $url)->first();
+
+        $resultados = '';
+
+        if ($indicador && $indicador->implementado) {
+            if ($indicador->salida === 'object') {
+                $resultados = DB::connection('sqlsrv')->select('EXEC indicadores.kw_calidad_extra_' . $numero . ' ?', [$request->get('alumno')]);
+                $resultados = $this->convierteConsultaAObjeto($resultados);
+            } else {
+                $resultados = DB::connection('sqlsrv')->selectOne('EXEC indicadores.kw_calidad_extra_' . $numero . ' ?', [$request->get('alumno')]);
+                $resultados = $this->convierteModeloAObjeto($resultados);
+                $resultados = isset($resultados['cantidad']) ? $resultados['cantidad'] : 'No registrado';
+            }
+        }
+
+        return $resultados;
+    }
 }
