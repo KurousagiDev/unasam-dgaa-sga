@@ -45,6 +45,7 @@ class ExtraController extends Controller
         $indicador = Requerimiento::where('url', $url)->first();
 
         $resultados = '';
+        $numero = '36';
 
         if ($indicador && $indicador->implementado) {
             if ($indicador->salida === 'object') {
@@ -68,6 +69,7 @@ class ExtraController extends Controller
         $indicador = Requerimiento::where('url', $url)->first();
 
         $resultados = '';
+        $numero = '37';
 
         if ($indicador && $indicador->implementado) {
             if ($indicador->salida === 'object') {
