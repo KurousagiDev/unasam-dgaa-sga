@@ -35,3 +35,5 @@ Route::group(['prefix' => 'asistencia'], function () {
     Route::get('/api/indicadores/extra/indicadores/06/36', 'Web\Indicadores\Calidad\ExtraController@indicador36');
     Route::get('/api/indicadores/extra/indicadores/06/37', 'Web\Indicadores\Calidad\ExtraController@indicador37');
     Route::get('/api/indicadores/extra/indicadores/06/{numero}', 'Web\Indicadores\Calidad\ExtraController@indicador');
+
+    /** Com */
