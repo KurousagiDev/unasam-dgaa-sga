@@ -81,7 +81,7 @@ class ActividadSemestralController extends Controller
             abort(403);
         }
         $semestre = $this->inicializarSemestre($request);
-        $semestre = '2022-1';
+        //$semestre = '2022-1';
 
         ActividadSemestral::where('semestre', $semestre)->where('trabajador_id', $trabajador->getId())->delete();
         ActividadSemestral::create([
