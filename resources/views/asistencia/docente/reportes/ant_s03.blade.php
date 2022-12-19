@@ -38,6 +38,7 @@
                                     'escuela' => $grup->Escuela,
                                     'semestre' => $grup->Semestre,
                                     'grupo' => $grup->Grupo,
+                                    'alt' => 1,
                                 ]) }}"
                                    class="btn btn-sm btn-default btn-hover-primary">
                                     <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a>
@@ -50,10 +51,9 @@
                                     'escuela' => $grup->Escuela,
                                     'semestre' => $grup->Semestre,
                                     'grupo' => $grup->Grupo,
-                                    'alt' => 1,
                                 ]) }}"
                                    class="btn btn-sm btn-default btn-hover-primary">
-                                    <i class="pli-consulting icon-lg icon-fw"></i>Formato S03 alternativa</a>
+                                    <i class="pli-consulting icon-lg icon-fw"></i>Formato S03 anterior</a>
                                 @endif
                             </div>
                         </div>

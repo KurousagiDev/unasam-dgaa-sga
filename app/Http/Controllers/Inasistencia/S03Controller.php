@@ -161,7 +161,7 @@ class S03Controller extends Controller
     {
 
         if (!user()->administrador()) {
-            abort(403, 'No se puede obtener este reporte');
+         //   abort(403, 'No se puede obtener este reporte');
         }
 
         $seccion = $request->get('seccion');
