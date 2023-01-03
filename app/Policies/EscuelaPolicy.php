@@ -145,7 +145,7 @@ class EscuelaPolicy
     public function ver_cursos_virtuales($usuario, Escuela $escuela, $semestre = null)
     {
         if (is_null($semestre)) {
-            $semestre = semestre_adelanto();
+            $semestre = config('settings.semestre');
         }
         if ($semestre !== config('settings.semestre')) {
             return abort(403, 'Es de otro semestre');
