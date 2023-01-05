@@ -2,7 +2,7 @@
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>
-            CERTIFICADO DE ESTUDIOS N° C2022 - {{sprintf('%04d',$numero)}}
+            CERTIFICADO DE ESTUDIOS N° C2023 - {{sprintf('%04d',$numero)}}
         </q-toolbar-title>
     </div>
     <q-space></q-space>

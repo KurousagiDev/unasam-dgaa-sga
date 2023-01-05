@@ -138,7 +138,6 @@ class EscuelaPolicy
             return abort(403, 'Es de otro semestre');
         }
         if (guard() === 'admin') {
-            return $usuario->escuelas->contains('id', $escuela->id) && true;
             return $usuario->escuelas->contains('id', $escuela->id) && config('settings.cursos_virtuales');
         }
         return false;
