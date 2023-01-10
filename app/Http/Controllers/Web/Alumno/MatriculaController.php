@@ -269,6 +269,9 @@ class MatriculaController extends Controller
                 ->where('Semestre', '!=', '2018-0')
                 ->where('Semestre', '!=', '2019-0')
                 ->where('Semestre', '!=', '2020-0')
+                ->where('Semestre', '!=', '2021-0')
+                ->where('Semestre', '!=', '2022-0')
+                ->where('Semestre', '!=', '20221R')
                 ->count();
             return $curso;
         });
