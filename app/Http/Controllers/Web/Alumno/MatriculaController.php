@@ -246,7 +246,7 @@ class MatriculaController extends Controller
     {
         $semestre = $this->inicializarSemestre();
 
-        $alumno = Alumno::joinRendimiento()->where('Rendimiento.Semestre', $semestre)->where('Alumno.Dni', $dni)->firstOrFail();
+        $alumno = Alumno::joinRendimiento()->where('Rendimiento.Semestre', $semestre)->where('alumnos.Dni', $dni)->firstOrFail();
 
         $total_pago = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_calcula_monto_matricula_semestre ?, ?', [$alumno->codigo, $semestre]);
         $total_pago = $this->convierteConsultaAObjeto($total_pago);
