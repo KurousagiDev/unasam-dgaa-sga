@@ -242,6 +242,18 @@ class MatriculaController extends Controller
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
 
+    public function apiMontoMatricula($dni)
+    {
+        $semestre = $this->inicializarSemestre();
+
+        $alumno = Alumno::joinRendimiento()->where('Rendimiento.Semestre', $semestre)->where('Alumno.Dni', $dni)->firstOrFail();
+
+        $total_pago = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_calcula_monto_matricula_semestre ?, ?', [$alumno->codigo, $semestre]);
+        $total_pago = $this->convierteConsultaAObjeto($total_pago);
+
+        return $total_pago;
+    }
+
     /**
      * Show the form for editing the specified resource.
      *
