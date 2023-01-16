@@ -13,7 +13,8 @@ class Semestre extends Model
 
     protected $casts = [
         'Semestre' => 'string',
-        'tiene_ingresantes' => 'boolean'
+        'tiene_ingresantes' => 'boolean',
+        'conectado_tesoreria' => 'boolean'
     ];
 
     protected $visible = [

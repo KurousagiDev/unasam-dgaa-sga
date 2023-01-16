@@ -8,7 +8,10 @@ use App\Traits\AsignaVariables;
 use Carbon\Carbon;
 use DB;
 use App\Http\Controllers\Controller;
+use App\Semestre;
 use Illuminate\Http\Request;
+use Tesoreria\Models\CriterioPago;
+use Tesoreria\Models\Recibo;
 
 class ValidacionMatriculaController extends Controller
 {
@@ -24,8 +27,25 @@ class ValidacionMatriculaController extends Controller
     public function index(Escuela $escuela, $semestre, Request $request)
     {
         $this->authorizeForUser(user(), 'validarMatriculas', $escuela);
-        $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_matriculas_validacion_index ?,?', [$semestre, $escuela->id]);
+
+        $semestre = Semestre::findOrFail($semestre);
+        $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_matriculas_validacion_index ?,?', [$semestre->Semestre, $escuela->id]);
         $alumnos = $this->convierteConsultaAObjeto($alumnos);
+
+        $criterios = CriterioPago\Tipo::whereIn('codigo', ['matricula_nivelacion', 'matricula_regular', 'matricula_extemporanea', 'matricula_ingresantes'])->with('criterios')->get();
+        $criterios = $criterios->pluck('criterios')->flatten()->pluck('precio_id');
+
+        $pagos = Recibo::select('recibos.id', 'recibos.codigo', 'recibos.uuid', 'recibos.monto', 'precios.codigo as codigo_pago', 'precios.nombre', 'personas.numero_documento')
+            ->join('personas', 'personas.id', '=', 'recibos.persona_id')->join('precios', 'precios.id', '=', 'recibos.precio_id')
+            ->whereIn('personas.numero_documento', $alumnos->pluck('dni'))->whereIn('recibos.precio_id', $criterios->toArray())
+            ->where('recibos.anulado', false)->get();
+
+        $alumnos->map(function ($a) use ($pagos) {
+            $a->recibos = $pagos->where('numero_documento', $a->dni);
+            $a->monto_valido = $a->recibos->sum('monto');
+            $a->monto_valido_formateado = number_format($a->recibos->sum('monto'), 2);
+            return $a;
+        });
 
         return $alumnos;
     }
@@ -71,8 +91,7 @@ class ValidacionMatriculaController extends Controller
             'modificable' => false
         ]);
 
-        return response([
-        ], 200);
+        return response([], 200);
     }
 
     public function eliminar($alumno, Request $request)
@@ -92,7 +111,6 @@ class ValidacionMatriculaController extends Controller
             'modificable' => true
         ]);
 
-        return response([
-        ], 200);
+        return response([], 200);
     }
 }

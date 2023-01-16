@@ -40,6 +40,7 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
+    'url_tesoreria' => env('APP_URL_TESORERIA', 'http://localhost'),
 
     /*
     |--------------------------------------------------------------------------

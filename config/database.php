@@ -78,6 +78,19 @@ return [
             'strict' => false,
             'engine' => null,
         ],
+        'tesoreria' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_TESORERIA', 'localhost'),
+            'database' => env('DB_DATABASE_TESORERIA', 'forge'),
+            'port' => env('DB_PORT_TESORERIA', '3306'),
+            'username' => env('DB_USERNAME_TESORERIA', 'forge'),
+            'password' => env('DB_PASSWORD_TESORERIA', ''),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+            'engine' => null,
+        ],
 
         'pgsql' => [
             'driver' => 'pgsql',
