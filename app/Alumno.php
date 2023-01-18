@@ -18,6 +18,7 @@ use App\Models\Tutoria\Tutorado;
 use Carbon\Carbon;
 use Fenos\Notifynder\Notifable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Tesoreria\Models\Recibo;
 
 class Alumno extends Authenticatable
 {
@@ -221,6 +222,9 @@ class Alumno extends Authenticatable
         return $relation;
     }
 
+    /** Setters y Getters */
+
+    
     /**
      * Formatea los nombres del estudiante
      *
@@ -289,6 +293,48 @@ class Alumno extends Authenticatable
         return $value;
         //    return Carbon::parse($value)->format('d/m/Y');
     }
+
+    /** Fin Setters y Getters */
+
+    /** Attributes */
+
+    public function getCostoMatriculaAttribute(){
+        $costo_matricula = 30;
+
+        if ($this->tipo_matricula == 'extemporanea') {
+            $costo_matricula = 45;
+        }
+        if ($this->tipo_matricula == 'ingresante') {
+            $costo_matricula = 40;
+        }
+        if ($this->Semestre == '2020-1') {
+            $costo_matricula = 0;
+        }
+
+        return $costo_matricula;
+    }
+
+    
+    public function getTieneDniValidoAttribute()
+    {
+        if ($this->dnis()->count() < 1)
+            return false;
+
+        if (!$this->dnis()->first()->revisado)
+            return true;
+
+        if ($this->dnis()->first()->revisado && !$this->dnis()->first()->validado)
+            return false;
+
+        return true;
+    }
+
+    public function getResourceTypeAttribute()
+    {
+        return 'Alumno';
+    }
+
+    /** Fin Attributes */
 
     /**
      * Formatea la fecha de nacimiento en su ingreso a la BD;
@@ -456,20 +502,6 @@ class Alumno extends Authenticatable
         return $this->morphMany(Progreso::class, 'usuario');
     }
 
-
-    public function getTieneDniValidoAttribute()
-    {
-        if ($this->dnis()->count() < 1)
-            return false;
-
-        if (!$this->dnis()->first()->revisado)
-            return true;
-
-        if ($this->dnis()->first()->revisado && !$this->dnis()->first()->validado)
-            return false;
-
-        return true;
-    }
 
     /**
      * Joins

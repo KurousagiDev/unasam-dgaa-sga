@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Semestre\Tipo;
 use Illuminate\Database\Eloquent\Model;
 
 class Semestre extends Model
@@ -24,5 +25,9 @@ class Semestre extends Model
     public function scopeOrdenado($query)
     {
         return $query->orderBy('Semestre', 'Desc');
+    }
+
+    public function tipo(){
+        return $this->belongsTo(Tipo::class);
     }
 }
