@@ -6,6 +6,7 @@ use App\Alumno;
 use App\Semestre;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Support\Facades\Session;
+use DB;
 
 class AlumnoPolicy
 {
@@ -28,8 +29,27 @@ class AlumnoPolicy
         }
 
         return $usuario == $alumno;
-
     }
+    public function puede_matricularse($usuario, Alumno $alumno, $guard = null)
+    {
+
+        if ($guard == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.matricula');
+        }
+
+        return $usuario == $alumno && config('settings.matricula');
+    }
+
+    public function puede_prematricularse($usuario, Alumno $alumno, $guard = null)
+    {
+
+        if ($guard == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.prematricula');
+        }
+
+        return $usuario == $alumno && config('settings.prematricula');
+    }
+
     public function validarMatricula($usuario, Alumno $alumno, $semestre = null)
     {
         if (is_null($semestre)) {
@@ -45,7 +65,30 @@ class AlumnoPolicy
         }
 
         return false;
+    }
 
+    public function verFichaMatricula($usuario, Alumno $alumno, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        $estado = $alumno->estado()->where('semestre', $semestre)->first();
+        $tiene_estado = !!$estado;
+        $puede_ver_ficha = $semestre > config('settings.semestre_inicial_kpis_id') ? (($estado && $estado->puede_matricularse) || !$tiene_estado) : true;
+
+        if (guard() === 'alumno') {
+            $permiso = $usuario == $alumno && $puede_ver_ficha;
+        }
+        if (guard() == 'admin') {
+            $permiso = $usuario->escuelas->contains('id', (int)$alumno->Escuela) && $puede_ver_ficha;
+        }
+
+        if (!$permiso) {
+            $razon = !is_null($estado) ? $estado->detalle_estado->descripcion : 'No tiene permiso para acceder a esta página';
+            abort(403, utf8_encode($razon));
+        }
+        return true;
     }
 
     public function verFicha($usuario, Alumno $alumno, $guard = null)
@@ -62,6 +105,5 @@ class AlumnoPolicy
         if ($user->administrador()) {
             return true;
         }
-
     }
 }

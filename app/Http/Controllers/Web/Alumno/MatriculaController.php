@@ -131,76 +131,17 @@ class MatriculaController extends Controller
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
 
-        //$semestre = $this->inicializarSemestre($request);
-        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->firstOrFail();
+        $this->authorizeForUser(user(), 'verFichaMatricula', [$alumno, $semestre]);
 
-
-        if (!user()->administrador()) {
-            if ($estado_alumno && !$estado_alumno->puede_matricularse && $alumno->SemestreIngreso !== '2021-1') {
-                $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
-                $razon = $razon ? $razon->descripcion : '';
-                return view('errors.401', compact('alumno', 'razon'));
-                abort(401, utf8_encode($razon));
-            }
-        }
-
-        /*
-         * TODO
-         * Generalizar para todos los ciclos de nivelación
-         */
-        if ($semestre == '2022-2') {
-            if (!user()->administrador()) {
-                abort(403, 'No se puede imprimir una ficha para la prematrícula');
-            }
-        }
         $semestre = Semestre::findOrFail($semestre);
-        $cursos = $alumno->rendimientosSinCurricula($semestre->Semestre)->get();
-
-        $cursos->map(function ($curso) use ($alumno, $semestre) {
-            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
-                ->where('Semestre', '!=', '2017-0')
-                ->where('Semestre', '!=', '2018-0')
-                ->where('Semestre', '!=', '2019-0')
-                ->where('Semestre', '!=', '2020-0')
-                ->where('Semestre', '!=', '2022-0')
-                ->where('Semestre', '!=', $semestre->Semestre)
-                ->count() + 1;
-        });
-
-        $matricula = Matricula::where('alumno', $alumno->getId())->where('semestre', $semestre->Semestre)->first();
-        if (!$matricula) {
-            $matricula = new Matricula;
-            $matricula->fecha_creacion = $cursos->first() ? Carbon::parse($cursos->sortBy('FechaRegistro')->first()->FechaRegistro) : '1900-00-00';
-            $matricula->usuario_creacion = $cursos->first() ? $cursos->sortBy('FechaRegistro')->first()->UsuarioRegistro : 'No encontrado';
-            $matricula->usuario_modificacion = '';
-            $matricula->codigo = '-----';
-        }
-
-        $alumno->costo_matricula = 30;
-
-        if ($alumno->tipo_matricula == 'extemporanea') {
-            $alumno->costo_matricula = 45;
-        }
-        if ($alumno->tipo_matricula == 'ingresante') {
-            $alumno->costo_matricula = 40;
-        }
-        if ($semestre->Semestre == '2020-1') {
-            $alumno->costo_matricula = 0;
-        }
-
-
-        $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->firstOrFail();
-
-        if (!user()->administrador()) {
-            if ($estado_alumno && !$estado_alumno->puede_matricularse) {
-                $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
-                $razon = $razon ? $razon->descripcion : '';
-                return view('errors.401', compact('alumno', 'razon'));
-            }
-        }
-
+        
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre->Semestre]);
+        $cursos = collect($this->convierteConsultaAObjeto($cursos));
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->first();
         $validacion = $alumno->matriculas()->where('semestre', $semestre->Semestre)->first();
+
+        return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
+
         if (!$validacion) {
             return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
         }
@@ -241,6 +182,7 @@ class MatriculaController extends Controller
 
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
+
 
     public function apiMontoMatricula($dni)
     {
