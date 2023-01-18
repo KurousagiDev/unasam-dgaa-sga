@@ -88,6 +88,18 @@ trait AsignaVariables
                 if ($this->endsWith($key, '_noencode')) {
                     array_set($array, substr($key, 0, (strlen($key) - 9)), $value);
                     continue;
+                }  
+                if ($this->endsWith($key, '_date')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 5)), \Carbon\Carbon::parse($value)->format('d/m/Y'));
+                    continue;
+                }
+                if ($this->endsWith($key, '_datetime')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 9)), \Carbon\Carbon::parse($value)->format('d/m/Y h:i A'));
+                    continue;
+                }
+                if ($this->endsWith($key, '_money')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 6)), 'S/. ' . sprintf('%0.2f', $value));
+                    continue;
                 }
                 if ($key == 'id') {
                     array_set($array, $key, (int)$value);
