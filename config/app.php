@@ -180,8 +180,8 @@ return [
         Collective\Html\HtmlServiceProvider::class,
         Spatie\LaravelAnalytics\LaravelAnalyticsServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
-
-     //   Fruitcake\Cors\CorsServiceProvider::class
+        Milon\Barcode\BarcodeServiceProvider::class,
+        //   Fruitcake\Cors\CorsServiceProvider::class
 
     ],
 
@@ -244,6 +244,8 @@ return [
         'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class,
         'Analytics' => Spatie\LaravelAnalytics\LaravelAnalyticsFacade::class,
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
+       'DNS1D' => Milon\Barcode\Facades\DNS1DFacade::class,
+        'DNS2D' => Milon\Barcode\Facades\DNS2DFacade::class,
     ],
 
 ];
