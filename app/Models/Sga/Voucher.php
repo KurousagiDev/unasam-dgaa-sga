@@ -13,7 +13,7 @@ class Voucher extends Model
 
     protected $fillable = [
         'tipo', 'monto', 'numero', 'operacion', 'archivo', 'fecha', 'valido', 'user_id', 'user_type', 'semestre',
-        'validador_id', 'validador_type', 'motivo', 'revisado', 'externo'
+        'validador_id', 'validador_type', 'motivo', 'revisado', 'en_tesoreria'
     ];
 
     protected $casts = [

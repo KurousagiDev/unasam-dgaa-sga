@@ -71,7 +71,9 @@ class RecibosController extends Controller
 
         $recibos = Recibo::select('recibos.id', 'recibos.codigo', 'recibos.uuid', 'recibos.monto', 'precios.codigo as codigo_pago', 'precios.nombre', 'personas.numero_documento', 'recibos.anulado')
             ->join('personas', 'personas.id', '=', 'recibos.persona_id')->join('precios', 'precios.id', '=', 'recibos.precio_id')
-            ->where('personas.numero_documento', $alumno->Dni)->whereIn('recibos.precio_id', $criterios->toArray())
+            ->where('personas.numero_documento', $alumno->Dni)
+            ->where('recibos.anio', '>=', '2023')
+            ->whereIn('recibos.precio_id', $criterios->toArray())
             ->whereNotIn('recibos.codigo', $alumno->vouchers()->where('semestre', '!=', $semestre->Semestre)->pluck('numero'))
             ->get();
 
