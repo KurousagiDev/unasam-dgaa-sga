@@ -195,7 +195,7 @@
                                                     <span class="fw-lighter">El proceso de validación cierra </span>
                                                     <span class="fw-bold">{{ $fecha_final_validacion->diffForHumans() }}</span>, <span class="fw-lighter">el
                                                         día</span>
-                                                    <span class="fw-bold">{{ $fecha_final_validacion->format('d/m/Y') }}</span>
+                                                    <span class="fw-bold">{{ Carbon::parse($fecha_final_validacion)->format('d/m/Y') }}</span>
                                                 </h2>
                                             </div>
                                         </div>

@@ -14,6 +14,6 @@ class Cronograma extends Model
     ];
 
     protected $dates = [
-        'fecha_inicio', 'fecha_fin'
+      //  'fecha_inicio', 'fecha_fin'
     ];
 }
