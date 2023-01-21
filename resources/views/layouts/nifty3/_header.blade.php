@@ -9,7 +9,7 @@
 
                  <!-- Brand logo -->
                  <a href="/" class="brand-img stretched-link">
-                     <img src="{{asset('images/logo_sm_alt.png')}}" alt="UNASAM" class="Nifty logo" width="80" height="80">
+                     <img src="{{ asset('images/logo_sm_alt.png') }}" alt="UNASAM" class="Nifty logo" width="80" height="80">
                  </a>
 
                  <!-- Brand title -->
@@ -57,7 +57,9 @@
              <div class="header__content-end">
 
                  <!-- Mega Dropdown -->
-                 <div class="dropdown">
+                 {{-- 
+                    
+                    <div class="dropdown">
 
                      <!-- Toggler -->
                      <button class="header__btn btn btn-icon btn-sm" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside"
@@ -377,6 +379,7 @@
                      <i class="psi-dot-vertical"></i>
                  </button>
 
+                    --}}
              </div>
          </div>
      </div>
