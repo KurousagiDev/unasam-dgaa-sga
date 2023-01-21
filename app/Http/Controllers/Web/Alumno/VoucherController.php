@@ -36,7 +36,6 @@ class VoucherController extends Controller
             'numero' => 'required',
             'monto' => 'required',
             'fecha' => 'required',
-            'motivo' => 'required',
             'tipo' => 'required'
         ]);
 
@@ -49,6 +48,8 @@ class VoucherController extends Controller
         $data['user_id'] = user()->getId();
         $data['user_type'] = get_class(user());
         $data['semestre'] = $semestre->Semestre;
+        $data['motivo'] = 'matricula';
+        $data['en_tesoreria'] = false;
 
 
         $slug = implode('-', [
