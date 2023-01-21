@@ -2,7 +2,7 @@
 
 namespace App\Traits;
 
-
+use App\Models\Asistencia\Alumno;
 use App\Semestre;
 
 trait AsignaVariables
@@ -50,8 +50,8 @@ trait AsignaVariables
         $semestres = Semestre::where('Semestre', '>=', $semestre_inicial)->orderBy('Semestre', 'Desc')->get();
 
         return $semestres;
-    }
-
+    }   
+    
     public function inicializarSede($request)
     {
         return $this->asignarVariable('sede', '01', $request);

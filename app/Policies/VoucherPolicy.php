@@ -65,9 +65,16 @@ class VoucherPolicy
 
     public function delete($usuario, Voucher $voucher)
     {
-        if ($voucher->valido) {
+        $no_eliminable = !!$voucher->matricula_id;
+
+        if(!$voucher->externo){
+            $no_eliminable = $no_eliminable || $voucher->valido;
+        }
+
+        if ($no_eliminable) {
             return abort(403, 'Ya está validado');
         }
+        
         if ($voucher->semestre !== config('settings.semestre')) {
             return abort(403, 'Voucher de otro semestre');
         }

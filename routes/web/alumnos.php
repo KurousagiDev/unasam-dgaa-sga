@@ -12,7 +12,7 @@ Route::resource('lectura', 'LecturaController');
 /**
  * Rutas accesibles exclusivamente para alumnos y administradores, 'encuesta'
  */
-Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta','alumno_datos_actualizados']], function () {
     /**
      * Perfil alumno
      */
@@ -31,8 +31,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
     /**
      * Reportes académicos
      */
-    Route::get('alumno/{alumno}/rci', 'AlumnoController@rci')->name('alumno.rci.show');
-    Route::get('alumno/{alumno}/rci2', 'AlumnoController@rci2')->name('alumno.rci2.show');
+    Route::get('alumno/{alumno}/rci2', 'AlumnoController@rci')->name('alumno.rci2.show');
+    Route::get('alumno/{alumno}/rci', 'AlumnoController@rci2')->name('alumno.rci.show');
     Route::get('alumno/{alumno}/cursos_faltantes', 'AlumnoController@cursosFaltantes')->name('alumno.cursos_faltantes.show');
     Route::get('alumno/{alumno}/veces_llevadas', 'AlumnoController@vecesLlevadas')->name('alumno.veces_llevadas.show');
     Route::get('alumno/{alumno}/boleta_notas/{semestre}', 'ReporteAlumnoController@boletaNotas')->name('alumno.boleta_notas.show');
@@ -62,9 +62,10 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
     Route::resource('alumno.password', 'Web\Alumno\CambioPasswordController');
     Route::resource('alumno.compromiso', 'Web\Alumno\CompromisoController');
 
+    Route::resource('alumno.recibos', 'Web\Alumno\RecibosController');
 
     Route::get('alumno/{alumno}/vouchers', 'Web\Alumno\VoucherController@index');
-    Route::get('alumno/{alumno}/voucher/{semestre}', 'Web\Alumno\VoucherController@create');
+    Route::get('alumno/{alumno}/voucher/{semestre}', 'Web\Alumno\VoucherController@create')->name('alumno.voucher.create');
     Route::post('alumno/{alumno}/voucher/{semestre}', 'Web\Alumno\VoucherController@store');
     Route::delete('vouchers/{voucher}', 'Web\Alumno\VoucherController@destroy');
     Route::patch('vouchers/{voucher}', 'Web\Alumno\VoucherController@update');
@@ -98,11 +99,11 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
  */
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
-    Route::resource('alumno', 'AlumnoController');
-    Route::resource('alumno.dni', 'Web\Alumno\DniController');
-    Route::resource('alumno.sondeo', 'Web\Alumno\SondeoController');
-    Route::resource('alumno.verificacion', 'Web\Alumno\VerificacionController');
+    Route::get('alumno/{alumno}/actualizar_datos', 'AlumnoController@actualizarDatos')->name('alumno.actualizar_datos.create');
+    Route::post('alumno/{alumno}/actualizar_datos', 'AlumnoController@guardarDatosActualizados')->name('alumno.actualizar_datos.store');;
+
 });
+
 Route::group(['prefix' => 'nivelacion', 'middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
     Route::resource('alumno.disponibilidad', 'Nivelacion\Escuela\DisponibilidadMatriculaController');
@@ -168,3 +169,10 @@ Route::get('alumno/{alumno}/inasistencias', 'AlumnoController@reporteInasistenci
  */
 Route::get('alumno/{alumno}/constancia', 'AlumnoController@constancia')->name('pages.alumno.constancia');
 Route::get('alumno/{alumno}/constancia_especial', 'AlumnoController@constanciaEspecial')->name('pages.alumno.constancia_especial');
+
+/**
+ * 
+ * 
+    Route::resource('alumno.sondeo', 'Web\Alumno\SondeoController');
+    Route::resource('alumno.verificacion', 'Web\Alumno\VerificacionController');
+ */

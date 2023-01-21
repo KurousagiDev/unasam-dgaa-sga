@@ -22,7 +22,11 @@
                             <div class="form-group">
                                 <label for="criterio" class="control-label">Criterio: </label>
                                 <select id="criterio" name="criterio" v-model="criterio" class="form-control">
-                                    <option value="181.%">Ingresantes 2018-1</option>
+                                    <option value="221.%">Código 221</option>
+                                    <option value="211.%">Código 211</option>
+                                    <option value="201.%">Código 201</option>
+                                    <option value="191.%">Código 191</option>
+                                    <option value="181.%">Código 181</option>
                                     <option value="171.%">Código 171</option>
                                     <option value="161.%">Código 161</option>
                                 </select>
@@ -59,7 +63,7 @@
         new Vue({
             el: '#app',
             data: {
-                criterio: '181.%',
+                criterio: '221.%',
                 semestre: '{{config('settings.semestre')}}'
             }
         });

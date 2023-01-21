@@ -48,19 +48,14 @@ class CambioPasswordController extends Controller
 
 
         if (trim($alumno->password) != $request->get('currentPassword')) {
-            return response([
-                'message' => 'El password ingresado no concuerda con su password actual',
-                'paccword' => $alumno->password
-            ], 403);
+            return back()->withStatus('La contraseña ingresada no concuerda con su contraseña actual')->withAlert('danger');
         }
 
         $alumno->update([
             'password' => $request->get('password')
         ]);
 
-        return response([
-            'message' => 'Password cambiado correctamente'
-        ], 200);
+        return back()->withStatus('Contraseña cambiada satisfactoriamente')->withAlert('success');
     }
 
     /**

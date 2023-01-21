@@ -15,7 +15,7 @@
 </li>
 {{-- Modificar el password del alumno --}}
 <li id="alumno_edit">
-    <a href="{{ route('alumno.password.index', [user()]) }}">
+    <a href="{{ route('alumno.edit', [user()]) }}">
         <i class="fa fa-lock"></i>
         <span class="menu-title">Cambio de contraseña</span>
     </a>

@@ -16,6 +16,7 @@ use App\Models\Tutoria\Tutor;
 use App\Models\Tutoria\Tutorado;
 
 use Carbon\Carbon;
+use DB;
 use Fenos\Notifynder\Notifable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Tesoreria\Models\Recibo;
@@ -46,7 +47,7 @@ class Alumno extends Authenticatable
     protected $fillable = [
         'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento',
         'Curricula', 'Varon', 'Activo', 'razon_desactivado', 'matricula_especial', 'reconsiderado',
-        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo', 'ModalidadIngreso','correo_institucional'
+        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo', 'ModalidadIngreso', 'correo_institucional'
     ];
 
     protected $dates = [
@@ -76,7 +77,8 @@ class Alumno extends Authenticatable
         'Varon' => 'integer',
         'variable' => 'integer',
         'pronabec' => 'boolean',
-        'encuestable' => 'boolean'
+        'encuestable' => 'boolean',
+        'actualizado' => 'boolean'
     ];
 
     /**
@@ -224,7 +226,7 @@ class Alumno extends Authenticatable
 
     /** Setters y Getters */
 
-    
+
     /**
      * Formatea los nombres del estudiante
      *
@@ -298,7 +300,8 @@ class Alumno extends Authenticatable
 
     /** Attributes */
 
-    public function getCostoMatriculaAttribute(){
+    public function getCostoMatriculaAttribute()
+    {
         $costo_matricula = 30;
 
         if ($this->tipo_matricula == 'extemporanea') {
@@ -314,7 +317,7 @@ class Alumno extends Authenticatable
         return $costo_matricula;
     }
 
-    
+
     public function getTieneDniValidoAttribute()
     {
         if ($this->dnis()->count() < 1)
@@ -327,6 +330,26 @@ class Alumno extends Authenticatable
             return false;
 
         return true;
+    }
+
+    public function getSemestresEstudiadosAttribute()
+    {
+        return $this->rendimientos()->join('Semestre', 'Semestre.Semestre', '=', 'Rendimiento.Semestre')
+            ->join('Curso', function ($join) {
+                $join->on('Curso.Escuela', '=', 'Rendimiento.Escuela');
+                $join->on('Curso.Curricula', '=', 'Rendimiento.Curricula');
+                $join->on('Curso.Curso', '=', 'Rendimiento.Curso');
+            })
+            ->select(
+                'Semestre.orden',
+                'Rendimiento.Semestre as id',
+                'Rendimiento.Semestre as nombre',
+                DB::raw('COUNT(DISTINCT Rendimiento.Curso) as cursos, SUM(Rendimiento.Promedio * Curso.NumeroCreditos) as promedio, SUM(Curso.NumeroCreditos) AS creditos')
+            )
+            ->where('Rendimiento.TipoAprobado', 'M')
+            ->groupBy('Semestre.orden', 'Rendimiento.Semestre', 'Rendimiento.Semestre')
+            ->orderBy('Semestre.orden', 'desc')
+            ->get();
     }
 
     public function getResourceTypeAttribute()
@@ -368,9 +391,8 @@ class Alumno extends Authenticatable
                 ->where('Curricula', $this->Curricula);
         }
         return $this->hasMany('App\Rendimiento', 'Alumno')
-            ->where('Escuela', $this->Escuela)
-            ->where('Curricula', $this->Curricula);
-
+            ->where('Rendimiento.Escuela', $this->Escuela)
+            ->where('Rendimiento.Curricula', $this->Curricula);
     }
 
     public function rendimientosSinCurricula($semestre = null)
@@ -409,7 +431,6 @@ class Alumno extends Authenticatable
             return false;
         }
         return false;
-
     }
 
     /**
@@ -483,11 +504,11 @@ class Alumno extends Authenticatable
         return $this->morphMany(CompromisoAlumno::class, 'aceptante');
     }
 
-    public function justificaciones_matricula_especial ()
+    public function justificaciones_matricula_especial()
     {
         return $this->hasMany(JustificacionEspecial::class);
     }
-    public function errores_matricula ()
+    public function errores_matricula()
     {
         return $this->hasMany(ErrorMatricula::class);
     }
@@ -527,6 +548,4 @@ class Alumno extends Authenticatable
     {
         return false;
     }
-
-
 }

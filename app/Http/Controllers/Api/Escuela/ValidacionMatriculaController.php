@@ -46,7 +46,7 @@ class ValidacionMatriculaController extends Controller
             $a->monto_valido_formateado = number_format($a->recibos->sum('monto'), 2);
             return $a;
         });
-
+        
         return $alumnos;
     }
 

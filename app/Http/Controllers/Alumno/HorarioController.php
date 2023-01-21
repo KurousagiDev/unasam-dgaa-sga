@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Alumno;
 
 use App\Alumno;
+use App\Ciclo;
 use App\Models\Audit\Alumno\Horario;
 use App\Models\Audit\IngresoHorario;
 use DB;
@@ -20,9 +21,11 @@ class HorarioController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Alumno $alumno)
     {
-        //
+        $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')->select('Semestre', 'Escuela')->distinct()->lists('Semestre');
+        $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Numero')->get();
+        return view('app.alumno.horario.index', compact('semestres', 'alumno', 'ciclos'));
     }
 
     /**

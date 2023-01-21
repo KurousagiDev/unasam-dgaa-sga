@@ -277,6 +277,10 @@ class User extends Authenticatable
     {
         return 'user';
     }
+    public function getResourceTypeAttribute()
+    {
+        return 'Autoridad';
+    }
 
     /**
      * Retorna el identificador del usuario
@@ -297,10 +301,11 @@ class User extends Authenticatable
     {
         return $this->id . ' - ' . $this->username;
     }
-    public function getNombreCompletoAttribute()
+    /*public function getNombreCompletoAttribute()
     {
         return $this->username;
     }
+    */
 
     /**
      * Autorizacion

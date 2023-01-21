@@ -82,7 +82,7 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
     Route::get('manual', function () {
         return redirect(asset('res/ManualDocenteSIGA.pdf'));
     })->name('manual.show');
-    Route::resource('cronogramas', 'CronogramaController');
+    //Route::resource('cronogramas', 'CronogramaController');
 
 });
 

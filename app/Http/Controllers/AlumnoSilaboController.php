@@ -19,8 +19,10 @@ class AlumnoSilaboController extends Controller
      */
     public function index(Alumno $alumno, Requests\MatriculaRequest $request)
     {
-        $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')
-            ->select('Semestre', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Grupo')->orderBy('Semestre', 'ASC')->get();
+        $semestres = $alumno->rendimientosSinCurricula()->where('Rendimiento.TipoAprobado', 'M')
+            ->join('Semestre', 'Semestre.Semestre', '=', 'Rendimiento.Semestre')
+            ->select('Semestre.orden', 'Rendimiento.Semestre', 'Rendimiento.Escuela', 'Rendimiento.Curricula', 'Rendimiento.Curso', 'Rendimiento.Seccion', 'Rendimiento.Grupo')
+            ->orderBy('Semestre.orden', 'desc')->get();
 
         $semestres->map(function ($curso) {
             $curso->silabo = Silabo::where([
@@ -54,7 +56,7 @@ class AlumnoSilaboController extends Controller
 
         $semestres = $semestres->groupBy('Semestre');
 
-        return view('pages.alumno.silabo.index', compact('semestres', 'alumno'));
+        return view('app.alumno.silabo.index', compact('semestres', 'alumno'));
     }
 
     /**

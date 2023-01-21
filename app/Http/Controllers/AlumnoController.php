@@ -22,6 +22,9 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 
 use App\Http\Controllers\Controller;
+use App\Models\Audit\Alumno\CambioDni;
+use App\Models\Maestros\Semestre;
+use App\Models\Sga\Cronograma;
 use stdClass;
 
 class AlumnoController extends Controller
@@ -113,37 +116,22 @@ class AlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
-        $promedios = collect(DB::connection('sqlsrv')->select(
-            "exec kw_alumnos_resumen_curricular ?,?,?,?",
-            [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre]
-        ))->first();
 
-        $cursos = $alumno->rendimientosSinCurricula(config('settings')->semestre)->get();
+        $semestre = $this->inicializarSemestre();
 
-        $cursos->map(function ($curso) use ($alumno) {
-            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
-                ->where('Semestre', '!=', '2017-0')
-                ->where('Semestre', '!=', '2018-0')
-                ->where('Semestre', '!=', '2019-0')
-                ->where('Semestre', '!=', '2020-0')
-                ->where('Semestre', '!=', '2021-0')
-                ->where('Semestre', '!=', '2022-0')
-                ->count();
-        });
-        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_pronabec_consulta_habilitado ?,?', ['2021-1', $alumno->getId()]);
-        $resultados = $this->convierteConsultaAObjeto($resultados);
-        $resultado = $resultados->first();
-        $beca = !!$resultado;
-        $titulo = '';
+        $promedios = collect(DB::connection('sqlsrv')->select("EXEC kw_alumnos_resumen_curricular ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre]))->first();
 
-        $estado_alumno = [
-            'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
-            'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11
-        ];
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre]);
+        $cursos = collect($this->convierteConsultaAObjeto($cursos));
 
+        $vouchers = $alumno->vouchers()->where('semestre', $semestre)->get();
 
-        return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno', 'titulo', 'beca'));
+        $validacion = $alumno->matriculas()->where('semestre', $semestre)->first();
+
+        $fecha_final_validacion = Cronograma::where('proceso_id', 18)->where('semestre', $semestre)->first();
+        $fecha_final_validacion = $fecha_final_validacion ? $fecha_final_validacion->fecha_fin : null;
+
+        return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'vouchers', 'semestre', 'validacion', 'fecha_final_validacion'));
     }
 
     /**
@@ -152,17 +140,45 @@ class AlumnoController extends Controller
      * @param Alumno $alumno
      * @return \Illuminate\Http\Response
      */
-    public function edit(Alumno $alumno)
+    public function actualizarDatos(Alumno $alumno)
     {
-        if (user()->cannot('manage', [$alumno, guard()])) {
-            abort(403);
+        $this->authorizeForUser(user(), 'actualizar_datos', $alumno);
+
+        if ($alumno->actualizado) {
+            return redirect(route('alumno.show', $alumno))->withStatus('Sus datos ya fueron actualizados antes.')->withAlert('danger');
         }
 
-        if (user()->esConsultas()) {
-            abort(403);
-        }
+        return view('app.alumno.actualizar_datos')->withAlumno($alumno);
+    }
+    public function guardarDatosActualizados(Alumno $alumno, Request $request)
+    {
+        $this->authorizeForUser(user(), 'actualizar_datos', $alumno);
 
-        return view('app.alumno.edit')->withAlumno($alumno);
+        $this->validate($request, [
+            'Dni' => 'required|size:8',
+            'Celular' => 'required',
+            'Email' => 'required|email',
+            'correo_institucional' => 'email',
+            'leido_y_actualizado' => 'accepted'
+        ]);
+
+        CambioDni::create([
+            'alumno_id' => $alumno->id,
+            'dni_original' => $alumno->Dni,
+            'dni_nuevo' => $request->get('Dni'),
+            'user_id' => user()->getId(),
+            'user_type' => get_class(user()),
+            'fecha_modificacion' => Carbon::now()->toDateTimeString()
+        ]);
+
+        $alumno->Dni = $request->get('Dni');
+        $alumno->Celular = $request->get('Celular');
+        $alumno->Email = $request->get('Email');
+        $alumno->correo_institucional = $request->get('correo_institucional');
+        $alumno->actualizado = true;
+        $alumno->save();
+
+        return redirect(route('alumno.show', $alumno))->withStatus('Se ha guardado su actualización de datos de contacto correctamente. Gracias.')->withAlert('success');
     }
 
     /**
@@ -172,6 +188,19 @@ class AlumnoController extends Controller
      * @param Alumno $alumno
      * @return \Illuminate\Http\Response
      */
+
+    public function edit(Alumno $alumno)
+    {
+        if (user()->cannot('manage', [$alumno, guard()])) {
+            abort(403);
+        }
+
+        if (user()->esConsultas()) {
+            abort(403);
+        }
+        return view('app.alumno.edit')->withAlumno($alumno);
+    }
+
     public function update(Request $request, Alumno $alumno)
     {
         if (user()->cannot('manage', [$alumno, guard()])) {
@@ -181,30 +210,50 @@ class AlumnoController extends Controller
             abort(403);
         }
 
-        $datos = $request->all();
         if (!$request->has('pago') && !$request->has('Activo')) {
             $this->validate($request, [
-                'Dni' => 'required|digits:8',
-                //  'Ubigeo' => 'required|digits:6',
+                'Dni' => 'digits:8',
+                'Ubigeo' => 'required|digits:6',
                 'Direccion' => 'required',
                 'FechaNacimiento' => 'required',
                 'Email' => 'required|email',
-                'Telefono' => 'required|digits:9'
+                'Celular' => 'required'
             ]);
-            $datos['Direccion'] = utf8_decode($datos['Direccion']);
         }
-        if ($request->has('password')) {
-            $datos['password'] = utf8_decode($datos['password']);
+        if (user()->administrador()) {
+            $alumno->Dni = $request->get('Dni');
         }
 
+        $alumno->Direccion = utf8_decode($request->get('Direccion'));
+        $alumno->Celular = $request->get('Celular');
+        $alumno->Telefono = $request->get('Telefono');
+        $alumno->Email = $request->get('Email');
+        $alumno->correo_institucional = $request->get('correo_institucional');
+        $alumno->Varon = $request->get('Varon');
+        $alumno->FechaNacimiento = $request->get('FechaNacimiento');
+        $alumno->PaginaWeb = $request->get('PaginaWeb');
+        $alumno->Ubigeo = $request->get('Ubigeo');
 
-        $alumno->update($datos);
+
+        $alumno->save();
+
+        if (user()->administrador()) {
+            CambioDni::create([
+                'alumno_id' => $alumno->id,
+                'dni_original' => $alumno->Dni,
+                'dni_nuevo' => $request->get('Dni'),
+                'user_id' => user()->getId(),
+                'user_type' => get_class(user()),
+                'fecha_modificacion' => Carbon::now()->toDateTimeString()
+            ]);
+        }
+
 
         if ($request->ajax()) {
             return response(['Cambios guardados'], 200);
         }
 
-        return redirect(route('alumno.show', $alumno));
+        return back()->withStatus('Cambios guardados satisfactoriamente')->withAlert('success');
     }
 
     /**
@@ -309,7 +358,10 @@ class AlumnoController extends Controller
 
     public function reportesIndex(Request $request, Alumno $alumno)
     {
-        return view('pages.alumno.reportes_index', compact('alumno'));
+        $semestre = $this->inicializarSemestre($request);
+        $semestre = Semestre::findOrFail($semestre);
+        
+        return view('app.alumno.reportes', compact('alumno', 'semestre'));
     }
 
     public function reporteInasistencias(Request $request, Alumno $alumno)
@@ -431,7 +483,7 @@ class AlumnoController extends Controller
         $archivo = storage_path('app/public/constancias/' . $constancia->tipo . '/' . $constancia->codigo . '.pdf');
         return response()->file($archivo);
     }
-    
+
     public function constanciaVerificaPronabecAntiguo($orden)
     {
 

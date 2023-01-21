@@ -12,10 +12,13 @@ class Voucher extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'tipo','monto','numero','operacion','archivo','fecha','valido','user_id','user_type','semestre','validador_id','validador_type','motivo','revisado'
+        'tipo', 'monto', 'numero', 'operacion', 'archivo', 'fecha', 'valido', 'user_id', 'user_type', 'semestre',
+        'validador_id', 'validador_type', 'motivo', 'revisado', 'externo'
     ];
 
     protected $casts = [
+        'en_tesoreria' => 'boolean',
+        'externo' => 'boolean',
         'revisado' => 'boolean',
         'valido' => 'boolean'
     ];
@@ -24,12 +27,30 @@ class Voucher extends Model
         'created_at', 'updated_at', 'deleted_at'
     ];
 
+    protected $appends = [
+        'asignado'
+    ];
+
+    protected $dates = [
+        'fecha'
+    ];
+
+    public function getAsignadoAttribute()
+    {
+        return !!$this->matricula_id;
+    }
+
+    public function getExternoAttribute()
+    {
+        return $this->en_tesoreria;
+    }
+
 
     public function alumno()
     {
         return $this->belongsTo(Alumno::class, 'alumno_id', 'alumno');
     }
-/*
+    /*
     public function semestre()
     {
         return $this->belongsTo(Semestre::class, 'semestre', 'Semestre');

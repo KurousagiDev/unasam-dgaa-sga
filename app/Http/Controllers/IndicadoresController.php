@@ -36,7 +36,7 @@ class IndicadoresController extends Controller
 
     public function silabosPorSemana(Semestre $semestre, Request $request)
     {
-        $this->validate($request, [
+        /*$this->validate($request, [
             'tipo' => 'in:week,day',
             'intervalo' => 'integer'
         ]);
@@ -87,6 +87,6 @@ class IndicadoresController extends Controller
         $data_silabos = $silabos;
 
         return view('report.indicadores.silabos.ingresados_por_fecha', compact('escuelas', 'data_escuelas', 'data_fechas', 'data_silabos'));
-        return PDF::loadView('report.indicadores.silabos.ingresados_por_fecha')->stream('Silabos ingresados por fecha - ' . $semestre->Semestre . '.pdf');
+        return PDF::loadView('report.indicadores.silabos.ingresados_por_fecha')->stream('Silabos ingresados por fecha - ' . $semestre->Semestre . '.pdf');*/
     }
 }

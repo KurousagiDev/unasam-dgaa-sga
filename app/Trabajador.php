@@ -155,6 +155,10 @@ class Trabajador extends Authenticatable
     {
         return 'trabajador';
     }
+    public function getResourceTypeAttribute()
+    {
+        return 'Trabajador';
+    }
 
     /**
      * Retorna el id del recurso

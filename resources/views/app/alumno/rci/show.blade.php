@@ -133,7 +133,7 @@
                 <p><b>Promedio ponderado en el semestre anterior:</b></p>
             </div>
             <div class="col-xs-1 text-right">
-                <p>{{sprintf('%.2f',$datos->promedio_semestre_anterior)}}</p>
+                <p>{{sprintf('%.2f', $datos->promedio_semestre_anterior)}}</p>
             </div>
         </div>
     </div>
