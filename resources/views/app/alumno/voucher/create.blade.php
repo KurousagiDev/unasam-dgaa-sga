@@ -114,7 +114,7 @@
                                                     <div class=" class="row g-2"">
                                                         <div class="fw-bold text-dark text-nowrap">{{ $voucher->numero }} </div>
 
-                                                        <small class="text-muted text-nowrap">{{ $voucher->fecha->format('d/m/Y') }}</small>
+                                                        <small class="text-muted text-nowrap">{{ Carbon::parse($voucher->fecha)->format('d/m/Y') }}</small>
                                                         <div class="text-nowrap">
                                                             <div class="badge rounded-pill bg-light text-dark"
                                                                  data-bs-toggle="tooltip" data-bs-placement="top" title=""

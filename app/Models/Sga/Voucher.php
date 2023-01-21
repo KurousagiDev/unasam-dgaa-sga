@@ -32,7 +32,7 @@ class Voucher extends Model
     ];
 
     protected $dates = [
-        'fecha'
+       //'fecha'
     ];
 
     public function getAsignadoAttribute()
