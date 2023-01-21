@@ -113,7 +113,7 @@ class RecibosController extends Controller
             'numero' => $recibo->codigo,
             'operacion' => $recibo->codigo,
             'archivo' => $recibo->uuid,
-            'externo' => true,
+            'en_tesoreria' => true,
             'fecha' => $recibo->created_at,
             'valido' => true,
             'user_id' => user()->getId(),
