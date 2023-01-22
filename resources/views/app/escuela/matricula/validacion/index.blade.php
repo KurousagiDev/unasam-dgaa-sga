@@ -14,7 +14,39 @@
                 <h3 class="panel-title">Matriculas registrados</h3>
             </div>
             <div class="panel-body">
-                @include('app.escuela._selector_escuelas_api', compact('semestres', 'escuelas'))
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5 class="text-thin">Escuela</h5>
+                        <select class="form-control" name="escuela_id" id="escuela_id" v-model="escuela_id">
+                            @foreach ($escuelas as $e)
+                                <option value="{{ $e->id }}">{{ $e->nombre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <h5 class="text-thin">Semestre</h5>
+                        <select class="form-control" name="semestre" id="semestre"
+                                v-model="semestre_id">
+                            @foreach ($semestres as $s)
+                                <option value="{{ $s->Semestre }}">{{ $s->Semestre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <h5 class="text-thin">Mostrar</h5>
+                        <select class="form-control" name="solo_con_pago" id="solo_con_pago" v-model="solo_con_pago">
+                            <option :value="0">Todos</option>
+                            <option :value="1">Solo con pago</option>
+                            <option :value="2">Solo sin pago</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <h5>&nbsp;</h5>
+                        <button @click="obtenerDatos"
+                                class="btn btn-default">Seleccionar
+                        </button>
+                    </div>
+                </div>
                 <hr>
                 <div class="row">
                     <div class="col-md-8">
@@ -26,33 +58,54 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12 table-responsive">
-                        <table class="table table-hover table-condensed" id="tabla_silabos" style="font-size: 11px">
+                        <table class="table table-hover table-condensed table-bordered" id="tabla_silabos" style="font-size: 11px">
                             <thead>
                                 <tr>
-                                    <th>N</th>
-                                    <th>Código</th>
-                                    <th>Alumno</th>
-                                    <th>Créditos</th>
-                                    <th class="text-right">Debe pagar</th>
-                                    <th class="text-right">Monto pagado</th>
-                                    <th class="text-center">Recibos</th>
-                                    <th class="text-center">Validación</th>
+                                    <th rowspan="2" class="text-center">N</th>
+                                    <th rowspan="2" class="text-center">Código</th>
+                                    <th rowspan="2">Alumno</th>
+                                    <th rowspan="2" class="text-center">Créditos</th>
+                                    <th colspan="3" class="text-center">Monto pagado</th>
+                                    <th rowspan="2" class="text-center" width="5%">Debe pagar</th>
+                                    <th rowspan="2" class="text-center">Recibos</th>
+                                    <th rowspan="2" class="text-center">Validación</th>
+                                </tr>
+                                <tr>
+                                    <th class="text-center" width="5%">En tesorería</th>
+                                    <th class="text-center" width="5%">Externamente</th>
+                                    <th class="text-center" width="5%">Total</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="alumno in alumnos">
+                                <tr v-for="alumno in alumnos"
+                                    v-if="(solo_con_pago === 1 && alumno.recibos.length > 0) ||(solo_con_pago === 2 && alumno.recibos.length === 0) || solo_con_pago === 0">
                                     <td>@{{ alumno.n }}</td>
                                     <td>@{{ alumno.codigo }}</td>
                                     <td>@{{ alumno.nombre_completo }}</td>
                                     <td class="text-center">@{{ alumno.creditos }}</td>
-                                    <td class="text-right">S/ @{{ alumno.costo_total }}</td>
-                                    <td class="text-right">S/ @{{ alumno.monto_valido_formateado }}</td>
+                                    <td class="text-right">S/ @{{ alumno.monto_tesoreria }}</td>
+                                    <td class="text-right">S/ @{{ alumno.monto_externo }}</td>
+                                    <td class="text-right">
+                                        <div :class="'badge badge-' + alumno.color" :data-original-title="alumno.estado" data-toggle="tooltip">
+                                            S/ @{{ alumno.monto_total }}
+                                        </div>
+                                    </td>
+                                    <td class="text-right">
+                                        <div :class="'badge badge-' + alumno.color" :data-original-title="alumno.estado" data-toggle="tooltip">
+                                            S/ @{{ alumno.costo_total }}
+                                        </div>
+                                    </td>
                                     <td class="text-center">
                                         <div v-for="recibo in alumno.recibos">
-                                            <a target="_blank" :href="'{{ config('app.url_tesoreria') }}/verificar/' + recibo.uuid"
-                                                style="border: none"
+                                            <a target="_blank" :href="'{{ config('app.url_tesoreria') }}/verificar/' + recibo.archivo"
+                                               style="border: none" v-if="recibo.en_tesoreria"
                                                class="btn btn-bordered-info btn-hover-info btn-xs" data-fancybox="alumno" data-caption="Recibos">
-                                                @{{ recibo.codigo }}
+                                                @{{ recibo.numero }}
+                                            </a>
+                                            <a target="_blank" :href="'/res/vouchers/' + recibo.archivo"
+                                               style="border: none" v-else
+                                               class="btn btn-bordered-mint btn-hover-mint btn-xs" data-fancybox="alumno" data-caption="Recibos">
+                                                @{{ recibo.numero }}
                                             </a>
                                         </div>
                                     </td>
@@ -66,15 +119,15 @@
                                         </button>
                                     </td>
                                     <td class="text-center" v-else>
-                                        <button v-if="!alumno.validado" class="btn btn-xs btn-bordered-warning btn-labeled fa fa-check"
+                                        <!--button v-if="!alumno.validado" class="btn btn-xs btn-bordered-warning btn-labeled fa fa-check"
                                                 @click="validar(alumno, true)"
                                                 :disabled="alumno.loading">Validar
                                         </button>
-                                        <button v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)"
+                                        <button-- v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)"
                                                 :disabled="alumno.loading">Quitar
                                             validación
-                                        </button>
-                                        <!--div class="label label-default">No subió váuchers</div-->
+                                        </button-->
+                                        <div class="label label-default">No subió váuchers</div>
                                     </td>{{--
 								<td class="text-center" v-else>
                                     <button v-if="!alumno.validado" class="btn btn-xs btn-bordered-warning btn-labeled fa fa-check" @click="validar(alumno, true)"
@@ -113,7 +166,8 @@
                 escuela_id: '{{ $escuela->id }}',
                 semestre_id: '{{ $semestre }}',
                 alumnos: [],
-                loading: false
+                solo_con_pago: 0,
+                loading: false,
             },
             ready: function() {
                 this.obtenerDatos()
@@ -128,6 +182,9 @@
                     this.$http.get('/api/escuela/' + this.escuela_id + '/validacion_matricula/' + this.semestre_id).then(function(response) {
                         this.alumnos = response.data;
                         this.loading = false;
+                        Vue.nextTick(function() {
+                            $('[data-toggle="tooltip"]').tooltip();
+                        });
                     }).catch(function() {
                         swal('Error', 'No se pudo cargar. Compruebe su conexión a internet', 'error');
                         this.loading = false;

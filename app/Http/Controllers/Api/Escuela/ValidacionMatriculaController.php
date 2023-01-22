@@ -8,6 +8,7 @@ use App\Traits\AsignaVariables;
 use Carbon\Carbon;
 use DB;
 use App\Http\Controllers\Controller;
+use App\Models\Sga\Voucher;
 use App\Semestre;
 use Illuminate\Http\Request;
 use Tesoreria\Models\CriterioPago;
@@ -35,15 +36,12 @@ class ValidacionMatriculaController extends Controller
         $criterios = CriterioPago\Tipo::whereIn('codigo', ['matricula_nivelacion', 'matricula_regular', 'matricula_extemporanea', 'matricula_ingresantes'])->with('criterios')->get();
         $criterios = $criterios->pluck('criterios')->flatten()->pluck('precio_id');
 
-        $pagos = Recibo::select('recibos.id', 'recibos.codigo', 'recibos.uuid', 'recibos.monto', 'precios.codigo as codigo_pago', 'precios.nombre', 'personas.numero_documento')
-            ->join('personas', 'personas.id', '=', 'recibos.persona_id')->join('precios', 'precios.id', '=', 'recibos.precio_id')
-            ->whereIn('personas.numero_documento', $alumnos->pluck('dni'))->whereIn('recibos.precio_id', $criterios->toArray())
-            ->where('recibos.anulado', false)->get();
+        $pagos = Voucher::select('sga.vouchers.*')
+        ->join('Alumno', 'Alumno.Alumno','=','sga.vouchers.alumno_id')
+        ->where('semestre', $semestre->Semestre)->where(DB::raw('CAST(Alumno.Escuela AS INT)'), $escuela->id)->get();
 
         $alumnos->map(function ($a) use ($pagos) {
-            $a->recibos = $pagos->where('numero_documento', $a->dni);
-            $a->monto_valido = $a->recibos->sum('monto');
-            $a->monto_valido_formateado = number_format($a->recibos->sum('monto'), 2);
+            $a->recibos = $pagos->where('alumno_id', $a->codigo)->values();
             return $a;
         });
         

@@ -60,7 +60,7 @@
         <!-- CONTENTS -->
         <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
         <section id="content" class="content">
-            <div id="content_header" class="content__header content__boxed">
+            <div id="content_header" class="content__header content__boxed overlapping">
                 <div class="content__wrap">
 
                     <!-- Breadcrumb -->

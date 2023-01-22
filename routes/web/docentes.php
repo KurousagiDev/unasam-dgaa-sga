@@ -23,7 +23,6 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
     Route::get('trabajador/{trabajador}/carga/{semestre}', 'ReporteDocenteController@carga')->name('trabajador.carga.show');
     Route::get('trabajador/{trabajador}/carga/all', 'ReporteDocenteController@cargaAll')->name('trabajador.carga.show_all');
     Route::get('trabajador/{trabajador}/carpeta/{semestre}', 'TrabajadorController@carpeta')->name('trabajador.carpeta.show');
-    Route::resource('alumno.compromiso', 'Web\Alumno\CompromisoController');
 
 });
 

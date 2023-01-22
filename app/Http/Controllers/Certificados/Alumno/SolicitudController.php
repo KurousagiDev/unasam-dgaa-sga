@@ -23,7 +23,7 @@ class SolicitudController extends Controller
      */
     public function index(Alumno $alumno)
     {
-        return view('certificados.alumno.solicitudes.index', compact('alumno'));
+        return view('certificaciones.alumno.solicitudes.index', compact('alumno'));
     }
 
     /**
@@ -41,8 +41,9 @@ class SolicitudController extends Controller
             return $excepcionalidad->descripcion = utf8_encode($excepcionalidad->descripcion);
         });
 
-        $alumno->semestres_estudiados = $alumno->rendimientos()->distinct('Semestre')->pluck('Semestre')->count();
-        return view('certificados.alumno.solicitudes.create', compact('tipos', 'alumno', 'excepcionalidades'));
+        $alumno->semestres_estudiados_count = $alumno->rendimientos()->distinct('Semestre')->pluck('Semestre')->count();
+        
+        return view('certificaciones.alumno.solicitudes.create', compact('tipos', 'alumno', 'excepcionalidades'));
 
     }
 

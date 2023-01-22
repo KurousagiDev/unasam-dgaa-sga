@@ -47,7 +47,6 @@
             <a href="{{ route('alumno.matricula.index', [user()->getId()]) }}">Ficha
                 de Matricula</a>
         </li>
-        <li><a href="{{ route('alumno.nota.index', user()) }}">Avance de Notas</a></li>
         <li>
             <a href="#">Consolidado de Notas<i class="arrow"></i></a>
             <ul class="collapse" aria-expanded="false">

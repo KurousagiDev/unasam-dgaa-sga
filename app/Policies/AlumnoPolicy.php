@@ -34,6 +34,32 @@ class AlumnoPolicy
         return $usuario->id == $alumno->id;
     }
 
+    public function ver_reportes_academicos($usuario, $alumno)
+    {
+
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && !user()->esConsultas();
+        }
+        if (guard() == 'docente') {
+            return false;
+        }
+
+        return $usuario->id == $alumno->id;
+    }
+
+    public function ver_reportes_generales($usuario, $alumno)
+    {
+
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela);
+        }
+        if (guard() == 'docente') {
+            return false;
+        }
+
+        return $usuario->id == $alumno->id;
+    }
+
     public function actualizar_datos($usuario, $alumno)
     {
         if (guard() == 'alumno') {
@@ -51,21 +77,24 @@ class AlumnoPolicy
 
         return false;
     }
-    /** Procesos */
+    /** 
+     * Procesos
+     *  
+     */
 
-    public function puede_matricularse($usuario, Alumno $alumno, $guard = null)
+    public function puede_matricularse($usuario, Alumno $alumno)
     {
 
-        if ($guard == 'admin') {
+        if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.matricula');
         }
 
         return $usuario->id == $alumno->id && config('settings.matricula');
     }
 
-    public function puede_prematricularse($usuario, Alumno $alumno, $guard = null)
+    public function puede_prematricularse($usuario, Alumno $alumno)
     {
-        if ($guard == 'admin') {
+        if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.prematricula');
         }
 
@@ -92,7 +121,7 @@ class AlumnoPolicy
     /** Subir recibos */
 
 
-    public function puede_registrar_recibos($usuario, Alumno $alumno, $guard = null)
+    public function puede_registrar_recibos($usuario, Alumno $alumno)
     {
         if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.subir_vouchers');
@@ -101,15 +130,26 @@ class AlumnoPolicy
         return $usuario->id == $alumno->id && config('settings.subir_vouchers');
     }
 
-    public function puede_seleccionar_recibos($usuario, Alumno $alumno, $guard = null)
+    public function puede_seleccionar_recibos($usuario, Alumno $alumno)
     {
-        if ($guard == 'admin') {
+        if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.prematricula');
         }
 
         return $usuario->id == $alumno->id && config('settings.prematricula');
     }
 
+    /** Evaluacion académica */
+
+    
+    public function puede_llenar_evaluacion_academica($usuario, Alumno $alumno)
+    {
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.evaluacion_academica');
+        }
+
+        return $usuario->id == $alumno->id && config('settings.evaluacion_academica');
+    }
 
     /** Reportes */
 

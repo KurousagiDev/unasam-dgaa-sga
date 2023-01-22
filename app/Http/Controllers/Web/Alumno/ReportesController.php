@@ -1,41 +1,100 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Web\Alumno;
 
 use App\Alumno;
 use App\Aplazado;
+use App\Curricula;
 use App\CursoProgramado;
-use App\Http\Requests\MatriculaRequest;
-use App\Rendimiento;
+use App\Escuela;
 use App\Formula;
-use App\Nota;
-use App\Semestre;
-use PDF;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 use App\Http\Requests;
-use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use App\Nota;
+use App\Rendimiento;
+use App\Semestre;
+use League\Flysystem\Exception;
+use DB;
+use PDF;
 
-class ReporteAlumnoController extends Controller
+class ReportesController extends Controller
 {
 
-    public function analisisAcademico(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
+
+    public function index(Request $request, Alumno $alumno)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $semestre = Semestre::findOrFail($semestre);
+
+        return view('app.alumno.reportes.index', compact('alumno', 'semestre'));
+    }
+
+
+    public function rci_antiguo(Alumno $alumno, Request $request)
+    {
+        $this->authorizeForUser(user(), 'ver_reportes_generales', $alumno);
+
+        $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+        return PDF::loadView('app.alumno.reportes.rci_antiguo.show', compact('cursos', 'alumno'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
+    }
+
+    public function rci(Alumno $alumno, Request $request)
     {
 
-        if(user()->esConsultas()){
-            abort(403);
+        $this->authorizeForUser(user(), 'ver_reportes_generales', $alumno);
+
+        $semestre = $this->inicializarSemestre($request);
+
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_rci ?', [$alumno->getId()]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+        $datos = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
+            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
+        ]))->first();
+
+        /** Agrupa por ciclo */
+        $ciclos_group = $cursos->groupBy('ciclo.valor');
+        $ciclos = collect([]);
+        foreach ($ciclos_group as $ciclo_group) {
+            $ciclos->push((object)['datos' => $ciclo_group->first()->ciclo, 'cursos' => $ciclo_group]);
         }
 
-        $curriculaAnterior = Rendimiento::select('Curricula')->where('Alumno', $alumno->alumno)
-            ->where('TipoAprobado', 'M')
-            ->whereIn('Semestre', ['2016-1', '2015-2', '2015-1', '2014-2','2010-1','2018-2','2018-1','2017-2'])->firstOrFail();
-        $curriculaAnterior = $curriculaAnterior->Curricula;
+        return PDF::loadView('app.alumno.reportes.rci.show', compact('ciclos', 'alumno', 'datos'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
+    }
 
-        $curriculaActual = $alumno->Curricula;
-        //$alumno->update(['Curricula' => $curriculaAnterior]);
-        //dd($alumno);
+    public function cursosFaltantes(Alumno $alumno, Request $request)
+    {
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
+
+        $semestre = $this->inicializarSemestre($request);
+        $cursos = DB::connection('sqlsrv')->select('spIT_CACursosFaltantesZet ?,?,?,?,?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'B', 'A', 'O']);
+
+        return PDF::loadView('app.alumno.reportes.cursos_faltantes.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Cursos Faltantes - ' . $alumno->getId() . '.pdf');
+    }
+
+    public function vecesLlevadas(Alumno $alumno, Request $request)
+    {
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
+
+        $semestre = $this->inicializarSemestre($request);
+        $cursos = DB::connection('sqlsrv')->select('kw_analisis_academico_curricula_nueva ?', [$alumno->getId()]);
+
+        return PDF::loadView('app.alumno.reportes.veces_llevadas.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Veces llevadas - ' . $alumno->getId() . '.pdf');
+    }
+
+
+    public function analisisAcademico(Alumno $alumno, Semestre $semestre, Request $request)
+    {
+
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
+
         $matriculas = Rendimiento::select('Semestre')->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
             ->where('Semestre', 'NOT LIKE', '%-0')->distinct()->get();
-
 
         $cursosDesaprobadosTotal = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->distinct()->get();
 
@@ -68,24 +127,22 @@ class ReporteAlumnoController extends Controller
             return $jaladosMasDeUnaVez || $jaladosUnaVez;
         });
 
-        $promedio = DB::connection('sqlsrv')->selectOne("SELECT dbo.kw_alumno_promedio_ponderado(?,?,?,?) AS promedio", [
-            $alumno->getId(),$alumno->Escuela,$alumno->Curricula,$semestre->Semestre
+        $promedio = DB::connection('sqlsrv')->selectOne('SELECT dbo.kw_alumno_promedio_ponderado(?,?,?,?) AS promedio', [
+            $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre->Semestre
         ]);
 
         $promedio = $promedio ? $promedio->promedio : 0;
-        //   $alumno->update(['Curricula' => $curriculaActual]);
 
-        return PDF::loadView('app.alumno.analisis_academico.show',
-            compact('alumno', 'datos', 'cursos', 'cursos_curricula_anterior', 'cursos_curricula_nueva', 'cursos_desaprobados', 'promedio'))
-            ->setPaper('a4')
-            ->stream('Análisis Académico Integral - ' . $alumno->NombreCompleto . '.pdf');
+        return PDF::loadView(
+            'app.alumno.reportes.analisis_academico.show',
+            compact('alumno', 'datos', 'cursos', 'cursos_curricula_anterior', 'cursos_curricula_nueva', 'cursos_desaprobados', 'promedio')
+        )
+            ->setPaper('a4')->stream('Análisis Académico Integral - ' . $alumno->NombreCompleto . '.pdf');
     }
 
     public function notas(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
     {
-        if(user()->esConsultas()){
-            abort(403);
-        }
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
         $cursos_programados = Rendimiento::cursosProgramados($alumno, $semestre)->pluck('CursoProgramado');
 
@@ -153,22 +210,35 @@ class ReporteAlumnoController extends Controller
             ->stream('Boleta de notas - ' . $alumno->getId());
     }
 
-    public function  boletaNotas(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
+    public function boleta_notas(Alumno $alumno, Semestre $semestre, Request $request)
     {
-        if(user()->esConsultas()){
-            abort(403);
-        }
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
         $detalle = $this->boletaDeNotasDetalle('01', $alumno->Escuela, $semestre->Semestre, $alumno->getId());
-        return PDF::loadView('pages.alumno.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))->stream('Boleta de notas - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
+        return PDF::loadView('app.alumno.reportes.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))->stream('Boleta de notas - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
     }
 
-    public function consolidado_notas(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
+    public function avance_notas(Alumno $alumno, Semestre $semestre, Request $request)
+    {
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
+
+        $cursos_matriculados = Rendimiento::cursosProgramados($alumno, $semestre)
+            ->select('Rendimiento.Alumno', 'CursoProgramado.CursoProgramado', 'CursoProgramado.TrabajadorTeoria', 'Rendimiento.Escuela', 'Rendimiento.Curricula', 'Rendimiento.Curso', 'Rendimiento.Encuesta')
+            ->distinct()->get();
+
+        $cursos = $this->obtenFormulas($cursos_matriculados);
+        $cursos->load('curso');
+
+        return PDF::loadView('app.alumno.reportes.avance_notas.show', compact('semestre', 'alumno', 'cursos'))
+            ->setPaper('a4')
+            ->stream('Boleta de notas - ' . $alumno->getId() . '.pdf');
+    }
+
+    public function consolidado_notas(Alumno $alumno, Semestre $semestre, Request $request)
     {
 
-        if(user()->esConsultas()){
-            abort(403);
-        }
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
+
         $tipo = !$request->has('tipo') ? 'historico' : $request->get('tipo');
 
         $table = "";
@@ -251,9 +321,23 @@ class ReporteAlumnoController extends Controller
                 </tr>";
 
         $tipo == 'aprobados' ? 'Aprobados' : 'Histórico';
-        return PDF::loadView('pages.alumno.consolidado_notas.show', compact('table', 'alumno', 'semestre', 'tipo'))
+        return PDF::loadView('app.alumno.reportes.consolidado_notas.show', compact('table', 'alumno', 'semestre', 'tipo'))
             ->stream('Consolidado de Notas ' . ($tipo) . ' - ' . $alumno->getId() . '.pdf');
     }
+
+    public function plan_curricular(Alumno $alumno, Request $request)
+    {
+        $escuela = $this->asignarVariable('escuela', $alumno->Escuela, $request);
+        $curriculas = Curricula::where(DB::raw('CAST(Escuela AS INT)'), $escuela)->orderBy('Curricula', 'desc')->get();
+        $curriculas_no_activas = $curriculas->filter(function ($q) use ($alumno, $escuela) {
+            return ((int)$alumno->Escuela !== (int)$escuela ? true : $q->Curricula != $alumno->Curricula);
+        })->sortByDesc('Curricula');
+        $escuelas = Escuela::orderBy('nombre')->where('activo', true)->get();
+        return view('app.alumno.reportes.plan_curricular.index', compact('alumno', 'curriculas', 'curriculas_no_activas', 'escuelas', 'escuela'));
+    }
+
+
+    /** Methods */
 
     public function getNotas($alumno, $variables, $notas_bd, $curso = '')
     {
@@ -300,7 +384,7 @@ class ReporteAlumnoController extends Controller
 
     private function boletaDeNotasDetalle($sede, $escuela, $semestre, $alumno)
     {
-        if(user()->esConsultas()){
+        if (user()->esConsultas()) {
             abort(403);
         }
         $cursos = DB::connection('sqlsrv')->select("spIT_CAFichaMatriculaImpresion ?,?,?,?,?", array($sede, $escuela, $semestre, 'I', $alumno));
@@ -362,5 +446,37 @@ class ReporteAlumnoController extends Controller
 
 
         return array('facultad' => $facultad, 'dni' => $dni, 'table' => $table);
+    }
+
+    private function obtenFormulas($cursos_matriculados)
+    {
+        foreach ($cursos_matriculados as $curso) {
+            $curso->formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)
+                ->with(['detalles.notaAlumno' => function ($query) use ($curso) {
+                    return $query->where('alumno', $curso->Alumno);
+                }, 'notaAlumno' => function ($query) use ($curso) {
+                    return $query->where('alumno', $curso->Alumno);
+                }])->get();
+            if (!$curso->formulas->isEmpty()) {
+                foreach ($curso->formulas as $formula) {
+                    if (!$formula->detalles->isEmpty()) {
+                        foreach ($formula->detalles as $detalle) {
+                            $nota = $detalle->notaAlumno ? $detalle->notaAlumno->valor : 0;
+                            if ($nota > 20 || $nota < 0) {
+                                $nota = 0;
+                            }
+                            $detalle->valor_total = $nota * $detalle->peso;
+                        }
+                        $formula->valor_total = $formula->peso * $formula->detalles->sum('valor_total') / $formula->detalles->sum('peso');
+                    } else {
+                        $nota = $formula->notaAlumno ? $formula->notaAlumno->valor : 0;
+                        $formula->valor_total = $nota * $formula->peso;
+                    }
+                }
+                $curso->valor_total = $curso->formulas->sum('valor_total') / $curso->formulas->sum('peso');
+            }
+            $curso->sustitutorio = Aplazado::where('alumno', $curso->Alumno)->where('curso_programado_id', $curso->CursoProgramado)->first();
+        }
+        return $cursos_matriculados;
     }
 }

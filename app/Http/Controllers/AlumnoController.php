@@ -256,6 +256,27 @@ class AlumnoController extends Controller
         return back()->withStatus('Cambios guardados satisfactoriamente')->withAlert('success');
     }
 
+    public function updatePassword(Alumno $alumno, Request $request)
+    {
+
+        $this->validate($request, [
+            'password' => 'confirmed|required',
+            'currentPassword' => 'required'
+        ]);
+
+
+        if (trim($alumno->password) != $request->get('currentPassword')) {
+            return back()->withStatus('La contraseña ingresada no concuerda con su contraseña actual')->withAlert('danger');
+        }
+
+        $alumno->update([
+            'password' => $request->get('password')
+        ]);
+
+        return back()->withStatus('Contraseña cambiada satisfactoriamente')->withAlert('success');
+    }
+
+
     /**
      * Remove the specified resource from storage.
      *
@@ -267,31 +288,6 @@ class AlumnoController extends Controller
         //
     }
 
-    public function uploadPhoto(Alumno $alumno)
-    {
-        //return;
-        return view('pages.alumno.photo')->withAlumno($alumno);
-    }
-
-    public function savePhoto(Alumno $alumno, Request $request)
-    {
-        if (user()->esConsultas()) {
-            abort(403);
-        }
-        // return;
-        Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
-        Session::put('message', 'Foto subida');
-        Foto::updateOrCreate(['alumno_id' => $alumno->alumno, 'semestre' => config('settings')->semestre], [
-            'alumno_id' => $alumno->alumno,
-            'semestre' => config('settings')->semestre,
-            'mensaje' => '',
-            'foto_correcta' => false,
-            'revisado' => false,
-            'notificar' => true
-        ]);
-        return back();
-    }
-
     public function showNoti($noti)
     {
         $notificacion = Notifynder::findNotificationById($noti);
@@ -299,71 +295,9 @@ class AlumnoController extends Controller
         return view('pages.alumno.notificacion')->withNotificacion($notificacion);
     }
 
-    public function rci(Alumno $alumno, Request $request)
-    {
-        if (user()->esConsultas()) {
-            //    abort(403);
-        }
-        $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
-        //$semestre = Semestre::findOrFail(config('settings')->semestre);
-        $cursos = $this->convierteConsultaAObjeto($cursos);
-        return PDF::loadView('pages.alumno.rci.show', compact('cursos', 'alumno'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
-    }
+  
 
-    public function rci2(Alumno $alumno, Request $request)
-    {
-        $semestre = $this->inicializarSemestre($request);
-
-        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_rci ?', [$alumno->getId()]);
-        $cursos = $this->convierteConsultaAObjeto($cursos);
-
-        $datos = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
-            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
-        ]))->first();
-
-        /** Agrupa por ciclo */
-        $ciclos_group = $cursos->groupBy('ciclo.valor');
-        $ciclos = collect([]);
-        foreach ($ciclos_group as $ciclo_group) {
-            $ciclos->push((object)['datos' => $ciclo_group->first()->ciclo, 'cursos' => $ciclo_group]);
-        }
-
-        return PDF::loadView('app.alumno.rci.show', compact('ciclos', 'alumno', 'datos'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
-    }
-
-    public function cursosFaltantes(Alumno $alumno, Request $request)
-    {
-        if (user()->esConsultas()) {
-            abort(403);
-        }
-
-        $semestre = $this->inicializarSemestre($request);
-        $cursos = DB::connection('sqlsrv')->select('spIT_CACursosFaltantesZet ?,?,?,?,?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'B', 'A', 'O']);
-        //$semestre = Semestre::findOrFail(config('settings')->semestre);
-
-        return PDF::loadView('pages.alumno.cursos_faltantes.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Cursos Faltantes - ' . $alumno->getId() . '.pdf');
-    }
-
-    public function vecesLlevadas(Alumno $alumno, Request $request)
-    {
-        if (user()->esConsultas()) {
-            abort(403);
-        }
-        $semestre = $this->inicializarSemestre($request);
-        $cursos = DB::connection('sqlsrv')->select('kw_analisis_academico_curricula_nueva ?', [$alumno->getId()]);
-        //$semestre = Semestre::findOrFail(config('settings')->semestre);
-
-        return PDF::loadView('pages.alumno.veces_llevadas.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Veces llevadas - ' . $alumno->getId() . '.pdf');
-    }
-
-    public function reportesIndex(Request $request, Alumno $alumno)
-    {
-        $semestre = $this->inicializarSemestre($request);
-        $semestre = Semestre::findOrFail($semestre);
-        
-        return view('app.alumno.reportes', compact('alumno', 'semestre'));
-    }
-
+    
     public function reporteInasistencias(Request $request, Alumno $alumno)
     {
 

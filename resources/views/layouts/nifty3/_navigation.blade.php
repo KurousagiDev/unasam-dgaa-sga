@@ -13,7 +13,7 @@
 
                 <!-- Profile picture  -->
                 <div class="mininav-toggle text-center py-2">
-                    <img class="mainnav__avatar img-md rounded-circle border" src="/res/fotos/{{user()->alumno}}.jpg" alt="Foto de perfil"
+                    <img class="mainnav__avatar img-md rounded-circle border" src="/res/fotos/{{user()->alumno}}.jpg?{{rand(1,1000)}}" alt="Foto de perfil"
                     onerror="{{'this.src="'.asset("images/av".(!user()->Varon?'6':'1').".png".'"')}}">
                 </div>
 

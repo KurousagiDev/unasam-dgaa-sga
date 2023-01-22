@@ -23,7 +23,7 @@
             </figcaption>
         </figure>
         <div class="d-inline-flex justify-content-end pt-xl-5 gap-2 ms-auto">
-            <a href="{{ route('alumno.show', $alumno) }}" class="btn btn-light text-nowrap">Ver perfil</a>
+            <a href="{{ route('alumno.show', $alumno) }}" class="btn btn-light text-nowrap">Ver perfil {{config('settings')}}</a>
             {{-- }} <button class="btn btn-success text-nowrap">Activo</button> --}}
         </div>
     </div>
@@ -194,6 +194,7 @@
     <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
     <script>
         document.getElementById("content_header").classList.add('class', 'rounded-0');
+        document.getElementById("content_header").classList.remove('class', 'overlapping');
     </script>
     <script>
         Dropzone.options.dniDropzone = {

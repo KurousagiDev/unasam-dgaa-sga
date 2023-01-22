@@ -50,7 +50,7 @@
                                 <h4>Nueva solicitud</h4>
                             </div>
                             <div class="row">
-                                <a href="{{route('certificados.alumno.solicitudes.create', $alumno->getId())}}"
+                                <a href="{{route('certificaciones.alumno.solicitudes.create', $alumno->getId())}}"
                                    class="btn btn-default btn-hover-primary btn-labeled fa fa-plus">Registrar una nueva
                                     solicitud</a>
                             </div>
@@ -117,13 +117,13 @@
                                         </td>
                                         <td>
                                             @if ($solicitud->estado == 0)
-                                                <form action="{{route('certificados.alumno.solicitudes.destroy', [$alumno->getId(), $solicitud->id])}}"
+                                                <form action="{{route('certificaciones.alumno.solicitudes.destroy', [$alumno->getId(), $solicitud->id])}}"
                                                       method="POST">
                                                     {{csrf_field()}}
                                                     {{method_field('DELETE')}}
                                                     <div class="btn-group">
                                                         @if(guard()!='alumno')
-                                                            <a href="/certificados/alumno/{{$alumno->getId()}}/solicitudes/{{$solicitud->id}}/edit"
+                                                            <a href="/certificaciones/alumno/{{$alumno->getId()}}/solicitudes/{{$solicitud->id}}/edit"
                                                                data-toggle="tooltip"
                                                                data-original-title="Modificar detalles"
                                                                class="add-tooltip btn btn-sm btn-icon btn-default btn-hover-mint pli-pen"></a>

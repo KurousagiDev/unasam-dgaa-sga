@@ -9,17 +9,69 @@ use Illuminate\Http\Request;
 
 use PDF;
 use App\Http\Controllers\Controller;
+use App\Silabo;
 
-class SilaboCompetenciasController extends Controller
+class SilabosController extends Controller
 {
     /**
      * Display a listing of the resource.
      *
+     * @param Alumno $alumno
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Alumno $alumno, Request $request)
     {
-        //
+        $semestres = $alumno->rendimientosSinCurricula()->where('Rendimiento.TipoAprobado', 'M')
+            ->join('Semestre', 'Semestre.Semestre', '=', 'Rendimiento.Semestre')
+            ->select('Semestre.orden', 'Rendimiento.Semestre', 'Rendimiento.Escuela', 'Rendimiento.Curricula', 'Rendimiento.Curso', 'Rendimiento.Seccion', 'Rendimiento.Grupo')
+            ->orderBy('Semestre.orden', 'desc')->get();
+
+        $semestres->map(function ($curso) {
+            $curso->silabo = Silabo::where([
+                'escuela_id' => $curso->Escuela,
+                'curricula' => $curso->Curricula,
+                'curso' => trim($curso->Curso),
+                'seccion' => $curso->Seccion,
+                'semestre' => $curso->Semestre
+            ])->first();
+
+            $curso->CursoProgramado = CursoProgramado::select(
+                'CursoProgramado',
+                'Sede',
+                'Escuela',
+                'Curricula',
+                'Curso',
+                'Seccion',
+                'Semestre',
+                'Trabajador',
+                'TrabajadorTeoria',
+                'tipo',
+                'Capacidad',
+                'modificable',
+                'programador_id'
+            )->where([
+                'Escuela' => $curso->Escuela,
+                'Curricula' => $curso->Curricula,
+                'Curso' => trim($curso->Curso),
+                'Seccion' => $curso->Seccion,
+                'Semestre' => $curso->Semestre
+            ])->with(['silaboCompetencia' => function ($a) {
+                $a->select('id', 'CursoProgramado', 'valido'); //->where('valido','1');
+            }])->first();
+
+            $curso->datos_curso = $curso->curso()->select('Curso', 'Nombre')->first();
+
+            if ($curso->datos_curso) {
+                $curso->datos_curso->Nombre = utf8_encode($curso->datos_curso->Nombre);
+            }
+
+
+            return $curso;
+        });
+
+        $semestres = $semestres->groupBy('Semestre');
+
+        return view('app.alumno.silabo.index', compact('semestres', 'alumno'));
     }
 
     /**

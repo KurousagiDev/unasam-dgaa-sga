@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title', $alumno->getId())
+@section('title', 'Avance de notas - ' . $alumno->getId())
 
 @section('content')
     <div class="container">
@@ -19,7 +19,7 @@
                 <hr>
                 <div class="row">
                     <div class="col-xs-8">
-                        <h1 class="pad-no mar-no">Boleta de notas
+                        <h1 class="pad-no mar-no">Avance de notas
                             <small>{{$semestre->Semestre}}</small>
                         </h1>
                     </div>

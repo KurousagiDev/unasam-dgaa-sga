@@ -1,50 +1,80 @@
-@extends('layout.principal')
+@extends('layouts.nifty3.app')
+@section('pagetitle', 'Lista de sílabos - ' . $alumno->NombreCompleto)
 
-{{--Titulo--}}
+{{-- Cabecera --}}
 @section('title')
-    <h1 class="page-header text-overflow">{{$alumno->NombreCompleto}}</h1>
+    <div class="d-md-flex">
+        <div class="me-auto">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="#">Alumno</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('alumno.show', $alumno) }}">{{ $alumno->NombreCompleto }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Fotografía</li>
+                </ol>
+            </nav>
+            <!-- END : Breadcrumb -->
+            <h1 class="page-title mb-0 mt-2">Fotografía personal</h1>
+            <p class="lead">
+                Suba y maneje su fotografía personal para el SGA y trámites como la obtención del carnet universitario.
+            </p>
+        </div>
+
+    </div>
+
 @endsection
 
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
-    <li><a href="{{url('alumno')}}">Alumno</a></li>
-@endsection
-
-{{--Contenido--}}
+{{-- Contenido --}}
 @section('content')
     <div class="row">
-        <div class="col-md-8">
-            <div class="panel panel-bordered-primary panel-primary" id="app">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Subir foto</h3>
-                </div>
-                <div class="panel-body">
-                    <form action="{{route('alumno.photo.store', $alumno)}}" method="POST" enctype="multipart/form-data">
-                        {{csrf_field()}}
-                        <div class="row">
-                            <img src="/res/fotos/{{$alumno->alumno}}.jpg"
-                                 onerror="{{'this.src="'.asset("images/av".($alumno->Varon?'1':'6').".png".'"')}}"
+        <div class="col-12 col-md-8">
+            <div class="card" id="app">
+                <div class="card-body">
+                    <h5 class="card-title">Subir foto</h5>
+
+                    <div class="row">
+                        <div class="col-12 col-md-4 text-center">
+                            <img src="/res/fotos/{{ $alumno->alumno }}.jpg?{{rand(1,1000)}}"
+                                 onerror="{{ 'this.src="' . asset('images/av' . ($alumno->Varon ? '1' : '6') . '.png' . '"') }}"
                                  class="ui-draggable" id="image" width="240" height="280">
                         </div>
-                        <input type="file" id="imgInp" class="btn" name="foto">
+                        <div class="col-12 col-md-8">
+                            <form id="dni-dropzone" action="{{ route('alumno.foto.store', $alumno) }}"
+                                  class="dropzone dz-clickable">
+                                {{ csrf_field() }}
 
-                        <div class="row">
-                            <button type="submit" class="btn btn-primary btn-labeled fa fa-upload">Subir</button>
+                                <div class="dz-default dz-message">
+                                    <div class="dz-icon">
+                                        <i class="ti-cloud-up icon-5x"></i>
+                                    </div>
+                                    <div>
+                                        <span class="dz-text">Arrastre el archivo para subir</span>
+
+                                        <p class="text-sm text-muted">o haga click para seleccionarlo manualmente</p>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
+                    </div>
+
+
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="panel panel-bordered-primary panel-primary" id="app">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Especificaciones</h3>
-                </div>
-                <div class="panel-body">
-                    <h5>La imagen debe cumplir con las siguientes especificaciones:</h5>
+        <div class="col-12 col-md-4">
+            <div class="card" id="app">
 
-                    <div class="list-group">
-                        <a class="list-group-item active" href="#">Requisitos</a>
+                <div class="card-body">
+                    <h3 class="panel-title">Especificaciones</h3>
+
+                    <div class="alert alert-light">
+                        Para que su fotografía sea aceptada para el carnet universitario la imagen debe cumplir con las siguientes especificaciones:
+                    </div>
+
+                    <div class="list-group list-group-borderless">
+                        <div class="list-group-item active">
+                            <h5 class="mb-0">Requisitos</h5>
+                        </div>
                         <a class="list-group-item" href="#">Imagen a color con fondo blanco</a>
                         <a class="list-group-item" href="#">Tomada de frente</a>
                         <a class="list-group-item" href="#">No se permiten fotos con gafas o lentes de
@@ -60,52 +90,19 @@
     </div>
 @endsection
 
-{{--Custom Imports--}}
+{{-- Custom Imports --}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/jquery-ui.min.css')}}">
-    <link rel="stylesheet" href="{{asset('css/plugins/cropper.min.css')}}">
+    <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
 @endsection
 @section('js')
-    <script src="{{asset('js/jquery-ui.min.js')}}"></script>
-    <script src="{{asset('js/plugins/cropper.min.js')}}"></script>
+    <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
     <script>
-        $(document).ready(function () {
-            // Apply jrac on some image.
-            $('#imagen').cropper({
-                minCropBoxWidth: 240,
-                minCropBoxHeight: 288,
-                crop: function (e) {
-
-                }
-            });
-
-            function readURL(input) {
-
-                if (input.files && input.files[0]) {
-                    var reader = new FileReader();
-
-                    reader.onload = function (e) {
-                        $('#image').attr('src', e.target.result);
-                    };
-
-                    reader.readAsDataURL(input.files[0]);
-                }
-            }
-
-            $("#imgInp").change(function () {
-                readURL(this);
-            });
-
-            @if (Session::has('message'))
-                $.niftyNoty({
-                type: "success",
-                container: "floating",
-                title: "Completado",
-                message: '{{Session::get('message')}}',
-                closeBtn: true,
-                timer: 4000
-            });
-            @endif
-        });
+        Dropzone.options.dniDropzone = {
+          
+            complete: function() {
+               location.reload();
+            },
+        }
+        Dropzone.discover();
     </script>
 @endsection

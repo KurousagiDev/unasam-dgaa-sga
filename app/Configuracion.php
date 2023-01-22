@@ -23,6 +23,7 @@ class Configuracion extends Model
         'numero_maximo_cursos' => 'integer',
         'permitir_adelantar_cursos' => 'boolean',
         'puede_matricular' => 'boolean',
+        'evaluacion_academica' => 'boolean',
     ];
 
     /**

@@ -34,7 +34,7 @@
                     <div class="alert alert-light">Seleccione primero un semestre de la lista y luego el curso del que desea ver el sílabo.</div>
                     <input type="hidden" id="semestres" value="{{ $semestres }}">
                     <div class="row g-5">
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-4 table-responsive">
                             <h5>Semestres</h5>
                             <table class="table">
                                 <thead>
@@ -58,7 +58,7 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="col-12 col-md-8" v-if="cursos.length > 0">
+                        <div class="col-12 col-md-8 table-responsive" v-if="cursos.length > 0">
                             <h5>Cursos</h5>
                             <table class="table ">
                                 <thead>
@@ -88,7 +88,7 @@
                                         <td v-if="curso.CursoProgramado">
                                             <a v-if="!!curso.CursoProgramado.silabo_competencia"
                                                class="btn btn-primary"
-                                               :href="'/alumno/{{ $alumno->getId() }}/silabo_competencias/' + curso.CursoProgramado.CursoProgramado">
+                                               :href="'/alumno/{{ $alumno->getId() }}/silabo/' + curso.CursoProgramado.CursoProgramado">
                                                 Ver sílabo
                                             </a>
 

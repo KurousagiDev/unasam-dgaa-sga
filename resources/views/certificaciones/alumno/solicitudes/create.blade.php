@@ -42,21 +42,21 @@
                     </div>
                     <div class="col-md-8 eq-box-md eq-no-panel">
                         <div id="demo-main-wz">
-                            @include('certificados.alumno.solicitudes.create._header')
+                            @include('certificaciones.alumno.solicitudes.create._header')
                             <form class="form-horizontal" method="POST" @submit.prevent="submitForm"
                                   id="form_solicitud"
-                                  action="{{route('certificados.alumno.solicitudes.store', $alumno->getId())}}">
+                                  action="{{route('certificaciones.alumno.solicitudes.store', $alumno->getId())}}">
                                 {{csrf_field()}}
                                 <div class="panel-body">
                                     <div class="tab-content">
                                         <div id="tab_datos_personales" class="tab-pane active in">
-                                            @include('certificados.alumno.solicitudes.create._datos_personales')
+                                            @include('certificaciones.alumno.solicitudes.create._datos_personales')
                                         </div>
                                         <div id="tab_sobre_certificado" class="tab-pane fade">
-                                            @include('certificados.alumno.solicitudes.create._sobre_certificado')
+                                            @include('certificaciones.alumno.solicitudes.create._sobre_certificado')
                                         </div>
                                         <div id="tab_modalidad_pago" class="tab-pane">
-                                            @include('certificados.alumno.solicitudes.create._excepcionalidades_pago')
+                                            @include('certificaciones.alumno.solicitudes.create._excepcionalidades_pago')
                                         </div>
                                         <div id="tab_finalizar" class="tab-pane">
                                             <div class="row">
@@ -83,7 +83,7 @@
                                                     <div class="col-md-6">
                                                         <p><b>Semestres
                                                                 estudiados: </b>
-                                                            <span class="pull-right">{{$alumno->semestres_estudiados}}</span>
+                                                            <span class="pull-right">{{$alumno->semestres_estudiados_count}}</span>
                                                         </p>
 
                                                         <p><b>Cantidad de certificados
@@ -184,7 +184,7 @@
                 },
                 excepcionalidad: {},
                 excepcionalidades: [],
-                semestres_estudiados: '{{$alumno->semestres_estudiados}}'
+                semestres_estudiados: '{{$alumno->semestres_estudiados_count}}'
             },
             created: function () {
                 var excepcionalidades = $("#excepcionalidades");

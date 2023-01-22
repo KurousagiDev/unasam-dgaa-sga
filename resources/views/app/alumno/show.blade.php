@@ -272,6 +272,7 @@
 @section('js')
     <script>
         document.getElementById("content_header").classList.add('class', 'rounded-0');
+        document.getElementById("content_header").classList.remove('class', 'overlapping');
         document.getElementById("root").classList.add('class', 'sb--pinned');
         //document.getElementById("root").classList.add('class', 'sb--unite');
     </script>

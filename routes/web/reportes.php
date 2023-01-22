@@ -15,10 +15,6 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::get('desaprobados', 'ReporteEscuelaController@desaprobados')->name('report.terceravez');
     Route::get('escuela/{escuela}/silabo', 'ReporteEscuelaController@silabo')->name('report.silabo');
 });
-Route::group(['middleware' => ['auth:admin,alumno']], function () {
-   Route::get('alumno/{alumno}/analisis_academico/{semestre}', 'ReporteAlumnoController@analisisAcademico')->name('report.cuartaMatricula');
-});
-
 
 Route::group(['middleware' => ['auth:admin', 'permisos']], function () {
     Route::get('escuela/{escuela}/alumno', 'EscuelaAlumnoController@passwordIndex')->name('escuela.alumno.password.index');

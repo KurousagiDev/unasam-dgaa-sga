@@ -34,20 +34,20 @@
                  <!-- Searchbox -->
                  <div class="header-searchbox">
 
-                     <!-- Searchbox toggler for small devices -->
+                     <!-- Searchbox toggler for small devices 
                      <label for="header-search-input" class="header__btn d-md-none btn btn-icon rounded-pill shadow-none border-0 btn-sm" type="button">
                          <i class="psi-magnifi-glass"></i>
                      </label>
-
+-->
                      <!-- Searchbox input -->
                      <form class="searchbox searchbox--auto-expand searchbox--hide-btn input-group">
                          <!--input id="header-search-input" class="searchbox__input form-control bg-transparent" type="search" placeholder="Type for search . . ."
-                                aria-label="Search"-->
-                         <div class="searchbox__backdrop">
+                                aria-label="Search">
+                         <div-- class="searchbox__backdrop">
                              <button class="searchbox__btn header__btn btn btn-icon rounded shadow-none border-0 btn-sm" type="button" id="button-addon2">
                                  <i class="pli-magnifi-glass"></i>
                              </button>
-                         </div>
+                         </div-->
                      </form>
                  </div>
              </div>

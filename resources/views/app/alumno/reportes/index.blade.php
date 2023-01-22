@@ -29,7 +29,7 @@
     {{-- @include('app.alumno._show._pronabec') --}}
     <div class="d-md-flex gap-4">
         <!-- Sidebar -->
-        <div class="w-md-250px flex-shrink-0">
+        <div class="w-md-250px flex-shrink-0 mb-2">
 
             <h5>Datos personales</h5>
             <ul class="list-unstyled mb-3">
@@ -65,7 +65,7 @@
                     </div>
                 @endif
             </div>
-            <div class="row">
+            <div class="row gy-3">
                 <div class="col-12 col-md-8">
                     <div class="card">
                         <div class="card-body">
@@ -121,7 +121,7 @@
                                                 <div class="badge bg-light text-dark">Ver cruces de horarios</div>
                                             </div>
                                         </a>
-                                        <a href="{{ route('alumno.horario.show', [$alumno, $semestre]) }}"
+                                        <a href="{{ route('alumno.avance_notas.show', [$alumno, $semestre]) }}"
                                            class="list-group-item list-group-item-action d-flex align-items-start mb-3">
                                             <div class="flex-shrink-0">
                                                 <div class="img-sm bg-pink ratio ratio-1x1 text-white rounded-circle m-1 p-4">
@@ -133,7 +133,7 @@
                                                 <div class="badge bg-light text-dark">Notas ingresadas a la preacta docente</div>
                                             </div>
                                         </a>
-                                        <a href="{{ route('alumno.horario.show', [$alumno, $semestre]) }}"
+                                        <a href="{{ route('alumno.boleta_notas.show', [$alumno, $semestre]) }}"
                                            class="list-group-item list-group-item-action d-flex align-items-start mb-3">
                                             <div class="flex-shrink-0">
                                                 <div class="img-sm bg-success ratio ratio-1x1 text-white rounded-circle m-1 p-4">
@@ -142,12 +142,9 @@
                                             </div>
                                             <div class="flex-grow-1">
                                                 <div class="h6 d-block mb-2 text-decoration-none">Boleta de notas</div>
-                                                <div class="badge bg-light text-dark">Notas finales validadas en acta final</div>
+                                                <div class="badge bg-light text-dark">Notas validadas en el acta final</div>
                                             </div>
                                         </a>
-
-
-
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-4">
@@ -204,11 +201,11 @@
                                                 <div class="badge bg-light text-dark">Sesiones y semanas</div>
                                             </div>
                                         </a>
-                                        <a href="{{ route('alumno.reporteInasistencias', [$alumno, $semestre]) }}"
+                                        <a href="{{ route('alumno.cursos_faltantes.show', [$alumno, $semestre]) }}"
                                            class="list-group-item list-group-item-action d-flex align-items-start mb-3">
                                             <div class="flex-shrink-0">
-                                                <div class="img-sm bg-success ratio ratio-1x1 text-white rounded-circle m-1 p-4">
-                                                    <div class="d-flex align-items-center justify-content-center psi-notepad fs-2"></div>
+                                                <div class="img-sm bg-primary ratio ratio-1x1 text-white rounded-circle m-1 p-4">
+                                                    <div class="d-flex align-items-center justify-content-center psi-letter-sent fs-2"></div>
                                                 </div>
                                             </div>
                                             <div class="flex-grow-1">
@@ -216,16 +213,28 @@
                                                 <div class="badge bg-light text-dark">Cursos debe llevar</div>
                                             </div>
                                         </a>
-                                        <a href="{{ route('alumno.reporteInasistencias', [$alumno, $semestre]) }}"
+                                        <a href="{{ route('alumno.veces_llevadas.show', [$alumno, $semestre]) }}"
                                            class="list-group-item list-group-item-action d-flex align-items-start mb-3">
                                             <div class="flex-shrink-0">
-                                                <div class="img-sm bg-primary ratio ratio-1x1 text-white rounded-circle m-1 p-4">
-                                                    <div class="d-flex align-items-center justify-content-center psi-notepad fs-2"></div>
+                                                <div class="img-sm bg-purple ratio ratio-1x1 text-white rounded-circle m-1 p-4">
+                                                    <div class="d-flex align-items-center justify-content-center psi-electricity fs-2"></div>
                                                 </div>
                                             </div>
                                             <div class="flex-grow-1">
                                                 <div class="h6 d-block mb-2 text-decoration-none">Veces desaprobadas</div>
                                                 <div class="badge bg-light text-dark">Veces que ha desaprobado un curso</div>
+                                            </div>
+                                        </a>
+                                        <a href="{{ route('alumno.analisis_academico.show', [$alumno->getId(), config('settings.semestre')]) }}"
+                                           class="list-group-item list-group-item-action d-flex align-items-start mb-3 disabled">
+                                            <div class="flex-shrink-0">
+                                                <div class="img-sm bg-teal ratio ratio-1x1 text-white rounded-circle m-1 p-4">
+                                                    <div class="d-flex align-items-center justify-content-center psi-dinosaur fs-2"></div>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="h6 d-block mb-2 text-decoration-none">Análisis académico integral</div>
+                                                <div class="badge bg-light text-dark">Rendimiento académico - Proximamente</div>
                                             </div>
                                         </a>
                                     </div>
@@ -270,6 +279,7 @@
 @section('js')
     <script>
         document.getElementById("content_header").classList.add('class', 'rounded-0');
+        document.getElementById("content_header").classList.remove('class', 'overlapping');
         //document.getElementById("root").classList.add('class', 'sb--unite');
     </script>
 @endsection

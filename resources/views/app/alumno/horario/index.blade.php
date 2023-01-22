@@ -1,5 +1,5 @@
 @extends('layouts.nifty3.app')
-@section('pagetitle', 'Lista de sílabos - ' . $alumno->NombreCompleto)
+@section('pagetitle', 'Horarios - ' . $alumno->NombreCompleto)
 
 {{-- Cabecera --}}
 @section('title')
@@ -28,66 +28,81 @@
 @section('content')
     <div class="row">
         <div class="col-10 offset-1 col-md-8 offset-md-2">
-            <div class="card" id="app">
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-12 col-md-8">
-                            <h5>En semestres pasados</h5>
-                            <table class="table">
-                                <thead>
-                                <tr>
-                                    <th class="text-center">Semestre</th>
-                                    <th class="text-center">Cursos</th>
-                                    <th class="text-center">Créditos</th>
-                                    <th class="text-center">Acciones</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach($alumno->semestres_estudiados as $semestre)
-                                    <tr>
-                                        <td class="text-center">{{$semestre->nombre}}</td>
-                                        <td class="text-center">{{$semestre->cursos}}</td>
-                                        <td class="text-center">{{$semestre->creditos}}</td>
-                                        {{--<td class="text-center">{{number_format($semestre->promedio / $semestre->creditos, 2)}}</td>--}}
-                                        <td class="text-center">
-                                            <a class="btn btn-{{config('settings.semestre')===$semestre->nombre?'':'outline-'}}primary" href="{{route('alumno.horario.show', [$alumno, 'semestre' => $semestre->nombre])}}">
-                                                <i class="pli-calendar-2 me-2"></i>
-                                                Horario personalizado
-                                            </a>
-                                            <a class="btn btn-{{config('settings.semestre')===$semestre->nombre?'':'outline-'}}secondary" href="{{route('escuela.horario.show', [$alumno->escuela, $semestre->nombre, 'ciclo' => 'All'])}}">
-                                                <i class="pli-calendar-4 me-2"></i>
-                                                Horarios de la escuela
-                                            </a>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <div class="card" id="app">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5>En semestres pasados</h5>
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Semestre</th>
+                                                <th class="text-center">Cursos</th>
+                                                <th class="text-center">Créditos</th>
+                                                <th class="text-center">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($alumno->semestres_estudiados as $semestre)
+                                                <tr>
+                                                    <td class="text-center">{{ $semestre->nombre }}</td>
+                                                    <td class="text-center">{{ $semestre->cursos }}</td>
+                                                    <td class="text-center">{{ $semestre->creditos }}</td>
+                                                    {{-- <td class="text-center">{{number_format($semestre->promedio / $semestre->creditos, 2)}}</td> --}}
+                                                    <td class="text-center">
+                                                        <a class="btn btn-{{ config('settings.semestre') === $semestre->nombre ? '' : 'outline-' }}primary"
+                                                           href="{{ route('alumno.horario.show', [$alumno, 'semestre' => $semestre->nombre]) }}">
+                                                            <i class="pli-calendar-2 me-2"></i>
+                                                            Horario personalizado
+                                                        </a>
+                                                        <a class="btn btn-{{ config('settings.semestre') === $semestre->nombre ? '' : 'outline-' }}secondary"
+                                                           href="{{ route('escuela.horario.show', [$alumno->escuela, $semestre->nombre, 'ciclo' => 'All']) }}">
+                                                            <i class="pli-calendar-4 me-2"></i>
+                                                            Horarios de la escuela
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
-                        <div class="col">
-                            <h5>En este semestre</h5>
-                            <div class="list-group list-group-borderless">
-                                @foreach ($ciclos as $ciclo)
-                                <a href="{{route('escuela.horario.show', [$alumno->escuela, config('settings.semestre'), 'ciclo' => trim($ciclo->Ciclo)])}}"
-                                   class="list-group-item list-group-item-action d-flex align-items-center">
-                                    <div class="flex-shrink-0">
-                                        <div class="img-sm bg-white ratio ratio-1x1 text-primary rounded-circle m-1 me-2 p-1">
-                                            <div class="d-flex align-items-center justify-content-center fs-2">
-                                                {{$ciclo->Ciclo}}
-                                            </div>
-                                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card" id="app">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5>En este semestre</h5>
+                                    <div class="list-group list-group-borderless">
+                                        @foreach ($ciclos as $ciclo)
+                                            <a href="{{ route('escuela.horario.show', [$alumno->escuela, config('settings.semestre'), 'ciclo' => trim($ciclo->Ciclo)]) }}"
+                                               class="list-group-item list-group-item-action d-flex align-items-center">
+                                                <div class="flex-shrink-0">
+                                                    <div class="img-sm bg-white ratio ratio-1x1 text-primary rounded-circle m-1 me-2 p-1">
+                                                        <div class="d-flex align-items-center justify-content-center fs-2">
+                                                            {{ $ciclo->Ciclo }}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <div class="lead text-dark">{{ $ciclo->Descripcion }}</div>
+                                                </div>
+                                            </a>
+                                        @endforeach
+        
                                     </div>
-                                    <div class="flex-grow-1">
-                                        <div class="lead text-dark">{{$ciclo->Descripcion}}</div>
-                                    </div>
-                                </a>
-                            @endforeach
-                                
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            
         </div>
     </div>
 @endsection
@@ -96,5 +111,5 @@
 
 @endsection
 @section('js')
-  
+
 @endsection

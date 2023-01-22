@@ -12,7 +12,7 @@
         @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_reportes_index', 'url' => route('alumno.reportes', user()), 'icon' => 'pli-pie-chart-3', 'text' => 'Todos' ])
         @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_silabos_index', 'url' => route('alumno.silabo.index', user()), 'icon' => 'pli-address-book-2', 'text' => 'Sílabos' ])
         @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_horarios_index', 'url' => route('alumno.horario.index', user()), 'icon' => 'pli-calendar-2', 'text' => 'Horarios' ])
-        @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'escuela_plan_curricular_index', 'url' => route('escuela.plancurricular.index', user()->escuela), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular' ])
+        @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'escuela_plan_curricular_index', 'url' => route('alumno.plan_curricular.index', user()), 'icon' => 'pli-bookmark', 'text' => 'Plan curricular' ])
     </ul>
 </div>
 <div class="mainnav__categoriy py-3">
@@ -24,16 +24,18 @@
         @if (user()->can('puede_prematricularse', user()))
             @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_prematricula_create', 'url' => route('alumno.prematricula.create', user()), 'icon' => 'pli-file-search', 'text' => 'Prematrícula' ])
         @endif
-        @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_encuesta_index', 'url' => route('alumno.encuesta.index', user()), 'icon' => 'pli-check-2', 'text' => 'Eval. Académica' ])
+        @if (user()->can('puede_llenar_evaluacion_academica', user()))
+            @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_encuesta_index', 'url' => route('alumno.encuesta.index', user()), 'icon' => 'pli-check-2', 'text' => 'Eval. Académica' ])
+        @endif
         <li class="nav-item has-sub">
 
-            <a href="#" id="alumno_fichas" class="mininav-toggle nav-link collapsed"><i class="pli-home fs-5 me-2"></i>
-                <span class="nav-label ms-1">Socioeconómicas</span>
-            </a>
-            <ul class="mininav-content nav collapse">
-                @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_fichas_index', 'url' => route('alumno.ficha.index', user()), 'text' => 'Ver todas' ])
-                @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_fichas_create', 'url' => route('alumno.ficha.create', user()), 'text' => 'Agregar' ])
-            </ul>
+        <a href="#" id="alumno_fichas" class="mininav-toggle nav-link collapsed"><i class="pli-home fs-5 me-2"></i>
+            <span class="nav-label ms-1">Socioeconómicas</span>
+        </a>
+        <ul class="mininav-content nav collapse">
+            @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_fichas_index', 'url' => route('alumno.ficha.index', user()), 'text' => 'Ver todas' ])
+            @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_fichas_create', 'url' => route('alumno.ficha.create', user()), 'text' => 'Agregar' ])
+        </ul>
 
         </li>
     </ul>
