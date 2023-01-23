@@ -34,24 +34,21 @@
 
                     <div class="row">
                         <div class="col-12 col-md-4 text-center">
-                            <img src="/res/fotos/{{ $alumno->alumno }}.jpg?{{rand(1,1000)}}"
+                            <img src="/res/fotos/{{ $alumno->alumno }}.jpg?{{ rand(1, 1000) }}"
                                  onerror="{{ 'this.src="' . asset('images/av' . ($alumno->Varon ? '1' : '6') . '.png' . '"') }}"
                                  class="ui-draggable" id="image" width="240" height="280">
                         </div>
                         <div class="col-12 col-md-8">
-                            <form id="dni-dropzone" action="{{ route('alumno.foto.store', $alumno) }}"
-                                  class="dropzone dz-clickable">
+                            <p>Suba su fotografía aquí:</p>
+                            <form id="dni-dropzone" action="{{ route('alumno.foto.store', $alumno) }}"  class="dropzone bg-light text-center rounded p-5 dz-clickable">
                                 {{ csrf_field() }}
 
-                                <div class="dz-default dz-message">
-                                    <div class="dz-icon">
-                                        <i class="ti-cloud-up icon-5x"></i>
+                                <div class="dz-message m-0">
+                                    <div class="p-3 text-muted text-opacity-25">
+                                        <i class="psi-upload-to-cloud display-2"></i>
                                     </div>
-                                    <div>
-                                        <span class="dz-text">Arrastre el archivo para subir</span>
-
-                                        <p class="text-sm text-muted">o haga click para seleccionarlo manualmente</p>
-                                    </div>
+                                    <h4>Arrastre el archivo para subir</h4>
+                                    <p class="text-muted mb-0">o haga click para seleccionarlo manualmente</p>
                                 </div>
                             </form>
                         </div>
@@ -92,15 +89,16 @@
 
 {{-- Custom Imports --}}
 @section('css')
+
     <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
 @endsection
 @section('js')
     <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
     <script>
         Dropzone.options.dniDropzone = {
-          
+
             complete: function() {
-               location.reload();
+                location.reload();
             },
         }
         Dropzone.discover();

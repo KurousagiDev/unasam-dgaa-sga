@@ -7,7 +7,7 @@
             <div class="d-inline-flex align-items-center position-relative pt-xl-5 mb-3">
                 <div class="flex-shrink-0">
                     <img class="img-xl rounded-circle" src="/res/fotos/{{ $alumno->alumno }}.jpg" alt="Profile Picture" loading="lazy"
-                         onerror="{{ 'this.src="' . asset('images/av' . (!$alumno->Varon ? '6' : '1') . '.png' . '"') }}">
+                         onerror="{{ 'this.src="' . asset('images/av' . (!$alumno->Varon ? '6' : '8') . '.png' . '"') }}">
                 </div>
                 <div class="flex-grow-1 ms-4">
                     <a href="javascript:void(0);" class="h3 btn-link">{{ $alumno->NombreCompleto }}</a>
@@ -132,7 +132,7 @@
                                             </p>
                                             <div class="d-flex flex-wrap justify-content-center">
                                                 <a href="{{ route('alumno.recibos.create', [$alumno]) }}"
-                                                   class="btn btn-sm btn-outline-primary " type="submit"> Seleccionar recibos de pago en tesorería
+                                                   class="btn btn-sm btn-outline-info " type="submit"> Seleccionar recibos de pago en tesorería
                                                 </a>
                                             </div>
                                         </div>
@@ -143,7 +143,7 @@
                                             </p>
                                             <div class="d-flex flex-wrap justify-content-center">
                                                 <a href="{{ route('alumno.voucher.create', [$alumno, $semestre]) }}"
-                                                   class="btn btn-sm btn-outline-primary " type="submit"> Registrar recibos externos
+                                                   class="btn btn-sm btn-outline-info " type="submit"> Registrar recibos externos
                                                 </a>
                                             </div>
 

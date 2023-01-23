@@ -55,7 +55,7 @@
                                             <td class="text-center">{{ $key + 1 }}</td>
                                             <td style="white-space: nowrap">
                                                 <div class="d-flex justify-content-between">
-                                                    <div class="fw-bold text-dark">{{ $curso->nombre }} </div>
+                                                    <div class="fw-bold">{{ $curso->nombre }} </div>
                                                     <div class="text-nowrap">
                                                         <div class="badge rounded-pill bg-light text-dark"
                                                              data-bs-toggle="tooltip" data-bs-placement="top" title=""

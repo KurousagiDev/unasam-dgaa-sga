@@ -19,13 +19,14 @@
     <!-- Fonts [ OPTIONAL ] -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet"
+          id="fontcss">
 
     <!-- Bootstrap CSS [ REQUIRED ] -->
-    <link rel="stylesheet" href="/vendor/nifty3/css/color-schemes/all-headers/ocean/bootstrap.css">
+    <link rel="stylesheet" href="/vendor/nifty3/css/color-schemes/{{ user()->tema_aplicado['url'] }}/bootstrap.css" id="bootstrapCss">
 
     <!-- Nifty CSS [ REQUIRED ] -->
-    <link rel="stylesheet" href="/vendor/nifty3/css/color-schemes/all-headers/ocean/nifty.min.css">
+    <link rel="stylesheet" href="/vendor/nifty3/css/color-schemes/{{ user()->tema_aplicado['url'] }}/nifty.min.css" id="niftyCss">
 
     <!-- Nifty Demo Icons [ OPTIONAL ] -->
     <link rel="stylesheet" href="/vendor/nifty3/css/icons/line-icons/premium-line-icons.min.css">
@@ -36,6 +37,7 @@
             vertical-align: middle !important;
         }
 
+        /*
         .content {
             background-color: #edf1f6;
             color: #5b5e62;
@@ -46,16 +48,17 @@
             min-width: 0;
             max-width: 100vw
         }
+        */
     </style>
     @yield('css')
 
 </head>
 
-<body class="jumping">
+<body class="rubber">
 
     <!-- PAGE CONTAINER -->
     <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
-    <div id="root" class="root mn--max hd--fair hd--expanded">
+    <div id="root" class="root mn--max {{ user()->tema_aplicado['tags'] }}">
 
         <!-- CONTENTS -->
         <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
@@ -131,8 +134,9 @@
 
     <!-- Nifty JS [ OPTIONAL ] -->
     <script src="/vendor/nifty3/js/nifty.js" defer></script>
-    {{--<script src="https://unpkg.com/vue@3/dist/{{ !config('app.debug') ? 'vue.global.prod.js' : 'vue.global.js' }}"></script>--}}
+    {{-- <script src="https://unpkg.com/vue@3/dist/{{ !config('app.debug') ? 'vue.global.prod.js' : 'vue.global.js' }}"></script> --}}
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
     <script>
         window.addEventListener('load', function() {
@@ -150,9 +154,54 @@
 
                     form.classList.add("was-validated")
                 }, false)
-            })
+            });
+
         });
     </script>
+    @if (user()->tema_aplicado['auto'])
+        <script>
+            function setTheme(theme) {
+                if (theme === 'light') {
+                    theme = '{{ user()->tema_aplicado['url_default'] }}';
+                }
+
+                document.getElementById('niftyCss').remove();
+                document.getElementById('bootstrapCss').remove();
+
+                let niftyCss = document.createElement("link");
+                niftyCss.setAttribute("href", '/vendor/nifty3/css/color-schemes/' + theme + '/nifty.css');
+                niftyCss.setAttribute("rel", "stylesheet");
+                niftyCss.setAttribute("id", "niftyCss");
+                niftyCss.setAttribute("async", true);
+
+                let bootstrapCss = document.createElement("link");
+                bootstrapCss.setAttribute("href", '/vendor/nifty3/css/color-schemes/' + theme + '/bootstrap.css');
+                bootstrapCss.setAttribute("rel", "stylesheet");
+                bootstrapCss.setAttribute("id", "bootstrapCss");
+                bootstrapCss.setAttribute("async", true);
+
+
+                let element = document.getElementById('fontcss');
+
+                element.parentNode.insertBefore(niftyCss, element.nextSibling);
+                element.parentNode.insertBefore(bootstrapCss, element.nextSibling);
+
+            }
+
+           
+
+
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+                let theme = event.matches ? "dark" : "light";
+                console.log(theme);
+                axios.patch('/preferencias/tema', {
+                    theme: theme
+                }).then(function() {
+                    setTheme(theme);
+                });
+            });
+        </script>
+    @endif
     @yield('js')
 </body>
 

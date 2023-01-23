@@ -83,14 +83,14 @@
                                             <a href="{{ route('escuela.horario.show', [$alumno->escuela, config('settings.semestre'), 'ciclo' => trim($ciclo->Ciclo)]) }}"
                                                class="list-group-item list-group-item-action d-flex align-items-center">
                                                 <div class="flex-shrink-0">
-                                                    <div class="img-sm bg-white ratio ratio-1x1 text-primary rounded-circle m-1 me-2 p-1">
+                                                    <div class="img-sm ratio ratio-1x1 text-primary rounded-circle m-1 me-2 p-1">
                                                         <div class="d-flex align-items-center justify-content-center fs-2">
                                                             {{ $ciclo->Ciclo }}
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="flex-grow-1">
-                                                    <div class="lead text-dark">{{ $ciclo->Descripcion }}</div>
+                                                    <div class="lead">{{ $ciclo->Descripcion }}</div>
                                                 </div>
                                             </a>
                                         @endforeach

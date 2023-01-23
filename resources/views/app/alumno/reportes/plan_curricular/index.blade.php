@@ -107,7 +107,7 @@
                                     </td>
                                     <td class="text-center">
                                         <div class="btn-group">
-                                            <a href="" class="btn btn-outline-secondary">Ver cursos en currícula</a>
+                                            <a href="/escuela/{{$c->Escuela}}/plancurricular/{{$c->Curricula}}" class="btn btn-outline-secondary">Ver cursos en currícula</a>
                                             <a href="" class="btn btn-outline-primary">Ver el plan de estudios</a>
                                         </div>
                                     </td>

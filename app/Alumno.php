@@ -11,6 +11,7 @@ use App\Models\Certificados\Solicitud;
 use Evaluacion\Models\Progreso;
 use App\Models\Sga\CompromisoAlumno;
 use App\Models\Sga\JustificacionEspecial;
+use App\Models\Sga\UsuarioTema;
 use App\Models\Sga\Voucher;
 use App\Models\Tutoria\Tutor;
 use App\Models\Tutoria\Tutorado;
@@ -502,6 +503,60 @@ class Alumno extends Authenticatable
     public function compromisos()
     {
         return $this->morphMany(CompromisoAlumno::class, 'aceptante');
+    }
+    public function temas()
+    {
+        return $this->morphMany(UsuarioTema::class, 'usuario');
+    }
+    public function getTemaAplicadoAttribute()
+    {
+        $tema = $this->temas()->first();
+        if (!$tema) {
+            $tema = new UsuarioTema();
+            $tema->disenio = 'all-headers';
+            $tema->color = 'ocean';
+            $tema->modo_oscuro = 0;
+            $tema->tema = 'dark';
+        }
+        
+        $auto = false;
+        switch ($tema->disenio) {
+            case 'full-header':
+                $url = "all-headers/{$tema->color}";
+                $tags = 'mn--sticky';
+                break;
+            case 'brand':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $tags = '';
+                break;
+            case 'fair-header':
+                $url = "all-headers/{$tema->color}";
+                $tags = 'hd--fair mn--sticky';
+                break;
+            default:
+                $url = "{$tema->disenio}/{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+        }
+        $url_default = $url;
+        switch ($tema->modo_oscuro) {
+            case 0:
+                break;
+            case 1:
+                $url = 'light';
+                break;
+            case 2:
+                $url = 'dark';
+                break;
+            case 3:
+                $url = $tema->tema;
+                $auto = true;
+                break;
+            default:
+                $auto = false;
+                break;
+        }
+        return compact('url', 'tags', 'auto', 'url_default');
     }
 
     public function justificaciones_matricula_especial()

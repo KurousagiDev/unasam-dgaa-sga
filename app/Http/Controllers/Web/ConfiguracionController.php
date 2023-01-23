@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Models\Sga\UsuarioTema;
 
 class ConfiguracionController extends Controller
 {
@@ -30,5 +31,58 @@ class ConfiguracionController extends Controller
         Configuracion::create($request->all());
 
         return redirect(route('configuraciones.index'));
+    }
+
+
+    public function preferencias(Request $request)
+    {
+        $preferencia = UsuarioTema::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->first();
+        if (!$preferencia) {
+
+            $preferencia = new UsuarioTema();
+            $preferencia->usuario_id = user()->getId();
+            $preferencia->usuario_type = get_class(user());
+            $preferencia->disenio = 'all-headers';
+            $preferencia->color = 'ocean';
+            $preferencia->modo_oscuro = 0;
+            $preferencia->tema = 'dark';
+            $preferencia->created_by = user()->getId();
+            $preferencia->save();
+        }
+
+        return view('app.configuraciones.preferencias', compact('preferencia'));
+    }
+
+    public function updatePreferencias(Request $request)
+    {
+        $preferencia = UsuarioTema::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->first();
+        $data = $request->all();
+        $data['tema'] = $data['tema'] === 'light'?user()->tema_aplicado['url_default']:'dark';
+        $preferencia->update($data);
+
+        return back();
+    }
+
+    public function updatePreferenciasTema(Request $request)
+    {
+        $preferencia = UsuarioTema::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->first();
+        $theme = $request->get('theme') === 'light'?user()->tema_aplicado['url_default']:'dark';
+        if (!$preferencia) {
+
+            $preferencia = new UsuarioTema();
+            $preferencia->usuario_id = user()->getId();
+            $preferencia->usuario_type = get_class(user());
+            $preferencia->disenio = 'all-headers';
+            $preferencia->color = 'ocean';
+            $preferencia->modo_oscuro = 0;
+            $preferencia->tema =  $theme;
+            $preferencia->created_by = user()->getId();
+            $preferencia->save();
+        }
+
+        $preferencia->tema = $theme;
+        $preferencia->save();
+
+        return response('Tema guardado');
     }
 }

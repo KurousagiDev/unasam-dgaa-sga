@@ -78,6 +78,8 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
 
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::get('escuela/{escuela}/matricula/comparacion', 'ResumenMatriculaController@comparacion')->name('escuela.matricula.comparacion'); // De Routes ANtiguo
+
     Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
 
 

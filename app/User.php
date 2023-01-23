@@ -6,6 +6,7 @@ use App\Models\Audit\Horario;
 use App\Models\Calidad\Proceso;
 use Evaluacion\Models\Progreso;
 use App\Models\Sga\ObservacionSumilla;
+use App\Models\Sga\UsuarioTema;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
@@ -306,6 +307,61 @@ class User extends Authenticatable
         return $this->username;
     }
     */
+
+    public function temas()
+    {
+        return $this->morphMany(UsuarioTema::class, 'usuario');
+    }
+    public function getTemaAplicadoAttribute()
+    {
+        $tema = $this->temas()->first();
+        if (!$tema) {
+            $tema = new UsuarioTema();
+            $tema->disenio = 'all-headers';
+            $tema->color = 'ocean';
+            $tema->modo_oscuro = 0;
+            $tema->tema = 'dark';
+        }
+        
+        $auto = false;
+        switch ($tema->disenio) {
+            case 'full-header':
+                $url = "all-headers/{$tema->color}";
+                $tags = 'mn--sticky';
+                break;
+            case 'brand':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $tags = '';
+                break;
+            case 'fair-header':
+                $url = "all-headers/{$tema->color}";
+                $tags = 'hd--fair mn--sticky';
+                break;
+            default:
+                $url = "{$tema->disenio}/{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+        }
+        $url_default = $url;
+        switch ($tema->modo_oscuro) {
+            case 0:
+                break;
+            case 1:
+                $url = 'light';
+                break;
+            case 2:
+                $url = 'dark';
+                break;
+            case 3:
+                $url = $tema->tema;
+                $auto = true;
+                break;
+            default:
+                $auto = false;
+                break;
+        }
+        return compact('url', 'tags', 'auto', 'url_default');
+    }
 
     /**
      * Autorizacion

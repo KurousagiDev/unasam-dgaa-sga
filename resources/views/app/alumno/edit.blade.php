@@ -7,7 +7,7 @@
             <div class="d-inline-flex align-items-center position-relative pt-xl-5 mb-3">
                 <div class="flex-shrink-0">
                     <img class="img-xl rounded-circle" src="/res/fotos/{{ $alumno->alumno }}.jpg" alt="Profile Picture" loading="lazy"
-                         onerror="{{ 'this.src="' . asset('images/av' . (!$alumno->Varon ? '6' : '1') . '.png' . '"') }}">
+                         onerror="{{ 'this.src="' . asset('images/av' . (!$alumno->Varon ? '6' : '8') . '.png' . '"') }}">
                 </div>
                 <div class="flex-grow-1 ms-4">
                     <a href="javascript:void(0);" class="h3 btn-link">{{ $alumno->NombreCompleto }}</a>
@@ -109,21 +109,18 @@
                         <div class="col-12">
                             <h5 class="card-title">Imagénes de su DNI</h5>
                             <p>Puede subir hasta dos (2) imágenes de su DNI. Deben incluir la cara frontal y trasera de su documento.</p>
-                            <form id="dni-dropzone" action="{{ route('alumno.dni.store', $alumno) }}"
-                                  class="dropzone dz-clickable">
+                            <form id="dni-dropzone" action="{{ route('alumno.dni.store', $alumno) }}" class="dropzone bg-light text-center rounded p-5 dz-clickable">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
 
-                                <div class="dz-default dz-message">
-                                    <div class="dz-icon">
-                                        <i class="ti-cloud-up icon-5x"></i>
+                                <div class="dz-message m-0">
+                                    <div class="p-3 text-muted text-opacity-25">
+                                        <i class="psi-upload-to-cloud display-2"></i>
                                     </div>
-                                    <div>
-                                        <span class="dz-text">Arrastra los archivos para subir</span>
-
-                                        <p class="text-sm text-muted">o haz click para seleccionarlos manualmente</p>
-                                    </div>
+                                    <h4>Arrastre el archivo para subir</h4>
+                                    <p class="text-muted mb-0">o haga click para seleccionarlo manualmente</p>
                                 </div>
                             </form>
+                          
                         </div>
                         <div class="col-12 text-center">
                             <form action="{{ route('alumno.dni.destroy', [$alumno, '1']) }}" method="POST" id="delete_fotos"
@@ -143,13 +140,9 @@
             @if (user()->can('modificar_password', $alumno))
                 <div class="card">
                     <div class="card-body">
-                        <div class="row">
-                            <div class="col-12">
-                                <h5 class="text-title">Cambio de contraseña</h5>
-                                <div class="alert alert-light">
-                                    Ingrese primero su contraseña actual. <br> Luego ingrese y confirme su contraseña nueva.
-                                </div>
-                            </div>
+                        <h5 class="card-title">Cambio de contraseña</h5>
+                        <div class="alert alert-light">
+                            Ingrese primero su contraseña actual. <br> Luego ingrese y confirme su contraseña nueva.
                         </div>
                         <form action="{{ route('alumno.password.store', $alumno) }}" method="POST" class="needs-validation" novalidate>
                             {{ csrf_field() }}

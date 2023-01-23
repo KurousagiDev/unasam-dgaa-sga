@@ -70,7 +70,7 @@
                                 </thead>
                                 <tbody>
                                     <tr v-for="(key, curso) in cursos">
-                                        <td><span class="fw-bold text-dark">@{{ curso.datos_curso.Nombre }}</span> <br>
+                                        <td><span class="fw-bold">@{{ curso.datos_curso.Nombre }}</span> <br>
                                             @{{ curso.datos_curso.Curso }}</td>
                                         <td class="text-center" v-if="curso.CursoProgramado">
                                             <h5 v-if="!!curso.CursoProgramado.silabo_competencia">

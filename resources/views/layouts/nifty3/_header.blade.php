@@ -4,12 +4,12 @@
      <div class="header__inner">
 
          <!-- Brand -->
-         <div class="header__brand d-none d-sm-block">
+         <div class="header__brand d-none d-md-flex">
              <div class="brand-wrap">
 
                  <!-- Brand logo -->
                  <a href="/" class="brand-img stretched-link">
-                     <img src="{{ asset('images/logo_sm_alt.png') }}" alt="UNASAM" class="Nifty logo" width="80" height="80">
+                     <img src="{{ asset('images/logo_sm_alt.png') }}" alt="UNASAM" class="Nifty logo" width="40" height="40">
                  </a>
 
                  <!-- Brand title -->
@@ -34,7 +34,7 @@
                  <!-- Searchbox -->
                  <div class="header-searchbox">
 
-                     <!-- Searchbox toggler for small devices 
+                     <!-- Searchbox toggler for small devices
                      <label for="header-search-input" class="header__btn d-md-none btn btn-icon rounded-pill shadow-none border-0 btn-sm" type="button">
                          <i class="psi-magnifi-glass"></i>
                      </label>
@@ -55,7 +55,7 @@
 
              <!-- Content Header - Right Side: -->
              <div class="header__content-end">
-
+                 <a href="/preferencias" class="header__btn btn btn-icon btn-sm" aria-label="Preferencias"> <i class="psi-gear"></i> </a>
                  <!-- Mega Dropdown -->
                  {{-- 
                     
