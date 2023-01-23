@@ -27,7 +27,7 @@
 {{-- Content --}}
 @section('content')
     <div class="row">
-        <div class="col-10 offset-1 col-md-8 offset-md-2">
+        <div class="col-12 col-sm-10 offset-sm-1 col-md-8 offset-md-2">
             <div class="card" id="app">
                 <div class="card-body">
                     <h5 class="card-title">Lista de sílabos por semestre</h5>
