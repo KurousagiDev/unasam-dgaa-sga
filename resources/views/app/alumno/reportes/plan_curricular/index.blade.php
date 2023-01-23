@@ -26,10 +26,10 @@
 
 {{-- Content --}}
 @section('content')
-    <div class="row">
+    <div class="row g-3">
         @if ($alumno->curricula)
             <div class="col-12 col-md-4">
-                <div class="card mb-1">
+                <div class="card">
                     <div class="px-3 py-4 bg-teal text-white text-center rounded">
                         <i class="psi-diploma text-white text-opacity-75 display-4 my-3"></i>
                         <h4 class="text-white text-opacity-75">Plan de estudios vigente</h4>
