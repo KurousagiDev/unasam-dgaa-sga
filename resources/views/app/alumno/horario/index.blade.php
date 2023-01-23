@@ -28,7 +28,7 @@
 @section('content')
     <div class="row">
         <div class="col-12 col-sm-10 offset-sm-1 col-md-8 offset-md-2">
-            <div class="row">
+            <div class="row g-3">
                 <div class="col-12 col-md-8">
                     <div class="card" id="app">
                         <div class="card-body">
@@ -53,16 +53,18 @@
                                                     <td class="text-center">{{ $semestre->creditos }}</td>
                                                     {{-- <td class="text-center">{{number_format($semestre->promedio / $semestre->creditos, 2)}}</td> --}}
                                                     <td class="text-center">
-                                                        <a class="btn btn-{{ config('settings.semestre') === $semestre->nombre ? '' : 'outline-' }}primary"
-                                                           href="{{ route('alumno.horario.show', [$alumno, 'semestre' => $semestre->nombre]) }}">
-                                                            <i class="pli-calendar-2 me-2"></i>
-                                                            Horario personalizado
-                                                        </a>
-                                                        <a class="btn btn-{{ config('settings.semestre') === $semestre->nombre ? '' : 'outline-' }}secondary"
-                                                           href="{{ route('escuela.horario.show', [$alumno->escuela, $semestre->nombre, 'ciclo' => 'All']) }}">
-                                                            <i class="pli-calendar-4 me-2"></i>
-                                                            Horarios de la escuela
-                                                        </a>
+                                                        <div class="btn-group">
+                                                            <a class="text-nowrap btn btn-{{ config('settings.semestre') === $semestre->nombre ? '' : 'outline-' }}primary"
+                                                                href="{{ route('alumno.horario.show', [$alumno, 'semestre' => $semestre->nombre]) }}">
+                                                                 <i class="pli-calendar-2 me-2"></i>
+                                                                 Personalizado
+                                                             </a>
+                                                             <a class="text-nowrap btn btn-{{ config('settings.semestre') === $semestre->nombre ? '' : 'outline-' }}secondary"
+                                                                href="{{ route('escuela.horario.show', [$alumno->escuela, $semestre->nombre, 'ciclo' => 'All']) }}">
+                                                                 <i class="pli-calendar-4 me-2"></i>
+                                                                 De la escuela
+                                                             </a>
+                                                        </div>
                                                     </td>
                                                 </tr>
                                             @endforeach
