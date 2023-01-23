@@ -246,7 +246,7 @@
                 <div class="col-12 col-md-4">
                     <div class="row g-3">
                         <div class="col-10 offset-1 col-md-8 offset-md-2">
-                            <div class="card text-center mb-3 mb-md-0">
+                            <div class="card text-center mb-md-0">
                                 <div class="card-body">
                                     <div class="h1 my-4"><i class="psi-idea-4 display-3 text-head text-opacity-20"></i></div>
                                     <p class="h4">Perfil</p>
@@ -257,7 +257,7 @@
                             </div> 
                         </div>
                         <div class="col-10 offset-1 col-md-8 offset-md-2">
-                            <div class="card text-center mb-3 mb-md-0">
+                            <div class="card text-center mb-md-0">
                                 <div class="card-body">
                                     <div class="h1 my-4"><i class="psi-pen-4 display-3 text-head text-opacity-20"></i></div>
                                     <p class="h4">Editar datos</p>
