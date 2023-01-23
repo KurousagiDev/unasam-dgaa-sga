@@ -2,32 +2,34 @@
 @section('pagetitle', 'Registro de pagos')
 {{-- Titulo --}}
 @section('title')
-<div class="d-md-flex mb-2">
-    <div class="me-auto">
-        <!-- Breadcrumb -->
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-0">
-                <li class="breadcrumb-item"><a href="#">Alumno</a></li>
-                <li class="breadcrumb-item"><a href="{{ route('alumno.show', $alumno) }}">{{ $alumno->NombreCompleto }}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Recibos</li>
-            </ol>
-        </nav>
-        <!-- END : Breadcrumb -->
-        <h1 class="page-title mb-0 mt-2">Registro de pagos</h1>
-        <p class="lead">
-            Vea todos los pagos que ha registrado para el semestre selccionado.
-        </p>
+    <div class="d-md-flex mb-2">
+        <div class="me-auto">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="#">Alumno</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('alumno.show', $alumno) }}">{{ $alumno->NombreCompleto }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Recibos</li>
+                </ol>
+            </nav>
+            <!-- END : Breadcrumb -->
+            <h1 class="page-title mb-0 mt-2">Registro de pagos</h1>
+            <p class="lead">
+                Vea todos los pagos que ha registrado para el semestre selccionado.
+            </p>
+        </div>
+        <div class="align-self-center">
+            <div class="d-inline-flex justify-content-end pt-xl-5 gap-2 ms-auto">
+                <a href="{{ route('alumno.recibos.create', [$alumno, 'semestre' => $semestre->Semestre]) }}" class="btn btn-light hstack gap-2">
+                    <i class="pli-file-add icon-2x fs-4"></i>
+                    <span class="vr"></span>
+                    Registrar recibos
+                </a>
+            </div>
+        </div>
     </div>
-    <div class="align-self-center">
-        <a href="{{route('alumno.recibos.create', [$alumno, 'semestre' =>  $semestre->Semestre])}}" type="button" class="btn btn-light hstack gap-2">
-            <i class="pli-file-add fs-4"></i>
-            <span class="vr"></span>
-            Registrar recibos
-        </a>
-    </div>
-</div>
-    
-  
+
+
 @endsection
 {{-- Contenido --}}
 @section('content')

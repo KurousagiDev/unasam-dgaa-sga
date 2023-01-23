@@ -22,8 +22,10 @@
         <form class="align-self-center" action="" method="GET">
 
             <input type="hidden" name="pdf" value="1">
-            <button tyhpe="submit" class="btn btn-primary hstack gap-2">
-                <i class="pli-printer icon-2x fs-4 me-2"></i> Imprimir
+            <button type="submit" class="btn btn-primary hstack gap-2">
+                <i class="pli-printer icon-2x fs-4"></i> 
+                <span class="vr"></span>
+                Imprimir
             </button>
         </form>
     </div>

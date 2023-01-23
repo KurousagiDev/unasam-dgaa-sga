@@ -18,7 +18,9 @@
         </div>
         <div class="align-self-center">
             <button class="btn btn-light hstack gap-2" onclick="document.getElementById('form_preferencias').submit();">
-                <i class="pli-printer icon-2x fs-4 me-2"></i> Guardar cambios
+                <i class="pli-printer icon-2x fs-4"></i> 
+                <span class="vr"></span>
+                Guardar cambios
             </button>
         </div>
     </div>
