@@ -94,7 +94,7 @@
                             <div class="col-12 col-sm-6">
                                 <div class="form-group">
                                     <label for="ubigeo" class="form-label">Ubigeo</label>
-                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo" value="{{ $alumno->Ubigeo }}" required>
+                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo" value="{{ trim($alumno->Ubigeo) }}" required>
                                 </div>
                             </div>
                             <div class="col-12 text-center">
