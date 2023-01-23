@@ -1,3 +1,9 @@
+<div class="mainnav__categoriy pt-3">
+    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Mi cuenta</h6>
+    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
+        @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'preferencias', 'url' => '/preferencias', 'icon' => 'pli-gear', 'text' => 'Preferencias'])
+    </ul>
+</div>
 <div class="mainnav__categoriy py-3">
     <h6 class="mainnav__caption mt-0 px-3 fw-bold">Alumno</h6>
     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
@@ -27,24 +33,26 @@
         @if (user()->can('puede_llenar_evaluacion_academica', user()))
             @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_encuesta_index', 'url' => route('alumno.encuesta.index', user()), 'icon' => 'pli-check-2', 'text' => 'Eval. Académica' ])
         @endif
-        <li class="nav-item has-sub">
+        @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_recibos_index', 'url' => '/alumno/' . user()->getId() . '/recibos', 'icon' => 'pli-receipt', 'text' => 'Registro de recibos' ])
+       {{-- @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_voucher_index', 'url' => '/alumno/' . user()->getId() . '/vouchers', 'icon' => 'pli-basket-coins', 'text' => 'Listado de váuchers' ])--}}
 
-        <a href="#" id="alumno_fichas" class="mininav-toggle nav-link collapsed"><i class="pli-home fs-5 me-2"></i>
-            <span class="nav-label ms-1">Socioeconómicas</span>
-        </a>
-        <ul class="mininav-content nav collapse">
-            @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_fichas_index', 'url' => route('alumno.ficha.index', user()), 'text' => 'Ver todas' ])
-            @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_fichas_create', 'url' => route('alumno.ficha.create', user()), 'text' => 'Agregar' ])
-        </ul>
-
-        </li>
+       
     </ul>
 </div>
 <div class="mainnav__categoriy py-3">
-    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Tesorería</h6>
+    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Otros</h6>
     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
-        @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_voucher_create', 'url' => '/alumno/' . user()->getId() . '/recibos/create', 'icon' => 'pli-receipt', 'text' => 'Registro de recibos' ])
-       {{-- @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_voucher_index', 'url' => '/alumno/' . user()->getId() . '/vouchers', 'icon' => 'pli-basket-coins', 'text' => 'Listado de váuchers' ])--}}
+        <li class="nav-item has-sub">
+
+            <a href="#" id="alumno_fichas" class="mininav-toggle nav-link collapsed"><i class="pli-home fs-5 me-2"></i>
+                <span class="nav-label ms-1">Socioeconómicas</span>
+            </a>
+            <ul class="mininav-content nav collapse">
+                @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_fichas_index', 'url' => route('alumno.ficha.index', user()), 'text' => 'Ver todas' ])
+                @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_fichas_create', 'url' => route('alumno.ficha.create', user()), 'text' => 'Agregar' ])
+            </ul>
+
+        </li>
     </ul>
 </div>
 
