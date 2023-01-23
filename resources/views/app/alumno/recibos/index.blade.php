@@ -2,7 +2,7 @@
 @section('pagetitle', 'Registro de pagos')
 {{-- Titulo --}}
 @section('title')
-<div class="d-md-flex">
+<div class="d-md-flex mb-2">
     <div class="me-auto">
         <!-- Breadcrumb -->
         <nav aria-label="breadcrumb">
@@ -19,7 +19,7 @@
         </p>
     </div>
     <div class="align-self-center">
-        <a href="{{route('alumno.recibos.create', [$alumno, 'semestre' =>  $semestre->Semestre])}}" type="button" class="btn btn-success btn-lg hstack gap-2">
+        <a href="{{route('alumno.recibos.create', [$alumno, 'semestre' =>  $semestre->Semestre])}}" type="button" class="btn btn-light hstack gap-2">
             <i class="pli-file-add fs-4"></i>
             <span class="vr"></span>
             Registrar recibos
