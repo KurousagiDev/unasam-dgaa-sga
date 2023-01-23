@@ -33,8 +33,9 @@
                     <div class="card" id="app">
                         <div class="card-body">
                             <div class="row">
-                                <div class="col-12">
-                                    <h5>En semestres pasados</h5>
+                                <h5>En semestres pasados</h5>
+
+                                <div class="col-12 table-responsive">
                                     <table class="table">
                                         <thead>
                                             <tr>
