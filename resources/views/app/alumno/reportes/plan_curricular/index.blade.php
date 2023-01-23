@@ -78,43 +78,47 @@
                             <label for="semestres">Escuela: </label>
                         </div>
                     </form>
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th class="text-center">Currícula</th>
-                                <th>Nombre</th>
-                                <th class="text-center">Creditos obligatorios</th>
-                                <th class="text-center">Creditos electivos</th>
-                                <th class="text-center">Ciclos</th>
-                                <th class="text-center">Estado</th>
-                                <th class="text-center">Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($curriculas as $c)
-                                <tr>
-                                    <td class="text-center">{{$c->Curricula}}</td>
-                                    <td>{{utf8_encode($c->Descripcion)}}</td>
-                                    <td class="text-center">{{$c->CreditosMinimosObligatorios}}</td>
-                                    <td class="text-center">{{$c->CreditosMinimosElectivos}}</td>
-                                    <td class="text-center">{{$c->Ciclo}}</td>
-                                    <td class="text-center">
-                                        @if($c->Vigente)
-                                        <h5>
-                                            <span class="badge bg-primary d-block">Vigente</span>
-                                        </h5>
-                                        @endif
-                                    </td>
-                                    <td class="text-center">
-                                        <div class="btn-group">
-                                            <a href="/escuela/{{$c->Escuela}}/plancurricular/{{$c->Curricula}}" class="btn btn-outline-secondary">Ver cursos en currícula</a>
-                                            <a href="" class="btn btn-outline-primary">Ver el plan de estudios</a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                    <div class="row">
+                        <div class="col-12 table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Currícula</th>
+                                        <th>Nombre</th>
+                                        <th class="text-center">Creditos obligatorios</th>
+                                        <th class="text-center">Creditos electivos</th>
+                                        <th class="text-center">Ciclos</th>
+                                        <th class="text-center">Estado</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($curriculas as $c)
+                                        <tr>
+                                            <td class="text-center">{{$c->Curricula}}</td>
+                                            <td>{{utf8_encode($c->Descripcion)}}</td>
+                                            <td class="text-center">{{$c->CreditosMinimosObligatorios}}</td>
+                                            <td class="text-center">{{$c->CreditosMinimosElectivos}}</td>
+                                            <td class="text-center">{{$c->Ciclo}}</td>
+                                            <td class="text-center">
+                                                @if($c->Vigente)
+                                                <h5>
+                                                    <span class="badge bg-primary d-block">Vigente</span>
+                                                </h5>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="btn-group">
+                                                    <a href="/escuela/{{$c->Escuela}}/plancurricular/{{$c->Curricula}}" class="btn btn-outline-secondary">Ver cursos en currícula</a>
+                                                    <a href="" class="btn btn-outline-primary">Ver el plan de estudios</a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
