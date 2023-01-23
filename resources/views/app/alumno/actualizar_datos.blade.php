@@ -7,7 +7,7 @@
             <div class="d-inline-flex align-items-center position-relative pt-xl-5 mb-3">
                 <div class="flex-shrink-0">
                     <img class="img-xl rounded-circle" src="/res/fotos/{{ $alumno->alumno }}.jpg" alt="Profile Picture" loading="lazy"
-                         onerror="{{ 'this.src="' . asset('images/av' . (!$alumno->Varon ? '6' : '8') . '.png' . '"') }}">
+                         onerror="{{ 'this.src="' . asset('images/av' . (!$alumno->Varon ? '8' : '1') . '.png' . '"') }}">
                 </div>
                 <div class="flex-grow-1 ms-4">
                     <a href="javascript:void(0);" class="h3">{{ $alumno->NombreCompleto }}</a>
