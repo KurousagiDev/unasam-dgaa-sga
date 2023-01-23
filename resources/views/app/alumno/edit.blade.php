@@ -31,7 +31,7 @@
 
 {{-- Contenido --}}
 @section('content')
-    <div class="row">
+    <div class="row g-3">
         <div class="col-12 col-md-8">
             <div class="card">
                 <div class="card-body">
@@ -94,7 +94,7 @@
                             <div class="col-12 col-sm-6">
                                 <div class="form-group">
                                     <label for="ubigeo" class="form-label">Ubigeo</label>
-                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo" value="{{ trim($alumno->Ubigeo) }}" required>
+                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo" value="{{ trim($alumno->Ubigeo) }}" minlength="6" maxlength="6" required>
                                 </div>
                             </div>
                             <div class="col-12 text-center">
