@@ -347,7 +347,7 @@ class Alumno extends Authenticatable
                 'Rendimiento.Semestre as nombre',
                 DB::raw('COUNT(DISTINCT Rendimiento.Curso) as cursos, SUM(Rendimiento.Promedio * Curso.NumeroCreditos) as promedio, SUM(Curso.NumeroCreditos) AS creditos')
             )
-            ->where('Rendimiento.TipoAprobado', 'M')
+            ->whereIn('Rendimiento.TipoAprobado', ['M','E'])
             ->groupBy('Semestre.orden', 'Rendimiento.Semestre', 'Rendimiento.Semestre')
             ->orderBy('Semestre.orden', 'desc')
             ->get();
