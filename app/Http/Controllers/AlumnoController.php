@@ -234,7 +234,6 @@ class AlumnoController extends Controller
         $alumno->PaginaWeb = $request->get('PaginaWeb');
         $alumno->Ubigeo = $request->get('Ubigeo');
 
-
         $alumno->save();
 
         if (user()->administrador()) {
@@ -248,6 +247,26 @@ class AlumnoController extends Controller
             ]);
         }
 
+
+        if ($request->ajax()) {
+            return response(['Cambios guardados'], 200);
+        }
+
+        return back()->withStatus('Cambios guardados satisfactoriamente')->withAlert('success');
+    }
+ public function activar(Request $request, Alumno $alumno)
+    {
+        if (user()->cannot('manage', [$alumno, guard()])) {
+            abort(403);
+        }
+        if (user()->esConsultas()) {
+            abort(403);
+        }
+
+
+        $alumno->Activo = $request->get('Activo');
+
+        $alumno->save();
 
         if ($request->ajax()) {
             return response(['Cambios guardados'], 200);

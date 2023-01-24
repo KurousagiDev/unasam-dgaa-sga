@@ -20,6 +20,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
      * Perfil alumno
      */
     Route::resource('alumno', 'AlumnoController');
+    Route::patch('alumno/{alumno}/activar', 'AlumnoController@activar');
     Route::resource('alumno.dni', 'Web\Alumno\DniController');
     Route::resource('alumno.foto', 'Web\Alumno\FotoController');
     Route::resource('alumno.estado', 'Web\Alumno\EstadoController');
