@@ -58,21 +58,7 @@ class HomeController extends Controller
     {
         if (guard() == 'alumno') {
             
-            if (ActualizacionPerfil::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.actualizacion_perfil.create'));
-            }
-
-            if (user()->encuestable) {
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 32)->get()->isEmpty()) {
-                    return redirect(route('encuesta.index'));
-                }
-            }
-            else {
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 32)->get()->isEmpty()) {
-                    return redirect(route('encuesta.index'));
-                }
-            }
-
+            
             /*
             if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
                 return redirect('/evaluaciones/fe_retorno_clases/create');
