@@ -376,7 +376,7 @@ class Alumno extends Authenticatable
         $color = 'danger';
 
         /** Considerando cierre de malla como aprobar todos sus cursos el semestre anterior */
-        if ($resumen->creditos_anterior === $resumen->aprobados_anterior) {
+        if ($resumen->creditos_anterior === $resumen->aprobados_anterior && $resumen->aprobados_anterior > 0) {
             $condicion = 'Regular';
             $creditos_posibles = 24;
             $color = 'success';
