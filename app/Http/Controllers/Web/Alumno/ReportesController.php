@@ -29,6 +29,7 @@ class ReportesController extends Controller
         $semestre = $this->inicializarSemestre($request);
         $semestre = Semestre::findOrFail($semestre);
 
+        $this->authorizeForUser(user(), 'ver_reportes', $alumno);
         return view('app.alumno.reportes.index', compact('alumno', 'semestre'));
     }
 
@@ -53,8 +54,8 @@ class ReportesController extends Controller
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_rci ?', [$alumno->getId()]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
-        $datos = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
-            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
+        $datos = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?, ?", [
+            $alumno->alumno, $semestre
         ]))->first();
 
         /** Agrupa por ciclo */
@@ -327,6 +328,9 @@ class ReportesController extends Controller
 
     public function plan_curricular(Alumno $alumno, Request $request)
     {
+
+        $this->authorizeForUser(user(), 'ver_reportes_generales', $alumno);
+
         $escuela = $this->asignarVariable('escuela', $alumno->Escuela, $request);
         $curriculas = Curricula::where(DB::raw('CAST(Escuela AS INT)'), $escuela)->orderBy('Curricula', 'desc')->get();
         $curriculas_no_activas = $curriculas->filter(function ($q) use ($alumno, $escuela) {

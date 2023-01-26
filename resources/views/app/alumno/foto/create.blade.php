@@ -35,7 +35,7 @@
                     <div class="row">
                         <div class="col-12 col-md-4 text-center">
                             <img src="/res/fotos/{{ $alumno->alumno }}.jpg?{{ rand(1, 1000) }}"
-                                 onerror="{{ 'this.src="' . asset('images/av' . ($alumno->Varon ? '1' : '6') . '.png' . '"') }}"
+                                 onerror="{{ 'this.src="' . asset('images/av' . ($alumno->Varon ? '1' : '8') . '.png' . '"') }}"
                                  class="ui-draggable" id="image" width="240" height="280">
                         </div>
                         <div class="col-12 col-md-8">

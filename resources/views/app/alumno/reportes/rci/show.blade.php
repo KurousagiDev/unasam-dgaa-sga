@@ -104,8 +104,11 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-12">
+            <div class="col-xs-7">
                 <h4>Resumen</h4>
+            </div>
+            <div class="col-xs-5">
+                <h4>En los cursos matriculados</h4>
             </div>
         </div>
         <div class="row">
@@ -136,6 +139,15 @@
                 <p>{{sprintf('%.2f', $datos->promedio_semestre_anterior)}}</p>
             </div>
         </div>
+        
+        <!--div class="row">
+            <div class="col-xs-7">
+                <h4>En su currícula actual</h4>
+            </div>
+            <div class="col-xs-5">
+                <h4>{{sprintf('%.2f', $datos->promedio_semestre_anterior)}}</h4>
+            </div>
+        </!--div-->
     </div>
 @endsection
 @section('css')

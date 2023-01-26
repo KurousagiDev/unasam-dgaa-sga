@@ -373,13 +373,14 @@
                      </div>
                  </div>
                  <!-- End - User dropdown -->
-
+    --}}
                  <!-- Sidebar Toggler -->
-                 <button class="sidebar-toggler header__btn btn btn-icon btn-sm" type="button" aria-label="Sidebar button">
+                 <button class="sidebar-toggler header__btn btn btn-icon btn-sm d-xl-none" type="button" aria-label="Sidebar button"
+                 id="sidebar_button" style="display: none">
                      <i class="psi-dot-vertical"></i>
                  </button>
 
-                    --}}
+                
              </div>
          </div>
      </div>

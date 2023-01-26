@@ -23,6 +23,8 @@ class HorarioController extends Controller
      */
     public function index(Alumno $alumno)
     {
+        $this->authorizeForUser(user(), 'manage', $alumno);
+
         $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')->select('Semestre', 'Escuela')->distinct()->lists('Semestre');
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Numero')->get();
         return view('app.alumno.horario.index', compact('semestres', 'alumno', 'ciclos'));
@@ -57,6 +59,10 @@ class HorarioController extends Controller
      */
     public function show(Alumno $alumno, $id, Request $request)
     {
+
+        $this->authorizeForUser(user(), 'ver_reportes_generales', $alumno);
+
+
         if (guard() == 'alumno') {
             //abort(403, 'Los horarios se publicarán posteriormente.');
 

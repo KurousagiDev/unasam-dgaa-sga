@@ -21,6 +21,8 @@ class SilabosController extends Controller
      */
     public function index(Alumno $alumno, Request $request)
     {
+        $this->authorizeForUser(user(), 'ver_reportes_generales', $alumno);
+
         $semestres = $alumno->rendimientosSinCurricula()->where('Rendimiento.TipoAprobado', 'M')
             ->join('Semestre', 'Semestre.Semestre', '=', 'Rendimiento.Semestre')
             ->select('Semestre.orden', 'Rendimiento.Semestre', 'Rendimiento.Escuela', 'Rendimiento.Curricula', 'Rendimiento.Curso', 'Rendimiento.Seccion', 'Rendimiento.Grupo')

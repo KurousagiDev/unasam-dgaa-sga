@@ -22,6 +22,7 @@ class AuthServiceProvider extends ServiceProvider
         'App\Docente' => 'App\Policies\DocentePolicy',
         'App\Models\Sga\FichaSalud' => 'App\Policies\FichaSaludPolicy',
         'App\Models\Sga\Voucher' => 'App\Policies\VoucherPolicy',
+        'App\Rendimiento' => 'App\Policies\RendimientoPolicy',
         /* Plan estudios */
         'App\Models\Sga\PlanEstudio' => 'App\Policies\PlanEstudios\PlanPolicy',
         /* Indicadores calidad */

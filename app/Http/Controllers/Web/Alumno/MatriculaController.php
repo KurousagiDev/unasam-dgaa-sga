@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Web\Alumno;
 use App\Alumno;
 use App\Ciclo;
 use App\Fundado;
-use App\Http\Requests\MatriculaRequest;
 use App\Matricula;
 use App\Models\Sga\MinimoCicloAlumno;
 use App\Rendimiento;
@@ -40,77 +39,52 @@ class MatriculaController extends Controller
      */
     public function index(Alumno $alumno)
     {
-        $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')->select('Semestre', 'Escuela')->distinct()->lists('Semestre');
-        $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
-        return view('app.alumno.matricula.index', compact('semestres', 'alumno', 'ciclos'));
+        $this->authorizeForUser(user(), 'manage', $alumno);
+
+        $semestre = $this->inicializarSemestre();
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        $proceso = $alumno->escuela->procesos()->wherePivot('permitido', '1')->wherePivot('semestre_id', $semestre)
+            ->wherePivot('proceso_id', config('settings.proceso_matricula_id'))->first();
+        $horario = $alumno->escuela->horarios()->where('semestre', $semestre)->where('validado', true)->first();
+
+        $resumen_academico = $alumno->getCondicionAcademica($semestre);
+        $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
+        $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
+        return view('app.alumno.matricula.index', compact('alumno', 'semestre', 'estado_alumno', 'proceso', 'horario', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo'));
     }
 
     /**
      * Show the form for creating a new resource.
      *
      * @param Alumno $alumno
-     * @param MatriculaRequest $request
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function create(Alumno $alumno, MatriculaRequest $request)
+    public function create2(Alumno $alumno, Request $request)
     {
-        if (guard() == 'alumno' || guard() == 'admin') {
-
-            if (!user()->administrador()) {
-                if (!config('settings.intencion_matricula')) {
-                    if ($alumno->escuela->horario()) {
-                        if (!$alumno->escuela->horario()->validado) {
-                            abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-                        }
-                    } else {
-                        abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-                    }
-                }
-            }
-        }
 
         $semestre = $this->inicializarSemestre($request);
+        $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
-        if (!$estado_alumno->puede_matricularse) {
-            $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
-            $razon = $razon ? $razon->descripcion : '';
-            return view('errors.401', compact('alumno', 'razon'));
-            abort(401, utf8_encode($razon));
-        }
+        return view(
+            'app.alumno.matricula.create_old',
+            compact('semestre', 'alumno', 'estado_alumno')
+        );
+    }
+    public function create(Alumno $alumno, Request $request)
+    {
 
-        if (!user()->administrador()) {
-            if (!$estado_alumno->esta_matriculado) {
-                abort(403, 'Usted no se encuentra matriculado el semestre 2018-2.');
-            }
-            if (!$alumno->Activo) {
-                abort(403, 'Alumno no activo');
-            }
-        }
-
-
-        $rendimientos_eliminados = (object)DB::connection('sqlsrv')->select('EXEC kw_alumno_rendimientos_eliminados ?,?', [
-            $alumno->getId(), $semestre
-        ]);
-
-
-        /*
-        if ($estado_alumno->tipo_matricula == 'condicionado') {
-            $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
-            return view('app.alumno.matricula.create_reconsideracion',
-                compact('cursos','estado_alumno', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
-        }
-
-        if ($alumno->matricula_especial) {
-            return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
-            return view('app.nivelacion.alumnos.matricula.create_alt',
-                compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
-        }
-        */
+        $semestre = $this->inicializarSemestre($request);
+        $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        $resumen_academico = $alumno->getCondicionAcademica($semestre);
+        $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
+        $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
 
         return view(
             'app.alumno.matricula.create',
-            compact('semestre', 'alumno', 'rendimientos_eliminados', 'estado_alumno')
+            compact('semestre', 'alumno', 'estado_alumno', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo')
         );
     }
 
@@ -128,13 +102,13 @@ class MatriculaController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
+    public function show(Alumno $alumno, $semestre, Request $request)
     {
 
         $this->authorizeForUser(user(), 'verFichaMatricula', [$alumno, $semestre]);
 
         $semestre = Semestre::findOrFail($semestre);
-        
+
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre->Semestre]);
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
         $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->first();
@@ -206,7 +180,7 @@ class MatriculaController extends Controller
      */
     public function edit(Alumno $alumno, $semestre)
     {
-        if (!user()->administrador()) {
+        /*if (!user()->administrador()) {
             //  abort(403, 'El proceso de matrícula no ha comenzado');
         }
 
@@ -230,7 +204,7 @@ class MatriculaController extends Controller
             return $curso;
         });
         $retiros = $alumno->retiros_materia()->get();
-        return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre', 'retiros'));
+        return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre', 'retiros'));*/
     }
 
     /**
@@ -254,90 +228,28 @@ class MatriculaController extends Controller
      */
     public function destroy(Alumno $alumno, $id)
     {
-        if (user()->esConsultas()) {
-            return response([
-                'message' => 'No se puede modificar'
-            ], 403);
-        }
-
-
-        if ($alumno->pago == 1) {
-            return response([
-                'message' => 'No se puede modificar, ya está validado'
-            ], 401);
-        }
         $rendimiento = Rendimiento::findOrFail($id);
 
-        if (guard() == 'admin') {
-        }
-        if (guard() == 'alumno') {
-            if (!$rendimiento->modificable) {
-                return response([
-                    'msg' => 'No se puede modificar'
-                ], 401);
-            }
-
-            if ($rendimiento->Alumno != $alumno->getId()) {
-                abort(403);
-            }
-        }
-
+        $dato_rendimiento = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_destroy_calcula_matriculados ?', [$rendimiento->Rendimiento]);
+        $dato_rendimiento = $this->convierteConsultaAObjeto($dato_rendimiento)->first();
 
         if (!user()->administrador()) {
-            if (!$rendimiento->modificable) {
+            if (!$dato_rendimiento->eliminable) {
                 return response([
-                    'message' => 'No se puede modificar'
+                    'message' => "No se puede eliminar, el curso bajaria del número mínimo de alumnos. Mínimo: {$dato_rendimiento->alumnos_requeridos}, Matriculados: {$dato_rendimiento->matriculados}",
+                    'minimo' => $dato_rendimiento->alumnos_requeridos,
+                    'matriculados' => $dato_rendimiento->matriculados
                 ], 403);
             }
-            /*  abort(403);*/
         }
-
+        $this->authorizeForUser(user(), 'eliminar', $rendimiento);
 
         $rendimiento_audit = $rendimiento->toArray();
-        // unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
-        $rendimiento_audit['usuario'] = user()->getName();
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado manualmente ');
+        $rendimiento_audit['usuario'] = user()->getId();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
-
         RendimientoEliminado::create($rendimiento_audit);
-        $curso = $rendimiento->curso;
-        $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
-        $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)
-            ->where('semestre', $rendimiento->Semestre)
-            ->where('ciclo_minimo', '<=', $ciclo)->where('ciclo_maximo', '>=', $ciclo)
-            ->first();
 
-        $minimo = $minimo ? $minimo->alumnos_requeridos : 10;
-
-        $matriculados = Rendimiento::join('CursoProgramado', function ($join) {
-            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
-            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
-            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
-            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
-            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
-        })->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->where('Rendimiento.Escuela', $alumno->Escuela)->where('Rendimiento.TipoAprobado', 'M')
-            ->where('Rendimiento.Curso', $rendimiento->Curso)->where('Rendimiento.Curricula', $rendimiento->Curricula)
-            ->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
-
-        if (!user()->administrador()) {
-            if (!config('settings.intencion_matricula')) {
-                if ($matriculados - 1 < (int)$minimo) {
-                    return response([
-                        'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
-                        'minimo' => $minimo,
-                        'matriculados' => $matriculados
-                    ], 401);
-                }
-            }
-            /* if (user()->getId() != 69)
-
-        */
-        }
-        if ($rendimiento->Semestre != config('settings.semestre')) {
-            abort(403);
-        }
         $rendimiento->delete();
     }
 

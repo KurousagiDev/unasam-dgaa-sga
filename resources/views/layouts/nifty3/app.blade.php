@@ -134,8 +134,8 @@
 
     <!-- Nifty JS [ OPTIONAL ] -->
     <script src="/vendor/nifty3/js/nifty.js" defer></script>
-    {{-- <script src="https://unpkg.com/vue@3/dist/{{ !config('app.debug') ? 'vue.global.prod.js' : 'vue.global.js' }}"></script> --}}
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/vue@3/dist/{{ !config('app.debug') ? 'vue.global.prod.js' : 'vue.global.js' }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
     <script>
@@ -188,7 +188,7 @@
 
             }
 
-           
+
 
 
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {

@@ -96,7 +96,7 @@ class Escuela extends Model
 
     public function procesos()
     {
-        return $this->belongsToMany(Proceso::class, 'sga.escuela_proceso');
+        return $this->belongsToMany(Proceso::class, 'sga.escuela_proceso')->withPivot('permitido');
     }
 
     /**

@@ -338,8 +338,8 @@ class PreMatriculaController extends Controller
 
     private function obtenPromediosAnteriores(Alumno $alumno, $semestre)
     {
-        $promedios = collect(DB::connection('sqlsrv')->select("exec sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
-            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
+        $promedios = collect(DB::connection('sqlsrv')->select("exec sga.kw_alumno_promedio_semestre_anterior ?, ?", [
+            $alumno->alumno, $semestre
         ]))->first();
 
         $creditos_posibles = 24;

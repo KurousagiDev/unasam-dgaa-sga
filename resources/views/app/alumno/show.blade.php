@@ -10,7 +10,7 @@
                          onerror="{{ 'this.src="' . asset('images/av' . (!$alumno->Varon ? '8' : '1') . '.png' . '"') }}">
                 </div>
                 <div class="flex-grow-1 ms-4">
-                    <a href="javascript:void(0);" class="h3">{{ $alumno->NombreCompleto }}</a>
+                    <h3>{{ $alumno->NombreCompleto }}</h3>
                     <p class="text-muted m-0">{{ $alumno->codigo }}</p>
                 </div>
             </div>
@@ -72,7 +72,7 @@
                         </div>
                     </div>
                 @endif
-                @if (user()->can('puede_prematricularse', $alumno))
+                @if (user()->can('prematricular', $alumno))
                     <div class="col-12 col-md-6">
                         <div class="card mb-3">
                             <div class="card-body">
@@ -89,14 +89,14 @@
                         </div>
                     </div>
                 @endif
-                @if (user()->can('puede_matricularse', $alumno))
+                @if (user()->can('matricular', $alumno))
                     <div class="col-12 col-md-6">
                         <div class="card mb-3">
                             <div class="card-body">
                                 <h2>La matrícula para el ciclo {{ $semestre }} está activa</h2>
                                 <p>Para ingresar a la matrícula haga click en el botón "Ir a la matrícula" y seleccione los cursos que desea llevar</p>
                                 <div class="d-flex flex-wrap justify-content-end">
-                                    <a href="{{ route('alumno.matricula.create', [$alumno]) }}"
+                                    <a href="{{ route('alumno.matricula.index', [$alumno]) }}"
                                        class="btn btn-sm btn-primary " type="submit"><i
                                            class="psi-right-4 icon-fw"></i> Ir a la matrícula
                                     </a>

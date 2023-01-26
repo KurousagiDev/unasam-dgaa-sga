@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['edit', 'store']]);
+     //   $this->middleware('matricula_habilitada', ['only' => ['edit', 'store']]);
     }
 
     /**
@@ -46,12 +46,11 @@ class MatriculaController extends Controller
      * Show the form for creating a new resource.
      *
      * @param Alumno $alumno
-     * @param MatriculaRequest $request
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function create(Alumno $alumno, MatriculaRequest $request)
+    public function create(Alumno $alumno, Request $request)
     {
-
 
         $semestre = $this->inicializarSemestre($request);
         list($ciclo_maximo, $cursos) = $this->obtenCursosDisponibles($alumno, $semestre);
@@ -152,7 +151,7 @@ class MatriculaController extends Controller
                 $alumno->errores_matricula()->create([
                     'semestre' => $semestre,
                     'tipo' => 'Otro',
-                    'detalle' => utf8_decode($valida_matricula->mensaje)
+                    'detalle' => $request->get('curso') .'-'. utf8_decode($valida_matricula->mensaje)
                 ]);
                 return response([
                     'message' => $valida_matricula->mensaje
@@ -170,7 +169,7 @@ class MatriculaController extends Controller
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Horario',
-                'detalle' => utf8_decode($error)
+                'detalle' => $request->get('curso') .'-'. utf8_decode($error)
             ]);
             return response([
                 'message' => $error,
@@ -188,7 +187,7 @@ class MatriculaController extends Controller
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Cupos',
-                'detalle' => utf8_decode('No se puede matricular a este curso, su capacidad esta completa')
+                'detalle' => $request->get('curso') .'-'. utf8_decode('No se puede matricular a este curso, su capacidad esta completa')
             ]);
             return response([
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
@@ -320,7 +319,7 @@ class MatriculaController extends Controller
 
         $rendimiento_audit = $rendimiento->toArray();
         //  unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 10ma semana');
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 4ta semana');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
@@ -452,13 +451,13 @@ class MatriculaController extends Controller
     private function obtenCursosDisponibles(Alumno $alumno, $semestre)
     {
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create ?,?', [$alumno->getId(), $semestre]);
-
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
-        $ciclo_estudiante = $cursos->first() ? $cursos->first()->cicloreal : 1;
-        $ciclo_maximo = $this->obtenerCicloMaximo($alumno, $semestre, $ciclo_estudiante);
+        $grupos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_todos_grupos_alumno ?,?', [$semestre, $alumno->escuela->id]);
+        $grupos = $this->convierteConsultaAObjeto($grupos);
+        $ciclo_maximo = $this->obtenerCicloMaximo($alumno, $semestre);
         $vez_maxima = $cursos->max('veces');
-        $cursos->map(function ($curso) use ($semestre, $alumno, $ciclo_maximo, $vez_maxima) {
+        $cursos->map(function ($curso) use ($ciclo_maximo, $vez_maxima, $grupos) {
             if ($vez_maxima >= 3) {
                 if ($curso->veces < 3) {
                     $curso->llevable = false;
@@ -468,27 +467,11 @@ class MatriculaController extends Controller
 
             if ($curso->curso->ciclo->valor > $ciclo_maximo) {
                 $curso->llevable = false;
-                if (user()->administrador()) {
-                    //  $curso->llevable = true;
-                }
                 $curso->motivos = $curso->motivos . '\n Sólo puede llevar materias hasta el ciclo: ' . $ciclo_maximo;
             }
-
-            if ($curso->veces >= 3) {
-                if (!$alumno->reconsiderado) {
-                    $alumno->update([
-                        'razon_desactivado' => '2020-1 Situación académica en proceso de normalización. (' . $curso->veces . ')',
-                        'matricula_especial' => 1
-                    ]);
-                }
-            }
-
             $curso->grupos = collect([]);
             if ($curso->llevable || user()->administrador()) {
-                $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select(
-                    'EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
-                    [$curso->curso->id, $semestre]
-                ));
+                $curso->grupos = $grupos->whereLoose('curso_id', $curso->curso->id)->values();
                 if ($curso->grupos->count() == 0) {
                     $curso->llevable = false;
                     $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
@@ -498,97 +481,23 @@ class MatriculaController extends Controller
 
             return $curso;
         });
+        $cursos = $cursos->sortBy('n')->values();
         return [$ciclo_maximo, $cursos];
     }
 
-    private function obtenerCicloMaximo(Alumno $alumno, $semestre, $ciclo_estudiante)
+    private function obtenerCicloMaximo(Alumno $alumno, $semestre)
     {
-        $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
-            ->distinct()->orderBy('Semestre', 'ASC')->first();
-        $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : $semestre;
-        $semestreoriginalEstudiante = $alumno->SemestreIngreso ? $alumno->SemestreIngreso : $semestreoriginalEstudiante;
-        $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
-            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
-        $ciclo_maximo_consulta = DB::connection('sqlsrv')->selectOne('EXEC sga.kw_alumno_matricula_ciclo_maximo_consecutivo ?, ?', [$alumno->getId(), $semestre]);
-        $ciclo_maximo_consecutivo = 12;
-        if ($ciclo_maximo_consulta) {
-            $ciclo_maximo_consecutivo = $ciclo_maximo_consulta->maximo;
-        }
-        /*
-                if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
-                    $ciclo_maximo_consecutivo = 5;
-                } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
-                    $ciclo_maximo_consecutivo = 7;
-                } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
-                    $ciclo_maximo_consecutivo = 9;
-                } elseif ($ciclo_estudiante == 7 || $ciclo_estudiante == 8) {
-                    $ciclo_maximo_consecutivo = 11;
-                } elseif ($ciclo_estudiante == 9) {
-                    $ciclo_maximo_consecutivo = 12;
-                } else {
-                    $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
-                }
-        */
-        if (user()->administrador()) {
-            //$ciclo_maximo_consecutivo = 12;
-        }
-        //return compact('ciclo_estudiante','ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
+        $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
+        $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
 
-        return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;
+        return $ciclo_maximo->ciclo_id;
     }
 
     private function obtenPromediosAnteriores(Alumno $alumno, $semestre)
     {
-        $promedios = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
-            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
-        ]))->first();
+        $resumen_academico = $alumno->getCondicionAcademica($semestre);
 
-        $creditos_posibles = 24;
-        $condicion = 'Irregular';
-        if ($promedios->creditosmatriculados == $promedios->creditosaprobados) {
-            $condicion = 'Regular';
-            $creditos_posibles = 24;
-        }
-        if ($promedios->creditosaprobados >= 12) {
-            $condicion = 'Regular';
-            $creditos_posibles = 24;
-            if ($promedios->promediosemestreanterior >= 13) {
-                $condicion = 'Regular excepcional';
-                $creditos_posibles = 25;
-            }
-        }
-        if ($promedios->creditos_restantes <= 29 && $condicion != 'Irregular') {
-            $condicion = 'Regular última matrícula';
-            $creditos_posibles = 29;
-        }
-
-        /**
-         * 6: Alumnos en riesgo que aprobaron sus cursos
-         */
-        if ($alumno->forzar_regular == 4) {
-            $condicion = 'Regular';
-            $creditos_posibles = 24;
-        }
-        if ($alumno->forzar_regular == 5) {
-            $condicion = 'Irregular';
-            $creditos_posibles = 16;
-        }
-        if ($alumno->forzar_regular == 6) {
-            $condicion = 'Irregular';
-            $creditos_posibles = 24;
-        }
-        if ($alumno->forzar_regular == 7) {
-            $condicion = 'Regular';
-            $creditos_posibles = 27;
-        }
-        if ($alumno->forzar_regular == 10) {
-            $condicion = 'Regular';
-            $creditos_posibles = 10;
-        }
-
-        $promedios->condicion = $condicion;
-        $promedios->creditos_posibles = $creditos_posibles;
-        return $promedios;
+        return $resumen_academico;
     }
 
     /**

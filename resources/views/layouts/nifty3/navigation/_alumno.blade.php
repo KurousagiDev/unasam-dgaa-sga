@@ -24,15 +24,16 @@
 <div class="mainnav__categoriy py-3">
     <h6 class="mainnav__caption mt-0 px-3 fw-bold">Procesos</h6>
     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
-        @if (user()->can('puede_matricularse', user()))
-            @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_matricula_create', 'url' => route('alumno.matricula.create', user()), 'icon' => 'pli-file-edit', 'text' => 'Matrícula' ])
-        @endif
-        @if (user()->can('puede_prematricularse', user()))
+        @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_matricula_index', 'url' => route('alumno.matricula.index', user()), 'icon' => 'pli-file-edit', 'text' => 'Matrícula' ])
+       
+        @if (user()->can('prematricular', user()))
             @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_prematricula_create', 'url' => route('alumno.prematricula.create', user()), 'icon' => 'pli-file-search', 'text' => 'Prematrícula' ])
         @endif
+        
         @if (user()->can('puede_llenar_evaluacion_academica', user()))
             @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_encuesta_index', 'url' => route('alumno.encuesta.index', user()), 'icon' => 'pli-check-2', 'text' => 'Eval. Académica' ])
         @endif
+       
         @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_recibos_index', 'url' => '/alumno/' . user()->getId() . '/recibos', 'icon' => 'pli-receipt', 'text' => 'Registro de recibos' ])
        {{-- @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'alumno_voucher_index', 'url' => '/alumno/' . user()->getId() . '/vouchers', 'icon' => 'pli-basket-coins', 'text' => 'Listado de váuchers' ])--}}
 

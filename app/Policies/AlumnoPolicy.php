@@ -34,9 +34,13 @@ class AlumnoPolicy
         return $usuario->id == $alumno->id;
     }
 
+    public function ver_reportes($usuario, $alumno)
+    {
+        return $this->ver_reportes_academicos($usuario, $alumno) || $this->ver_reportes_generales($usuario, $alumno);
+    }
+
     public function ver_reportes_academicos($usuario, $alumno)
     {
-
         if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && !user()->esConsultas();
         }
@@ -49,7 +53,6 @@ class AlumnoPolicy
 
     public function ver_reportes_generales($usuario, $alumno)
     {
-
         if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela);
         }
@@ -82,17 +85,37 @@ class AlumnoPolicy
      *  
      */
 
-    public function puede_matricularse($usuario, Alumno $alumno)
+
+    public function matricular($usuario, Alumno $alumno, $semestre = null)
     {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        $permitido = $semestre === config('settings.semestre');
+        //Proceso
+        $proceso = $alumno->escuela->procesos()->wherePivot('permitido', true)->wherePivot('semestre_id', $semestre)
+            ->wherePivot('proceso_id', config('settings.proceso_matricula_id'))->first();
+
+        $permitido = $permitido &&  (!!$proceso && $proceso->pivot->permitido);
+        // Horario
+        $horario = $alumno->escuela->horarios()->where('semestre', $semestre)->where('validado', true)->first();
+        $permitido = $permitido &&  (!!$horario && $horario->validado);
+
+        //Estado
+        $estado = $alumno->estado()->where('semestre', $semestre)->first();
+        $permitido = $permitido &&  (!!$estado && $estado->puede_matricularse);
 
         if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.matricula');
         }
-
-        return $usuario->id == $alumno->id && config('settings.matricula');
+        return $usuario->id == $alumno->id && config('settings.matricula') && $permitido;
+        // abort(403, 'Es de otro semestre');
+        // abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+        // abort(403, utf8_encode($estado?$estado->detalle_estado->descripcion:'Sin estado'));
     }
 
-    public function puede_prematricularse($usuario, Alumno $alumno)
+    public function prematricular($usuario, Alumno $alumno)
     {
         if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.prematricula');
@@ -115,6 +138,19 @@ class AlumnoPolicy
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.validacion_matricula');
         }
 
+        return false;
+    }
+
+    public function ver_todos_cursos_en_matricula($usuario, Alumno $alumno)
+    {
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela);
+        }
+
+        return $usuario->id == $alumno->id && guard() !== 'docente';
+    }
+    public function matricular_sin_restricciones($usuario, Alumno $alumno)
+    {
         return false;
     }
 
@@ -141,7 +177,7 @@ class AlumnoPolicy
 
     /** Evaluacion académica */
 
-    
+
     public function puede_llenar_evaluacion_academica($usuario, Alumno $alumno)
     {
         if (guard() == 'admin') {

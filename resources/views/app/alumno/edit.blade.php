@@ -10,7 +10,7 @@
                          onerror="{{ 'this.src="' . asset('images/av' . (!$alumno->Varon ? '8' : '1') . '.png' . '"') }}">
                 </div>
                 <div class="flex-grow-1 ms-4">
-                    <a href="javascript:void(0);" class="h3">{{ $alumno->NombreCompleto }}</a>
+                    <h3>{{ $alumno->NombreCompleto }}</h3>
                     <p class="text-muted m-0">{{ $alumno->codigo }}</p>
                 </div>
             </div>

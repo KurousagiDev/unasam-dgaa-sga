@@ -11,13 +11,20 @@ class Rendimiento extends Model
     protected $primaryKey = 'Rendimiento';
     public $timestamps = false;
 
-    protected $casts = [
-        'Encuesta' => 'boolean',
-        'modificable' => 'boolean'
-    ];
     protected $fillable = [
         'Alumno', 'Curso', 'Escuela', 'Curricula', 'Seccion', 'Grupo', 'UsuarioRegistro', 'Semestre', 'TipoAprobado', 'Vez', 'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones', 'modificable', 'adicional'
     ];
+
+    protected $casts = [
+        'Encuesta' => 'boolean',
+        'modificable' => 'boolean',
+        'eliminable' => 'boolean'
+    ];
+
+    public function getEliminableAttribute()
+    {
+        return $this->modificable && !$this->matricula_id;
+    }
 
     /**
      * Informacion del Curso a Matricular
@@ -39,6 +46,16 @@ class Rendimiento extends Model
     public function alumno()
     {
         return $this->belongsTo(Alumno::class, 'Alumno', 'Alumno');
+    }
+
+    /**
+     * Retorna la matrícula (validación de matrícula) a la que está asignada este rendimiento.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function validacion_matricula()
+    {
+        return $this->belongsTo(Matricula::class);
     }
 
     /**
@@ -120,7 +137,6 @@ class Rendimiento extends Model
             ->where('Rendimiento.Seccion', $curso_programado->Seccion)
             ->where('Rendimiento.TipoAprobado', 'M')
             ->orderBy('Alumno.NombreCompleto');
-
     }
 
     /**

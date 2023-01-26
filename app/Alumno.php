@@ -15,7 +15,7 @@ use App\Models\Sga\UsuarioTema;
 use App\Models\Sga\Voucher;
 use App\Models\Tutoria\Tutor;
 use App\Models\Tutoria\Tutorado;
-
+use App\Traits\AsignaVariables;
 use Carbon\Carbon;
 use DB;
 use Fenos\Notifynder\Notifable;
@@ -24,6 +24,7 @@ use Tesoreria\Models\Recibo;
 
 class Alumno extends Authenticatable
 {
+    use AsignaVariables;
     use Notifable;
 
     protected $connection = 'sqlsrv';
@@ -347,10 +348,69 @@ class Alumno extends Authenticatable
                 'Rendimiento.Semestre as nombre',
                 DB::raw('COUNT(DISTINCT Rendimiento.Curso) as cursos, SUM(Rendimiento.Promedio * Curso.NumeroCreditos) as promedio, SUM(Curso.NumeroCreditos) AS creditos')
             )
-            ->whereIn('Rendimiento.TipoAprobado', ['M','E'])
+            ->whereIn('Rendimiento.TipoAprobado', ['M', 'E'])
             ->groupBy('Semestre.orden', 'Rendimiento.Semestre', 'Rendimiento.Semestre')
             ->orderBy('Semestre.orden', 'desc')
             ->get();
+    }
+
+    public function getResumenAcademico($semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        return DB::connection('sqlsrv')->select('sga.kw_alumno_resumen_academico ?,?', [$this->codigo, $semestre]);
+    }
+    public function getCondicionAcademica($semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        $resumen = DB::connection('sqlsrv')->select('sga.kw_alumno_resumen_academico ?,?', [$this->codigo, $semestre]);
+        $resumen = $this->convierteConsultaAObjeto($resumen)->first();
+
+        $creditos_posibles = 16;
+        $condicion = 'Irregular';
+        $color = 'danger';
+
+        /** Considerando cierre de malla como aprobar todos sus cursos el semestre anterior */
+        if ($resumen->creditos_anterior === $resumen->aprobados_anterior) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+            $color = 'success';
+        }
+
+        if ($resumen->aprobados_anterior >= 12) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+            if ($resumen->ponderado_anterior >= 13) {
+                $condicion = 'Regular excepcional';
+                $creditos_posibles = 25;
+            }
+            $color = 'success';
+        }
+        if ($resumen->restantes <= 29 && $condicion != 'Irregular') {
+            $condicion = 'Regular última matrícula';
+            $creditos_posibles = 29;
+            $color = 'success';
+        }
+
+        if($creditos_posibles < $resumen->creditos_ciclo && $condicion != 'Irregular'){
+            $creditos_posibles = $resumen->creditos_ciclo;
+        }
+
+        $resumen->color = $color;
+        $resumen->condicion_academica = $condicion;
+        $resumen->creditos_posibles = $creditos_posibles;
+
+        return $resumen;
+    }
+    
+    public function getResumenAcademicoActualAttribute()
+    {
+        return $this->getResumenAcademico();
     }
 
     public function getResourceTypeAttribute()
@@ -518,7 +578,7 @@ class Alumno extends Authenticatable
             $tema->modo_oscuro = 0;
             $tema->tema = 'dark';
         }
-        
+
         $auto = false;
         switch ($tema->disenio) {
             case 'full-header':
