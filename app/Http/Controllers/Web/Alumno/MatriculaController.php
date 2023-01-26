@@ -233,6 +233,14 @@ class MatriculaController extends Controller
         $dato_rendimiento = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_destroy_calcula_matriculados ?', [$rendimiento->Rendimiento]);
         $dato_rendimiento = $this->convierteConsultaAObjeto($dato_rendimiento)->first();
 
+        if(!$dato_rendimiento){
+            return response([
+                'message' => "No se puede eliminar, ya está eliminado o no se encuentra la matrícula",
+                'minimo' => $dato_rendimiento->alumnos_requeridos,
+                'matriculados' => $dato_rendimiento->matriculados
+            ], 403);
+        }
+
         if (!user()->administrador()) {
             if (!$dato_rendimiento->eliminable) {
                 return response([
