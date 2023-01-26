@@ -189,7 +189,9 @@
                             const tooltipList = tooltipTriggerList.map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
                         });
                         this.cargando = false;
-                    }).catch(function(response) {
+                    }).catch(({
+                        response
+                    }) => {
                         Swal.fire('No permitido', response.data.mensaje, 'error');
                         this.cargando = false;
                     });
@@ -227,7 +229,9 @@
                 },
                 quitarMatricula: function(curso) {
                     this.loading = true;
-                    axios.delete('./' + curso.rendimiento.id).then(function() {
+                    axios.delete('./' + curso.rendimiento.id).then(({
+                        data
+                    }) => {
                         this.loading = false;
                         curso.matriculado = 0;
                     }).catch(({
@@ -240,10 +244,14 @@
                 convalidar: function() {
                     this.cargando = true;
 
-                    axios.post(document.getElementById('ruta_actualizar_curriculas')).then(function(response) {
+                    axios.post(document.getElementById('ruta_actualizar_curriculas')).then(({
+                        data
+                    }) => {
                         this.obtenerCursos();
                         this.cargando = false;
-                    }).catch(function(response) {
+                    }).catch(({
+                        response
+                    }) => {
                         this.cargando = false;
                         Swal.fire('No permitido', response.data.mensaje, 'error');
                     });
