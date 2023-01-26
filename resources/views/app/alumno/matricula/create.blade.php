@@ -244,7 +244,7 @@
                 convalidar: function() {
                     this.cargando = true;
 
-                    axios.post(document.getElementById('ruta_actualizar_curriculas')).then(({
+                    axios.post(document.getElementById('ruta_actualizar_curriculas').value).then(({
                         data
                     }) => {
                         this.obtenerCursos();
