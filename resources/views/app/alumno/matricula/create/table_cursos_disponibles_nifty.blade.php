@@ -32,9 +32,9 @@
     </td>
     <td v-if="curso.llevable || curso.matriculado">
         <button v-if="curso.matriculado == 1 || curso.matriculado {{ user()->administrador() ? '' : '&& curso.llevable' }}"
-                @click.prevent="quitarMatricula(curso)"
+                @click.prevent="quitarMatricula(curso)" :disabled="loading"
                 @if (!user()->administrador()) :disabled="!curso.modificable" @endif
-                class="btn btn-danger btn-xs">
+                class="btn btn-danger">
             <i class="psi-eraser-2"></i> Quitar
         </button>
         <!--div class="addTooltip label label-default" data-bs-toggle="tooltip"
@@ -42,9 +42,9 @@
                                                                                  data-bs-original-title="No permitido por que no se cuenta con la lista de ingresantes">
                                                                                 No permitido
                                                                             </div-->
-        <button @click.prevent="agregaMatricula(curso)"
+        <button @click.prevent="agregaMatricula(curso)" :disabled="loading"
                 v-if="curso.llevable && curso.matriculado == 0 && curso.grupos.length > 0{{-- && curso.curso.ciclo.valor != 1 --}}"
-                class="btn btn-success btn-xs">
+                class="btn btn-success">
             <i class="psi-pen-3"></i> Inscribirse
         </button>
     </td>
@@ -70,7 +70,7 @@
                         </option>
                     </select>
                     <div class="input-group-btn">
-                        <button @click.prevent="agregaMatricula(curso)" style="display: inline"
+                        <button @click.prevent="agregaMatricula(curso)" style="display: inline" :disabled="loading"
                                 v-if="curso.grupos.length > 0{{-- && curso.curso.ciclo.valor != 1 --}}"
                                 class="btn btn-success">
                             <i class="psi-pen-3"></i>

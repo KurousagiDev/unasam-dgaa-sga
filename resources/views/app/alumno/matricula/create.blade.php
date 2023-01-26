@@ -106,7 +106,7 @@
                                           class="fw-lighter">crédito(s)</span></h3>
                             </div>
                         </div>
-                        <div class="col-12 table-responsive">
+                        <div class="col-12 table-responsive" v-show="!cargando">
                             <table id="matricula" class="table table-sm table-hover">
                                 <thead>
                                     <tr>
@@ -123,6 +123,11 @@
                                     </template>
                                 </tbody>
                             </table>
+                        </div>
+                        <div class="col-12 text-center" v-show="cargando">
+                            <div class="spinner-grow" style="width: 6rem; height: 6rem;" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
                         </div>
                     </div>
 
@@ -148,6 +153,7 @@
         createApp({
             data() {
                 return {
+                    cargando: false,
                     loading: false,
                     cursos: [],
                     mostrar_especiales: false,
@@ -172,7 +178,7 @@
             },
             methods: {
                 obtenerCursos() {
-                    this.loading = true;
+                    this.cargando = true;
                     axios.get(document.getElementById("ruta_obten_cursos").value).then(({
                         data
                     }) => {
@@ -182,10 +188,10 @@
                             const tooltipTriggerList = [...document.querySelectorAll('[data-bs-toggle="tooltip"]')];
                             const tooltipList = tooltipTriggerList.map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
                         });
-                        this.loading = false;
+                        this.cargando = false;
                     }).catch(function(response) {
                         Swal.fire('No permitido', response.data.mensaje, 'error');
-                        this.loading = false;
+                        this.cargando = false;
                     });
                 },
                 agregaMatricula(curso) {
@@ -194,6 +200,7 @@
                         return;
                     }
 
+                    this.loading = true;
                     axios.post(document.getElementById('ruta_api_matricula_store').value, {
                         curso: curso.curso.codigo,
                         escuela: curso.curso.escuela_id,
@@ -206,6 +213,7 @@
                     }).then(({
                         data
                     }) => {
+                        this.loading = false;
                         curso.matriculado = true;
                         curso.rendimiento = data.rendimiento;
                         curso.modificable = data.rendimiento.modificable;
@@ -213,24 +221,30 @@
                     }).catch(({
                         response
                     }) => {
+                        this.loading = false;
                         Swal.fire('Error', response.data.message || 'No se pudo agregar', 'error');
                     });
                 },
                 quitarMatricula: function(curso) {
+                    this.loading = true;
                     axios.delete('./' + curso.rendimiento.id).then(function() {
+                        this.loading = false;
                         curso.matriculado = 0;
                     }).catch(({
                         response
                     }) => {
+                        this.loading = false;
                         Swal.fire('Error', response.data.message || 'No se pudo eliminar', 'error');
                     });
                 },
                 convalidar: function() {
-                    this.convalidando = !this.convalidando;
+                    this.cargando = true;
 
                     axios.post(document.getElementById('ruta_actualizar_curriculas')).then(function(response) {
                         this.obtenerCursos();
+                        this.cargando = false;
                     }).catch(function(response) {
+                        this.cargando = false;
                         Swal.fire('No permitido', response.data.mensaje, 'error');
                     });
                 }
@@ -276,11 +290,11 @@
                         </button>
 
                         <!--button class="nav-link" data-bs-toggle="tab" data-bs-target="#nav-settings" type="button" role="tab"
-                                                                            aria-controls="nav-settings"
-                                                                            aria-selected="false">
-                                                                        <i class="d-block pli-professor fs-3 mb-2"></i>
-                                                                        <span>Validación</span>
-                                                                    </!--button-->
+                                                                                            aria-controls="nav-settings"
+                                                                                            aria-selected="false">
+                                                                                        <i class="d-block pli-professor fs-3 mb-2"></i>
+                                                                                        <span>Validación</span>
+                                                                                    </!--button-->
                     </div>
                 </nav>
             </div>
