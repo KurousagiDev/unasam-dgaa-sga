@@ -401,6 +401,11 @@ class Alumno extends Authenticatable
             $creditos_posibles = $resumen->creditos_ciclo;
         }
 
+        if ($this->forzar_regular == 1) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+            $color = 'success';
+        }
         $resumen->color = $color;
         $resumen->condicion_academica = $condicion;
         $resumen->creditos_posibles = $creditos_posibles;
