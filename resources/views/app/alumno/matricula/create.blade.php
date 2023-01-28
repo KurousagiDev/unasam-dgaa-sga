@@ -203,10 +203,12 @@
                     });
                 },
                 agregaMatricula(curso) {
+                    @if(!user()->administrador())
                     if (this.creditosMatriculados + parseInt(curso.curso.numero_creditos) > this.promedios.creditos_posibles) {
                         Swal.fire('Error', 'No puede matricularse a mas de ' + this.promedios.creditos_posibles + ' créditos', 'error');
                         return;
                     }
+                    @endif
 
                     this.loading = true;
                     axios.post(document.getElementById('ruta_api_matricula_store').value, {
