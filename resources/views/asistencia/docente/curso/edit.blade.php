@@ -121,7 +121,7 @@
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">Validación</h3>
-                </div>
+                </div>{{--}}
                 <div class="panel-body">
                     <div class="row">
                         <div class="form-group">
@@ -136,7 +136,7 @@
                         <button class="btn btn-primary" @click="validar">Validar</button>
                     </div>
 
-                </div>
+                </div>--}}
                 <div class="modal-footer">
                     <div class="row">
                         <div class="col-md-12 text-center">
@@ -175,6 +175,7 @@
                 </div>
             </div>
         </div>
+        {{--}}
         <div class="modal fade" id="modal_1" role="dialog" tabindex="-1">
             <div class="modal-dialog" style="z-index: 10000 !important;">
                 <div class="modal-content">
@@ -241,6 +242,7 @@
                 </div>
             </div>
         </div>
+        --}}
     </div>
 
 @endsection

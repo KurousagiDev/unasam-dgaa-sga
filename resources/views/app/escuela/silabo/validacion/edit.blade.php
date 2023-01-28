@@ -82,9 +82,12 @@
                         }, function () {
                             self.$http.post('/api/notificacion_incumplimiento', {
                                 mensaje: self.mensaje,
+                                curso_programado_id: '{{$silabo->curso_programado->CursoProgramado}}',
+                                url: '/trabajador/{{$silabo->curso_programado->TrabajadorTeoria}}/silabo_competencias/{{$silabo->curso_programado->CursoProgramado}}/mostrarSilabo',
                                 motivo_notificacion: 'silabo_competencias',
                                 trabajador_id: '{{$silabo->curso_programado->TrabajadorTeoria}}',
-                                semestre: '{{$silabo->curso_programado->Semestre}}'
+                                semestre: '{{$silabo->curso_programado->Semestre}}',
+                                color: 'mint'
                             }).then(function (response) {
                                 swal('Correcto', 'Notificado', 'success');
                                 //self.valido = response.data.valido;

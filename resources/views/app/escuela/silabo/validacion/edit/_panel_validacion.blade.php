@@ -27,10 +27,31 @@
                           v-model="mensaje" class="form-control"></textarea>
             </div>
         </div>
-        <div class="row mar-top">
+        <div class="row mar-ver">
             <div class="col-md-12">
                 <button type="button" class="btn btn-default btn-block" @click="notificar">Enviar notificación</button>
             </div>
         </div>
+        <div class="row">
+            <div class="col-md-12">
+                <h5 class="text-thin">Notificaciones enviadas</h5>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <ul class="list-group">
+                    @foreach($notificaciones as $notificacion)
+                        @if($notificacion->corregido)
+                            <li class="list-group-item">
+                                <del>{{$notificacion->mensaje}}  </del>
+                            </li>
+                        @else
+                            <li class="list-group-item">{{$notificacion->mensaje}}</li>
+                        @endif
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+
     </div>
 </div>

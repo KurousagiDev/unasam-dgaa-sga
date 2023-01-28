@@ -169,7 +169,8 @@
                 save: function () {
                     $("#panel_resolucion").niftyOverlay('show');
                     this.$http.post('/resolucion', {
-                        resolucion: this.$data
+                        resolucion: this.$data,
+                        semestre: this.semestre
                     }).then(function (response) {
                         swal('Completado', 'Resolucion Guardada', 'success');
                         $("#panel_resolucion").niftyOverlay('hide');

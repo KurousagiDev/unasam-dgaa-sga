@@ -53,6 +53,8 @@
                                     <q-td key="codigo" :props="props">@{{ props.row.alumno.codigo }}</q-td>
                                     <q-td key="nombre_completo"
                                           :props="props">@{{ props.row.alumno.nombre_completo }}</q-td>
+
+                                    <q-td key="celular" :props="props">@{{ props.row.alumno.celular }}</q-td>
                                     <q-td key="sexo" :props="props">
                                         <q-avatar square v-if="props.row.alumno.sexo == 'M'" size="24px" color="primary"
                                                   text-color="white">M
@@ -75,6 +77,10 @@
                                     <q-td key="informes" :props="props">
                                         <q-btn type="a" :href="'/tutoria/tutorado/'+ props.row.id +'/informes'"
                                                :label="props.row.informes" color="teal" flat size="12px"></q-btn>
+                                    </q-td>
+                                    <q-td key="constancia" :props="props">
+                                        <q-btn v-if="props.row.seguimientos > 0" size="sm" label="Constancia" color="primary" flat type="a" target="_blank"
+                                               :href="'/tutoria/escuela/'+props.row.escuela_id+'/constancia/'+ props.row.id"></q-btn>
                                     </q-td>
                                 </q-tr>
                             </q-table>
@@ -107,5 +113,5 @@
 
 @endsection
 @section('js')
-    <script src="{{asset('js/tutoria/trabajador/tutorados/index.js')}}"></script>
+    <script src="{{asset('js/tutoria/trabajador/tutorados/index.js?2')}}"></script>
 @endsection

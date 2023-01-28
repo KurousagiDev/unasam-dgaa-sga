@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Semestre\Tipo;
 use Illuminate\Database\Eloquent\Model;
 
 class Semestre extends Model
@@ -12,7 +13,9 @@ class Semestre extends Model
     public $timestamps = false;
 
     protected $casts = [
-        'Semestre' => 'string'
+        'Semestre' => 'string',
+        'tiene_ingresantes' => 'boolean',
+        'conectado_tesoreria' => 'boolean'
     ];
 
     protected $visible = [
@@ -22,5 +25,9 @@ class Semestre extends Model
     public function scopeOrdenado($query)
     {
         return $query->orderBy('Semestre', 'Desc');
+    }
+
+    public function tipo(){
+        return $this->belongsTo(Tipo::class);
     }
 }

@@ -13,6 +13,8 @@
  * Legajos docentes
  */
 Route::group(['middleware' => ['auth:admin,docente']], function () {
+    Route::resource('trabajador.notificaciones', 'Trabajador\NotificacionesController');
+
     Route::get('trabajador/{trabajador}/docente/{docente}/copy', 'TrabajadorDocenteController@copy')->name('trabajador.docente.copy');
     Route::resource('trabajador.docente', 'TrabajadorDocenteController');
     Route::resource('trabajador.actividad_semestral', 'ActividadSemestralController');
@@ -21,7 +23,6 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
     Route::get('trabajador/{trabajador}/carga/{semestre}', 'ReporteDocenteController@carga')->name('trabajador.carga.show');
     Route::get('trabajador/{trabajador}/carga/all', 'ReporteDocenteController@cargaAll')->name('trabajador.carga.show_all');
     Route::get('trabajador/{trabajador}/carpeta/{semestre}', 'TrabajadorController@carpeta')->name('trabajador.carpeta.show');
-    Route::resource('alumno.compromiso', 'Web\Alumno\CompromisoController');
 
 });
 
@@ -38,7 +39,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 /**
  * Silabos, fórmulas y Notas
  */
-Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta']], function () {
     /**
      * Silabos
      */
@@ -130,4 +131,12 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']],
  * Rúbrica
  */
 Route::resource('trabajador.rubrica', 'RubricaController');
+
+
+/**
+ * OTROS
+ * TODO
+ * Incluir en otras rutas?
+ */
+Route::resource('trabajador.ficha_salud', 'Web\Trabajador\FichaSaludController');
 

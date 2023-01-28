@@ -46,6 +46,8 @@ class PlanEstudiosController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
+
+     //   return abort(403, 'No se puede modificar');
         $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
 
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->get();
@@ -106,8 +108,9 @@ class PlanEstudiosController extends Controller
      */
     public function update(Escuela $escuela, PlanEstudio $plan, Request $request)
     {
+        return false;
         $plan = PlanEstudio::findOrFail($request->get('plan')['id']);
-        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('actualizacion', 1)->orderBy('Curricula', 'Desc')->firstOrFail();
 
         $plan->update([
             'justificacion' => $request->get('plan')['justificacion'],
@@ -387,6 +390,7 @@ class PlanEstudiosController extends Controller
                 'resumen' => utf8_decode($curso['resumen']),
                 'plan_estudios_id' => $plan->id
             ]);
+
             $curso_plan = Curso::where('id', $curso['id'])->where('Curricula', $curricula->Curricula)->first();
 
             if (count($curso['capacidades']) > 0) {
@@ -711,9 +715,11 @@ class PlanEstudiosController extends Controller
 
     public function cargarplan(Escuela $escuela)
     {
-        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
+      //  return abort(403, 'No se puede modificar');
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('actualizacion', 1)
+            ->orderBy('Curricula', 'Desc')->firstOrFail();
 
-        $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
+        $plan = PlanEstudio::where('escuela_id', $escuela->id)->where('curricula', $curricula->Curricula)->first();
         $plan->cursos = $escuela->cursos()->where('Curricula', $curricula->Curricula)->with('capacidades')->with('problemas')
             ->with('unidadescompetencias')->with('ciclo')->get()->sortBy('ciclo.Numero');
 
@@ -1284,8 +1290,7 @@ class PlanEstudiosController extends Controller
                     }
                 }
             }
-        }
-        else {
+        } else {
             $unidades = $plan->load('areasdesempenio.competenciasespecificas.unidadescompetenciasespecificas');
             foreach ($unidades->areasdesempenio as $areadesempenio) {
                 foreach ($areadesempenio->competenciasespecificas as $competenciasespecificas) {
@@ -1309,7 +1314,7 @@ class PlanEstudiosController extends Controller
     {
 
 
-        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('Vigente', 1)->orderBy('Curricula', 'Desc')->firstOrFail();
         $ciclo = Ciclo::OrderBy('Numero', 'ASC')->get();
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
         $plan->cursos->map(function ($curso) {
@@ -1354,22 +1359,22 @@ class PlanEstudiosController extends Controller
                     ->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->first();
                 $evaluacionescoherenciagenericas[$curso->id][$competenciagenerica->id] = [
                     'curso_id' => $curso->id,
-                    'evaluacion_coherencia_id' => $evaluacion->id,
+                    'evaluacion_coherencia_id' => $evaluacion?$evaluacion->id:0,
                     'competencia' => [
                         [
                             'competencia_id' => $competenciagenerica->id,
                             'competencia_type' => 'App\Models\Sga\CompetenciaGenerica'
                         ]
                     ],
-                    'calificacion' => $evaluacion->calificacion
+                    'calificacion' => $evaluacion?$evaluacion->calificacion:0
                 ];
             }
         };
         $plan->evaluacionescoherenciagenericas = $evaluacionescoherenciagenericas;
 
         $time = microtime(true) - $start;
-      //  dd($time);
-      //  dd(DB::connection('sqlsrv')->getQueryLog());
+        //  dd($time);
+        //  dd(DB::connection('sqlsrv')->getQueryLog());
 
         $evaluacionescoherenciaespecificas = [];
         foreach ($plan->cursos as $curso) {
@@ -1379,14 +1384,14 @@ class PlanEstudiosController extends Controller
                         ->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->first();
                     $evaluacionescoherenciaespecificas[$curso->id][$competenciaespecifica->id] = [
                         'curso_id' => $curso->id,
-                        'evaluacion_coherencia_id' => $evaluacion->id,
+                        'evaluacion_coherencia_id' => $evaluacion?$evaluacion->id:0,
                         'competencia' => [
                             [
                                 'competencia_id' => $competenciaespecifica->id,
                                 'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica'
                             ]
                         ],
-                        'calificacion' => $evaluacion->calificacion
+                        'calificacion' => $evaluacion?$evaluacion->calificacion:0
                     ];
                 }
             }
@@ -1411,9 +1416,9 @@ class PlanEstudiosController extends Controller
         */
         $time = microtime(true) - $start;
         //dd($time);
-      //  dd(DB::connection('sqlsrv')->getQueryLog());
-       // return view('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'));
-        if(request()->has('plan1')){
+        //  dd(DB::connection('sqlsrv')->getQueryLog());
+        // return view('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'));
+        if (request()->has('plan1')) {
             return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
                 ->stream('Plan de estudios1 ' . $escuela->nombre . '.pdf');
         }
@@ -1497,7 +1502,7 @@ class PlanEstudiosController extends Controller
             }
         }
         $plan->evaluacionescoherenciaespecificas = $evaluacionescoherenciaespecificas;
-      //  dd(DB::connection('sqlsrv')->getQueryLog());
+        //  dd(DB::connection('sqlsrv')->getQueryLog());
 
         //$plan->personaldirectivo=$plan->personaldirectivo()->orderBy('cargo')->get();
 
@@ -1518,8 +1523,8 @@ class PlanEstudiosController extends Controller
                         ->stream('Plan de estudios.pdf');
                 }
         */
-        if(request()->has('plan1')){
-dd('A');
+        if (request()->has('plan1')) {
+            dd('A');
             return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
                 ->stream('Plan de estudios ' . $escuela->nombre . '.pdf');
         }
@@ -1612,8 +1617,22 @@ dd('A');
     {
         return view('app.escuela.plan_estudios.ver_escuelas', compact(user()->escuelas));
     }
+
     public function verplanes()
     {
-        return view('app.escuela.plan_estudios.ver_planes', compact(user()->escuelas));
+        $escuelas = user()->escuelas()->where('activo', 1)->orderBy('nombre')->get();
+        $curriculas = Curricula::where('actualizacion', 1)->whereIn('Escuela', user()->escuelas()->pluck('escuelas.escuela_id')->toArray())->get();
+
+        $escuelas->map(function($e) use($curriculas){
+            $e->curricula = $curriculas->whereLoose('Escuela', $e->escuela_id)->first()?$curriculas->whereLoose('Escuela', $e->escuela_id)->first()->Curricula:'- No definido -';
+            $e->curricula_nombre = $curriculas->whereLoose('Escuela', $e->escuela_id)->first()?$curriculas->whereLoose('Escuela', $e->escuela_id)->first()->Descripcion:'- No definido -';
+            return $e;
+        });
+
+        //$escuelas = $escuelas->sortBy('curricula');
+
+        return view('app.escuela.plan_estudios.ver_planes', compact('escuelas'));
     }
 }
+
+

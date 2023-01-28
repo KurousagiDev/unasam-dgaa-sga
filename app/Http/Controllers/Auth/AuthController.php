@@ -9,11 +9,13 @@ use App\User;
 use Auth;
 use Illuminate\Support\Facades\Session;
 use App\Alumno;
-use Symfony\Component\HttpFoundation\Request;
 use Validator;
 use Redirect;
 use App\Http\Controllers\Controller;
-
+use Carbon\Carbon;
+use DB;
+use Illuminate\Http\Request;
+use Faker\Provider\Uuid;
 
 class AuthController extends Controller
 {
@@ -32,7 +34,7 @@ class AuthController extends Controller
      */
     public function showLoginForm()
     {
-        return view('auth.login');
+        return response(view('auth.login'))->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
     }
 
     /**
@@ -61,16 +63,30 @@ class AuthController extends Controller
             $usuario = Trabajador::where('Dni', $request->get('usuario'))->where('Password', $request->get('password'))->first();
         } else {
             $auth = auth()->guard('admin');
+            Auth::guard('admin');
             Session::put('guard', 'admin');
             $usuario = User::where('activo', 1)->where('username', $request->get('usuario'))->where('password', $request->get('password'))->first();
         }
         if (!is_null($usuario)) {
             $auth->login($usuario, $request->get('remember') == 1);
+
+            DB::connection('sqlsrv')->table('audit.usuario_ingresos')->insert([
+                'usuario_id' => $usuario->getId(),
+                'usuario_type' => get_class($usuario),
+                'ip' => $request->ip(),
+                'cookie' => $request->cookie('laravel_device') ?: 'Not set',
+                'nombre_usuario' => $usuario->getName(),
+                'cliente' => $request->header('User-Agent'),
+                'created_at' => Carbon::now()->toDateTimeString()
+            ]);
+
+
             return redirect('/');
         }
         Session::flash('message', 'Credenciales incorrectas');
-        return redirect('login');
 
+
+        return redirect('login');
     }
 
     /**
@@ -82,5 +98,4 @@ class AuthController extends Controller
         Session::flush();
         return redirect('login');
     }
-
 }

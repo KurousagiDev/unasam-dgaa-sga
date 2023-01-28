@@ -143,9 +143,9 @@ class ReporteController extends Controller
         });
 
         if ($request->has('pdf')) {
-            return PDF::Loadview('asistencia.docente.reportes.asistencia_docente_print',
+            return PDF::loadView('asistencia.docente.reportes.asistencia_docente_print',
                 compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
-                ->stream('Reporte de asistencia docente.pdf');
+                ->stream('Reporte de asistencia docente - '. utf8_encode($trabajador->NombreCompleto) .'.pdf');
         }
 
         return view('asistencia.docente.curso.asistencia_docente', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));

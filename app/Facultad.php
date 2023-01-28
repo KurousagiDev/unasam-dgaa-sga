@@ -13,6 +13,12 @@ class Facultad extends Model
     protected $fillable = [
         'nombre', 'abreviatura', 'activo', 'id'
     ];
+
+    protected $appends = ['codigo'];
+    public function getCodigoAttribute()
+    {
+        return sprintf('%02d', $this->id);
+    }
     public function escuelas()
     {
         return $this->hasMany(Escuela::class);
@@ -26,12 +32,12 @@ class Facultad extends Model
 
     public function numero_alumnos($semestre = null)
     {
-        if (is_null($semestre)){
+        if (is_null($semestre)) {
             $semestre = config('settings')->semestre;
         }
         $rendimientos = Rendimiento::whereIn('Escuela', $this->escuelas()->pluck('escuela_id')->toArray())
             ->where('Semestre', $semestre)
-            ->where('TipoAprobado','M')
+            ->where('TipoAprobado', 'M')
             ->select('Alumno')->distinct()->get()->count();
         // $alumnos = Alumno::whereIn('Alumno', $rendimientos->pluck('Alumno')->toArray())->get();
 

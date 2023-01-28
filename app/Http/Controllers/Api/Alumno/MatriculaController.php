@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['edit', 'store']]);
+     //   $this->middleware('matricula_habilitada', ['only' => ['edit', 'store']]);
     }
 
     /**
@@ -46,12 +46,11 @@ class MatriculaController extends Controller
      * Show the form for creating a new resource.
      *
      * @param Alumno $alumno
-     * @param MatriculaRequest $request
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function create(Alumno $alumno, MatriculaRequest $request)
+    public function create(Alumno $alumno, Request $request)
     {
-
 
         $semestre = $this->inicializarSemestre($request);
         list($ciclo_maximo, $cursos) = $this->obtenCursosDisponibles($alumno, $semestre);
@@ -73,19 +72,28 @@ class MatriculaController extends Controller
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
-        return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno');
+        $curricula_vigente = $alumno->escuela->curriculas()->where('Vigente', 1)->first();
+        $curricula = [
+            'vigente' => $curricula_vigente == $alumno->Curricula,
+            'curricula' => $curricula_vigente ? $curricula_vigente->Curricula : '--'
+        ];
+
+        $justificacion = $alumno->justificaciones_matricula_especial()->select('id', DB::raw('CAST(justificacion AS VARCHAR(1000)) AS justificacion'))->first();
+        $justificacion = $justificacion ? utf8_encode($justificacion->justificacion) : '';
+
+
+        return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno', 'curricula', 'justificacion');
     }
 
     /**
      * Store a newly created resource in storage.
      *
      * @param Alumno $alumno
-     * @param  \Illuminate\Http\Request $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
-
 
 
         $sin_restricciones_horario = false;
@@ -100,18 +108,19 @@ class MatriculaController extends Controller
         if (!$estado_alumno->puede_matricularse) {
             return response(['message' => 'Alumno Desactivado'], 403);
         }
-        if(!user()->administrador()){
-            if($estado_alumno->estado_id != 42){
-                return response([
-                    'message' => 'La matrícula en esta escuela no está en las fechas permitidas. Error 0x05'
-                ], 403);
-            }
+        if (!user()->administrador()) {
+
+            /*if($estado_alumno->estado_id != 42){
+
+            }*/
         }
         /**
          * No revisar la capacidad para estos alumnos
          */
-        if ($estado_alumno->estado_id == '34') {
-          //  $sin_restricciones_capacidad = true;
+        if (guard() == 'admin') {
+            /*if (user()->id == 25) {
+              $sin_restricciones_capacidad = true;
+            }*/
         }
         if (!user()->administrador()) {
             if ($alumno->pago) {
@@ -130,8 +139,20 @@ class MatriculaController extends Controller
 
         $valida_matricula = $this->revisaValidadMatricula($alumno, $request, $semestre, $promedios);
 
+        if ($alumno->rendimientosSinCurricula($semestre)->get()->count() >= config('settings.numero_maximo_cursos') && !$sin_restricciones_capacidad) {
+            return response([
+                'message' => 'No puede matricularse a más de dos cursos'
+            ], 403);
+        }
+
+
         if (!user()->administrador()) {
             if (!$valida_matricula->estado) {
+                $alumno->errores_matricula()->create([
+                    'semestre' => $semestre,
+                    'tipo' => 'Otro',
+                    'detalle' => $request->get('curso') .'-'. utf8_decode($valida_matricula->mensaje)
+                ]);
                 return response([
                     'message' => $valida_matricula->mensaje
                 ], 403);
@@ -144,8 +165,14 @@ class MatriculaController extends Controller
         $cruces = $this->revisaCrucesHorario($alumno, $request, $semestre);
 
         if ($cruces && !$sin_restricciones_horario) {
+            $error = 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')) . ' - ' . implode(', ', array_column($cruces, 'horas'));
+            $alumno->errores_matricula()->create([
+                'semestre' => $semestre,
+                'tipo' => 'Horario',
+                'detalle' => $request->get('curso') .'-'. utf8_decode($error)
+            ]);
             return response([
-                'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')) . ' - ' . implode(', ', array_column($cruces, 'horas')),
+                'message' => $error,
                 'cantidad' => count($cruces)
             ], 403);
         }
@@ -157,6 +184,11 @@ class MatriculaController extends Controller
         $carga_completa = $this->revisaCapacidadGrupo($alumno, $request, $semestre);
 
         if ($carga_completa == 0 && !$sin_restricciones_capacidad) {
+            $alumno->errores_matricula()->create([
+                'semestre' => $semestre,
+                'tipo' => 'Cupos',
+                'detalle' => $request->get('curso') .'-'. utf8_decode('No se puede matricular a este curso, su capacidad esta completa')
+            ]);
             return response([
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
             ], 403);
@@ -173,6 +205,16 @@ class MatriculaController extends Controller
             }
         }
 */
+        $extra = $sin_restricciones_capacidad ? 'Sin restriccion capacidad. ' : '';
+        $extra = $extra . ($sin_restricciones_horario ? 'Sin restriccion horario. ' : '');
+
+        /*
+        $paralelos = $alumno->rendimientos()->where('Semestre', $semestre)->where('Observaciones','LIKE','Paralel%')->count();
+
+        if ($paralelos > 0 && $request->has('paralelo')){
+            return response(['message' => 'Solo puede seleccionar un paralelo'], 403);
+        }
+        */
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
@@ -182,21 +224,25 @@ class MatriculaController extends Controller
             'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
             'Semestre' => $semestre,
             'TipoAprobado' => 'M',
-            'Vez' => $request->get('veces') + 1,
+            'Vez' => (int)$request->get('veces') + 1,
             'Promedio' => 0,
             'PromedioAntes' => 0,
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => $request->has('motivo') ? $request->get('motivo') : 'Matrícula 2019-2',
-            'modificable' => true,
+            'Observaciones' => ($request->has('motivo') ? $request->get('motivo') : 'Matrícula 2021-1.') . ' - ' . $extra,
+            /*   TODO
+            Este es el caso normal
+            'modificable' => guard()=='admin'?false:true,*/
+            'modificable' => guard() == 'admin' ? true : true,
             'adicional' => 0
         ]);
 
         return response([
             'rendimiento' => [
                 'seccion' => $rendimiento->Seccion . '-' . $rendimiento->Grupo,
-                'id' => $rendimiento->Rendimiento
+                'id' => $rendimiento->Rendimiento,
+                'modificable' => $rendimiento->modificable
             ],
             'message' => $valida_matricula->mensaje
         ], 200);
@@ -206,7 +252,7 @@ class MatriculaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
@@ -224,14 +270,13 @@ class MatriculaController extends Controller
      */
     public function edit(Alumno $alumno, $semestre)
     {
-
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param \Illuminate\Http\Request $request
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -243,8 +288,8 @@ class MatriculaController extends Controller
      * Remove the specified resource from storage.
      *
      * @param Alumno $alumno
-     * @param  int $id
-     * @return \Illuminate\Http\Response
+     * @param int $id
+     * @return \Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Foundation\Application|\Illuminate\Http\Response|\Symfony\Component\HttpFoundation\Response
      */
     public function destroy(Alumno $alumno, $id)
     {
@@ -254,44 +299,48 @@ class MatriculaController extends Controller
             ], 403);
         }
 
-        if(!user()->administrador()){
-            /*
-             * return response([
-                'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
+        if (!user()->administrador()) {
+              return response([
+                'message' => 'La matrícula no está en las fechas permitidas'
             ], 403);
+        }
+
+        if (guard() === 'alumno') {
+            abort(403);
+        }
+        $rendimiento = Rendimiento::findOrFail($id);
+        if ($alumno->pago == 1) {
+            /*  return response([
+                  'message' => 'No se puede modificar, ya está validado'
+              ], 401);
             */
         }
 
-        $rendimiento = Rendimiento::findOrFail($id);
-        /*  if ($alumno->pago == 1) {
-              return response([
-                  'message' => 'No se puede modificar, ya está validado'
-              ], 401);
-          }
-        */
-        if (!user()->administrador()) {
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
-        }
 
         $rendimiento_audit = $rendimiento->toArray();
-      //  unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 10ma semana');
+        //  unset($rendimiento_audit['Rendimiento']);
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 4ta semana');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
         if (!user()->administrador()) {
-
             $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
             if ($materias_eliminadas > 0) {
                 return response([
                     'msg' => 'Solo se puede retirar de una materia'
                 ], 401);
-
             }
         }
 
+        if (!user()->administrador_general()) {
+            $materias_eliminadas = $alumno->retiros_materia()->with('rendimiento')->get();
+            $materias = $materias_eliminadas->whereLoose('rendimiento.Curso', $rendimiento->Curso)->count();
+            if ($materias > 0) {
+                return response([
+                    'msg' => 'Solo se puede retirar una vez de cada materia'
+                ], 401);
+            }
+        }
 
         $curso = $rendimiento->curso;
         $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
@@ -317,7 +366,7 @@ class MatriculaController extends Controller
         if (!user()->administrador()) {
             if ($matriculados - 1 < (int)$minimo) {
                 return response([
-                    'message' => 'No se puede eliminar, el curso bajaría del número mínimo de alumnos.',
+                    'msg' => 'No se puede eliminar, el curso bajaría del número mínimo de alumnos.',
                     'minimo' => $minimo,
                     'matriculados' => $matriculados
                 ], 401);
@@ -325,36 +374,65 @@ class MatriculaController extends Controller
             //if (user()->getId() != 69)
 
         }
-        $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
-        //$rendimiento->delete();
+        if (user()->administrador()) {
+            $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
-        $alumno->retiros_materia()->create([
-            'retirador_id' => user()->getId(),
-            'retirador_type' => get_class(user()),
-            'semestre' => $rendimiento_audit->Semestre,
-            'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-            'motivo' => 'Retiro de materias, 10ma semana.'
-        ]);
+            $rendimiento->delete();
 
-        $rendimiento->delete();
+            $alumno->retiros_materia()->create([
+                'retirador_id' => user()->getId(),
+                'retirador_type' => get_class(user()),
+                'semestre' => $rendimiento_audit->Semestre,
+                'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
+                'motivo' => 'Retiro de materias, 10ma semana.'
+            ]);
+
+            return response([
+                'msg' => 'Eliminado.',
+                'minimo' => $minimo,
+                'matriculados' => $matriculados
+            ], 200);
+        }
+
+
+        $curso->veces = $alumno->rendimientosSinCurricula()
+            ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+            ->where('Semestre', '!=', '2017-0')
+            ->where('Semestre', '!=', '2018-0')
+            ->where('Semestre', '!=', '2019-0')
+            ->where('Semestre', '!=', '2020-0')
+            ->where('Semestre', '!=', '2021-0')
+            ->where('Semestre', '!=', '2022-0')
+            ->count();
+
+
+        if ($curso->veces >= 3) {
+
+            $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
+            $rendimiento->delete();
+
+            $alumno->retiros_materia()->create([
+                'retirador_id' => user()->getId(),
+                'retirador_type' => get_class(user()),
+                'semestre' => $rendimiento_audit->Semestre,
+                'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
+                'motivo' => 'Retiro de materias, 10ma semana.'
+            ]);
+
+            return response([
+                'msg' => 'Eliminado.',
+                'minimo' => $minimo,
+                'matriculados' => $matriculados
+            ], 200);
+        }
+
         return response([
-            'message' => 'Eliminado.',
-            'minimo' => $minimo,
-            'matriculados' => $matriculados
-        ], 200);
-
-        /*
-          if ($rendimiento->Vez >= 3) {
-
-          }
-        return response([
-            'message' => 'No se puede eliminar, no está en riesgo académico.',
+            // 'msg' => 'No se puede eliminar, no está en riesgo académico.',
+            'msg' => 'No se puede eliminar.',
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 401);
-        */
-
     }
 
     private function checkIfMatriculaHabilitada($alumno)
@@ -368,19 +446,18 @@ class MatriculaController extends Controller
      */
     private function getPromedioAnterior(Alumno $alumno, $semestre)
     {
-
     }
 
     private function obtenCursosDisponibles(Alumno $alumno, $semestre)
     {
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create ?,?', [$alumno->getId(), $semestre]);
-
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
-        $ciclo_estudiante = $cursos->first() ? $cursos->first()->cicloreal : 1;
-        $ciclo_maximo = $this->obtenerCicloMaximo($alumno, $semestre, $ciclo_estudiante);
+        $grupos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_todos_grupos_alumno ?,?', [$semestre, $alumno->escuela->id]);
+        $grupos = $this->convierteConsultaAObjeto($grupos);
+        $ciclo_maximo = $this->obtenerCicloMaximo($alumno, $semestre);
         $vez_maxima = $cursos->max('veces');
-        $cursos->map(function ($curso) use ($semestre, $alumno, $ciclo_maximo, $vez_maxima) {
+        $cursos->map(function ($curso) use ($ciclo_maximo, $vez_maxima, $grupos) {
             if ($vez_maxima >= 3) {
                 if ($curso->veces < 3) {
                     $curso->llevable = false;
@@ -390,25 +467,11 @@ class MatriculaController extends Controller
 
             if ($curso->curso->ciclo->valor > $ciclo_maximo) {
                 $curso->llevable = false;
-                if (user()->administrador()) {
-                    //  $curso->llevable = true;
-                }
                 $curso->motivos = $curso->motivos . '\n Sólo puede llevar materias hasta el ciclo: ' . $ciclo_maximo;
             }
-
-            if ($curso->veces >= 3) {
-                if (!$alumno->reconsiderado) {
-                    $alumno->update([
-                        'razon_desactivado' => '2019-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
-                        'matricula_especial' => 1
-                    ]);
-                }
-            }
-
             $curso->grupos = collect([]);
             if ($curso->llevable || user()->administrador()) {
-                $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
-                    [$curso->curso->id, $semestre]));
+                $curso->grupos = $grupos->whereLoose('curso_id', $curso->curso->id)->values();
                 if ($curso->grupos->count() == 0) {
                     $curso->llevable = false;
                     $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
@@ -418,84 +481,23 @@ class MatriculaController extends Controller
 
             return $curso;
         });
+        $cursos = $cursos->sortBy('n')->values();
         return [$ciclo_maximo, $cursos];
     }
 
-    private function obtenerCicloMaximo(Alumno $alumno, $semestre, $ciclo_estudiante)
+    private function obtenerCicloMaximo(Alumno $alumno, $semestre)
     {
-        $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
-            ->distinct()->orderBy('Semestre', 'ASC')->first();
-        $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : $semestre;
-        $semestreoriginalEstudiante = $alumno->SemestreIngreso ? $alumno->SemestreIngreso : $semestreoriginalEstudiante;
-        $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
-            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
+        $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
+        $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
 
-        if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
-            $ciclo_maximo_consecutivo = 6;
-        } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
-            $ciclo_maximo_consecutivo = 8;
-        } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
-            $ciclo_maximo_consecutivo = 9;
-        } elseif ($ciclo_estudiante == 7 || $ciclo_estudiante == 8) {
-            $ciclo_maximo_consecutivo = 10;
-        } else {
-            $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
-        }
-
-
-        //return compact('ciclo_estudiante','ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
-
-        return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;
+        return $ciclo_maximo->ciclo_id;
     }
 
     private function obtenPromediosAnteriores(Alumno $alumno, $semestre)
     {
-        $promedios = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
-            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
-        ]))->first();
+        $resumen_academico = $alumno->getCondicionAcademica($semestre);
 
-        $creditos_posibles = 24;
-        $condicion = 'Irregular';
-        if ($promedios->creditosmatriculados == $promedios->creditosaprobados) {
-            $condicion = 'Regular';
-            $creditos_posibles = 24;
-        }
-        if ($promedios->creditosaprobados >= 12) {
-            $condicion = 'Regular';
-            $creditos_posibles = 24;
-            if ($promedios->promediosemestreanterior >= 13) {
-                $condicion = 'Regular excepcional';
-                $creditos_posibles = 25;
-            }
-        }
-        if ($promedios->creditos_restantes <= 29 && $condicion != 'Irregular') {
-            $condicion = 'Regular última matrícula';
-            $creditos_posibles = 29;
-        }
-
-        /**
-         * 6: Alumnos en riesgo que aprobaron sus cursos
-         */
-        if ($alumno->forzar_regular == 4) {
-            $condicion = 'Regular';
-            $creditos_posibles = 24;
-        }
-        if ($alumno->forzar_regular == 5) {
-            $condicion = 'Irregular';
-            $creditos_posibles = 16;
-        }
-        if ($alumno->forzar_regular == 6) {
-            $condicion = 'Irregular';
-            $creditos_posibles = 24;
-        }
-        if ($alumno->forzar_regular == 7) {
-            $condicion = 'Regular';
-            $creditos_posibles = 27;
-        }
-
-        $promedios->condicion = $condicion;
-        $promedios->creditos_posibles = $creditos_posibles;
-        return $promedios;
+        return $resumen_academico;
     }
 
     /**
@@ -553,5 +555,23 @@ class MatriculaController extends Controller
         $valida_matricula->mensaje = utf8_encode($valida_matricula->mensaje);
         $valida_matricula->estado = $valida_matricula->estado == 1 ? true : false;
         return $valida_matricula;
+    }
+
+    public function guardarJustificacionEspecial(Alumno $alumno, Request $request)
+    {
+        if (guard() != 'admin') {
+            abort(403);
+        }
+
+        $semestre = $this->inicializarSemestre($request);
+        $alumno->justificaciones_matricula_especial()->delete();
+        $alumno->justificaciones_matricula_especial()->create([
+            'semestre' => $semestre,
+            'justificacion' => utf8_decode($request->get('justificacion'))
+        ]);
+
+        return response([
+            'message' => 'Justificación guardada'
+        ], 200);
     }
 }

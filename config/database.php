@@ -65,6 +65,32 @@ return [
             'strict' => false,
             'engine' => null,
         ],
+        'biblioteca' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_BIBLIOTECA', 'localhost'),
+            'database' => env('DB_DATABASE_BIBLIOTECA', 'forge'),
+            'port' => env('DB_PORT_BIBLIOTECA', '3306'),
+            'username' => env('DB_USERNAME_BIBLIOTECA', 'forge'),
+            'password' => env('DB_PASSWORD_BIBLIOTECA', ''),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+            'engine' => null,
+        ],
+        'tesoreria' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_TESORERIA', 'localhost'),
+            'database' => env('DB_DATABASE_TESORERIA', 'forge'),
+            'port' => env('DB_PORT_TESORERIA', '3306'),
+            'username' => env('DB_USERNAME_TESORERIA', 'forge'),
+            'password' => env('DB_PASSWORD_TESORERIA', ''),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+            'engine' => null,
+        ],
 
         'pgsql' => [
             'driver' => 'pgsql',
@@ -76,6 +102,18 @@ return [
             'charset' => 'utf8',
             'prefix' => '',
             'schema' => 'public',
+        ],
+
+        'posgrado' => [
+            'driver' => 'pgsql',
+            'host' => env('DB_HOST_PG', 'localhost'),
+            'port' => env('DB_PORT_PG', '5432'),
+            'database' => env('DB_DATABASE_PG', 'forge'),
+            'username' => env('DB_USERNAME_PG', 'forge'),
+            'password' => env('DB_PASSWORD_PG', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'schema' => 'app',
         ],
 
         'sqlsrv' => [

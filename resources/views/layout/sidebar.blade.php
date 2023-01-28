@@ -22,7 +22,7 @@
                             <a href="#" class="list-group-item">
                                 <i class="demo-pli-male icon-lg icon-fw"></i> Perfil
                             </a>
-                            <a href="#" class="list-group-item">
+                            <a href="/preferencias" class="list-group-item">
                                 <i class="demo-pli-gear icon-lg icon-fw"></i> Configuración
                             </a>
                             <a href="#" class="list-group-item">
@@ -99,22 +99,7 @@
                         </div>
                     </div-->
 
-                    <ul id="mainnav-menu" class="list-group">
-                        <li class="list-divider"></li>
-                        <li class="list-header">Plataformas</li>
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sva', 'url' => '/sva',
-                  'icon' => 'ti-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria',
-                    'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
-                        <li class="list-divider"></li>
-                        <li class="list-header">Licenciamiento</li>
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/reportes',
-                  'icon' => 'pli-folder-with-document', 'text' => 'Reportes', 'is_title' => true, 'class'=> ''])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index2', 'url' => '/normativa',
-                       'icon' => 'pli-file-clipboard-file-text', 'text' => 'Normatividad', 'is_title' => true])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index3', 'url' => '/manuales',
-                 'icon' => 'pli-books', 'text' => 'Manuales', 'is_title' => true])
-                    </ul>
+                    @include('layouts.common.adicionales_sidebar', ['sga' => false])
 
                 </div>
                 <div class="nano-pane">
@@ -122,9 +107,6 @@
                 </div>
             </div>
         </div>
-        <!--================================-->
-        <!--End menu-->
-
     </div>
 </nav>
 

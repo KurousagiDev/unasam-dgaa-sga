@@ -28,12 +28,12 @@ class RequerimientoMateriaController extends Controller
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
 
-        $semestres = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_requerimiento_materias_index ?', [
-            $departamento->id
+        $semestres = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_requerimiento_materias_index ?, ?, ?', [
+            $departamento->id, semestre_adelanto(), existe_semestre_adelanto()
         ]));
 
         $semestres->map(function ($semestre) {
-            $semestre->activo = $semestre->semestre == config('settings.semestre');
+            $semestre->activo = existe_semestre_adelanto() ? ($semestre->semestre == semestre_adelanto()) : ($semestre->semestre == semestre_actual());
             return $semestre;
         });
 
@@ -70,6 +70,7 @@ class RequerimientoMateriaController extends Controller
     public function show($departamento, $semestre, Request $request)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
+
         $semestre = Semestre::findOrFail($semestre);
 
         if ($request->has('pdf')) {
@@ -78,14 +79,7 @@ class RequerimientoMateriaController extends Controller
             ]));
             $filtro_escuela = $this->asignarVariable('escuela_id', '', $request);
             $filtro_solicitados = $this->asignarVariable('solo_solicitados', 0, $request);
-
-
-            $cursos->map(function ($curso) {
-                $curso->curso = utf8_encode($curso->curso);
-                $curso->escuela = utf8_encode($curso->escuela);
-                $curso->solicitado = $curso->requerimiento_id ? true : false;
-                return $curso;
-            });
+            $cursos = $this->convierteConsultaAObjeto($cursos);
 
             if ($filtro_escuela != '') {
 
@@ -98,6 +92,7 @@ class RequerimientoMateriaController extends Controller
 
 
             return PDF::loadView('app.departamento.requerimiento_materias.print', compact('semestre', 'departamento', 'cursos'))
+                ->setOrientation('landscape')
                 ->stream('Requerimientos de materias - ' . $departamento->nombre . ' - ' . $semestre->Semestre . '.pdf');
         }
         return view('app.departamento.requerimiento_materias.show', compact('semestre', 'departamento'));
@@ -111,7 +106,6 @@ class RequerimientoMateriaController extends Controller
      */
     public function edit($id)
     {
-
     }
 
     /**

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: Jorge
@@ -23,6 +24,7 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::resource('escuela.convalidacion_interna', 'Web\Escuela\ConvalidacionInternaController');
     Route::resource('escuela.equivalencias', 'Web\Escuela\EquivalenciasController');
     Route::resource('escuela.requerimientos', 'Web\Escuela\RequerimientoMateriaController');
+    Route::resource('escuela.curso_semestre', 'Web\Escuela\CursoSemestreController');
     Route::resource('escuela.cambio_grupos', 'Web\Escuela\CambioGruposController');
     Route::resource('escuela.paralelos', 'Web\Escuela\ParalelosController');
     Route::resource('carta', 'CartaController');
@@ -40,16 +42,40 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::get('escuela/{escuela}/reporte/{semestre}/consolidado', 'ReporteEscuelaController@reporteConsolidado')->name('escuela.reporte.consolidado.index');
 
 
+    Route::get('escuela/{escuela}/validacion_matricula', 'Web\Escuela\ValidacionMatriculaController@index')->name('escuela.validacion_matricula.index');
     Route::resource('escuela.validacion_silabo', 'Web\Escuela\ValidacionSilaboController');
+    Route::resource('escuela.s03', 'Web\Escuela\ReporteS03Controller');
     Route::get('escuela.cursoprogramado', 'Web\Escuela\ValidacionSilaboController@ver_recomendacion')->name('escuela.ver_recomendacion');
 
+
+    Route::resource('escuela.no_presenciales', 'Web\Escuela\NoPresencialesController');
+    Route::resource('escuela.virtuales', 'Web\Escuela\CursosVirtualesController');
+    Route::resource('escuela.adaptacion_no_presencial', 'Web\Escuela\AdaptacionNoPresencialController');
+    Route::resource('escuela.analisis_no_presencial', 'Web\Escuela\AnalisisNoPresencialController');
+    Route::get('escuela/{escuela}/constancia_no_presencial', 'Web\Escuela\AnalisisNoPresencialController@constancia');
+    Route::post('escuela/{escuela}/constancia_no_presencial', 'Web\Escuela\AnalisisNoPresencialController@subirConstancia');
+
+
+    Route::resource('escuela.egresados', 'Web\Escuela\EgresadosController');
+
+
+    Route::get('escuelas/bi', 'EscuelaController@bi');
+
+    /**
+     * Evaluacion Recursos
+     */
+    Route::resource('escuela.evaluacion_recursos_digitales', 'Web\Escuela\EvaluacionRecursosDigitalesController');
+
+
+    Route::get('/escuelas/{escuela}/criticos_virtuales', 'Web\Escuela\CriticosVirtualesController@index');
+    Route::get('/api/escuelas/{escuela}/criticos_virtuales', 'Api\Escuela\CriticosVirtualesController@index');
+    Route::patch('/api/escuelas/{escuela}/criticos_virtuales/{critico_id}', 'Api\Escuela\CriticosVirtualesController@update');
 });
 
 
 Route::group(['middleware' => ['web', 'director_escuela']], function () {
     Route::get('escuela/{escuela}/carga/imprimir', 'Web\Escuela\CargaController@create_print')->name('escuela.carga.imprimir');
     Route::resource('escuela.carga', 'Web\Escuela\CargaController');
-
 });
 
 /**
@@ -108,12 +134,12 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('escuela.plan_estudios', 'Web\Escuela\PlanEstudiosController');
     Route::get('escuela/{escuela}/cargarplan', 'Web\Escuela\PlanEstudiosController@cargarplan')->name('cargarplan');
     Route::get('plan/{plan_id}/cargarunidades', 'Web\Escuela\PlanEstudiosController@cargarunidades')->name('cargarunidades');
-    Route::get('escuela/{escuela}/verplan','Web\Escuela\PlanEstudiosController@verplan')->name('verplan');
-    Route::get('escuela/{escuela}/verplan_usako','Web\Escuela\PlanEstudiosController@verplan_usako')->name('verplan_usako');
-    Route::get('escuela/{escuela}/verobservaciones','Web\Escuela\PlanEstudiosController@ver_Observaciones')->name('verobservaciones');
-    Route::get('escuela/verescuelas','Web\Escuela\PlanEstudiosController@ver_escuelas')->name('verescuelas');
-    Route::get('escuela/verespecialidad','Web\Escuela\PlanEstudiosController@escuelas')->name('verespecialidad');
-    Route::get('escuela/verplanes','Web\Escuela\PlanEstudiosController@verplanes')->name('verplanes');
+    Route::get('escuela/{escuela}/verplan', 'Web\Escuela\PlanEstudiosController@verplan')->name('verplan');
+    Route::get('escuela/{escuela}/verplan_usako', 'Web\Escuela\PlanEstudiosController@verplan_usako')->name('verplan_usako');
+    Route::get('escuela/{escuela}/verobservaciones', 'Web\Escuela\PlanEstudiosController@ver_Observaciones')->name('verobservaciones');
+    Route::get('escuela/verescuelas', 'Web\Escuela\PlanEstudiosController@ver_escuelas')->name('verescuelas');
+    Route::get('escuela/verespecialidad', 'Web\Escuela\PlanEstudiosController@escuelas')->name('verespecialidad');
+    Route::get('escuela/verplanes', 'Web\Escuela\PlanEstudiosController@verplanes')->name('verplanes');
 
     /**
      * plan de estudios-Oficina de calidad
@@ -133,5 +159,5 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     /**
      * Archivos
      */
-    Route::get('mejora_competencias','HomeController@mejora_competencias');
+    Route::get('mejora_competencias', 'HomeController@mejora_competencias');
 });

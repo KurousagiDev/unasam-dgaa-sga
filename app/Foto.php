@@ -10,6 +10,10 @@ class Foto extends Model
 {
     use SoftDeletes;
 
+    protected $connection = 'sqlsrv';
+
+    protected $table = 'sga.fotos';
+
     protected $fillable = [
         'notificar', 'foto_correcta', 'alumno_id', 'semestre', 'mensaje', 'revisado'
     ];
@@ -23,5 +27,10 @@ class Foto extends Model
     public function alumno()
     {
         return $this->belongsTo(Alumno::class, 'alumno_id', 'alumno');
+    }
+
+    public function getMensajeAttribute($value)
+    {
+        return utf8_encode($value);
     }
 }

@@ -6,6 +6,7 @@ use App\CargaLectiva;
 use App\Ciclo;
 use App\Escuela;
 use App\Http\Controllers\Controller;
+use App\Models\Audit\IngresoHorario;
 use App\Models\Maestros\Ambiente;
 use App\Semestre;
 use App\Trabajador;
@@ -28,7 +29,14 @@ class Horario2Controller extends Controller
 
     public function show(Escuela $escuela, $semestre, Request $request)
     {
-        //abort(403, 'Los horarios están siendo procesados según acuerdo de asamblea universtiaria.');
+
+        IngresoHorario::create([
+            'perfil_id' => $escuela->getId(),
+            'perfil_type' => get_class($escuela),
+            'ingresante_id' => user()->getId(),
+            'ingresante_type' => get_class(user()),
+            'correcto' => 1
+        ]);
 
         if (guard() == 'alumno') {
             if ($escuela->horario()) {
@@ -99,7 +107,8 @@ class Horario2Controller extends Controller
         });
 
         $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
-        $semestre = config('settings')->semestre;
+       // $semestre = config('settings')->semestre;
+        $semestre = '2019-2';
         $escuelas = user()->escuelas;
 
 

@@ -53,7 +53,7 @@
                     <q-field label="Fecha" stack-label>
                         <template v-slot:control>
                             <div class="self-center full-width no-outline"
-                                 tabindex="0">{{$seguimiento->created_at}}</div>
+                                 tabindex="0">{{--\Carbon\Carbon::parse($seguimiento->created_at)->format('d/m/Y')--}}</div>
                         </template>
                     </q-field>
                 </div>

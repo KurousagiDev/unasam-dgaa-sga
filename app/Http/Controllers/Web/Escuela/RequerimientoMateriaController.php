@@ -24,6 +24,10 @@ class RequerimientoMateriaController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
+        if (!user()->administrador()) {
+         //   abort(403, 'No está dentro de las fechas');
+        }
+
         $semestre = $this->inicializarSemestre($request);
         $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
         $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();

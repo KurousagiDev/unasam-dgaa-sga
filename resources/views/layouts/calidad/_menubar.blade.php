@@ -22,13 +22,13 @@
         <q-list>
 
             @if (guard()=='alumno')
-                @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria'])
+                @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/'])
             @endif
             @if (guard()=='docente')
                 @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria/dashboard/trabajador/'.user()->getId()])
             @endif
             @if (guard()=='admin')
-                @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria'])
+                @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/'])
             @endif
 
             @if (guard()=='alumno')

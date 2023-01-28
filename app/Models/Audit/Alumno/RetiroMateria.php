@@ -2,6 +2,7 @@
 
 namespace App\Models\Audit\Alumno;
 
+use App\RendimientoEliminado;
 use Illuminate\Database\Eloquent\Model;
 
 class RetiroMateria extends Model
@@ -11,4 +12,9 @@ class RetiroMateria extends Model
 
     protected $fillable = ['alumno_id', 'retirador_id', 'retirador_type', 'semestre', 'rendimiento_eliminado_id', 'motivo'];
 
+
+    public function rendimiento()
+    {
+        return $this->belongsTo(RendimientoEliminado::class, 'rendimiento_eliminado_id', 'id');
+    }
 }

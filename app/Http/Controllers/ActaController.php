@@ -52,11 +52,11 @@ class ActaController extends Controller
         $cursos_programados = CursoProgramado::programados($semestre)->get();
         // $cursos_en_actas = Acta::where('semestre', $semestre)->select('curso_programado_id')->get();
         $cursos_programados = $cursos_programados->load('acta');
-
-        $cursos_programados->map(function ($curso) {
+        $docentes = Trabajador::select('NombreCompleto', 'Trabajador', 'DepartamentoAcademico')->whereIn('Trabajador', $cursos_programados->pluck('TrabajadorTeoria')->toArray())->get();
+        $cursos_programados->map(function ($curso) use ($docentes) {
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
-            $docente = $curso->trabajadorteoria()->select('NombreCompleto', 'Trabajador', 'DepartamentoAcademico')->first();
+            $docente = $docentes->whereLoose('Trabajador', $curso->TrabajadorTeoria)->first();
             $curso->docente = utf8_encode($docente ? $docente->NombreCompleto : '--');
             $curso->departamento_academico = $docente ? ($docente->departamento ? $docente->departamento->nombre : '-') : '--';
             return $curso;
@@ -122,10 +122,13 @@ class ActaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         if (guard() == 'docente') {
-            abort(403, 'Proceso de validación finalizada');
+          //  abort(403, 'Proceso de validación finalizada');
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
-            }
+            }/*
+            if(!$curso_programado->no_presencial){
+                abort(403, 'El coordinador de nivelación no ha señalado que este curso se puede dictar de manera no presencial.');
+            }*/
         }
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         Nota::whereIn('formula_id', $formulas)->where('valor', 21)->update([
@@ -151,6 +154,9 @@ class ActaController extends Controller
             'Curricula' => $curso_programado->Curricula
         ])->firstOrFail();
         $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
+        if (user()->administrador()) {
+          // dd($notas);
+        }
         return view('app.actas.edit', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
     }
 
@@ -281,6 +287,7 @@ class ActaController extends Controller
     public function getNotas($alumnos, $variables, $notas_bd, $curso = '')
     {
         $notas = [];
+        $aplazados = Aplazado::where('curso_programado_id', $curso->CursoProgramado)->get();
 
         foreach ($alumnos as $key => $alumno) {
             $nota = [];
@@ -289,11 +296,15 @@ class ActaController extends Controller
             $nota['variables'] = [];
 
             if ($curso) {
-                $aplazado = Aplazado::where('alumno', $alumno->getId())->where('curso_programado_id', $curso->CursoProgramado)->first();
+                //$aplazado = Aplazado::where('alumno', $alumno->getId())->where('curso_programado_id', $curso->CursoProgramado)->first();
+                $aplazado = $aplazados->whereLoose('alumno', $alumno->getId())->first();
+
                 $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
                 $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
                 $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
-                $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
+               // $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
+                $nota['aplazado'] = $aplazado ? '--' : '--'; // En nivelacion
+                
             }
 
             foreach ($variables as $key2 => $variable) {

@@ -15,11 +15,20 @@ class AuthServiceProvider extends ServiceProvider
     protected $policies = [
         'App\Model' => 'App\Policies\ModelPolicy',
         'App\Alumno' => 'App\Policies\AlumnoPolicy',
+        'App\Curso' => 'App\Policies\CursoPolicy',
         'App\Escuela' => 'App\Policies\EscuelaPolicy',
+        'App\DepartamentoAcademico' => 'App\Policies\DepartamentoAcademicoPolicy',
         'App\Silabo' => 'App\Policies\SilaboPolicy',
         'App\Docente' => 'App\Policies\DocentePolicy',
+        'App\Models\Sga\FichaSalud' => 'App\Policies\FichaSaludPolicy',
+        'App\Models\Sga\Voucher' => 'App\Policies\VoucherPolicy',
+        'App\Rendimiento' => 'App\Policies\RendimientoPolicy',
         /* Plan estudios */
-        'App\Models\Sga\PlanEstudio' => 'App\Policies\PlanEstudios\PlanPolicy'
+        'App\Models\Sga\PlanEstudio' => 'App\Policies\PlanEstudios\PlanPolicy',
+        /* Indicadores calidad */
+        'App\Models\Calidad\Proceso' => 'App\Policies\Calidad\ProcesoPolicy',
+        'App\Models\Calidad\Indicador' => 'App\Policies\Calidad\IndicadorPolicy',
+       // \App\Models\Sga\Voucher::class => \App\Policies\VoucherPolicy::class
     ];
 
     /**

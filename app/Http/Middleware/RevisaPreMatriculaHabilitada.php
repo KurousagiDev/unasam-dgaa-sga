@@ -20,12 +20,13 @@ class RevisaPreMatriculaHabilitada
         }
         if (!user()->administrador()) {
             if (guard() == 'alumno') {
-                if (config('settings.matricula') == 0) {
-                    abort(403, 'Periodo de prematrícula finalizado');
+                if (config('settings.prematricula') == 0) {
+                    abort(403, 'Periodo de prematrícula no está dentro de las fechas establecidas');
                 }
             }
+
             if (config('settings.validacion_matricula') == 0) {
-                abort(403, 'Periodo de prematrícula finalizado');
+                abort(403, 'Periodo de prematrícula no está dentro de las fechas establecidas');
             }
         }
         return $next($request);

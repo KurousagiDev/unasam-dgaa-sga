@@ -11,6 +11,7 @@ use App\Http\Requests\DepartamentoRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Models\RequerimientoMateria;
 
 class RequerimientoMateriaController extends Controller
 {
@@ -61,13 +62,9 @@ class RequerimientoMateriaController extends Controller
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_requerimiento_materias_show_listar_cursos ?,?', [
             $departamento->id, $semestre->Semestre
         ]));
-        $cursos->map(function ($curso) {
-            $curso->curso = utf8_encode($curso->curso);
-            $curso->escuela = utf8_encode($curso->escuela);
-            $curso->solicitado = $curso->requerimiento_id ? true : false;
-            return $curso;
-        });
-        $escuelas = $cursos->pluck('escuela', 'escuela_id');
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+        $escuelas = $cursos->pluck('escuela', 'escuela_id')->values();
         return compact('cursos', 'escuelas');
     }
 
@@ -89,9 +86,20 @@ class RequerimientoMateriaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update($departamento, $semestre, Request $request)
     {
-        //
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $semestre = Semestre::findOrFail($semestre);
+
+        $requerimiento = RequerimientoMateria::findOrFail($request->get('requerimiento_id'));
+        $requerimiento->solicitado = $request->get('solicitar');
+        $requerimiento->updated_by = user()->getId();
+        $requerimiento->save();
+
+        $solicitado = $request->get('solicitar');
+        $requerimiento_id = $requerimiento->id;
+
+        return compact('solicitado', 'requerimiento_id');
     }
 
     /**

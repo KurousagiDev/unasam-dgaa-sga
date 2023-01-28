@@ -18,11 +18,12 @@
             <h3 class="panel-title">
                 {{$curso->datoscurso->Nombre}}
             </h3>
-            <input type="hidden" id="curso" value="{{$curso}}">
+
             <input type="hidden" id="alumnos" value="{{$alumnos}}">
             <input type="hidden" id="formulas" value="{{$formulas}}">
             {{-- <input type="hidden" id="variables" value="{{$variables}}">
-             <input type="hidden" id="notas" value="{{$notas}}">--}}
+             <input type="hidden" id="notas" value="{{$notas}}">
+               <input type="hidden" id="curso" value="{{$curso}}">--}}
         </div>
         <div class="panel-body">
             <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax complete="Completado">
@@ -105,7 +106,7 @@
                 //   notas: []
             },
             ready: function () {
-                this.curso = JSON.parse($('#curso').val());
+          //      this.curso = JSON.parse($('#curso').val());
                 this.alumnos = JSON.parse($('#alumnos').val());
                 this.formulas = JSON.parse($('#formulas').val());
                 // this.variables = JSON.parse($('#variables').val());
@@ -121,7 +122,7 @@
                     break;
                 }
 
-                $('#curso').remove();
+            //    $('#curso').remove();
                 $('#alumnos').remove();
                 $('#formulas').remove();
                 //  $('#variables').remove();

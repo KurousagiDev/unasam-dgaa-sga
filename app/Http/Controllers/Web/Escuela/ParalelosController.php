@@ -26,11 +26,31 @@ class ParalelosController extends Controller
         ]);
 
         $alumnos = $this->convierteConsultaAObjeto(collect($alumnos));
+        $alumnos = $alumnos->whereLoose('puede_llevar_paralelos', true);
+        $alumnos->map(function($a) use ($semestre) {
+            $a->cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_paralelos_edit_listar_materias ?,?', [
+                $a->codigo, $semestre
+            ]))->count();
+            $a->tiene_paralelos = $a->cursos > 0;
+            $a->es_regular = false;
+            $promedios = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior_solo_alumno ?,?", [
+                $a->codigo, $semestre
+            ]))->first();
+
+            if ($promedios->creditosmatriculados == $promedios->creditosaprobados) {
+                $a->es_regular = true;
+            }
+            if ($promedios->creditosaprobados >= 12) {
+                $a->es_regular = true;
+            }
+
+            return $a;
+        });
 
         if ($request->has('solo_activos')) {
 
         }
-        $alumnos = $alumnos->whereLoose('puede_llevar_paralelos', true);
+        $alumnos = $alumnos->whereLoose('puede_llevar_paralelos', true)->whereLoose('tiene_paralelos', true)->whereLoose('es_regular', true);
         $escuelas = user()->escuelas;
         return view('app.escuela.paralelos.index', compact('escuela', 'alumnos', 'escuelas'));
     }
@@ -79,6 +99,10 @@ class ParalelosController extends Controller
 
         $alumno = Alumno::findOrFail($alumno);
         if ($alumno->Escuela != $escuela->escuela_id) {
+            abort(403);
+        }
+
+        if(!user()->administrador) {
             abort(403);
         }
 

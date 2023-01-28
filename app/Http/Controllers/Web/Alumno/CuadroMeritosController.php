@@ -19,7 +19,9 @@ class CuadroMeritosController extends Controller
     public function index(Alumno $alumno)
     {
         $ciclos = Ciclo::select('Ciclo')->where('Ciclo', 'NOT LIKE', '%E%')->get();
-
+        if(!user()->administrador()){
+            abort(403, 'Consulta de cuadro de méritos suspendida temporalmente');
+        }
         return view('app.alumno.cuadro_meritos.index', compact('alumno','ciclos'));
     }
 

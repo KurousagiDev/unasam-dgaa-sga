@@ -109,7 +109,7 @@
             },
             methods: {
                 activar: function () {
-                    this.$http.patch('/alumno/{{$alumno->getId()}}', {
+                    this.$http.patch('/alumno/{{$alumno->getId()}}/activar', {
                         Activo: !this.activo
                     }).then(function (response) {
                         swal('Completado', 'Verificado', 'success');

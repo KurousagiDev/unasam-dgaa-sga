@@ -59,6 +59,7 @@
                                     <th>N°</th>
                                     <th>Código</th>
                                     <th>Alumno</th>
+                                    <th>Correo</th>
                                     <th>Vez</th>
                                 </tr>
                                 </thead>
@@ -68,6 +69,7 @@
                                         <td>{{$key+1}}</td>
                                         <td>{{$alumno->Alumno}}</td>
                                         <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
+                                        <td>{{utf8_encode($alumno->correo_institucional)}}</td>
                                         <td>{{$alumno->veces}}</td>
                                     </tr>
                                 @endforeach

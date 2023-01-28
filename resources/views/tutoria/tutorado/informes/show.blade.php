@@ -70,7 +70,7 @@
                         @foreach($informe->dificultades as $dificultad)
                             <q-item tag="label" v-ripple>
                                 <q-item-section>
-                                    <q-item-label>{{ $dificultad->nombre }}</q-item-label>
+                                    <q-item-label>{{ utf8_encode($dificultad->nombre) }}</q-item-label>
                                 </q-item-section>
                             </q-item>
                         @endforeach

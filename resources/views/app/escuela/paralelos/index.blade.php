@@ -27,7 +27,7 @@
                 </div>
                 <div class="col-md-4">
                     <label>&nbsp;</label><br>
-                    <a href="'/escuela/'+escuela_id+'/paralelos'" class="btn btn-primary btn-labeled fa fa-hand-o-up">
+                    <a :href="'/escuela/'+escuela_id+'/paralelos'" class="btn btn-primary btn-labeled fa fa-hand-o-up">
                         Seleccionar
                     </a>
                 </div>
@@ -39,26 +39,34 @@
                         <tr>
                             <th>Código</th>
                             <th>Alumno</th>
-                            <th width="10%">Puede llevar paralelos</th>
+                            <th width="10%">Es regular</th>
                             <th>Creditos restantes</th>
                             <th>Descripción</th>
+                            <th width="10%">Tiene paralelos</th>
                             <th></th>
                         </tr>
                         </thead>
                         <tbody>
                         @foreach($alumnos as $alumno)
                             <tr>
-                                <td>{{$alumno->codigo}}</td>
+                                <td class="text-center">{{$alumno->codigo}}</td>
                                 <td>{{$alumno->nombre_completo}}</td>
                                 <td class="text-center">
-                                    @if($alumno->puede_llevar_paralelos)
+                                    @if($alumno->es_regular)
                                         <span class="label label-success">Sí</span>
                                     @else
                                         <span class="label label-danger">No</span>
                                     @endif
                                 </td>
-                                <td>{{$alumno->creditos_restantes>=0?$alumno->creditos_restantes:0}}</td>
+                                <td class="text-right">{{$alumno->creditos_restantes>=0?$alumno->creditos_restantes:0}}</td>
                                 <td>{{$alumno->descripcion}}</td>
+                                <td class="text-center">
+                                    @if($alumno->tiene_paralelos)
+                                        <span class="label label-success">Sí</span>
+                                    @else
+                                        <span class="label label-danger">No</span>
+                                    @endif
+                                </td>
                                 <td>
                                     <a href="{{route('escuela.paralelos.edit', [$escuela->id,$alumno->codigo])}}"
                                        class="btn btn-xs btn-bordered-mint btn-hover-mint">

@@ -63,9 +63,10 @@ class PreMatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-            if (!$estado_alumno->esta_matriculado) {
+          /*  if (!$estado_alumno->esta_matriculado) {
                 abort(403, 'Usted no se encuentra matriculado el semestre 2018-2.');
             }
+          */
             if (!$alumno->Activo) {
                 abort(403, 'Alumno no activo');
             }
@@ -119,13 +120,8 @@ class PreMatriculaController extends Controller
          * TODO
          * Generalizar para todos los ciclos de nivelación
          */
-        if ($semestre == '2018-0') {
-            return redirect(route('nivelacion.alumno.prematricula.show', [$alumno, $semestre]));
-        }
-        if ($semestre == '2019-2') {
-            if (!user()->administrador()) {
-                abort(403, 'No se puede imprimir una ficha para la prematrícula');
-            }
+        if (!user()->administrador()) {
+            abort(403, 'No se puede imprimir una ficha para la prematrícula');
         }
 
         $semestre = Semestre::findOrFail($semestre);
@@ -137,6 +133,7 @@ class PreMatriculaController extends Controller
                 ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2018-0')
                 ->where('Semestre', '!=', '2019-0')
+                ->where('Semestre', '!=', '2020-0')
                 ->count();
         });
 
@@ -258,7 +255,9 @@ class PreMatriculaController extends Controller
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
         RendimientoEliminado::create($rendimiento_audit);
-
+        if($rendimiento->Semestre != config('settings.semestre')){
+            abort(403);
+        }
         $rendimiento->delete();
     }
 

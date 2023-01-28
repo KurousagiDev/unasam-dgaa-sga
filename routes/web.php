@@ -78,6 +78,8 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
 
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::get('escuela/{escuela}/matricula/comparacion', 'ResumenMatriculaController@comparacion')->name('escuela.matricula.comparacion'); // De Routes ANtiguo
+
     Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
 
 
@@ -95,7 +97,8 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('padron/general', 'PadronController@general');
     Route::get('padron/especifico', 'PadronController@especifico');
     Route::get('padron/guia', 'PadronController@alumnosCurso');
-    Route::get('indicadores/silabos/por_semana/{semestre}', 'IndicadorController@silabosPorSemana');
+    
+    Route::get('indicadores/silabos/por_semana/{semestre}', 'IndicadoresController@silabosPorSemana');
 });
 
 Route::delete('semestres', 'Maestros\SemestreController@delete');
@@ -114,6 +117,7 @@ Route::get('manuales', 'ReporteController@manuales');
 Route::get('privacidad', 'ReporteController@privacidad');
 Route::get('miembros_de_mesa', 'ReporteController@miembrosDeMesa');
 Route::get('sva', 'ReporteController@sva');
+Route::post('sva/reset_password', 'ReporteController@svaResetPassword');
 Route::get('indicadores', 'ReporteController@indicadores')->name('indicadores.index');
 Route::get('desaprobados/general', 'ReporteController@desaprobadosGeneral');
 
@@ -121,7 +125,7 @@ Route::get('test2', 'TestController@test2');
 
 Route::resource('facultad', 'FacultadController');
 Route::resource('escuela', 'EscuelaController');
-Route::resource('egresados', 'Web\Escuela\EgresadosController');
+Route::get('egresados', 'ReporteController@egresados');
 
 /**
  * Econometria 2 - Economia - Desde 2014.
@@ -168,34 +172,92 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
  */
 Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
     Route::resource('plan', 'Web\PlanEstudios\PlanesController');
+    Route::get('plan/{plan}/edit2', 'Web\PlanEstudios\PlanesController@edit2');
+    Route::get('plan/{plan}/test', 'Web\PlanEstudios\PlanesController@show_test');
+    Route::get('plan/{plan}/reunion', 'Web\PlanEstudios\PlanesController@reunion')->name('plan_estudios.plan.reunion');
+    Route::get('plan/{plan}/observaciones', 'Web\PlanEstudios\PlanesController@observaciones')->name('plan_estudios.plan.observaciones');
+    /**Finales**/
     Route::get('plan/{plan}/datos_generales', 'Web\PlanEstudios\PlanesController@datosGenerales')->name('plan_estudios.plan.datos_generales');
+    Route::get('plan/{plan}/descripcion_carrera', 'Web\PlanEstudios\PlanesController@descripcionCarrera')->name('plan_estudios.plan.descripcion_carrera');
+    Route::get('plan/{plan}/estudio_demanda', 'Web\PlanEstudios\PlanesController@estudioDemanda')->name('plan_estudios.plan.estudio_demanda');
+    Route::get('plan/{plan}/modelo_educativo', 'Web\PlanEstudios\PlanesController@modeloEducativo')->name('plan_estudios.plan.modelo_educativo');
+    Route::get('plan/{plan}/perfil_egreso', 'Web\PlanEstudios\PlanesController@perfilEgreso')->name('plan_estudios.plan.perfil_egreso');
+    Route::get('plan/{plan}/cursos', 'Web\PlanEstudios\PlanesController@cursos')->name('plan_estudios.plan.cursos');
+    Route::get('plan/{plan}/equivalencias', 'Web\PlanEstudios\PlanesController@equivalencias')->name('plan_estudios.plan.equivalencias');
+    Route::get('plan/{plan}/area_general', 'Web\PlanEstudios\PlanesController@areaGeneral')->name('plan_estudios.plan.area_general');
+    Route::get('plan/{plan}/plan_estudios', 'Web\PlanEstudios\PlanesController@planEstudios')->name('plan_estudios.plan.plan_estudios');
+    Route::get('plan/{plan}/perfil_docente', 'Web\PlanEstudios\PlanesController@perfilDocente')->name('plan_estudios.plan.perfil_docente');
+    Route::get('plan/{plan}/implementacion_curriculo', 'Web\PlanEstudios\PlanesController@implementacionCurriculo')->name('plan_estudios.plan.implementacion_curriculo');
+    Route::get('plan/{plan}/graduacion', 'Web\PlanEstudios\PlanesController@graduacion')->name('plan_estudios.plan.graduacion');
+    Route::get('plan/{plan}/recursos', 'Web\PlanEstudios\PlanesController@recursos')->name('plan_estudios.plan.recursos');
+    Route::get('plan/{plan}/coherencia', 'Web\PlanEstudios\PlanesController@coherencia')->name('plan_estudios.plan.coherencia');
+    Route::get('plan/{plan}/valoracion', 'Web\PlanEstudios\PlanesController@valoracion')->name('plan_estudios.plan.valoracion');
+    /** Departamentos */
+
+    Route::resource('departamento.cursos', 'Web\PlanEstudios\Departamento\CursosController');
+    Route::post('cursos/{curso}/observaciones_sumilla', 'Web\PlanEstudios\Departamento\CursosController@guardarObservaciones')->name('plan_estudios.cursos.observaciones_sumilla');
+    Route::delete('observaciones_sumilla/{observacion}', 'Web\PlanEstudios\Departamento\CursosController@eliminarObservacion')->name('plan_estudios.observaciones_sumilla.delete');
+
+    /**Temporales**/
     Route::get('plan/{plan}/diagnostico', 'Web\PlanEstudios\PlanesController@diagnostico')->name('plan_estudios.plan.diagnostico');
     Route::get('plan/{plan}/areas_formacion', 'Web\PlanEstudios\PlanesController@areasFormacion')->name('plan_estudios.plan.areas_formacion');
     Route::get('plan/{plan}/organizacion', 'Web\PlanEstudios\PlanesController@organizacion')->name('plan_estudios.plan.organizacion');
     Route::get('plan/{plan}/sumillas', 'Web\PlanEstudios\PlanesController@sumillas')->name('plan_estudios.plan.sumillas');
     Route::get('plan/{plan}/perfil_docente', 'Web\PlanEstudios\PlanesController@perfilDocente')->name('plan_estudios.plan.perfil_docente');
-    Route::get('plan/{plan}/graduacion', 'Web\PlanEstudios\PlanesController@graduacion')->name('plan_estudios.plan.graduacion');
-    Route::get('plan/{plan}/recursos', 'Web\PlanEstudios\PlanesController@recursos')->name('plan_estudios.plan.recursos');
+    //Route::get('plan/{plan}/graduacion', 'Web\PlanEstudios\PlanesController@graduacion')->name('plan_estudios.plan.graduacion');
+    //Route::get('plan/{plan}/recursos', 'Web\PlanEstudios\PlanesController@recursos')->name('plan_estudios.plan.recursos');
 });
 
 /**
  * Evaluacion del logro de competencias
  */
 Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'administrador']], function () {
+    Route::get('/', 'Web\EvaluacionCompetencias\HomeController@home');
     Route::resource('trabajador.curso', 'Web\EvaluacionCompetencias\CursosController');
     Route::resource('trabajador.notas', 'Web\EvaluacionCompetencias\Cursos\NotasController');
     Route::resource('carga.indicadores', 'Web\EvaluacionCompetencias\IndicadoresController');
     Route::resource('carga.pesos', 'Web\EvaluacionCompetencias\PesosController');
     Route::resource('carga.notas', 'Web\EvaluacionCompetencias\NotasController');
+    Route::resource('alumno.notas', 'Web\EvaluacionCompetencias\Alumno\NotasController');
 
     Route::get('trabajador/{trabajador}/reportes/notas', 'Web\EvaluacionCompetencias\Trabajador\ReportesController@notas')->name('evaluacion_competencias.reportes.notas.general');
     Route::get('trabajador/{trabajador}/reportes/notas/{carga}', 'Web\EvaluacionCompetencias\Trabajador\ReportesController@carga')->name('evaluacion_competencias.reportes.notas.detalle');
  });
 
+
 /**
- * Indicadores de calidad
+ * Biblioteca
  */
-Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'administrador']], function () {
-    Route::resource('proceso', 'Web\Calidad\ProcesosController');
-    Route::resource('proceso.indicador', 'Web\Calidad\Procesos\IndicadoresController');
+Route::group(['prefix' => 'biblioteca', 'middleware' => ['web', 'director_escuela']], function () {
+    Route::get('departamento', 'Web\Biblioteca\DocentesController@escuela')->name('biblioteca.departamento');
+    Route::get('departamento/todas', 'Web\Biblioteca\DocentesController@escuelaAll')->name('biblioteca.departamento.todos');
+    Route::get('escuela', 'Web\Biblioteca\AlumnosController@escuela')->name('biblioteca.escuela');
+    Route::get('escuela/todas', 'Web\Biblioteca\AlumnosController@escuelaAll')->name('biblioteca.escuela.todos');
+    Route::get('libros', 'Web\Biblioteca\AlumnosController@libros')->name('biblioteca.libros');
+    Route::get('libros/todos', 'Web\Biblioteca\AlumnosController@librosAll')->name('biblioteca.libros.todos');
 });
+
+Route::group(['prefix' => 'campus', 'middleware' => ['web']], function () {
+    Route::get('escuela/{escuela}/seleccion', 'Web\Escuela\SvaController@seleccion')->name('escuela.sva.seleccion');
+    Route::get('escuela/{escuela}/alumnos/{semestre}', 'Web\Escuela\SvaController@alumnos')->name('escuela.sva.alumnos');
+    Route::get('escuela/{escuela}/docentes/{semestre}', 'Web\Escuela\SvaController@docentes')->name('escuela.sva.docentes');
+});
+
+
+/** TODO
+ *
+ * Modificar esto para que no esté en alumno
+ *
+ */
+Route::get('constancias/verificar/{constancia}', 'AlumnoController@constanciaVerifica')->name('app.constancia.show');
+Route::get('contancia_meritos/{orden}', 'AlumnoController@constanciaVerificaPronabecAntiguo');
+
+
+
+ /**
+  * Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'calidad']], function () {
+ Route::resource('proceso', 'Web\Calidad\ProcesosController');
+ Route::resource('proceso.indicador', 'Web\Calidad\Procesos\IndicadoresController');
+ });
+
+  */

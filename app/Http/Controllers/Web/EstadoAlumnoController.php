@@ -50,13 +50,9 @@ class EstadoAlumnoController extends Controller
      */
     public function show($alumno)
     {
-        $alumno = Alumno::select('id', 'alumno', 'NombreCompleto', 'Escuela')->where('id', $alumno)
-            ->with('estados.detalle_estado', 'suspension', 'escuela')->firstOrFail();
-        $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
-        $alumno->estados->map(function($estado){
-            $estado->detalle_estado->descripcion = utf8_encode($estado->detalle_estado->descripcion);
-            return $estado;
-        });
+        $alumno = Alumno::select('id', 'alumno', 'NombreCompleto', 'Escuela')->where('alumno', $alumno)
+            ->with('estados.detalle_estado', 'suspensiones', 'suspension', 'escuela')->firstOrFail();
+        $alumno = $this->convierteModeloAObjeto(collect($alumno));
         return collect([
             'alumno' => $alumno
         ]);

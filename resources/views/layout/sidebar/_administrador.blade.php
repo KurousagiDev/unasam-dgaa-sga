@@ -78,11 +78,22 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
+        @include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Solicitud de cursos', 'is_title' => true])
+
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher', 'icon' => 'pli-receipt','text' => 'Validación de váuchers', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/validacion_matricula', 'icon' => 'pli-receipt-2','text' => 'Validación de matrícula', 'is_title' => true])
+
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_planes_index', 'url' => '/escuela/verplanes','icon' => 'ti-book', 'text' => 'Planes actualizados', 'is_title' => true, 'new' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_carga_create', 'url' => route('escuela.carga.create', user()->escuelas->first()),'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
 
-        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2018-0']), 'text' => 'Requerimientos prematrícula', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_curso_semestre_index', 'url' => route('escuela.curso_semestre.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Oferta de cursos', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_criticos_virtuales_index', 'url' => '/escuelas/'.user()->escuelas->first()->id.'/criticos_virtuales', 'icon' => 'pli-exclamation', 'text' => 'Cursos críticos', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'pli-gowalla', 'text' => 'Requerimiento de cursos', 'is_title' => true])
+
         {{--Escuelas--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_index', 'url' => route('escuela.index'), 'text' => 'Índice', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_egresados_index', 'url' => route('escuela.egresados.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Egresados', 'is_title' => true, 'new' => true])
+
         {{--Plan Curricular--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.reporte.consolidado.index', [user()->escuelas->first(),'semestre'=>'2019-1']),'icon' => 'ti-id-badge', 'text' => 'Reporte consolidado', 'is_title' => true])
@@ -98,6 +109,8 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()), 'text' => 'Impresión de preactas', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cambio_grupos_index', 'url' => route('escuela.cambio_grupos.index', user()->escuelas->first()), 'text' => 'Cambio de grupos', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_encuestas_index', 'url' => route('escuela.encuesta.index', user()->escuelas->first()),'text' => 'Encuestas por alumno', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_reportes_orden_merito', 'url' => route('app.escuela.reportes.orden_merito', user()->escuelas->first()),'icon' => 'ti-id-badge', 'text' => 'Costancia de rendimiento académico', 'is_title' => true])
+
 
         <a href="{{route('escuela.reincorporacion.index', [user()->escuelas->first()])}}">
             <div>
@@ -133,8 +146,31 @@
         'icon' => 'ti-calendar', 'text' => 'Resultados encuestas', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
          'text' => 'Carga y horarios docentes', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
-        'text' => 'Programación de carga', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_carga_academica_index', 'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()), 'icon'=>'ti-ruler-pencil', 'text' => 'Distribución de carga académica', 'is_title' => true])
+
+    </ul>
+</li>
+<li>
+    <a href="#">
+        <i class="fa fa-book"></i>
+        <span class="menu-title">Biblioteca</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Encuesta Académica--}}
+
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_docentes_todos', 'url' => route('biblioteca.departamento.todos'),
+         'text' => 'Docentes', 'icon' => 'pli-teacher', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_docentes', 'url' => route('biblioteca.departamento'),
+        'icon' => 'pli-teacher', 'text' => 'Docentes por departamento', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos_todos', 'url' => route('biblioteca.escuela.todos'),
+         'text' => 'Alumnos', 'icon' => 'fa fa-user', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos', 'url' => route('biblioteca.escuela'),
+        'icon' => 'pli-student-male', 'text' => 'Alumnos por escuela', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_libros', 'url' => route('biblioteca.libros'),
+        'icon' => 'ti-book', 'text' => 'Materiales', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_libros_todos', 'url' => route('biblioteca.libros.todos'),
+        'icon' => 'ti-book', 'text' => 'Materiales por escuela', 'is_title' => false])
     </ul>
 </li>
 

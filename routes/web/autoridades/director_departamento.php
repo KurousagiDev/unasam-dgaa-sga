@@ -13,6 +13,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('departamento/{departamento}/carga/imprimir', 'Web\Departamento\CargaController@create_print')->name('departamento.carga.imprimir');
 
     Route::resource('escuela.dni', 'Web\Escuela\DniController');
+    Route::resource('escuela.voucher', 'Web\Escuela\VoucherController');
 
 
     /**
@@ -20,14 +21,19 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      */
     Route::get('departamento/{departamento}/procesos/carga_academica', 'Web\Departamento\ProcesosController@carga_academica')->name('departamento.procesos.carga_academica');
     Route::resource('departamento.requerimiento_materia', 'Web\Departamento\RequerimientoMateriaController');
-    Route::resource('departamento.carga', 'Web\Departamento\CargaController');
 
+    Route::get('departamentos/carga/cambios', 'Web\Departamento\CargaController@prepararCambioCarga')->name('departamentos.carga.cambios.index');
+    Route::patch('departamentos/carga/cambios', 'Web\Departamento\CargaController@ejecutarCambioCarga')->name('departamentos.carga.cambios.update');
+
+    Route::resource('departamento.carga', 'Web\Departamento\CargaController');
     Route::resource('departamento.integracion', 'Web\Departamento\IntegracionController');
 
     /**
      * Supervisión de cumplimiento de ingreso de recursos al SGA
      */
     Route::get('departamento/{departamento}/procesos/cumplimiento', 'Web\Departamento\ProcesosController@cumplimiento')->name('departamento.procesos.cumplimiento');
+    Route::get('departamento/{departamento}/cumplimiento2', 'Web\Departamento\Supervision\CumplimientoController@index2')->name('departamento.cumplimiento.index2');
+    Route::get('departamento/{departamento}/cumplimiento2/{semestre}', 'Web\Departamento\Supervision\CumplimientoController@show2')->name('departamento.cumplimiento.show2');
     Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');
 
     /**
@@ -60,3 +66,4 @@ Route::get('departamento/{departamento}/asistencia/{semestre}/trabajador/{trabaj
 Route::get('departamento/{departamento}/sva/{semestre_id}','Web\Departamento\SvaController@show')->name('departamento.sva.show');
 
 
+Route::get('departamento/{departamento}/analisis_no_presencial', 'Web\Escuela\AdaptacionNoPresencialController@departamento')->name('departamento.analisis_no_presencial');

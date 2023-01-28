@@ -250,5 +250,12 @@
         $(document).ready(function () {
             init();
         });
+
+        /*
+         $("#imag").append(myDiagram.makeImage({
+         scale: 0.8,
+         type: "image/png"
+         }));
+         */
     </script>
 @endsection

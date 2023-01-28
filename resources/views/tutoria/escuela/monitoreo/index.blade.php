@@ -103,7 +103,7 @@
                         sortable: true
                     },
                     {name: 'informes', align: 'right', label: 'Informes', field: 'informes', sortable: true},
-                    {name: 'constancia', align: 'right', label: 'Informes', field: 'informes', sortable: true}
+                    {name: 'constancia', align: 'right', label: 'Constancia', field: 'constancia', sortable: true}
                 ]
             },
             created: function () {

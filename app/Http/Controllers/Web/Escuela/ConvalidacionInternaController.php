@@ -145,6 +145,10 @@ class ConvalidacionInternaController extends Controller
          *
          * Insertar el rendimiento eliminado en la table rendimiento eliminados
          */
+        if(guard() == 'alumno'){
+            abort(403);
+        }
+
         $rendimiento = Rendimiento::findOrFail($rendimiento);
         $rendimiento->delete();
     }

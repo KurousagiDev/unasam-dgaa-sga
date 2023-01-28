@@ -6,18 +6,25 @@ use App\Models\Alumno\Estado;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Suspension;
 use App\Models\Audit\Alumno\RetiroMateria;
+use App\Models\Audit\ErrorMatricula;
 use App\Models\Certificados\Solicitud;
-use App\Models\Evaluacion\Progreso;
+use Evaluacion\Models\Progreso;
 use App\Models\Sga\CompromisoAlumno;
+use App\Models\Sga\JustificacionEspecial;
+use App\Models\Sga\UsuarioTema;
+use App\Models\Sga\Voucher;
 use App\Models\Tutoria\Tutor;
 use App\Models\Tutoria\Tutorado;
-
+use App\Traits\AsignaVariables;
 use Carbon\Carbon;
+use DB;
 use Fenos\Notifynder\Notifable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Tesoreria\Models\Recibo;
 
 class Alumno extends Authenticatable
 {
+    use AsignaVariables;
     use Notifable;
 
     protected $connection = 'sqlsrv';
@@ -42,7 +49,7 @@ class Alumno extends Authenticatable
     protected $fillable = [
         'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento',
         'Curricula', 'Varon', 'Activo', 'razon_desactivado', 'matricula_especial', 'reconsiderado',
-        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo', 'ModalidadIngreso'
+        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo', 'ModalidadIngreso', 'correo_institucional'
     ];
 
     protected $dates = [
@@ -54,13 +61,36 @@ class Alumno extends Authenticatable
     ];
 
     /**
+     * Casts
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id' => 'string',
+        'alumno' => 'string',
+        'Activo' => 'boolean',
+        'activo' => 'boolean',
+        'pago' => 'boolean',
+        'tiene_dni_valido' => 'boolean',
+        'reconsiderado' => 'boolean',
+        'matricula_especial' => 'boolean',
+        'solicitoCarne' => 'boolean',
+        'solicitoCarne' => 'boolean',
+        'Varon' => 'integer',
+        'variable' => 'integer',
+        'pronabec' => 'boolean',
+        'encuestable' => 'boolean',
+        'actualizado' => 'boolean'
+    ];
+
+    /**
      * La escuela a la que pertenece el alumno
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function escuelas()
     {
-        return $this->belongsTo(\App\Escuela::class, 'Escuela');
+        return $this->belongsTo(Escuela::class, 'Escuela');
     }
 
     public function escuela()
@@ -94,7 +124,6 @@ class Alumno extends Authenticatable
     {
         return $this->hasMany(Foto::class, 'alumno_id', 'alumno');
     }
-
     /**
      * Retorna las imagenes del dni del usuario
      *
@@ -107,12 +136,27 @@ class Alumno extends Authenticatable
     }
 
     /**
+     * Retorna los vouchers
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+
+    public function vouchers()
+    {
+        return $this->hasMany(Voucher::class, 'alumno_id', 'alumno');
+    }
+
+    /**
      * Retorna las suspensiones del alumno por 3ra o 4ta matricula
      */
 
     public function suspension()
     {
-        return $this->hasOne(Suspension::class);
+        return $this->hasOne(Suspension::class)->orderBy('semestre_suspension', 'DESC');
+    }
+    public function suspensiones()
+    {
+        return $this->hasMany(Suspension::class);
     }
 
     /**
@@ -124,11 +168,11 @@ class Alumno extends Authenticatable
         return $this->hasMany(Estado::class);
     }
 
+
     public function estado()
     {
         return $this->hasOne(Estado::class);
     }
-
 
     /**
      * Retorna los retiros de materia del alumno
@@ -139,25 +183,6 @@ class Alumno extends Authenticatable
     {
         return $this->hasMany(RetiroMateria::class, 'alumno_id');
     }
-
-    /**
-     * Casts
-     *
-     * @var array
-     */
-    protected $casts = [
-        'id' => 'string',
-        'alumno' => 'string',
-        'Activo' => 'boolean',
-        'activo' => 'boolean',
-        'pago' => 'boolean',
-        'tiene_dni_valido' => 'boolean',
-        'reconsiderado' => 'boolean',
-        'matricula_especial' => 'boolean',
-        'solicitoCarne' => 'boolean',
-        'Varon' => 'integer',
-        'variable' => 'integer'
-    ];
 
 
     public function getFacultad()
@@ -200,6 +225,9 @@ class Alumno extends Authenticatable
         $this->setPrimaryKey('alumno');
         return $relation;
     }
+
+    /** Setters y Getters */
+
 
     /**
      * Formatea los nombres del estudiante
@@ -270,6 +298,133 @@ class Alumno extends Authenticatable
         //    return Carbon::parse($value)->format('d/m/Y');
     }
 
+    /** Fin Setters y Getters */
+
+    /** Attributes */
+
+    public function getCostoMatriculaAttribute()
+    {
+        $costo_matricula = 30;
+
+        if ($this->tipo_matricula == 'extemporanea') {
+            $costo_matricula = 45;
+        }
+        if ($this->tipo_matricula == 'ingresante') {
+            $costo_matricula = 40;
+        }
+        if ($this->Semestre == '2020-1') {
+            $costo_matricula = 0;
+        }
+
+        return $costo_matricula;
+    }
+
+
+    public function getTieneDniValidoAttribute()
+    {
+        if ($this->dnis()->count() < 1)
+            return false;
+
+        if (!$this->dnis()->first()->revisado)
+            return true;
+
+        if ($this->dnis()->first()->revisado && !$this->dnis()->first()->validado)
+            return false;
+
+        return true;
+    }
+
+    public function getSemestresEstudiadosAttribute()
+    {
+        return $this->rendimientos()->join('Semestre', 'Semestre.Semestre', '=', 'Rendimiento.Semestre')
+            ->join('Curso', function ($join) {
+                $join->on('Curso.Escuela', '=', 'Rendimiento.Escuela');
+                $join->on('Curso.Curricula', '=', 'Rendimiento.Curricula');
+                $join->on('Curso.Curso', '=', 'Rendimiento.Curso');
+            })
+            ->select(
+                'Semestre.orden',
+                'Rendimiento.Semestre as id',
+                'Rendimiento.Semestre as nombre',
+                DB::raw('COUNT(DISTINCT Rendimiento.Curso) as cursos, SUM(Rendimiento.Promedio * Curso.NumeroCreditos) as promedio, SUM(Curso.NumeroCreditos) AS creditos')
+            )
+            ->whereIn('Rendimiento.TipoAprobado', ['M', 'E'])
+            ->groupBy('Semestre.orden', 'Rendimiento.Semestre', 'Rendimiento.Semestre')
+            ->orderBy('Semestre.orden', 'desc')
+            ->get();
+    }
+
+    public function getResumenAcademico($semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        return DB::connection('sqlsrv')->select('sga.kw_alumno_resumen_academico ?,?', [$this->codigo, $semestre]);
+    }
+    public function getCondicionAcademica($semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        $resumen = DB::connection('sqlsrv')->select('sga.kw_alumno_resumen_academico ?,?', [$this->codigo, $semestre]);
+        $resumen = $this->convierteConsultaAObjeto($resumen)->first();
+
+        $creditos_posibles = 16;
+        $condicion = 'Irregular';
+        $color = 'danger';
+
+        /** Considerando cierre de malla como aprobar todos sus cursos el semestre anterior */
+        if ($resumen->creditos_anterior === $resumen->aprobados_anterior && $resumen->aprobados_anterior > 0) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+            $color = 'success';
+        }
+
+        if ($resumen->aprobados_anterior >= 12) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+            if ($resumen->ponderado_anterior >= 13) {
+                $condicion = 'Regular excepcional';
+                $creditos_posibles = 25;
+            }
+            $color = 'success';
+        }
+        if ($resumen->restantes <= 29 && $condicion != 'Irregular') {
+            $condicion = 'Regular última matrícula';
+            $creditos_posibles = 29;
+            $color = 'success';
+        }
+
+        if($creditos_posibles < $resumen->creditos_ciclo && $condicion != 'Irregular'){
+            $creditos_posibles = $resumen->creditos_ciclo;
+        }
+
+        if ($this->forzar_regular == 1) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+            $color = 'success';
+        }
+        $resumen->color = $color;
+        $resumen->condicion_academica = $condicion;
+        $resumen->creditos_posibles = $creditos_posibles;
+
+        return $resumen;
+    }
+    
+    public function getResumenAcademicoActualAttribute()
+    {
+        return $this->getResumenAcademico();
+    }
+
+    public function getResourceTypeAttribute()
+    {
+        return 'Alumno';
+    }
+
+    /** Fin Attributes */
+
     /**
      * Formatea la fecha de nacimiento en su ingreso a la BD;
      *
@@ -302,9 +457,8 @@ class Alumno extends Authenticatable
                 ->where('Curricula', $this->Curricula);
         }
         return $this->hasMany('App\Rendimiento', 'Alumno')
-            ->where('Escuela', $this->Escuela)
-            ->where('Curricula', $this->Curricula);
-
+            ->where('Rendimiento.Escuela', $this->Escuela)
+            ->where('Rendimiento.Curricula', $this->Curricula);
     }
 
     public function rendimientosSinCurricula($semestre = null)
@@ -343,7 +497,6 @@ class Alumno extends Authenticatable
             return false;
         }
         return false;
-
     }
 
     /**
@@ -364,6 +517,10 @@ class Alumno extends Authenticatable
      * @return bool
      */
     public function administrador()
+    {
+        return false;
+    }
+    public function administrador_general()
     {
         return false;
     }
@@ -412,6 +569,87 @@ class Alumno extends Authenticatable
     {
         return $this->morphMany(CompromisoAlumno::class, 'aceptante');
     }
+    public function temas()
+    {
+        return $this->morphMany(UsuarioTema::class, 'usuario');
+    }
+    public function getTemaAplicadoAttribute()
+    {
+        $tema = $this->temas()->first();
+        if (!$tema) {
+            $tema = new UsuarioTema();
+            $tema->disenio = 'all-headers';
+            $tema->disenio_old = 'a';
+            $tema->color = 'ocean';
+            $tema->modo_oscuro = 0;
+            $tema->tema = 'dark';
+        }
+
+        $auto = false;
+        switch ($tema->disenio) {
+            case 'full-header':
+                $url = "all-headers/{$tema->color}";
+                $url_old = "type-d/theme-{$tema->color}";
+                $tags = 'mn--sticky';
+                break;
+            case 'brand':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-b/theme-{$tema->color}";
+                $tags = '';
+                break;
+            case 'fair-header':
+                $url = "all-headers/{$tema->color}";
+                $url_old = "type-a/theme-{$tema->color}";
+                $tags = 'hd--fair mn--sticky';
+                break;
+            case 'primary-nav':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-c/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+            case 'all-headers':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-e/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+            default:
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-e/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+        }
+        $url_default = $url;
+        switch ($tema->modo_oscuro) {
+            case 0:
+                break;
+            case 1:
+                $url = 'light';
+                $url_old = "type-full/theme-light-full";
+                break;
+            case 2:
+                $url = 'dark';
+                $url_old = "type-full/theme-dark-full";
+                break;
+            case 3:
+                $url = $tema->tema;
+                $url_old = "type-full/theme-dark-full";
+                $auto = true;
+                break;
+            default:
+                $auto = false;
+                break;
+        }
+        return compact('url', 'tags', 'auto', 'url_default', 'url_old');
+    }
+
+    public function justificaciones_matricula_especial()
+    {
+        return $this->hasMany(JustificacionEspecial::class);
+    }
+    public function errores_matricula()
+    {
+        return $this->hasMany(ErrorMatricula::class);
+    }
 
     /**
      * Evaluaciones del docente
@@ -423,20 +661,6 @@ class Alumno extends Authenticatable
         return $this->morphMany(Progreso::class, 'usuario');
     }
 
-
-    public function getTieneDniValidoAttribute()
-    {
-        if ($this->dnis()->count() < 1)
-            return false;
-
-        if (!$this->dnis()->first()->revisado)
-            return true;
-
-        if ($this->dnis()->first()->revisado && !$this->dnis()->first()->validado)
-            return false;
-
-        return true;
-    }
 
     /**
      * Joins
@@ -462,6 +686,4 @@ class Alumno extends Authenticatable
     {
         return false;
     }
-
-
 }

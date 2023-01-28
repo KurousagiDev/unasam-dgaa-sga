@@ -27,7 +27,6 @@
         </ul>
     </li>
 
-
     <li id="ficha_index">
         <a href="{{route('trabajador.silabo.index', user()->getId())}}">
             <i class="fa fa-book"></i>
@@ -65,6 +64,9 @@
     @endif
     --}}
 @endif
+@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_departamento_cursos_index', 'url' => route('trabajador.ficha_salud.create', user()->Trabajador), 'icon' => 'pli-stethoscope','text' => 'Ficha de Salud', 'is_title' => true, 'new' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_departamento_cursos_index', 'url' => route('plan_estudios.departamento.cursos.index', user()->DepartamentoAcademico), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true, 'new' => false])
+
 <li id="trabajador_edit">
     <a href="{{route('trabajador.edit', user())}}">
         <i class="fa fa-lock"></i>
@@ -97,6 +99,14 @@
            </span>
     </a>
 </li>
+<li class="list-divider"></li>
+
+{{--
+<li class="list-header">Procesos</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/actualizacion_datos/create', 'icon' => 'pli-check','text' => 'Actualización de datos', 'is_title' => true, 'new' => true])
+--}}
+
+
 <li class="list-divider"></li>
 <li class="list-header">Asistencia</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.trabajador.show', user()->Trabajador),

@@ -2,11 +2,21 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('user.show', user()->id), 'icon' => 'ti-user','text' => 'Mis datos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('user.escuela.index', user()->id), 'icon' => 'ti-layout-grid4','text' => 'Escuelas', 'is_title' => true])
 
+<li class="list-divider"></li>
+<li class="list-header">Campus Digital</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_sva_show', 'url' => route('escuela.sva.seleccion',[user()->escuelas()->first(),config('settings.semestre')]),
+    'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => false])
+<li class="list-divider"></li>
+<li class="list-header">Procesos</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digitales_index', 'url' => route('escuela.evaluacion_recursos_digitales.index', [user()->escuelas->first()]),'icon' => 'pli-check-2', 'text' => 'Evaluación de recursos digitales', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'cursos_no_presenciales_index', 'url' => route('escuela.no_presenciales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Registro de no presenciales', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_matricula.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Validación de matrículas',  'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true])
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
-
-<li id="docente_index3">
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index', 'url' => route('departamento.cumplimiento.index2', user()->departamentos()->first()), 'icon' => 'ti-check-box', 'text' => 'Indicadores del desempeño docente', 'is_title' => true])
+<!--li id="docente_index3">
     <a href="{{route('prorateo.index', [user()->escuelas()->first()->getId(), 'semestre' => '2019-0'])}}" class="active">
 
             <i class="fa fa-dollar"></i>
@@ -16,9 +26,9 @@
             </span>
 
     </a>
-</li>
+</li-->
 
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2018-0']),'icon' => 'ti-file', 'text' => 'Requerimientos prematrícula', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Requerimientos', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.alumnos.index', user()->escuelas->first()),'icon' => 'ti-id-badge', 'text' => 'Reporte de matriculados', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_equivalencias_index', 'url' => route('escuela.equivalencias.index', user()->escuelas->first()),'icon' => 'ti-notepad', 'text' => 'Reportes curriculares', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()),'icon' => 'ti-printer', 'text' => 'Impresión de preactas', 'is_title' => true])
@@ -50,7 +60,7 @@
 @if(user()->departamentos()->count()>0)
     <li class="list-divider"></li>
     <li class="list-header">Departamento</li>
-    @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
+    @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()),
     'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
     @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
    'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
@@ -62,10 +72,7 @@
 <li class="list-header">Asistencia</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_asistencia_show', 'url' => route('departamento.asistencia.show',[user()->departamentos()->first(),config('settings.semestre')]),
     'icon' => 'ti-file', 'text' => 'Uso del registro de asistencia', 'is_title' => true])
-<li class="list-divider"></li>
-<li class="list-header">Campus Digital</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_sva_show', 'url' => route('departamento.sva.show',[user()->departamentos()->first(),config('settings.semestre')]),
-    'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true])
+
 
 @if(user()->laboratorios()->count()>0)
     <li class="list-divider"></li>

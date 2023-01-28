@@ -2,7 +2,7 @@
 
 namespace App\Traits;
 
-
+use App\Models\Asistencia\Alumno;
 use App\Semestre;
 
 trait AsignaVariables
@@ -14,9 +14,19 @@ trait AsignaVariables
     }
 
 
-    public function inicializarSemestre($request)
+    public function inicializarSemestre($request = null)
     {
+        if(is_null($request)){
+            $request = request();
+        }
         return $this->asignarVariable('semestre', config('settings.semestre'), $request);
+    } 
+     public function inicializarSemestreAdelantado($request = null)
+    {
+        if(is_null($request)){
+            $request = request();
+        }
+        return $this->asignarVariable('semestre', config('settings.semestre_adelanto')?:config('settings.semestre'), $request);
     }
 
     public function inicializarSelectorEscuelas($semestre_inicial = '2016-1')
@@ -40,8 +50,8 @@ trait AsignaVariables
         $semestres = Semestre::where('Semestre', '>=', $semestre_inicial)->orderBy('Semestre', 'Desc')->get();
 
         return $semestres;
-    }
-
+    }   
+    
     public function inicializarSede($request)
     {
         return $this->asignarVariable('sede', '01', $request);
@@ -67,8 +77,28 @@ trait AsignaVariables
                     array_set($array, substr($key, 0, (strlen($key) - 4)), (int)$value);
                     continue;
                 }
+                if ($this->endsWith($key, '_float')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 6)), number_format((float)$value, 2));
+                    continue;
+                }
+                if ($this->endsWith($key, '_double')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 7)), (float)$value);
+                    continue;
+                }
                 if ($this->endsWith($key, '_noencode')) {
                     array_set($array, substr($key, 0, (strlen($key) - 9)), $value);
+                    continue;
+                }  
+                if ($this->endsWith($key, '_date')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 5)), \Carbon\Carbon::parse($value)->format('d/m/Y'));
+                    continue;
+                }
+                if ($this->endsWith($key, '_datetime')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 9)), \Carbon\Carbon::parse($value)->format('d/m/Y h:i A'));
+                    continue;
+                }
+                if ($this->endsWith($key, '_money')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 6)), 'S/. ' . sprintf('%0.2f', $value));
                     continue;
                 }
                 if ($key == 'id') {
@@ -85,18 +115,37 @@ trait AsignaVariables
 
     public function convierteModeloAObjeto($collection)
     {
+        if (is_null($collection) /*|| $collection->isEmpty()*/) {
+            return collect(['id' => 0]);
+        }
         $collection = (array)collect(array_dot($collection));
 
         $items = collect([]);
-        foreach ($collection as $key => $campo) {
+        foreach ($collection as $key2 => $campo) {
             $array = [];
             foreach ($campo as $key => $value) {
                 if (is_array($value)) {
-                    if(is_array(collect($value)->first())){
+                    if (is_array(collect($value)->first())) {
                         array_set($array, $key, $this->convierteModelosAObjeto(collect($value)));
                         continue;
                     }
                     array_set($array, $key, $this->convierteModeloAObjeto(collect($value)));
+                    continue;
+                }
+                if ($key === 'id') {
+                    array_set($array, $key, (int)$value);
+                    continue;
+                }
+                if (is_int($value)) {
+                    array_set($array, $key, (int)$value);
+                    continue;
+                }
+                if ($this->endsWith($key, '_id')) {
+                    array_set($array, $key, (int)$value);
+                    continue;
+                }
+                if ($this->endsWith($key, '_int')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 4)), (int)$value);
                     continue;
                 }
                 if ($this->endsWith($key, '_boolean')) {
@@ -130,16 +179,28 @@ trait AsignaVariables
             $array = [];
             foreach ($campo as $key => $value) {
                 if (is_array($value)) {
-                    if(is_array(collect($value)->first())){
+                    if ($value === []) {
+                        array_set($array, $key, collect($value));
+                        continue;
+                    }
+                    if (is_array(collect($value)->first())) {
                         array_set($array, $key, $this->convierteModelosAObjeto(collect($value)));
                         continue;
                     }
                     array_set($array, $key, $this->convierteModeloAObjeto(collect($value)));
                     continue;
                 }
+                if ($key === 'id') {
+                    array_set($array, $key, (int)$value);
+                    continue;
+                }
                 if ($this->endsWith($key, '_boolean')) {
                     $valor = $value == 1;
                     array_set($array, substr($key, 0, (strlen($key) - 8)), $valor);
+                    continue;
+                }
+                if ($this->endsWith($key, '_int')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 4)), (int)$value);
                     continue;
                 }
                 if (is_bool($value)) {
@@ -148,10 +209,6 @@ trait AsignaVariables
                 }
                 if ($this->endsWith($key, '_noencode')) {
                     array_set($array, substr($key, 0, (strlen($key) - 9)), $value);
-                    continue;
-                }
-                if ($key == 'id') {
-                    array_set($array, $key, (int)$value);
                     continue;
                 }
                 $valor = utf8_encode($value);

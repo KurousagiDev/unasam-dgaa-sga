@@ -76,7 +76,7 @@
                             </div>
                         </div>
                     @endif
-                    <div class="row">
+                    <!--div class="row">
                         <div class="alert alert-warning">
                             <h4>Estimado estudiante
                             </h4>
@@ -87,7 +87,7 @@
                                 y horarios) y que no afecta la programación y ejecución de actividades del semetre
                                 2019-2.</p>
                         </div>
-                    </div>
+                    </div-->
                     <div class="row mar-top">
                         <div class="col-md-12">
                             <input type="hidden" id="ruta_obten_cursos"
@@ -97,8 +97,8 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <h4>Estudiante @{{ promedios.condicion }}
-                                        <small>Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b> créditos
-                                        </small>
+                                        <!--small>Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b> créditos
+                                        </small-->
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
@@ -198,7 +198,7 @@
             </ul>
             <hr>
             <ul class="list-group bg-trans">
-                <li class="list-group-item list-item-sm">
+                {{--}}<li class="list-group-item list-item-sm">
                     <h5 class="list-group-item-heading ">Monto de matrícula</h5>
 
                     <p class="list-group-item-text">S/ {{sprintf('%.2f',config('settings.monto_matricula'))}}</p>
@@ -208,6 +208,7 @@
 
                     <p class="list-group-item-text">S/ {{sprintf('%.2f',config('settings.monto_creditos'))}}</p>
                 </li>
+                --}}
                 <li class="list-group-item list-item-sm">
                     <h5 class="list-group-item-heading">Se permiten adelantar cursos:</h5>
 
@@ -217,11 +218,13 @@
                         <div class="label label-danger">No</div>
                     @endif
                 </li>
+                @if(config('settings.numero_maximo_cursos') !== 100)
                 <li class="list-group-item list-item-sm">
                     <h5 class="list-group-item-heading">Cursos máximos que puede llevar:</h5>
 
                     <p class="list-group-item-text">{{config('settings.numero_maximo_cursos')}}</p>
                 </li>
+                @endif
             </ul>
         </div>
         <div class="tab-pane fade in" id="tab_reportes">

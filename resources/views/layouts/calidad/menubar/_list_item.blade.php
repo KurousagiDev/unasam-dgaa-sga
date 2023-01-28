@@ -1,4 +1,4 @@
-<q-item href="{{$route}}" clickable tag="a">
+<q-item href="{{$route}}" :class="{'menu-border-left': active_menu === '{{$id}}'}" active-class="text-red-9" :active="active_menu === '{{$id}}'" clickable tag="a" @if(isset($id) && $id) id="{{$id}}" @endif>
     @if(isset($icon))
         <q-item-section avatar>
             <q-icon name="{{$icon}}"></q-icon>

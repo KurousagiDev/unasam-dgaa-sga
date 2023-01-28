@@ -11,7 +11,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-6">
-            <div class="panel panel-primary panel-bordered-primary" id="app">
+            <div class="panel" id="app">
 
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">

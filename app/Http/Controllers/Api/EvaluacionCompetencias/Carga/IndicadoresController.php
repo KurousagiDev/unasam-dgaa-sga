@@ -21,7 +21,12 @@ class IndicadoresController extends Controller
     public function index($carga)
     {
         $carga = CursoProgramado::findOrFail($carga);
-        $capacidades = $this->convierteModelosAObjeto($carga->datoscurso->capacidades()->with('indicadores','niveles')->get());
+        $capacidades = $this->convierteModelosAObjeto($carga->datoscurso->capacidades()
+            ->with(['indicadores' => function($q) use ($carga){
+                return $q->where('curso_programado_id', $carga->CursoProgramado);
+            },'niveles' => function($q) use ($carga){
+                return $q->where('curso_programado_id', $carga->CursoProgramado)->orderBy('desde');
+            }])->get());
         return compact('capacidades');
     }
 

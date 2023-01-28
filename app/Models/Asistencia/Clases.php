@@ -17,7 +17,8 @@ class Clases extends Model
     ];
 
     protected $casts = [
-        'validado' => 'boolean'
+        'validado' => 'boolean',
+        'regularizado' => 'boolean'
     ];
 
     public function alumnos()

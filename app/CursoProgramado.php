@@ -3,6 +3,8 @@
 namespace App;
 
 use App\Models\Asistencia\Sesiones;
+use App\Models\Sga\Departamento\NotificacionIncumplimiento;
+use App\Models\Sga\EvaluacionRecursosDigitales;
 use Illuminate\Database\Eloquent\Model;
 
 class CursoProgramado extends Model
@@ -16,6 +18,7 @@ class CursoProgramado extends Model
         'escuela' => 'integer',
         'revisado' => 'boolean',
         'completado' => 'boolean',
+        'no_presencial' => 'boolean',
         'modificable' => 'boolean'
     ];
     /*
@@ -31,7 +34,7 @@ class CursoProgramado extends Model
         'Nombredocente'
     ];
     protected $fillable = [
-        'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente', 'tipo', 'Capacidad', 'modificable'
+        'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id'
     ];
 
     public function datoscurso()
@@ -54,6 +57,11 @@ class CursoProgramado extends Model
     public function acta()
     {
         return $this->hasOne(Acta::class, 'curso_programado_id', 'CursoProgramado');
+    }
+
+    public function evaluaciones_recursos_digitales()
+    {
+        return $this->hasOne(EvaluacionRecursosDigitales::class, 'curso_programado_id', 'CursoProgramado');
     }
 
     public function silabo()
@@ -81,6 +89,16 @@ class CursoProgramado extends Model
     public function trabajador()
     {
         return $this->belongsTo(Trabajador::class, 'TrabajadorTeoria', 'Trabajador');
+    }
+
+    /**
+     * Retorna las notificaiones por incumplimiento de ingreso de recursos al sga del docente
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function notificaciones_incumplimiento()
+    {
+        return $this->hasMany(NotificacionIncumplimiento::class, 'curso_programado_id', 'CursoProgramado');
     }
 
     public function checkIfFormulaCorrecta()

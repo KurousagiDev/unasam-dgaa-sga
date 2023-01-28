@@ -12,6 +12,9 @@ class Tutorado extends Model
     protected $fillable = [
         'tutor_id'
     ];
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
 
     public function fichas()
     {

@@ -9,6 +9,18 @@
            </span>
     </a>
 </li>
+
+@if(user()->id === 97)
+    <li class="list-divider"></li>
+    <li class="list-header">Procesos</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digita2les_index', 'url' => '/certificaciones/alumnos','icon' => 'pli-check', 'text' => 'Emisión de certificados', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
+    @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digitales_index', 'url' => route('escuela.evaluacion_recursos_digitales.index', [user()->escuelas->first()]),'icon' => 'pli-check-2', 'text' => 'Evaluación de recursos digitales', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
+
+    <li class="list-divider"></li>
+    <li class="list-header">Campus Digital</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'departamento_sva_show', 'url' => route('escuela.sva.seleccion',[user()->escuelas()->first(),config('settings.semestre')]),
+        'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => true])
+@endif
 <li class="list-divider"></li>
 
 <li class="list-header">Alumnos</li>
@@ -112,3 +124,5 @@
 <li class="list-header">Otros</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index', ['departamento' => user()->departamentos()->first()->id]),
 'icon' => 'ti-calendar', 'text' => 'Resultados encuestas', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'api_index', 'url' => '/indicadores/api',
+'icon' => 'ti-link', 'text' => 'API Indicadores', 'is_title' => true])

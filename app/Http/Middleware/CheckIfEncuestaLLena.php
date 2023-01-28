@@ -2,19 +2,19 @@
 
 namespace App\Http\Middleware;
 
-use App\Alumno;
-use App\CargaLectiva;
-use App\Curricula;
 use App\Lectura;
-use App\Models\Alumno\Matricula;
-use App\Models\Alumno\Respuesta;
-use App\Models\Evaluacion\Emprendedor;
-use App\Models\Evaluacion\Progreso;
-use App\Models\Tutoria\Ficha;
-use App\Rendimiento;
+use Evaluacion\Models\ActualizacionDatos;
+use Evaluacion\Models\FichaDocente;
+use Evaluacion\Models\RenovacionDatosMoviles;
 use DB;
 use App\Encuesta;
 use Closure;
+use Evaluacion\Models\ActualizacionPerfil;
+use Evaluacion\Models\FeRetornoClases;
+use Evaluacion\Models\SeguimientoEstudiante;
+use Evaluacion\Models\SeguimientoIngresante;
+use Evaluacion\Models\ServicioEducativoAlumno;
+use Evaluacion\Models\ServicioEducativoDocente;
 
 class CheckIfEncuestaLlena
 {
@@ -27,43 +27,31 @@ class CheckIfEncuestaLlena
      */
     public function handle($request, Closure $next)
     {
-        //dd('docente');
         if (guard() == 'docente') {
-            return $next($request);
+
+            /*
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 10)->get()->isEmpty()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 11)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
+            }*/
+            return $next($request);
+        }
+        if (guard() == 'admin') {
+            if (user()->esDirectorEscuela() || user()->esDirectorDepartamento()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 24)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
             }
-        }
-        if (guard() == 'admin') {
             return $next($request);
-            if (Encuesta::where('user', user()->id)->get()->isEmpty() && user()->esDirectorEscuela()) {
-                return redirect(route('encuesta.index'));
-            }
         }
         if (guard() == 'alumno') {
+            
             /*
-            $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-2')->count();
-            if ($respuestas < 1 && user()->escuela->id == 9) {
-                return redirect(route('alumno.sondeo.create', user()->getId()));
-            }
-*/
-            /*  $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
-              if ($respuestas < 1 && user()->escuela->id == 9) {
-                  return redirect(route('alumno.sondeo.create', user()->getId()));
-              }
-            */
-
-            /*if(user()->dnis()->where('revisado', false)->orWhere('validado', true)->count() > 0){
-                return $next($request);
-            }
-            return redirect(route('alumno.edit', user()->getId()));*/
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 10)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }
+            if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
+                return redirect('/evaluaciones/fe_retorno_clases/create');
+            }*/
         }
         return $next($request);
     }
 }
-

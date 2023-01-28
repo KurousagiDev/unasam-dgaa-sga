@@ -9,6 +9,10 @@ class Configuracion extends Model
     protected $connection = 'sqlsrv';
     protected $table = 'tutoria.configuraciones';
 
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
+
     public function encuesta_satisfaccion()
     {
         return $this->hasOne(Encuesta::class, 'id', 'encuesta_satisfaccion_id');

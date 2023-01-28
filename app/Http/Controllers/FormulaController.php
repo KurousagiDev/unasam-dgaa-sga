@@ -30,10 +30,12 @@ class FormulaController extends Controller
      */
     public function create(Request $request)
     {
-        $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
+        $cursos = user()->cursoprogramado(config('settings')->semestre)->select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+            'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         if ($request->ajax() || $request->wantsJson()) {
-            $cursos = user()->cursoprogramado($request->get('semestre'))->get();
+            $cursos = user()->cursoprogramado($request->get('semestre'))->select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+                'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
             $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
             $cursos->map(function ($curso, $key) {
                 $curso->escuela_id = $curso->Escuela;
@@ -181,7 +183,8 @@ class FormulaController extends Controller
      */
     public function edit($id)
     {
-        $curso = CursoProgramado::findOrFail($id);
+        $curso = CursoProgramado::select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+            'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->findOrFail($id);
         if (guard() == 'docente') {
             if ($curso->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);

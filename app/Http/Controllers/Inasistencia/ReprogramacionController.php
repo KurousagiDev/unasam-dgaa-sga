@@ -102,7 +102,7 @@ class ReprogramacionController extends Controller
         $hora_ini = $fecha_inicio->hour;
         $fecha_inicio_original=$fecha_inicio->toDateTimeString();
 
-        $hora_fin = ($fecha_inicio->addHours($numhora))->hour;
+        $hora_fin = $fecha_inicio->addHours($numhora)->hour;
 
         $dia = $fecha_inicio->dayOfWeek + 1;
         $disponibles = DB::connection('sqlsrv')->select("exec asistencia.cr_mostrar_ambiente_disponible ?,?,?,?,?,?", [$semestre, $escuela,

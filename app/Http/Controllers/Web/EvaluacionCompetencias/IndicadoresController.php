@@ -27,9 +27,11 @@ class IndicadoresController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($carga)
     {
-        //
+        $carga = CursoProgramado::findOrFail($carga);
+
+        return view('evaluacion_competencias.trabajador.cursos.indicadores.create', compact('carga'));
     }
 
     /**

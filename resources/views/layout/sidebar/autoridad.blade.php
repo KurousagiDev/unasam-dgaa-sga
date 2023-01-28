@@ -4,6 +4,11 @@
 @if(user()->esCoordinadorNivelacion())
     @include('layout.sidebar._coordinador_nivelacion')
 @endif
+@if(user()->esSilabos())
+    <li class="list-divider"></li>
+    <li class="list-header">Sílabos</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true])
+@endif
 @if(user()->esAsesorJuridico())
     @include('layout.sidebar._asesor_juridico')
 @endif

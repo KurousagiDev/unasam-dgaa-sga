@@ -85,7 +85,7 @@ class SustitutorioController extends Controller
     {
         //    return;
         $curso = CursoProgramado::findOrFail($curso);
-
+        $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
         if ($curso->acta) {
             if ($curso->acta->aprobado) {
                 return response(['No puede modificar esta acta'], 403);
@@ -181,8 +181,8 @@ class SustitutorioController extends Controller
             $nota = Nota::where('formula_id', $alumno['variable'])->where('alumno', $alumno['alumno'])->first();
             if ($nota) {
                 Sustitutorio::create([
-                    'aplazado' => isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21,
-                  //  'aplazado' => 21,
+                      'aplazado' => isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21,
+                   // 'aplazado' => 21,
                     'sustitutorio' => isset($alumno['sustitutorio']) ? ($alumno['sustitutorio'] == '' ? 21 : $alumno['sustitutorio']) : 21,
                     'nota_id' => isset($alumno['nota_id']) ? $alumno['nota_id'] : $alumno['sustituibles'][0]['id']
                 ]);

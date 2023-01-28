@@ -60,6 +60,10 @@ return [
             'driver' => 'local',
             'root' => public_path('res/dnis'),
         ],
+        'dnis_actualizados' => [
+            'driver' => 'local',
+            'root' => public_path('res/dnis_actualizados'),
+        ],
         'public' => [
             'driver' => 'local',
             'root' => public_path('res'),

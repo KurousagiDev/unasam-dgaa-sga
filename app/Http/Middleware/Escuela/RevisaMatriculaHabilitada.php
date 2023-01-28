@@ -32,16 +32,26 @@ class RevisaMatriculaHabilitada
 
         if (guard() == 'alumno') {
             if (config('settings.matricula') == 0) {
-                return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas. Error 0x01');
+                if ($request->wantsJson()) {
+                    return response([
+                        'message' => 'La matrícula en esta escuela no está en las fechas permitidas para alumnos.'
+                    ], 403);
+                }
+                return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas para alumnos. Error 0x01');
             }
-            if($procesos > 0){
+            if ($procesos > 0) {
                 return $next($request);
             }
-            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas. Error 0x02');
+            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas para alumnos. Error 0x02');
         }
         if (guard() == 'admin') {
-            if (config('settings.validacion_matricula') == 0) {
+            if (config('settings.matricula') == 0) {
                 return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas. Error 0x03');
+            }
+            if (!user()->puede_matricular) {
+                if ($request->wantsJson()) {
+                    return response(['mensaje' => 'La matrícula en esta escuela no está en las fechas permitidas. Error 0x05'], 403);
+                }
             }
             return $next($request);
         }

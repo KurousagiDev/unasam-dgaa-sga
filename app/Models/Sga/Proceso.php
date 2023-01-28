@@ -12,4 +12,8 @@ class Proceso extends Model
     protected $fillable = [
         'nombre', 'codigo'
     ];
+
+    protected $casts = [
+        'pivot_permitido' => 'boolean'
+    ];
 }

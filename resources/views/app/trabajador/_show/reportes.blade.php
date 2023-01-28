@@ -99,24 +99,7 @@
                 <small class="text-muted">Formatos S01, S02 y S03: @{{ semestre }}</small>
             </div>
         </a>
-        {{--Regularizar Asistencia
 
-        href="{{route('asistencia.trabajador.reporte.regularizar', $trabajador->Trabajador)}}"
-        --}}
-{{--@if(user()->administrador())--}}
-        <a :href="'/asistencia/trabajador/{{$trabajador->Trabajador}}/regularizar?semestre='+semestre"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
-                    <i class="ti-write"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Regularizar asistencia</p>
-                <small class="text-muted">Ingresar asistencias de sesiones pasadas: @{{ semestre }}</small>
-            </div>
-        </a>
-        {{--@endif--}}
         {{--Reporte de asistencia del docente
         href="{{route('asistencia.trabajador.reporte.asistenciadocente', $trabajador->Trabajador)}}
         --}}

@@ -8,9 +8,9 @@
 
                     <!--Placeholder-->
                     <div id="grafico_matriculas_validadas"
-                         data-percent="{{round(100*$indicadores->actas_validadas / ($indicadores->actas_transferidas>0?$indicadores->actas_transferidas:1),2)}}"
+                         data-percent="{{round(100*$indicadores->actas_validadas / ($indicadores->cursos_programados>0?$indicadores->cursos_programados:1),2)}}"
                          class="pie-title-center">
-                        <span class="pie-value">{{round(100*$indicadores->actas_validadas / ($indicadores->actas_transferidas>0?$indicadores->actas_transferidas:1),2)}}
+                        <span class="pie-value">{{round(100*$indicadores->actas_validadas / ($indicadores->cursos_programados>0?$indicadores->cursos_programados:1),2)}}
                             %</span>
                     </div>
 
@@ -18,7 +18,7 @@
                 <div class="pad-all text-center">
                     <p class="text-semibold mar-no">Preactas validadas</p>
 
-                    <p class="text-2x">{{$indicadores->actas_validadas}} de {{$indicadores->actas_transferidas}}</p>
+                    <p class="text-2x">{{$indicadores->actas_validadas}} de {{$indicadores->cursos_programados}}</p>
 
                     <div class="row">
                         <a href="/actas/create?semestre={{$semestre}}" target="_blank" class="btn btn-info btn-block">Ver

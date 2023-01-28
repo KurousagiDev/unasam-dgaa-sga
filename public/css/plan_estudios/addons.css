@@ -18,6 +18,23 @@
     color: #ee4a47;
 }
 
+.btn-flat-warning {
+    background-color: #fff;
+    color: #d58512;
+}
+
+
+.btn-bordered-warning {
+    background-color: #fff;
+    border-color: #c47c0e !important;
+    color: #d58512;
+}
+
+.btn-flat-primary {
+    background-color: #fff;
+    color: #38a0f4;
+}
+
 .btn-bordered-primary {
     background-color: #fff;
     border-color: #42a5f5 !important;
@@ -27,6 +44,11 @@
 .btn-bordered-mint {
     background-color: #fff;
     border-color: #1f897f !important;
+    color: #1d8177;
+}
+
+.btn-flat-mint {
+    background-color: #fff;
     color: #1d8177;
 }
 

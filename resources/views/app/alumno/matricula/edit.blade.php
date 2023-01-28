@@ -31,6 +31,7 @@
                                         <th>Cur.</th>
                                         <th>Curso</th>
                                         <th>Ciclo</th>
+                                        <th>Vez</th>
                                         <th>Sección</th>
                                         <th>Grupo</th>
                                         <th>Fecha</th>
@@ -46,6 +47,7 @@
                                         <td>@{{ curso.curricula }}</td>
                                         <td>@{{ curso.nombre }}</td>
                                         <td>@{{ curso.ciclo }}</td>
+                                        <td>@{{ curso.veces }}</td>
                                         <td>@{{ curso.seccion }}</td>
                                         <td>@{{ curso.grupo }}</td>
                                         <td>@{{ curso.fecha_matricula }}</td>
@@ -64,6 +66,41 @@
                                 </table>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+    @if(user()->administrador())
+        <hr>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-bordered-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Retiros realizados</h3>
+                    </div>
+                    <div class="panel-body">
+                        <table class="table table-condensed">
+                            <thead>
+                            <tr>
+                                <th>Curso</th>
+                                <th>Semestre</th>
+                                <th>Motivo</th>
+                                <th>Usuario</th>
+                                <!--th>Fecha</th-->
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($retiros as $retiro)
+                                <tr>
+                                    <td>{{$retiro->rendimiento->curso->Nombre}}</td>
+                                    <td>{{$retiro->semestre}}</td>
+                                    <td>{{$retiro->motivo}}</td>
+                                    <td>{{$retiro->retirador_id}}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>

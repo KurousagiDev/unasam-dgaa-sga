@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\CursoProgramado;
+use App\Departamento;
+use App\DepartamentoAcademico;
 use App\Models\Sga\Inscripcion;
 use App\Semestre;
+use App\Silabo;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
 use DB;
@@ -84,9 +87,9 @@ class TrabajadorController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
+        $departamentos = user()->departamentos()->get();
 
-
-        return view('app.trabajador.create');
+        return view('app.trabajador.create', compact('departamentos'));
     }
 
     /**
@@ -108,7 +111,6 @@ class TrabajadorController extends Controller
         $datos['NombreCompleto'] = $request->get('ApellidoPaterno') . ' ' . $request->get('ApellidoMaterno') . ' ' . $request->get('Nombre');
         $datos['Observaciones'] = 'Creado por dir. departamento - ' . user()->getName();
         $datos['Activo'] = 0;
-        $datos['DepartamentoAcademico'] = user()->departamentos()->first()->id;
 
         $repetidos = Trabajador::where('Trabajador', $datos['Trabajador'])->get();
 
@@ -260,6 +262,20 @@ class TrabajadorController extends Controller
 
     public function carpeta(Trabajador $trabajador, Semestre $semestre)
     {
-        return view('app.trabajador.carpeta', compact('trabajador', 'semestre'));
+        $silabos = DB::connection('sqlsrv')->select('EXEC sga.kw_trabajador_silabo_index ?,?', [
+            $semestre->Semestre, $trabajador->Trabajador
+        ]);
+        $silabos = $this->convierteConsultaAObjeto($silabos);
+        $silabos->map(function($silabo) use ($semestre){
+            $silabo->silabo = Silabo::where([
+                'escuela_id' => $silabo->curso->escuela->id,
+                'curricula' => $silabo->curso->curricula,
+                'curso' => trim($silabo->curso->codigo),
+                'seccion' => $silabo->seccion,
+                'semestre' => $semestre->Semestre
+            ])->select('slug', 'id')->first();
+            return $silabo->tiene_silabo = !!$silabo->silabo;
+        });
+        return view('app.trabajador.carpeta', compact('trabajador', 'semestre', 'silabos'));
     }
 }

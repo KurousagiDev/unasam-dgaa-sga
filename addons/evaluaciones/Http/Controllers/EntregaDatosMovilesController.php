@@ -1,0 +1,39 @@
+<?php
+
+namespace Evaluacion\Http\Controllers;
+
+use App\Departamento;
+use Evaluacion\Models\ActualizacionDatos;
+use Evaluacion\Models\EntregaDatosMoviles;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class EntregaDatosMovilesController extends Controller
+{
+    public function create()
+    {
+        $departamentos = Departamento::with('provincias.distritos')->get();
+        $entrega = EntregaDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->first();
+        if (!$entrega) {
+            $entrega = new EntregaDatosMoviles();
+        }
+        // dd($departamentos->first()->provincias->first());
+        return view('addons.evaluaciones.entrega_datos_moviles.create', compact('departamentos', 'entrega'));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->all();
+        $data['localidad'] = utf8_decode($data['localidad']);
+        $data['direccion'] = utf8_decode($data['direccion']);
+        $data['usuario_type'] = get_class(user());
+        $data['usuario_id'] = user()->getId();
+
+        EntregaDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->delete();
+        EntregaDatosMoviles::create($data);
+
+        return redirect('/');
+    }
+}

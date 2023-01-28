@@ -334,7 +334,7 @@
             <div class="row">
                 <div class="col-md-4 pull-right">
 
-                    Huaraz, {{Carbon::now()->format('d \d\e M \d\e Y')}}
+                    Huaraz, {{Carbon\Carbon::now()->format('d \d\e M \d\e Y')}}
                 </div>
             </div>
             <hr>

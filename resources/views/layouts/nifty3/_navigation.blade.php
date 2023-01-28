@@ -1,0 +1,89 @@
+<!-- MAIN NAVIGATION -->
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+<nav id="mainnav-container" class="mainnav">
+    <div class="mainnav__inner">
+
+        <!-- Navigation menu -->
+        <div class="mainnav__top-content scrollable-content pb-5">
+
+            <!-- Profile Widget -->
+            <div class="mainnav__profile mt-3 d-flex3">
+
+                <div class="mt-2 d-mn-max"></div>
+
+                <!-- Profile picture  -->
+                <div class="mininav-toggle text-center py-2">
+                    <img class="mainnav__avatar img-md rounded-circle border" src="/res/fotos/{{ user()->alumno }}.jpg?{{ rand(1, 1000) }}" alt="Foto de perfil"
+                         onerror="{{ 'this.src="' . asset('images/av' . (!user()->Varon ? '8' : '1') . '.png' . '"') }}">
+                </div>
+
+                <div class="mininav-content collapse d-mn-max">
+                    <div class="d-grid">
+
+                        <!-- User name and position -->
+                        <button class="d-block btn shadow-none p-2" data-bs-toggle="collapse" data-bs-target="#usernav" aria-expanded="false"
+                                aria-controls="usernav">
+                            <span class="{{-- dropdown-toggle --}} d-flex justify-content-center align-items-center">
+                                <h6 class="mb-0 me-3">{{ utf8_encode(ucwords(strtolower(user()->NombreCompleto))) }}</h6>
+                            </span>
+                            <small class="text-muted">{{ user()->resource_type }}</small>
+                        </button>
+
+                        <!-- Collapsed user menu >
+                        <div-- id="usernav" class="nav flex-column collapse">
+                            <a href="#" class="nav-link d-flex justify-content-between align-items-center">
+                                <span><i class="pli-mail fs-5 me-2"></i><span class="ms-1">Messages</span></span>
+                                <span class="badge bg-danger rounded-pill">14</span>
+                            </a>
+                            <a href="#" class="nav-link">
+                                <i class="pli-male fs-5 me-2"></i>
+                                <span class="ms-1">Profile</span>
+                            </a>
+                            <a href="#" class="nav-link">
+                                <i class="pli-gear fs-5 me-2"></i>
+                                <span class="ms-1">Settings</span>
+                            </a>
+                            <a href="#" class="nav-link">
+                                <i class="pli-computer-secure fs-5 me-2"></i>
+                                <span class="ms-1">Lock screen</span>
+                            </a>
+                            <a href="#" class="nav-link">
+                                <i class="pli-unlock fs-5 me-2"></i>
+                                <span class="ms-1">Logout</span>
+                            </a>
+                        </div-->
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- End - Profile widget -->
+            @if (guard() == 'alumno')
+                @include('layouts.nifty3.navigation._alumno')
+            @endif
+            @if (guard() == 'admin')
+                @include('layouts.nifty3.navigation._autoridad')
+            @endif
+
+            @include('layouts.nifty3.common.adicionales_sidebar', ['sga' => false])
+
+        </div>
+        <!-- End - Navigation menu -->
+
+        <!-- Bottom navigation menu -->
+        <div class="mainnav__bottom-content border-top pb-2">
+            <ul id="mainnav" class="mainnav__menu nav flex-column">
+                <li class="nav-item">
+                    <a id="logout" href="/logout" class="nav-link collapsed">
+                        <i class="pli-unlock fs-5 me-2"></i>
+                        <span class="nav-label ms-1">Salir</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- End - Bottom navigation menu -->
+
+    </div>
+</nav>
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+<!-- END - MAIN NAVIGATION -->

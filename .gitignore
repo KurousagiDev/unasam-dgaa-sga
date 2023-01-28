@@ -3,8 +3,14 @@
 /node_modules
 /public/storage
 /public/res/actas
+/public/res/certificados
+/public/res/constancias_no_presenciales
+/public/res/dnis
+/public/res/dnis_actualizados
 /public/res/fotos
+/public/res/mallas_2
 /public/res/silabos
+/public/res/vouchers
 /public/css/bootstrap.min.css
 Homestead.yaml
 Homestead.json
@@ -15,3 +21,4 @@ Homestead.json
 */.idea
 .idea
 /.idea
+/vendor2

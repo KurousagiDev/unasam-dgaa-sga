@@ -9,6 +9,7 @@ class PreRequisito extends Model
     protected $connection = 'sqlsrv';
     protected $table = 'PreRequisito';
 
+    public $timestamps = false;
     protected $fillable = [
         'Escuela', 'Curricula', 'Curso', 'CursoPre'
     ];

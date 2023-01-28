@@ -3,7 +3,10 @@
 namespace App;
 
 use App\Models\Audit\Horario;
-use App\Models\Evaluacion\Progreso;
+use App\Models\Calidad\Proceso;
+use Evaluacion\Models\Progreso;
+use App\Models\Sga\ObservacionSumilla;
+use App\Models\Sga\UsuarioTema;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
@@ -56,6 +59,16 @@ class User extends Authenticatable
     public function escuelas()
     {
         return $this->belongsToMany(Escuela::class);
+    }
+
+    /**
+     * Retorna las escuelas del usuario
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function procesos_calidad()
+    {
+        return $this->belongsToMany(Proceso::class, 'calidad.proceso_user');
     }
 
     /**
@@ -122,6 +135,15 @@ class User extends Authenticatable
         return $this->roles->contains('id', '1');
 
     }
+    /**
+     * Retorna si el modelo es para planes curriculares
+     *
+     * @return mixed
+     */
+    public function esPlanesEstudios()
+    {
+        return $this->roles->contains('codigo', 'planes');
+    }
 
 
     /**
@@ -174,6 +196,16 @@ class User extends Authenticatable
         return $this->roles->contains('id', '105');
     }
 
+    /**
+     * Comprueba si el usuario es de tesoreria
+     *
+     * @return mixed
+     */
+    public function esTesoreria()
+    {
+        return $this->roles->contains('id', '115');
+    }
+
 
     /**
      * Comprueba si el usuario es jefe de laboratorio
@@ -197,13 +229,23 @@ class User extends Authenticatable
     }
 
     /**
+     * Comprueba si el usuario es para sistema calidad
+     *
+     * @return mixed
+     */
+    public function esSistemaCalidad()
+    {
+        return $this->roles->contains('codigo', 'indicadores_calidad');
+    }
+
+    /**
      * Comprueba si el usuario es solo para consultas
      *
      * @return mixed
      */
     public function esConsultas()
     {
-        return $this->username == 'URCA' || $this->username == 'JOGE' ? false : $this->roles->contains('codigo', 'consultas');
+        return $this->username == 'URCA' || $this->username == 'JOGE'  || $this->username == 'JOGE2' ? false : $this->roles->contains('codigo', 'consultas');
     }
 
     /**
@@ -214,6 +256,11 @@ class User extends Authenticatable
     public function esPersonalOge()
     {
         return $this->roles->contains('id', '4');
+    }
+
+    public function esSilabos()
+    {
+        return $this->roles->contains('id', '116');
     }
 
 
@@ -230,6 +277,10 @@ class User extends Authenticatable
     public function getResource()
     {
         return 'user';
+    }
+    public function getResourceTypeAttribute()
+    {
+        return 'Autoridad';
     }
 
     /**
@@ -250,6 +301,84 @@ class User extends Authenticatable
     public function getName()
     {
         return $this->id . ' - ' . $this->username;
+    }
+    /*public function getNombreCompletoAttribute()
+    {
+        return $this->username;
+    }
+    */
+
+    public function temas()
+    {
+        return $this->morphMany(UsuarioTema::class, 'usuario');
+    }
+    public function getTemaAplicadoAttribute()
+    {
+        $tema = $this->temas()->first();
+        if (!$tema) {
+            $tema = new UsuarioTema();
+            $tema->disenio = 'all-headers';
+            $tema->disenio_old = 'a';
+            $tema->color = 'navy';
+            $tema->modo_oscuro = 0;
+            $tema->tema = 'dark';
+        }
+
+        $auto = false;
+        switch ($tema->disenio) {
+            case 'full-header':
+                $url = "all-headers/{$tema->color}";
+                $url_old = "type-d/theme-{$tema->color}";
+                $tags = 'mn--sticky';
+                break;
+            case 'brand':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-b/theme-{$tema->color}";
+                $tags = '';
+                break;
+            case 'fair-header':
+                $url = "all-headers/{$tema->color}";
+                $url_old = "type-a/theme-{$tema->color}";
+                $tags = 'hd--fair mn--sticky';
+                break;
+            case 'primary-nav':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-c/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+            case 'all-headers':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-e/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+            default:
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-e/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+        }
+        $url_default = $url;
+        switch ($tema->modo_oscuro) {
+            case 0:
+                break;
+            case 1:
+                $url = 'light';
+                $url_old = "type-full/theme-light-full";
+                break;
+            case 2:
+                $url = 'dark';
+                $url_old = "type-full/theme-dark-full";
+                break;
+            case 3:
+                $url = $tema->tema;
+                $url_old = "type-full/theme-dark-full";
+                $auto = true;
+                break;
+            default:
+                $auto = false;
+                break;
+        }
+        return compact('url', 'tags', 'auto', 'url_default', 'url_old');
     }
 
     /**
@@ -308,6 +437,11 @@ class User extends Authenticatable
     public function evaluaciones()
     {
         return $this->morphMany(Progreso::class, 'usuario');
+    }
+
+    public function observaciones_sumilla()
+    {
+        return $this->morphMany(ObservacionSumilla::class, 'observador');
     }
 
     public function getPassword()

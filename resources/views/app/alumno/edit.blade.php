@@ -1,265 +1,233 @@
-@extends('layout.principal')
-{{--Titulo--}}
+@extends('layouts.nifty3.app')
+@section('pagetitle', 'Alumno - ' . $alumno->codigo)
+{{-- Titulo --}}
 @section('title')
-    <h1 class="page-header text-overflow">{{$alumno->NombreCompleto}}</h1>
+    <div class="d-md-flex align-items-start">
+        <figure class="m-0">
+            <div class="d-inline-flex align-items-center position-relative pt-xl-5 mb-3">
+                <div class="flex-shrink-0">
+                    <img class="img-xl rounded-circle" src="/res/fotos/{{ $alumno->alumno }}.jpg" alt="Profile Picture" loading="lazy"
+                         onerror="{{ 'this.src="' . asset('images/av' . (!$alumno->Varon ? '8' : '1') . '.png' . '"') }}">
+                </div>
+                <div class="flex-grow-1 ms-4">
+                    <h3>{{ $alumno->NombreCompleto }}</h3>
+                    <p class="text-muted m-0">{{ $alumno->codigo }}</p>
+                </div>
+            </div>
+
+            <blockquote class="blockquote">
+                <p>{{ $alumno->escuela->nombre }}</p>
+            </blockquote>
+            <figcaption class="blockquote-footer mb-xl-0">
+                Facultad de {{ ucwords(strtolower($alumno->escuela->facultad->nombre)) }}
+            </figcaption>
+        </figure>
+        <div class="d-inline-flex justify-content-end pt-xl-5 gap-2 ms-auto">
+            <a href="{{ route('alumno.show', $alumno) }}" class="btn btn-light text-nowrap">Ver perfil</a>
+            {{-- }} <button class="btn btn-success text-nowrap">Activo</button> --}}
+        </div>
+    </div>
 @endsection
 
-{{--Contenido--}}
+{{-- Contenido --}}
 @section('content')
-    <div class="row">
-        <div class="col-md-6">
-            <div class="panel panel-bordered-primary" id="app">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Modificar mi perfil</h3>
-                </div>
-                <div class="panel-body">
-                    <form action="{{route('alumno.update',$alumno)}}" method="POST" v-ajax complete="Datos modificados">
-                        {{method_field('PATCH')}}
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label for="Dni" class="control-label">Dni <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="Dni" v-model="Dni" placeholder="Dni"
-                                       value="{{$alumno->Dni}}" required maxlength="8">
+    <div class="row g-3">
+        <div class="col-12 col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Datos personales</h5>
+                    <div class="alert alert-light">
+                        Ingrese sus datos personales y de contacto. Asegúrese que todos sus datos sean correctos, también puede subir imágenes de su DNI en la parte
+                        final para la validación final de sus datos.
+                    </div>
+                    <form action="{{ route('alumno.update', $alumno) }}" method="POST" class="needs-validation" novalidate>
+                        {{ method_field('PATCH') }}
+                        {{ csrf_field() }}
+                        <div class="row g-3">
+                            @if (user()->administrador())
+                                <div class="col-12 col-sm-6">
+                                    <label for="dni" class="form-label">DNI: <span class="text-danger">*</span></label>
+                                    <input class="form-control" id="dni" name="Dni" value="{{ $alumno->Dni }}" minlength="8" maxlength="8" required>
+                                    <div class="invalid-feedback">El DNI debe tener 8 carácteres.</div>
+                                </div>
+                            @endif
+                            <div class="col-12">
+                                <label for="Direccion" class="form-label">Dirección <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="Direccion" name="Direccion" value="{{ $alumno->Direccion }}" required>
                             </div>
-                            <div class="col-md-6">
-                                <label for="Email" class="control-label">Email <span
-                                            class="text-danger">*</span></label>
-                                <input type="email" class="form-control" id="Email" v-model="Email" placeholder="Email"
-                                       value="{{$alumno->Email}}">
+                            <div class="col-12 col-sm-6">
+                                <label for="celular" class="form-label">Celular: <span class="text-danger">*</span></label>
+                                <input class="form-control" id="celular" name="Celular" value="{{ trim($alumno->Celular) }}" required>
+                                <div class="invalid-feedback">Proporcione un número de celular o teléfono de contacto.</div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <label for="Direccion" class="control-label">Dirección <span
-                                            class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="Direccion" v-model="Direccion"
-                                       placeholder="Dirección" value="{{$alumno->Direccion}}">
+                            <div class="col-12 col-sm-6">
+                                <label for="Telefono" class="form-label">Teléfono: </label>
+                                <input class="form-control" id="Telefono" name="Telefono" value="{{ $alumno->Telefono }}">
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-4">
-                                <label for="Telefono" class="control-label">Teléfono <span
-                                            class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="Telefono" v-model="Telefono"
-                                       placeholder="Teléfono" value="{{$alumno->Telefono}}">
+                            <div class="col-12 col-sm-6">
+                                <label for="email" class="form-label">Correo personal: <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="email" name="Email" value="{{ $alumno->Email }}" required>
+                                <div class="invalid-feedback">El correo personal es obligatorio.</div>
                             </div>
-                            <div class="col-md-4">
-                                <label for="Celular" class="control-label">Celular</label>
-                                <input type="number" class="form-control" id="Celular" v-model="Celular"
-                                       placeholder="Celular"
-                                       value="{{$alumno->Celular}}">
+                            <div class="col-12 col-sm-6">
+                                <label for="correo_institucional" class="form-label">Correo institucional: </label>
+                                <input type="email" class="form-control" id="correo_institucional" name="correo_institucional"
+                                       value="{{ $alumno->correo_institucional }}">
+                                <div class="invalid-feedback">Debe ingresar un correo válido.</div>
                             </div>
-                            <div class="col-md-4">
-                                <label for="sexo" class="control-label">Sexo</label>
-                                <select class="form-control" id="Varon" name="Varon" v-model="Varon">
-                                    <option value="1" {{$alumno->Varon=='1'?'selected':''}}>Masculino</option>
-                                    <option value="0" {{$alumno->Varon=='0'?'selected':''}}>Femenino</option>
+                            <div class="col-12 col-sm-6">
+                                <label for="sexo" class="form-label">Sexo</label>
+                                <select class="form-select" id="Varon" name="Varon">
+                                    <option value="1" {{ $alumno->Varon == '1' ? 'selected' : '' }}>Masculino</option>
+                                    <option value="0" {{ $alumno->Varon == '0' ? 'selected' : '' }}>Femenino</option>
                                 </select>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label for="FechaNacimiento" class="control-label">Fecha de nacimiento: <span
-                                            class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="FechaNacimiento" v-model="FechaNacimiento"
-                                       placeholder="Fecha de nacimiento"
-                                       value="{{\Carbon\Carbon::parse($alumno->FechaNacimiento)->toDateString()}}">
+                            <div class="col-12 col-sm-6">
+                                <label for="FechaNacimiento" class="form-label">Fecha de nacimiento: <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="FechaNacimiento" name="FechaNacimiento" required
+                                       value="{{ \Carbon\Carbon::parse($alumno->FechaNacimiento)->toDateString() }}">
                             </div>
-                            <div class="col-md-3">
-                                <label for="PaginaWeb" class="control-label">Pagina Web</label>
-                                <input type="text" class="form-control" id="PaginaWeb" v-model="PaginaWeb"
-                                       placeholder="Pagina Web" value="{{$alumno->PaginaWeb}}">
+                            <div class="col-12 col-sm-6">
+                                <label for="PaginaWeb" class="form-label">Pagina Web</label>
+                                <input type="text" class="form-control" id="PaginaWeb" name="PaginaWeb" value="{{ $alumno->PaginaWeb }}">
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-12 col-sm-6">
                                 <div class="form-group">
-                                    <label for="ubigeo" class="control-label">Ubigeo</label>
-                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo" v-model="Ubigeo"
-                                           value="{{$alumno->Ubigeo}}"
-                                           placeholder="Ubigeo">
+                                    <label for="ubigeo" class="form-label">Ubigeo</label>
+                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo" value="{{ trim($alumno->Ubigeo) }}" minlength="6" maxlength="6" required>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 col-md-offset-6">
-                                <label class="control-label">&nbsp;</label><br>
-                                <button class="btn btn-primary btn-labeled fa fa-save pull-right"
-                                        id="btn_guardar" data-target="#app" data-toggle="panel-overlay">Guardar
+                            <div class="col-12 text-center">
+                                <button class="btn btn-primary">
+                                    <i class="pli-save me-2"></i> Guardar datos
                                 </button>
                             </div>
                         </div>
                     </form>
+                    <hr>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <h5 class="card-title">Imagénes de su DNI</h5>
+                            <p>Puede subir hasta dos (2) imágenes de su DNI. Deben incluir la cara frontal y trasera de su documento.</p>
+                            <form id="dni-dropzone" action="{{ route('alumno.dni.store', $alumno) }}" class="dropzone bg-light text-center rounded p-5 dz-clickable">
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
+
+                                <div class="dz-message m-0">
+                                    <div class="p-3 text-muted text-opacity-25">
+                                        <i class="psi-upload-to-cloud display-2"></i>
+                                    </div>
+                                    <h4>Arrastre el archivo para subir</h4>
+                                    <p class="text-muted mb-0">o haga click para seleccionarlo manualmente</p>
+                                </div>
+                            </form>
+                          
+                        </div>
+                        <div class="col-12 text-center">
+                            <form action="{{ route('alumno.dni.destroy', [$alumno, '1']) }}" method="POST" id="delete_fotos"
+                                  onsubmit="event.preventDefault(); confirma_eliminar();">
+                                {{ csrf_field() }}
+                                {{ method_field('DELETE') }}
+                                <button type="submit" id="btn_submit" class="btn btn-labeled btn-danger fa fa-remove">Eliminar
+                                    imagenes de DNI
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="panel panel-bordered-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Subir mi DNI digitalizado</h3>
-                </div>
-                <div class="panel-body">
-                    <form id="dni-dropzone" action="{{route('alumno.dni.store', $alumno)}}"
-                          class="dropzone dz-clickable">
-                        <input type="hidden" name="_token" value="{{csrf_token()}}">
-
-                        <div class="dz-default dz-message">
-                            <div class="dz-icon">
-                                <i class="ti-cloud-up icon-5x"></i>
-                            </div>
-                            <div>
-                                <span class="dz-text">Arrastra los archivos para subir</span>
-
-                                <p class="text-sm text-muted">o haz click para seleccionarlos manualmente</p>
-                            </div>
+        <div class="col">
+            @if (user()->can('modificar_password', $alumno))
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Cambio de contraseña</h5>
+                        <div class="alert alert-light">
+                            Ingrese primero su contraseña actual. <br> Luego ingrese y confirme su contraseña nueva.
                         </div>
+                        <form action="{{ route('alumno.password.store', $alumno) }}" method="POST" class="needs-validation" novalidate>
+                            {{ csrf_field() }}
+                            <div class="row">
+                                <div class="col-12">
+                                    <label for="currentPassword" class="form-label">Password actual</label>
+                                    <input type="password" class="form-control" id="currentPassword" name="currentPassword" required>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="password" class="form-label">Nuevo password</label>
+                                    <input type="password" class="form-control" id="password" name="password" minlength="6" maxlength="30" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="password_confirmation" class="form-label">Confirmar password</label>
+                                    <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" minlength="6"
+                                           maxlength="30" required>
+                                </div>
 
-                    </form>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="pli-save me-2"></i> Cambiar password
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
                 </div>
-                <div class="panel-footer">
-                    <form action="{{route('alumno.dni.destroy', [$alumno,'1'])}}" method="POST" id="delete_fotos">
-                        {{csrf_field()}}
-                        {{method_field('DELETE')}}
-                        <button type="submit" id="btn_submit" class="btn btn-labeled btn-danger fa fa-remove">Eliminar
-                            imagenes
-                        </button>
-                    </form>
-                </div>
-            </div>
+            @endif
+            @include('layouts.nifty3.common.form_errors')
         </div>
     </div>
 @endsection
-{{--Custom Imports--}}
+{{-- Custom Imports --}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
-    <link rel="stylesheet" href="{{asset('css/plugins/dropzone.css')}}">
-    <style>
-        .breadcrumb {
-            padding: 0;
-            margin: 0;
-        }</style>
+    <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/bootstrap-datepicker.js')}}"></script>
-    <script src="{{asset('js/plugins/dropzone.js')}}"></script>
-
+    <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
     <script>
-        new Vue({
-            el: '#app',
-            data: {
-                visible: true,
-                Dni: '',
-                Direccion: '',
-                Telefono: '',
-                Celular: '',
-                FechaNacimiento: '',
-                Email: '',
-                PaginaWeb: '',
-                dropzone: ''
+        document.getElementById("content_header").classList.add('class', 'rounded-0');
+        document.getElementById("content_header").classList.remove('class', 'overlapping');
+    </script>
+    <script>
+        Dropzone.options.dniDropzone = {
+            autoProcessQueue: true,
+            addRemoveLinks: false,
+            headers: {
+                'X-CSRF-Token': document.querySelector("meta[id='token']").getAttribute("value")
             },
-            ready: function () {
-                var self = this;
-                $(function () {
-                    $.ajaxSetup({
-                        headers: {'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')}
-                    });
-                });
-
-                $('#btn_guardar').niftyOverlay({
-                    title: 'Guardando...',
-                    desc: 'Por favor espere un momento.'
-                });
-                $('#btn_guardar').niftyOverlay('hide');
-                Dropzone.options.dniDropzone = {
-                    autoProcessQueue: true,
-                    addRemoveLinks: false,
-                    headers: {
-                        'X-CSRF-Token': $('input[name="_token"]').val()
-                    },
-                    // The setting up of the dropzone
-                    init: function () {
-                        var myDropzone = this;
-                                @foreach($alumno->dnis as $dni)
-                        var mockFile{{$dni->id}}  = {name: "{{$dni->slug}}", size: 12345};
-                        myDropzone.emit("addedfile", mockFile{{$dni->id}});
-                        myDropzone.emit("thumbnail", mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
-                        myDropzone.createThumbnailFromUrl(mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
-                        @endforeach
-                    },
-                }
-
+            // The setting up of the dropzone
+            init: function() {
+                var myDropzone = this;
+                @foreach ($alumno->dnis as $dni)
+                    var mockFile{{ $dni->id }} = {
+                        name: "{{ $dni->slug }}",
+                        size: 12345
+                    };
+                    myDropzone.displayExistingFile(mockFile{{ $dni->id }}, '/res/dnis/{{ $dni->slug }}');
+                @endforeach
             },
-            methods: {
-                submit: function () {
-                    $('#btn_guardar').niftyOverlay('show');
-                    return true;
-                }, error: function () {
-                    $('#btn_guardar').niftyOverlay('hide');
-                }, reset: function () {
-                    $('#btn_guardar').niftyOverlay('hide');
+        }
+
+        Dropzone.discover();
+
+        let confirma_eliminar = function() {
+            Swal.fire({
+                title: "¿Eliminar imágenes de DNI?",
+                text: "Esto eliminará las imágenes de DNI que subiste. Esta operación no es reversible.",
+                icon: "question",
+                showCancelButton: true,
+                confirmButtonText: "Sí, eliminar",
+                cancelButtonText: "No",
+                closeOnConfirm: true,
+                closeOnCancel: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('delete_fotos').submit();
+                } else {
+                    Swal.fire("Cancelado", "No se eliminaron las imágenes", "error");
                 }
-            }
-        });
-
-
-        @if (Session::has('error'))
-
-        /* $(document).ready(function () {
-         swal('Atención', '{{Session::get('error')}}', 'warning');
-         });*/
-        @endif
-         @if ($alumno->dnis()->count() <1)
-             $(document).ready(function () {
-            swal('Atención', 'Debes subir una imagen de tu DNI y actualizar tus datos para poder continuar', 'warning');
-        });
-
-        @endif
-         @if ($alumno->dnis()->count() > 0)
-
- @if ($alumno->dnis()->first()->revisado && !$alumno->dnis()->first()->validado)
-           $(document).ready(function () {
-            swal('Atención', 'La imagen de DNI que subiste no es válida, por favor sube una imagen clara y legible de tu DNI (Ambas caras) y espera a que sea validada.', 'error');
-        });
-        @endif
-        @endif
-        $("#btn_submit").on('click', function (e) {
-            e.preventDefault();
-
-            swal({
-                    title: "Eliminar imágenes",
-                    text: "Esto eliminará las imágenes que subiste. Esta operación no es reversible",
-                    type: "warning",
-                    showCancelButton: true,
-                    confirmButtonText: "Sí, eliminar",
-                    cancelButtonText: "No",
-                    closeOnConfirm: true,
-                    closeOnCancel: false
-                },
-                function (isConfirm) {
-                    if (isConfirm) {
-                        $("#delete_fotos").submit();
-                    } else {
-                        swal("Cancelado", "Tus fotos están a salvo!", "error");
-                    }
-                });
-
-            return false;
-        });
-        $('#alumno_edit').attr('class', 'active');
-        $(document).ready(function () {
-            $(function () {
-                var dtToday = new Date();
-
-                var month = dtToday.getMonth() + 1;
-                var day = dtToday.getDate();
-                var year = dtToday.getFullYear();
-
-                if (month < 10)
-                    month = '0' + month.toString();
-                if (day < 10)
-                    day = '0' + day.toString();
-
-                var maxDate = year + '-' + month + '-' + day;
-                $('#FechaNacimiento').attr('max', maxDate);
             });
-        });
+        }
     </script>
 @endsection

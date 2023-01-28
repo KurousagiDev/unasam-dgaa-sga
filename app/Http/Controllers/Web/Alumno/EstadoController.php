@@ -9,6 +9,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Models\Alumno\DetalleEstado;
 use App\Models\Alumno\Estado;
+use App\Models\Audit\Alumno\CambioEstado;
 
 class EstadoController extends Controller
 {
@@ -99,7 +100,15 @@ class EstadoController extends Controller
         if ($estado->alumno_id != $alumno->getId()) {
             abort(403, 'No puede ver esta página');
         }
-
+        CambioEstado::create([
+            'alumno_id' => $alumno->codigo,
+            'estado_original_id' => $estado->id,
+            'podia_matricularse' => $estado->puede_matricularse,
+            'estado_nuevo_id' => $request->get('estado_id'),
+            'puede_matricularse' => $request->get('puede_matricularse'),
+            'user_id' => user()->getId(),
+            'user_type' => get_class(user()) 
+        ]);
         $estado->update($request->all());
         return back();
     }

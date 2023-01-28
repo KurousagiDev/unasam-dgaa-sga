@@ -7,8 +7,8 @@
                     <h3 class="panel-title">Agregar nuevo docente</h3>
                 </div>
                 <div class="panel-body">
-                    <form action="{{route('trabajador.store')}}" method="post">
-                        {{csrf_field()}}
+                    <form action="{{ route('trabajador.store') }}" method="post">
+                        {{ csrf_field() }}
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
@@ -33,6 +33,18 @@
                             </div>
                         </div>
                         <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="DepartamentoAcademico" class="control-label">DepartamentoAcademico</label>
+                                    <select class="form-control" id="DepartamentoAcademico" name="DepartamentoAcademico" required>
+                                        @foreach ($departamentos as $departamento)
+                                            <option value="{{ $departamento->id }}">{{ $departamento->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="Trabajador" class="control-label">Código</label>
@@ -43,7 +55,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="dni" class="control-label">Dni</label>
-                                    <input type="number" class="form-control" id="dni" min="10000000" max="99999999"
+                                    <input type="number" class="form-control" id="dni" min="00000000" max="99999999"
                                            placeholder="Dni" name="Dni" required>
                                 </div>
                             </div>
@@ -144,8 +156,8 @@
     <script>
         $("#trabajador_create").addClass('active');
 
-        $(document).ready(function () {
-            $(function () {
+        $(document).ready(function() {
+            $(function() {
                 var dtToday = new Date();
 
                 var month = dtToday.getMonth() + 1;

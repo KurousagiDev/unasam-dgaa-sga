@@ -4,11 +4,13 @@ namespace App;
 
 use App\Models\Alumno\Dni;
 use App\Models\Asistencia\ClaseReprogramada;
+use App\Models\Sga\ConstanciaNoPresencial;
 use App\Models\Sga\EscuelaCiclo;
 use App\Models\Sga\Horario;
 use App\Models\Sga\MinimoCicloAlumno;
 use App\Models\Sga\PlanEstudio;
 use App\Models\Sga\Proceso;
+use App\Models\Sga\ValidacionCursoSemestre;
 use DB;
 use Illuminate\Database\Eloquent\Model;
 
@@ -94,7 +96,7 @@ class Escuela extends Model
 
     public function procesos()
     {
-        return $this->belongsToMany(Proceso::class, 'sga.escuela_proceso');
+        return $this->belongsToMany(Proceso::class, 'sga.escuela_proceso')->withPivot('permitido');
     }
 
     /**
@@ -251,5 +253,15 @@ class Escuela extends Model
     public function plan_estudio()
     {
         return $this->hasOne(PlanEstudio::class);
+    }
+
+    public function constancias_no_presenciales ()
+    {
+        return $this->hasMany(ConstanciaNoPresencial::class);
+    }
+
+    public function validaciones_curso_semestre ()
+    {
+        return $this->hasMany(ValidacionCursoSemestre::class);
     }
 }

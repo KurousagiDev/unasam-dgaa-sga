@@ -15,7 +15,7 @@ class ProcesosController extends Controller
 
     public function index()
     {
-        $procesos = Proceso::withCount('indicadores')->get();
+        $procesos = user()->procesos_calidad()->withCount('indicadores')->get();
         $procesos = $this->convierteModelosAObjeto($procesos);
         return compact('procesos');
     }

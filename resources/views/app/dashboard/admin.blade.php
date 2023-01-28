@@ -114,7 +114,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Distribución de carga académica</p>
+                            <h5 class="mar-no">Distribución de carga académica</h5>
                             <small class="text-muted">Programar la carga académica a los docentes en este semestre.
                             </small>
                         </div>
@@ -129,7 +129,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Cumplimiento de ingreso de recursos al SGA</p>
+                            <h5 class="mar-no">Cumplimiento de ingreso de recursos al SGA</h5>
                             <small class="text-muted">Resumen general de docentes que ingresaron datos al SGA</small>
                         </div>
                     </a>
@@ -143,7 +143,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Validación de formulas</p>
+                            <h5 class="mar-no">Validación de formulas</h5>
                             <small class="text-muted">Comparación entre fórmulas ingresadas y sílabos</small>
                         </div>
                     </a>
@@ -157,7 +157,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Alternativas de docentes</p>
+                            <h5 class="mar-no">Alternativas de docentes</h5>
                             <small class="text-muted">Para alumnos que han llevado una misma materia por 3 veces con el mismo docente</small>
                         </div>
                     </a>--}}
@@ -171,7 +171,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Consultar carga y horarios</p>
+                            <h5 class="mar-no">Consultar carga y horarios</h5>
                             <small class="text-muted">Carga académica del semestre actual.</small>
                         </div>
                     </a>
@@ -184,7 +184,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Consultar el uso del registro de asistencia</p>
+                            <h5 class="mar-no">Consultar el uso del registro de asistencia</h5>
                             <small class="text-muted">Uso del registro de asistencia por docente</small>
                         </div>
                     </a>
@@ -197,7 +197,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Consultar el uso del registro de asistencia por Departamento Académico</p>
+                            <h5 class="mar-no">Consultar el uso del registro de asistencia por Departamento Académico</h5>
                             <small class="text-muted">Uso del registro de asistencia por Departamento Académico</small>
                         </div>
                     </a>
@@ -210,7 +210,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Consultar el uso del SVA</p>
+                            <h5 class="mar-no">Consultar el uso del SVA</h5>
                             <small class="text-muted">Uso del Sistema Virtual de Aprendizaje</small>
                         </div>
                     </a>
@@ -223,7 +223,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Consultar el uso del SVA por Departamento Académico</p>
+                            <h5 class="mar-no">Consultar el uso del SVA por Departamento Académico</h5>
                             <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por Departamento Académico</small>
                         </div>
                     </a>
@@ -236,7 +236,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Consultar el uso del SVA por materia</p>
+                            <h5 class="mar-no">Consultar el uso del SVA por materia</h5>
                             <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por cada materia</small>
                         </div>
                     </a>
@@ -249,7 +249,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Consultar el uso del SVA por Escuela Profesional</p>
+                            <h5 class="mar-no">Consultar el uso del SVA por Escuela Profesional</h5>
                             <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por Escuela Profesional</small>
                         </div>
                     </a>
@@ -262,7 +262,7 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Consultar cruces de horario por Escuela Profesional</p>
+                            <h5 class="mar-no">Consultar cruces de horario por Escuela Profesional</h5>
                             <small class="text-muted">Reporte de estudiantes y matrículas con cruces de horarios por escuela</small>
                         </div>
                     </a>
@@ -270,7 +270,7 @@
             </div>
         </div>
         @include('home.widgets._widget_mainlink_small', ['size' => 6, 'bg' => 'warning', 'icon' => 'fa-warning', 'text' => 'Riesgo académico', 'desc'=>'Alumnos matriculados por 3ra o 4ta vez durante el semestre ' . $semestre, 'a' => route('riesgo_academico.index')])
-        @include('home.widgets._widget_mainlink_small', ['size' => 6, 'bg' => 'info', 'icon' => 'fa-download', 'text' => 'Descargar fotos de los alumnos', 'a' => '/res/fotos/new/fotos.zip'])
+        @include('home.widgets._widget_mainlink_small', ['size' => 6, 'bg' => 'info', 'icon' => 'fa-download', 'text' => 'Descargar fotos de los alumnos', 'a' => '/download/2022-1/foto'])
         @include('home.widgets._widget_mainlink_small', ['size' => 6, 'bg' => 'danger', 'icon' => 'fa-download', 'text' => 'Descargar sílabos docentes', 'a' => route('silabo.export', $semestre)])
     </div>
 @endsection

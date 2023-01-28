@@ -4,19 +4,23 @@ namespace App\Models\Alumno;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Matricula extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'sga.matriculas';
     protected $connection = 'sqlsrv';
 
     protected $casts = [
         'validado' => 'boolean',
-        'verificado' => 'boolean'
+        'verificado' => 'boolean',
+        'exonerado' => 'boolean'
     ];
 
     protected $fillable = [
-        'validado', 'verificado', 'verificador_id', 'verificador_type', 'fecha_verificacion', 'semestre'
+        'validado', 'verificado', 'validador_id', 'validador_type',  'verificador_id', 'verificador_type', 'fecha_validacion', 'semestre', 'exonerado', 'uuid'
     ];
 
     /*
@@ -27,7 +31,6 @@ class Matricula extends Model
 
         */
 
-    protected $dateFormat = 'Y-d-m H:i:s.u';
 
     public function validador()
     {

@@ -1,117 +1,612 @@
-@extends('layout.principal')
-@section('pagetitle', 'Lista de matrículas - ' . $alumno->NombreCompleto)
+@extends('layouts.nifty3.app')
+@section('pagetitle', 'Matrícula - ' . $alumno->NombreCompleto)
 
-{{--Cabecera--}}
+{{-- Cabecera --}}
 @section('title')
-    <h1 class="page-header text-overflow">
-        {{$alumno->NombreCompleto}}
-    </h1>
-@endsection
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
+    <div class="d-md-flex">
+        <div class="me-auto">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="#">Alumno</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('alumno.show', $alumno) }}">{{ $alumno->NombreCompleto }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Matrícula</li>
+                </ol>
+            </nav>
+            <!-- END : Breadcrumb -->
+            <h1 class="page-title mb-0 mt-2">Matrícula</h1>
+            <p class="lead">
+                Vea el estado de la matrícula del semestre y formalize su proceso de matrícula.
+            </p>
+        </div>
+
+    </div>
+
 @endsection
 
-{{--Content--}}
+{{-- Content --}}
 @section('content')
 
-    <div class="row">
-        <div class="panel panel-bordered-primary">
-            <div class="panel-heading">
-                <h2 class="panel-title">Lista de matrículas por semestre</h2>
-            </div>
-            <div class="panel-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <table class="table table-bordered table-hover table-condensed">
-                            <thead class="bg-gray-dark">
-                            <tr>
-                                <th>Semestre</th>
-                                <th>Cursos</th>
-                                <th>Control</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($semestres as $semestre)
-                                <tr>
-                                    <td>{{$semestre}}</td>
-                                    <td>{{$alumno->rendimientosSinCurricula($semestre)->count()}}</td>
-                                    <td>
-                                        @if (user()->administrador())
-                                            <a class="btn btn-labeled btn-xs btn-default btn-hover-purple fa fa-edit"
-                                               href="{{route('alumno.matricula.edit', [$alumno, $semestre])}}">
-                                                Modificar matrícula
-                                            </a>
-                                        @endif
-                                        <a class="btn btn-labeled btn-xs btn-default btn-hover-mint fa fa-file-o"
-                                           href="{{route('alumno.matricula.show', [$alumno, $semestre])}}">
-                                            Ver ficha
-                                        </a>
-                                    </td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="row">
-                            @if (config('settings')->matricula)
-                                {{-- @if (in_array(config('settings')->semestre, $semestres->toArray()))
-                                     <a class="btn btn-labeled btn-default btn-hover-purple fa fa-edit"
-                                        href="{{route('alumno.matricula.edit', [$alumno, config('settings')->semestre])}}">
-                                         Modificar matrícula
-                                     </a>
-                                 @else--}}
-                                <a href="{{route('alumno.matricula.create', [$alumno])}}"
-                                   class="btn btn-labeled btn-default btn-hover-info fa fa-edit">
-                                    Matricularse
-                                </a>
-                                {{--@endif--}}
+    <div class="row g-3">
+        <div class="col-12 col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12 text-center">
+                            @if (
+                                $semestre !== config('settings.semestre') ||
+                                    !config('settings.matricula') ||
+                                    !$proceso ||
+                                    (!!$estado_alumno->puede_matricularse && !$estado_alumno->puede_matricularse) ||
+                                    !$horario)
+                                <div class="h1 text-danger">
+                                    No puede matricularse este semestre
+                                </div>
                             @else
-                                <h3>Matrícula no habilitada</h3>
-                                <p>La matrícula no está habilitada, por favor revise su programación para este
-                                    semestre.</p>
-
-                                @if(guard()=='admin')
-                                    <a href="{{route('alumno.matricula.create', [$alumno])}}"
-                                       class="btn btn-labeled btn-default btn-hover-info fa fa-edit">
-                                        Matricularse
-                                    </a>
-                                @endif
+                                <div class="h1 text-secondary">
+                                    Puede matricularse este semestre
+                                </div>
                             @endif
                         </div>
-                        <div class="row mar-top">
-                            <h4>Horarios</h4>
-                            <ul class="pagination mar-no">
-                                @foreach ($ciclos as $ciclo)
-                                    <li>
-                                        <a href="{{route('escuela.horario.show', [$alumno->escuela, config('settings')->semestre, 'ciclo' => trim($ciclo->Ciclo)])}}"
-                                           target="_blank">
-                                            {{trim($ciclo->Ciclo)}}
-                                        </a>
-                                    </li>
-                                @endforeach
-                                <li>
-                                    <a href="{{route('escuela.horario.show', [$alumno->escuela, config('settings')->semestre, 'ciclo' => 'All'])}}">Todos</a>
-                                </li>
-                            </ul>
+                        <div class="col-12 col-md-8">
+                            <div class="alert alert-light">
+                                A continuación puede revisar los requisitos previos y condiciones de inicio de la matrícula y ver si cumple o no con todo lo
+                                necesario para iniciar el proceso de matrícula.
+                            </div>
                         </div>
-                        <div class="row mar-top">
-                            <h4>Recursos</h4>
-                            <a href="{{route('alumno.rci.show', $alumno)}}"
-                               class="btn btn-labeled btn-default btn-hover-danger fa fa-file-archive-o">
-                                Record Curricular Integral (RCI)
-                            </a>
+
+                        <div class="col-12 col-md-4">
+                            @if (user()->can('matricular', $alumno))
+                                <div class="d-grid mt-md-3">
+                                    <a href="{{ route('alumno.matricula.create', $alumno) }}" class="btn btn-primary btn-lg" type="button">
+                                        Ir a la matrícula
+                                        <i class="psi-right-4 ms-3 fs-5"></i>
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <ul class="list-group">
+                                        <li class="list-group-item list-group-item-action">
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-shrink-0 me-2">
+                                                    <div
+                                                         class="img-sm ratio ratio-1x1 text-{{ $semestre !== config('settings.semestre') ? 'danger' : 'success' }} rounded-circle">
+                                                        @if ($semestre === config('settings.semestre'))
+                                                            <i class="d-flex align-items-center justify-content-center pli-yes fs-2"></i>
+                                                        @else
+                                                            <i class="d-flex align-items-center justify-content-center psi-close fs-2"></i>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h5 class="mb-1">Semestre actual</h5>
+                                                    @if ($semestre !== config('settings.semestre'))
+                                                        <p class="mb-1">El semestre no está actualmente activo.</p>
+                                                    @else
+                                                        <p class="mb-1">El semestre seleccionado es el actualmente activo.</p>
+                                                    @endif
+                                                    @if ($semestre !== config('settings.semestre'))
+                                                        <small>
+                                                            No puede modificar o eliminar matrículas de otro semestre diferente al actual.
+                                                        </small>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item list-group-item-action {{ !config('settings.semestre') ? '' : '' }}">
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-shrink-0 me-2">
+                                                    <div
+                                                         class="img-sm ratio ratio-1x1 text-{{ !config('settings.matricula') ? 'danger' : 'success' }} rounded-circle">
+                                                        @if (config('settings.matricula'))
+                                                            <i class="d-flex align-items-center justify-content-center pli-yes fs-2"></i>
+                                                        @else
+                                                            <i class="d-flex align-items-center justify-content-center psi-close fs-2"></i>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h5 class="mb-1">Periodo de matrícula</h5>
+                                                    <p class="mb-1">
+                                                        El periodo de matrícula {{ !config('settings.matricula') ? 'NO' : '' }} se encuentra dentro de las fechas
+                                                        establecidas.
+                                                    </p>
+                                                    @if (!config('settings.matricula'))
+                                                        <small>
+                                                            Revise el <a href="/res/cronogramas/{{ $semestre }}.pdf" target="_blank">calendario académico</a> y
+                                                            asegúrese que las fechas estan dentro del rango correspondiente.
+                                                        </small>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item list-group-item-action {{ !$proceso ? '' : '' }}">
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-shrink-0 me-2">
+                                                    <div class="img-sm ratio ratio-1x1 text-{{ !$proceso ? 'danger' : 'success' }} rounded-circle">
+                                                        @if ($proceso)
+                                                            <i class="d-flex align-items-center justify-content-center pli-yes fs-2"></i>
+                                                        @else
+                                                            <i class="d-flex align-items-center justify-content-center psi-close fs-2"></i>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h5 class="mb-1">Proceso por escuela</h5>
+                                                    <p class="mb-1">El proceso de matrícula {{ !$proceso ? 'NO' : '' }} está activo para su escuela.</p>
+                                                    @if (!$proceso)
+                                                        <small>
+                                                            Se ha suspendido el proceso de matrícula para su escuela, esto puede suceder por que el
+                                                            <a href="/res/cronogramas/{{ $semestre }}.pdf" target="_blank">calendario académico</a> da una fecha
+                                                            específica para la matrícula de su escuela.
+                                                        </small>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </li>
+                                        @if (!!$estado_alumno)
+                                            <li class="list-group-item list-group-item-action">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0 me-2">
+                                                        <div class="img-sm ratio ratio-1x1 text-{{ !$estado_alumno->puede_matricularse ? 'danger' : 'success' }} rounded-circle">
+                                                            @if ($estado_alumno->puede_matricularse)
+                                                                <i class="d-flex align-items-center justify-content-center pli-yes fs-2"></i>
+                                                            @else
+                                                                <i class="d-flex align-items-center justify-content-center psi-close fs-2"></i>
+                                                            @endif
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h5 class="mb-1">Estado del alumno</h5>
+                                                        @if (!$estado_alumno->puede_matricularse)
+                                                            <p class="mb-1">Su estado es el siguiente: {{ $estado_alumno->detalle_estado->descripcion }}.</p>
+                                                        @else
+                                                            <p class="mb-1">Cumple con el estado requerido para iniciar la matrícula.</p>
+                                                        @endif
+                                                        @if (!$estado_alumno->puede_matricularse)
+                                                            <small>
+                                                                Si cree que es un error, póngase en contacto con su dirección de escuela o la Oficina General de Estudios.
+                                                            </small>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        @else
+                                            <li class="list-group-item list-group-item-action ">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0 me-2">
+                                                        <div class="img-sm ratio ratio-1x1 text-danger rounded-circle">
+                                                            <i class="d-flex align-items-center justify-content-center psi-close fs-2"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h5 class="mb-1">Estado del alumno</h5>
+                                                        <p class="mb-1">No se podido definir su estado durante este semestre</p>
+                                                        <small>
+                                                            Póngase en contacto con la Oficina General de Estudios para que pueda ser procesado.
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        @endif
+                                        <li class="list-group-item list-group-item-action {{ !$horario ? '' : '' }}">
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-shrink-0 me-2">
+                                                    <div class="img-sm ratio ratio-1x1 text-{{ !$horario ? 'danger' : 'success' }} rounded-circle">
+                                                        @if ($horario)
+                                                            <i class="d-flex align-items-center justify-content-center pli-yes fs-2"></i>
+                                                        @else
+                                                            <i class="d-flex align-items-center justify-content-center psi-close fs-2"></i>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h5 class="mb-1">Horarios de clase</h5>
+                                                    @if (!$horario)
+                                                        <p class="mb-1">Su dirección de escuela no ha concluido con la programación de horarios.</p>
+                                                    @else
+                                                        <p class="mb-1">Los horarios de su escuela están listos.</p>
+                                                    @endif
+                                                    @if (!$horario)
+                                                        <small>
+                                                            Póngase en contacto con su dirección de escuela para que concluya con el proceso de ingreso y validación de los
+                                                            horarios.
+                                                        </small>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card border-1 border-light mb-3 mb-xl-3 shadow-none">
+                                        <div class="card-body py-3 d-flex align-items-stretch">
+                                            <div
+                                                 class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-start text-{{ $resumen_academico->color }}">
+                                                <i class="pli-text-highlight-color fs-1"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                <h5 class="h2 mb-0">{{ $resumen_academico->condicion_academica }}</h5>
+                                                <p class="mb-0">Condición académica</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card border-1 border-light mb-3 mb-xl-3 shadow-none">
+                                        <div class="card-body py-3 d-flex align-items-stretch">
+                                            <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-start text-pink">
+                                                <i class="pli-upward fs-1"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                <h5 class="h2 mb-0">{{ $resumen_academico->creditos_posibles }}</h5>
+                                                <p class="mb-0">Créditos máximos posibles</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="card border-1 border-light mb-3 mb-xl-3 shadow-none">
+                                        <div class="card-body py-3 d-flex align-items-stretch">
+                                            <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-start text-info">
+                                                <i class="pli-numbering-list fs-1"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                <h5 class="h2 mb-0">
+                                                    {{ $ciclo_maximo ? $ciclo_maximo->nombre : '?' }}
+                                                </h5>
+                                                <p class="mb-0">Ciclo máximo posible</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @if (user()->administrador() && false)
+                            <div class="col-12">
+                                <div class="alert alert-danger">
+                                    Para el caso de los administradores del SGA. Revise los requisitos previos y condiciones de matrícula para determinar si el
+                                    alumno puede o no matricularse.
+                                    <br>
+                                    <span class="fw-bold">En caso de que un alumno no cumpla con alguno de los requisitos su matrícula no debe proceder.</span>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Más información</h5>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <h3 class="fw-lighter mb-0">En el último semestre estudiado: <span class="fw-bold">{{ $resumen_academico->semestre_anterior }}</span>
+                            </h3>
+                        </div>
+                        <div class="col-6">
+                            <div class="card border-1 border-light mb-3 mb-xl-3">
+                                <div class="card-body py-3 d-flex align-items-stretch">
+                                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-start text-warning">
+                                        <i class="pli-chimney fs-1"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h5 class="h2 mb-0">{{ $resumen_academico->aprobados_anterior }} de {{ $resumen_academico->creditos_anterior }}</h5>
+                                        <p class="mb-0">Creditos aprobados</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card border-1 border-light mb-3 mb-xl-3">
+                                <div class="card-body py-3 d-flex align-items-stretch">
+                                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-start text-blue">
+                                        <i class="pli-calculator-2 fs-1"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h5 class="h2 mb-0">{{ $resumen_academico->ponderado_anterior }}</h5>
+                                        <p class="mb-0">Promedio ponderado</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 mt-0 fst-italic fs-6 fw-light px-3">
+                            Para ser <span class="fw-bold">regular</span> debe aprobar al menos 12 créditos o todos los cursos en los que se matriculó.
+                        </div>
+                        <div class="col-6 mt-0 fst-italic fs-6 fw-light px-3">
+                            Para ser <span class="fw-bold">regular excepcional</span> debe tener un promedio ponderado de al menos 13.
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-3">
+                        <div class="col-12">
+                            <h3 class="fw-lighter mb-0">Análisis de ciclos consecutivos</h3>
+                        </div>
+                        <div class="col-12 table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Ciclo</th>
+                                        <th class="text-center">Ofertado</th>
+                                        <th class="text-center">Debe cursos</th>
+                                        <th class="text-center">Adelanto</th>
+                                        <th class="text-center">Consecutivo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($ciclos_consecutivos as $ciclo)
+                                        <tr class="{{ $ciclo->es_contable && $ciclo->orden_contable <= $ciclo_maximo->orden_contable ? 'table-light' : '' }}">
+                                            @if ($ciclo->es_obligatorio)
+                                                <td class="text-center">{{ $ciclo->nombre }}</td>
+                                                <td class="text-center">
+                                                    @if ($ciclo->esta_ofertado)
+                                                        <i
+                                                           class="{{ $ciclo->es_contable && $ciclo->orden_contable <= 3 ? 'psi-yes text-primary' : 'pli-yes text-primary' }}"></i>
+                                                    @else
+                                                        <i class="pli-close"></i>
+                                                    @endif
+                                                </td>
+                                                <td class="text-center">
+                                                    @if (!$ciclo->esta_aprobado)
+                                                        <i
+                                                           class="{{ $ciclo->es_contable && $ciclo->orden_contable <= 3 ? 'psi-yes text-primary' : 'pli-yes text-primary' }}"></i>
+                                                    @else
+                                                        <i class="pli-close"></i>
+                                                    @endif
+                                                </td>
+                                                <td class="text-center">
+                                                    @if (!$ciclo->es_adelanto)
+                                                        <i
+                                                           class="{{ !$ciclo->es_adelanto && $ciclo->orden_contable <= 3 ? 'psi-yes text-primary' : 'pli-yes text-primary' }}"></i>
+                                                    @else
+                                                        <i class="pli-close"></i>
+                                                    @endif
+                                                </td>
+                                                <td class="text-center">
+                                                    @if ($ciclo->es_contable && $ciclo->orden_contable <= 3 && !$ciclo->es_ciclo_maximo)
+                                                        {{ $ciclo->orden_contable }}
+                                                    @endif
+                                                    @if ($ciclo->es_ciclo_maximo)
+                                                        <h5 class="mb-0">
+                                                            <span class="badge bg-primary">{{ $ciclo->orden_contable }}</span>
+                                                        </h5>
+                                                    @endif
+                                                </td>
+                                            @else
+                                                <td class="text-center">{{ $ciclo->nombre }}</td>
+                                                <td class="text-center" colspan="4">
+                                                    <div class="badge bg-dark d-block">Ciclo electivo</div>
+                                                </td>
+                                            @endif
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
 @endsection
-{{--Custom Imports--}}
+{{-- Custom Imports --}}
 @section('css')
 
 @endsection
 @section('js')
-
+    <script>
+        //document.getElementById("root").classList.add('class', 'sb--pinned');
+    </script>
 @endsection
+
+@section('sidebar')
+    <aside class="sidebar">
+        <div class="sidebar__inner scrollable-content">
+            <div class="sidebar__wrap">
+
+                <h5 class="px-3">Documentos</h5>
+                <div class="list-group list-group-borderless">
+                    <a href="{{ route('alumno.rci.show', [$alumno]) }}" class="list-group-item list-group-item-action d-flex align-items-start mb-3">
+                        <div class="flex-shrink-0">
+                            <div class="img-sm bg-teal ratio ratio-1x1 text-white rounded-circle m-1 p-4">
+                                <div class="d-flex align-items-center justify-content-center psi-diploma-2 fs-2"></div>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="h6 d-block mb-2 text-decoration-none">RCI</div>
+                            <div class="badge bg-light text-dark">Record Curricular Integral</div>
+                        </div>
+                    </a>
+                    <a href="{{ route('alumno.matricula.show', [$alumno, $semestre]) }}"
+                       class="list-group-item list-group-item-action d-flex align-items-start mb-3">
+                        <div class="flex-shrink-0">
+                            <div class="img-sm bg-primary ratio ratio-1x1 text-white rounded-circle m-1 p-4">
+                                <div class="d-flex align-items-center justify-content-center psi-id-card fs-2"></div>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="h6 d-block mb-2 text-decoration-none">Ficha de matrícula</div>
+                            <div class="badge bg-light text-dark">Cursos matriculados</div>
+                        </div>
+                    </a>
+
+                    <a href="{{ route('alumno.horario.show', [$alumno, $semestre]) }}"
+                       class="list-group-item list-group-item-action d-flex align-items-start mb-3">
+                        <div class="flex-shrink-0">
+                            <div class="img-sm bg-purple ratio ratio-1x1 text-white rounded-circle m-1 p-4">
+                                <div class="d-flex align-items-center justify-content-center psi-calendar-3 fs-2"></div>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="h6 d-block mb-2 text-decoration-none">Horario personalizado</div>
+                            <div class="badge bg-light text-dark">Ver cruces de horarios</div>
+                        </div>
+                    </a>
+
+                    <a href="{{ route('alumno.consolidado_notas.show', [$alumno, $semestre]) }}"
+                       class="list-group-item list-group-item-action d-flex align-items-start mb-3">
+                        <div class="flex-shrink-0">
+                            <div class="img-sm bg-danger ratio ratio-1x1 text-white rounded-circle m-1 p-4">
+                                <div class="d-flex align-items-center justify-content-center psi-open-book fs-2"></div>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="h6 d-block mb-2 text-decoration-none">Consolidado histórico</div>
+                            <div class="badge bg-light text-dark">Historial de matrículas</div>
+                        </div>
+                    </a>
+
+
+                    <a href="{{ route('alumno.reporteInasistencias', [$alumno, $semestre]) }}"
+                       class="list-group-item list-group-item-action d-flex align-items-start mb-3">
+                        <div class="flex-shrink-0">
+                            <div class="img-sm bg-warning ratio ratio-1x1 text-white rounded-circle m-1 p-4">
+                                <div class="d-flex align-items-center justify-content-center psi-notepad fs-2"></div>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="h6 d-block mb-2 text-decoration-none">Asistencia</div>
+                            <div class="badge bg-light text-dark">Sesiones y semanas</div>
+                        </div>
+                    </a>
+
+
+                </div>
+
+                <h5 class="d-flex mt-5 px-3">Enlaces rápidos</h5>
+                <div class="list-group list-group-borderless">
+                    <a href="/tutoria" class="list-group-item list-group-item-action text-reset">
+                        <span class="d-inline-block bg-success rounded-circle p-1 me-2"></span>
+                        Tutoría
+                    </a>
+                    <a href="/tesoreria" class="list-group-item list-group-item-action text-reset">
+                        <span class="d-inline-block bg-info rounded-circle p-1 me-2"></span>
+                        Tesorería
+                    </a>
+                    <a href="/sva" class="list-group-item list-group-item-action text-reset">
+                        <span class="d-inline-block bg-warning rounded-circle p-1 me-2"></span>
+                        Campus (SVA)
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </aside>
+@endsection
+{{-- 
+    
+    
+<li class="list-group-item list-group-item-action {{ $semestre !== config('settings.semestre') ? '' : '' }}">
+    <div class="d-flex w-100 justify-content-between align-items-center">
+        <h5 class="mb-1">Semestre actual</h5>
+        <div class="text-{{ $semestre !== config('settings.semestre') ? 'danger fw-bold' : 'success' }}">
+            {{ $semestre !== config('settings.semestre') ? 'No activo' : 'Actual' }}
+        </div>
+    </div>
+    @if ($semestre !== config('settings.semestre'))
+        <p class="mb-1">El semestre no está actualmente activo.</p>
+    @else
+        <p class="mb-1">El semestre seleccionado es el actualmente activo.</p>
+    @endif
+    @if ($semestre !== config('settings.semestre'))
+        <small>
+            No puede modificar o eliminar matrículas de otro semestre diferente al actual.
+        </small>
+    @endif
+</li>    
+    
+<li class="list-group-item list-group-item-action {{ $semestre !== config('settings.semestre') ? '' : '' }}">
+    <div class="d-flex w-100 justify-content-between align-items-center">
+        <h5 class="mb-1">Periodo de matrícula</h5>
+        <div class="text-{{ !config('settings.matricula') ? 'danger fw-bold' : 'success' }}">
+            {{ !config('settings.matricula') ? 'No cumple' : 'Cumple' }}
+        </div>
+    </div>
+
+    <p class="mb-1">
+        El periodo de matrícula {{ !config('settings.matricula') ? 'NO' : '' }} se encuentra dentro de las fechas
+        establecidas.
+    </p>
+    @if (!config('settings.matricula'))
+        <small>
+            Revise el <a href="/res/cronogramas/{{ $semestre }}.pdf" target="_blank">calendario académico</a> y
+            asegúrese que las fechas estan dentro del rango correspondiente.
+        </small>
+    @endif
+</li>
+<li class="list-group-item list-group-item-action {{ !$proceso ? '' : '' }}">
+                                            <div class="d-flex w-100 justify-content-between align-items-center">
+                                                <h5 class="mb-1">Proceso por escuela</h5>
+                                                <div class="text-{{ !$proceso ? 'danger fw-bold' : 'success' }}">
+                                                    {{ !$proceso ? 'No cumple' : 'Cumple' }}
+                                                </div>
+                                            </div>
+                                            <p class="mb-1">El proceso de matrícula {{ !$proceso ? 'NO' : '' }} está activo para su escuela.</p>
+                                            @if (!$proceso)
+                                                <small>
+                                                    Se ha suspendido el proceso de matrícula para su escuela, esto puede suceder por que el
+                                                    <a href="/res/cronogramas/{{ $semestre }}.pdf" target="_blank">calendario académico</a> da una fecha
+                                                    específica para la matrícula de su escuela.
+                                                </small>
+                                            @endif
+                                        </li>
+                                        @if (!!$estado_alumno)
+                                            <li class="list-group-item list-group-item-action">
+                                                <div class="d-flex w-100 justify-content-between align-items-center">
+                                                    <h5 class="mb-1">Estado del alumno</h5>
+                                                    <div class="text-{{ !$estado_alumno->puede_matricularse ? 'danger fw-bold' : 'success' }}">
+                                                        {{ !$estado_alumno->puede_matricularse ? 'No cumple' : 'Cumple' }}
+                                                    </div>
+                                                </div>
+                                                @if (!$estado_alumno->puede_matricularse)
+                                                    <p class="mb-1">Su estado es el siguiente: {{ $estado_alumno->detalle_estado->descripcion }}.</p>
+                                                @else
+                                                    <p class="mb-1">Cumple con el estado requerido para iniciar la matrícula.</p>
+                                                @endif
+                                                @if (!$estado_alumno->puede_matricularse)
+                                                    <small>
+                                                        Si cree que es un error, póngase en contacto con su dirección de escuela o la Oficina General de Estudios.
+                                                    </small>
+                                                @endif
+                                            </li>
+                                        @else
+                                            <li class="list-group-item list-group-item-action ">
+                                                <div class="d-flex w-100 justify-content-between align-items-center">
+                                                    <h5 class="mb-1">Estado del alumno</h5>
+                                                    <div class="text-danger fw-bold"> No cumple </div>
+                                                </div>
+                                                <p class="mb-1">No se podido definir su estado durante este semestre</p>
+                                                <small>
+                                                    Póngase en contacto con la Oficina General de Estudios para que pueda ser procesado.
+                                                </small>
+                                            </li>
+                                        @endif
+                                        <li class="list-group-item list-group-item-action {{ !$horario ? '' : '' }}">
+                                            <div class="d-flex w-100 justify-content-between align-items-center">
+                                                <h5 class="mb-1">Horarios de clase</h5>
+                                                <div class="text-{{ !$horario ? 'danger fw-bold' : 'success' }}">
+                                                    {{ !$horario ? 'No validados' : 'Validados' }}
+                                                </div>
+                                            </div>
+                                            @if (!$horario)
+                                                <p class="mb-1">Su dirección de escuela no ha concluido con la programación de horarios.</p>
+                                            @else
+                                                <p class="mb-1">Los horarios de su escuela están listos.</p>
+                                            @endif
+                                            @if (!$horario)
+                                                <small>
+                                                    Póngase en contacto con su dirección de escuela para que concluya con el proceso de ingreso y validación de los
+                                                    horarios.
+                                                </small>
+                                            @endif
+                                        </li>
+
+--}}

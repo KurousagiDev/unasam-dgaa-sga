@@ -139,7 +139,7 @@
                                     <th class="text-center" width="%3">Código</th>
                                     <th class="text-center">Materia</th>
                                     <th class="text-center">Docente</th>
-                                    <th class="text-center"width="%8">¿cuenta con actividades o recursos?</th>
+                                    <th class="text-center"width="%8">¿Ha ingresado actividades o recursos?</th>
                                 </tr>
                                 </thead>
                                 <tbody>

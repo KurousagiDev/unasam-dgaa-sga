@@ -13,27 +13,37 @@
 @section('content')
     <div class="col-md-12">
         <div class="panel panel-primary panel-colorful-primary" id="app">
-            <div class="panel-heading">
-                <h3 class="panel-title">DIRECTIVA 2017-II</h3>
-            </div>
             <div class="panel-body">
                 <div class="row">
-                    <h5>Proyecto de directiva 2017-II. Por favor lea el documento, recuerde enviar sus observaciones al correo <strong>ogeunasamoficial@gmail.com</strong>, y haga click en el botón "He leído y acepto tener conociemiento de los contenidos del proyecto de Directiva 005-2017" para continuar.</h5>
-                </div>
-                <form action="{{route('encuesta.store')}}" method="POST">
-                    {{csrf_field()}}
-                    <div class="col-md-12">
-                        {{----}}
-                        <iframe src="/res/Directiva005-2017-II.pdf"
-                                width="100%" height="550" frameborder="0" marginheight="0" marginwidth="0">Loading...
-                        </iframe>
+                    <div class="col-md-4 text-center">
+                        <img src="{{ asset('/images/logo_frase_md.png') }}"
+                             width="200px" height="50px" alt="Unasam">
                     </div>
-                    <div class="col-md-12">
-                        <div class="form-group">
-                            <button type="submit"
-                                    class="btn btn-hover-primary btn-default btn-lg btn-labeled fa fa-save">
-                                He leído y acepto tener conociemiento de los contenidos del proyecto de Directiva 005-2017
-                            </button>
+                </div>
+                <hr>
+                <form action="{{ route('lectura.store') }}" method="POST">
+                    <input type="hidden" name="anuncio_id" value="24">
+                    {{ csrf_field() }}
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h4>Por favor complete la encuesta a continuación. </h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfHjcMqd5VK600YkUp620Kn7wEcb3a7IFdLQNLXQ77UaqKkuA/viewform?embedded=true" width="100%" height="547" frameborder="0"
+                                    marginheight="0" marginwidth="0">Cargando…</iframe>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6 col-md-offset-3">
+                            <div class="form-group">
+                                <button type="submit"
+                                        class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
+                                    Declaro haber completado la encuesta.
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </form>

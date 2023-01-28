@@ -101,7 +101,8 @@
                             @foreach($num_semana as $semana)
                                 @foreach($alumno->sesiones as $sesion)
                                     <td class="text-center" style="vertical-align: middle; padding: 2px">
-
+                                        @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first())
+                                            -
                                         @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->estado
                                                 =='-')
                                             -
@@ -112,6 +113,7 @@
                                             @else
                                                 A
                                             @endif
+                                        @endif
                                         @endif
                                     </td>
                                 @endforeach

@@ -30,7 +30,7 @@
                 <p><b>Número de sesión: </b><br>{{$seguimiento->numero_sesion}}</p>
             </div>
             <div class="col-xs-4">
-                <p><b>Fecha: </b><br>{{\Carbon\Carbon::parse($seguimiento->created_at)->format('d/m/Y')}}</p>
+                <p><b>Fecha: </b><br>{{--\Carbon\Carbon::parse($seguimiento->created_at)->format('d/m/Y')--}}</p>
             </div>
         </div>
         <hr>

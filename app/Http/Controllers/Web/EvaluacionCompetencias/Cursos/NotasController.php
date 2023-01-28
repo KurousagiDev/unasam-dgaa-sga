@@ -6,10 +6,12 @@ use App\Alumno;
 use App\CursoProgramado;
 use App\Formula;
 use App\Http\Controllers\TrabajadorNotaController;
-use App\Nota;
+use App\Models\EvaluacionCompetencias\Indicador;
+use App\Models\EvaluacionCompetencias\Nota;
 use App\Rendimiento;
 use App\Trabajador;
 use Illuminate\Http\Request;
+use DB;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -40,7 +42,7 @@ class NotasController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -51,21 +53,52 @@ class NotasController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Trabajador $trabajador, $carga)
     {
-        //
+        $curso = CursoProgramado::findOrFail($carga);
+        $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_evaluacion_competencias_notas_listar_alumnos ?', [$curso->CursoProgramado]);
+        $alumnos = $this->convierteConsultaAObjeto($alumnos);
+        $indicadores = DB::connection('sqlsrv')->select('EXEC sga.kw_evaluacion_competencias_notas_listar_indicadores ?', [$curso->CursoProgramado]);
+        $indicadores = $this->convierteConsultaAObjeto($indicadores);
+        $indicadores = $indicadores->groupBy('capacidad_id')->values();
+        $notas = DB::connection('sqlsrv')->select('EXEC sga.kw_evaluacion_competencias_notas_listar_notas ?', [$curso->CursoProgramado]);
+        $notas = $this->convierteConsultaAObjeto($notas);
+        $notas->map(function ($n) {
+            return $n->valor = (int)$n->valor;
+        });
+        //$notas = $notas->pluck('valor','nota');
+
+        return view('evaluacion_competencias.trabajador.cursos.notas.show', compact('curso', 'alumnos', 'indicadores', 'notas','trabajador'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit(Trabajador $trabajador, $cursoProgramado)
+    public function edit(Trabajador $trabajador, $carga)
+    {
+        $curso = CursoProgramado::findOrFail($carga);
+        $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_evaluacion_competencias_notas_listar_alumnos ?', [$curso->CursoProgramado]);
+        $alumnos = $this->convierteConsultaAObjeto($alumnos);
+        $indicadores = DB::connection('sqlsrv')->select('EXEC sga.kw_evaluacion_competencias_notas_listar_indicadores ?', [$curso->CursoProgramado]);
+        $indicadores = $this->convierteConsultaAObjeto($indicadores);
+        $indicadores = $indicadores->groupBy('capacidad_id')->values();
+        $notas = DB::connection('sqlsrv')->select('EXEC sga.kw_evaluacion_competencias_notas_listar_notas ?', [$curso->CursoProgramado]);
+        $notas = $this->convierteConsultaAObjeto($notas);
+        $notas->map(function ($n) {
+            return $n->valor = (int)$n->valor;
+        });
+        $notas = $notas->pluck('valor','nota');
+
+        return view('evaluacion_competencias.trabajador.cursos.notas.edit', compact('curso', 'alumnos', 'indicadores', 'notas','trabajador'));
+    }
+
+    public function edit2(Trabajador $trabajador, $cursoProgramado)
     {
         $formulas = Formula::where('curso_programado_id', $cursoProgramado)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
@@ -106,19 +139,31 @@ class NotasController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param \Illuminate\Http\Request $request
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Trabajador $trabajador, $carga)
     {
-        //
+        $notas = $request->get('notas');
+        $indicadores = Indicador::where('curso_programado_id', $carga)->get();
+        foreach ($indicadores as $indicador) {
+            $indicador->notas()->delete();
+        }
+        foreach ($notas as $nota) {
+           if(!$nota['valor']){
+               continue;
+           }
+          Nota::create($nota);
+        }
+
+        return back();
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

@@ -7,14 +7,14 @@
                     <h3 class="pad-btm">Normatividad vigente</h3>
                     <div class="row">
                         <div class="col-md-6">
-                            <h4 class="text-thin">Cronograma {{$semestre}}</h4>
-                            <a href="/res/cronogramas/{{$semestre}}.pdf" target="_blank"
+                            <h4 class="text-thin">Cronograma {{ $semestre }}</h4>
+                            <a href="/res/cronogramas/{{ $semestre }}.pdf" target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER CRONOGRAMA ADECUADO</a>
                         </div>
                         <div class="col-md-6">
-                            <h4 class="text-thin">Directiva {{$semestre}}</h4>
-                            <a href="/res/cronogramas/directiva_{{$semestre}}.pdf"
+                            <h4 class="text-thin">Directiva {{ $semestre }}</h4>
+                            <a href="/res/cronogramas/directiva_{{ $semestre }}.pdf"
                                target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER DIRECTIVA</a>
@@ -58,9 +58,30 @@
                     </div>
                     <div class="row mar-top pad-top">
                         <div class="col-md-6">
+                            <h4 class="text-thin">
+                                Protocolo de la gestión académica operativa para el retorno gradual a la presencialidad y/o semipresencialidad sel servicio educativo
+                             </h4>
+
+                            <div class="btn-group dropdown">
+                                <a href="/manual/reglamento_semipresencialidad.pdf" target="_blank"
+                                   class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                    VER REGLAMENTO</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-thin">Reglamento General de tutoría universitaria</h4>
+                            <div class="btn-group dropdown">
+                                <a href="/manual/reglamento_tutoria.pdf" target="_blank"
+                                   class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                    DESCARGAR PROTOCOLOS</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mar-top pad-top">
+                        <div class="col-md-6">
                             <h4 class="text-thin">Reglamento de gestión documentaria académica</h4>
 
-                            <a href="/manual/manual_gestion_documentaria.pdf" target="_blank"
+                            <a href="/res/manuales/manual_gestion_documentaria.pdf" target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER REGLAMENTO</a>
                         </div>
@@ -69,7 +90,7 @@
                         <div class="col-md-6">
                             <h4 class="text-thin">Reglamento de gestión de sílabos por competencias</h4>
 
-                            <a href="/reglamentos/gestion_silabos.pdf" target="_blank"
+                            <a href="/res/reglamentos/gestion_silabos.pdf" target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER REGLAMENTO</a>
                         </div>

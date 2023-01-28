@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models\Sga;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ValoracionVariable extends Model
+{
+    protected $table = 'plan_curricular.valoracion_variables';
+    protected $connection = 'sqlsrv';
+
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
+
+    protected $fillable = [
+        'nombre'
+    ];
+}

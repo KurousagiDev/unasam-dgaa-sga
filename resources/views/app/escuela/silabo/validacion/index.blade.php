@@ -93,6 +93,11 @@
                                                 <i class="btn-label pli-wacom-tablet"></i> Ir a validación
                                             </a>
                                         @endif
+                                            <a href="/trabajador/{{$silabo->docente->codigo}}/silabo_competencias/{{$silabo->CursoProgramado}}?download=1"
+                                               class="add-tooltip btn btn-default btn-icon btn-xs btn-hover-mint"
+                                               target="_blank" data-toggle="tooltip" data-original-title="Descargar">
+                                                <i class="pli-download-from-cloud"></i>
+                                            </a>
                                     </td>
                                 </tr>
                             @endforeach

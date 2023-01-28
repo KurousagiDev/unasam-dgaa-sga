@@ -14,11 +14,16 @@ class Configuracion extends Model
 
 
     protected $casts = [
+        'prematricula' => 'boolean',
         'matricula' => 'boolean',
+        'intencion_matricula' => 'boolean',
         'actas' => 'boolean',
         'pedir_ficha' => 'boolean',
+        'vouchers' => 'boolean',
         'numero_maximo_cursos' => 'integer',
-        'permitir_adelantar_cursos' => 'boolean'
+        'permitir_adelantar_cursos' => 'boolean',
+        'puede_matricular' => 'boolean',
+        'evaluacion_academica' => 'boolean',
     ];
 
     /**

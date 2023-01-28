@@ -14,7 +14,7 @@
     </thead>
     <tbody>
     <tr v-for="curso in cursos | orderBy n" :class="{'bg-gray':curso.matriculado}"
-        v-if="((curso.llevable {{user()->administrador()?'|| curso.matriculado':''}}) && !mostrar_especiales) || mostrar_especiales">
+        v-if="((curso.llevable {{user()->administrador()?'|| curso.matriculado':'|| curso.matriculado'}}) && !mostrar_especiales) || mostrar_especiales">
         <td>
             <span class="label label-success" v-if="curso.matriculado"><i class="psi-quill-3"></i> Matriculado</span>
         </td>
@@ -39,9 +39,9 @@
             <span v-else class="label label-danger">Sin grupos</span>
         </td>
         <td v-if="curso.llevable || curso.matriculado">
-            <button v-if="curso.matriculado == 1 {{user()->administrador()?'':'&& curso.llevable'}}"
+            <button v-if="curso.matriculado == 1 || curso.matriculado {{user()->administrador()?'':'&& curso.llevable'}}"
                     @click.prevent="quitarMatricula(curso)"
-                    @if(guard()=='alumno')
+                    @if(!user()->administrador())
                     :disabled="!curso.modificable"
                     @endif
                     class="btn btn-danger btn-xs">

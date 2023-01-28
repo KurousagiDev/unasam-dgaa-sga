@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: Jorge
@@ -11,9 +12,14 @@
  * Autentificación
  */
 
-Route::get('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@showLoginForm']);
-Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@login']);
-Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\AuthController@logout']);
+
+Route::group(['middleware' => ['web']], function () {
+    Route::get('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@showLoginForm']);
+    Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@login']);
+    Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\AuthController@logout']);
+});
+
+
 
 /*
 Route::get('register', ['as' => 'auth.register', 'uses' => 'Auth\AuthController@showRegistrationForm']);
@@ -35,7 +41,6 @@ Route::get('/landing', function () {
     return view('auth.redirect');
 });
 
-Route::get('dashboard/admin','Web\DashboardController@admin')->name('dashboard.admin');
 
 /* Route::get('/gracias', function () {
      return view('pages.gracias');
@@ -49,8 +54,20 @@ Route::get('dashboard/admin','Web\DashboardController@admin')->name('dashboard.a
  * Temporales
  */
 Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
+    Route::get('preferencias', 'Web\ConfiguracionController@preferencias');
+    Route::patch('preferencias', 'Web\ConfiguracionController@updatePreferencias');
+    Route::patch('preferencias/tema', 'Web\ConfiguracionController@updatePreferenciasTema');
+
+    Route::get('dashboard/admin', 'Web\DashboardController@admin')->name('dashboard.admin');
+    Route::get('dashboard/jefatura', 'Web\DashboardController@jefatura')->name('dashboard.jefatura');
+    Route::get('dashboard/coordinador', 'Web\DashboardController@coordinador')->name('dashboard.coordinador');
+
     Route::resource('encuesta', 'EncuestaDocenteController');
-    Route::resource('reforzamiento.horario', 'Web\Reforzamiento\HorarioController');
+
+    /*
+    Route::get('encuesta2', 'EncuestaDocenteController@index2')->name('encuesta2.index');
+    Route::resource('reforzamiento.horario', 'Web\Reforzamiento\HorarioController');*/
+    //
 });
 
 Route::resource('escuela.plancurricular', 'PlanCurricularController');
@@ -63,10 +80,4 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('departamento', 'UbigeoController@departamento');
     Route::get('provincia/{departamento}', 'UbigeoController@provincia');
     Route::get('distrito/{provincia}', 'UbigeoController@distrito');
-});
-
-Route::group(['prefix' => 'evaluaciones','middleware' => ['auth:admin,docente,alumno']], function () {
-    Route::resource('evaluacion', 'Web\Evaluacion\EvaluacionController');
-    Route::resource('emprendedores', 'Web\Evaluacion\EmprendedorController');
-    Route::resource('progreso', 'Web\Evaluacion\ProgresoController');
 });

@@ -19,7 +19,7 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'cruces_horario', 'url' => route('app.escuela.horario.cruces.show',[user()->escuelas->first(),'semestre' => config('settings.semestre')]), 'text' => 'Cruces de horario', 'is_title' => false])
         {{--Modificaciones de horario--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'modificaciones_horario', 'url' => route('app.facultad.horarios.modificaciones', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Modificaciones de horario', 'is_title' => false])
-    </ul>
+    </ul
 </li>
 
 

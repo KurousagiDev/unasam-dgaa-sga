@@ -13,7 +13,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12" id="ficha_index">
-            <div class="panel panel-primary panel-bordered-primary">
+            <div class="panel">
                 <div class="panel-heading">
                     <h3 class="panel-title">Matriculados sin pago
                         <small>{{ $escuela->nombre}}</small>

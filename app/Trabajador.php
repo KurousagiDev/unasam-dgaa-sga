@@ -3,8 +3,11 @@
 namespace App;
 
 use App\Models\Asistencia\Sesiones;
-use App\Models\Evaluacion\Progreso;
+use Evaluacion\Models\Progreso;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
+use App\Models\Sga\FichaSalud;
+use App\Models\Sga\ObservacionSumilla;
+use App\Models\Sga\UsuarioTema;
 use App\Models\Trabajador\HorarioProhibido;
 use App\Models\Tutoria\Tutor;
 use Carbon\Carbon;
@@ -19,7 +22,7 @@ class Trabajador extends Authenticatable
 
     protected $fillable = [
         'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado', 'FechaNacimiento', 'FechaIngreso',
-        'Trabajador', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombre', 'NombreCompleto', 'Observaciones', 'Activo', 'DepartamentoAcademico'
+        'Trabajador', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombre', 'NombreCompleto', 'Observaciones', 'Activo', 'DepartamentoAcademico','correo_institucional','sexo'
     ];
 
     protected $hidden = [
@@ -89,6 +92,16 @@ class Trabajador extends Authenticatable
 
         return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador');
     }
+    public function cursoprogramadosinhijos($semestre = null)
+    {
+        if ($semestre) {
+            return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador')
+                ->where('Semestre', $semestre)
+                ->whereIn('tipo', ['P', 'N']);
+        }
+
+        return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador');
+    }
 
     public function cursoprogramadogrupo($semestre = null)
     {
@@ -118,6 +131,10 @@ class Trabajador extends Authenticatable
         return $this->hasMany(Sesiones::class);
     }
 
+    public function observaciones_sumilla()
+    {
+        return $this->morphMany(ObservacionSumilla::class, 'observador');
+    }
 
     /**
      * Retorna si el modelo es un administrador
@@ -138,6 +155,10 @@ class Trabajador extends Authenticatable
     public function getResource()
     {
         return 'trabajador';
+    }
+    public function getResourceTypeAttribute()
+    {
+        return 'Trabajador';
     }
 
     /**
@@ -291,6 +312,18 @@ class Trabajador extends Authenticatable
         return $this->hasMany(ActividadSemestral::class, 'trabajador_id', 'Trabajador');
     }
 
+    /*
+     * Retorna las fichas de salud del docente
+     * Opcional: Semestre
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     *
+     */
+    public function fichas_salud()
+    {
+        return $this->hasMany(FichaSalud::class, 'docente_id', 'id');
+    }
+
     /**
      * Retorna las notificaiones por incumplimiento de ingreso de recursos al sga del docente
      *
@@ -338,5 +371,80 @@ class Trabajador extends Authenticatable
     public function grado()
     {
         return $this->belongsTo(Grado::class, 'Grado', 'Grado');
+    }
+
+
+    
+    public function temas()
+    {
+        return $this->morphMany(UsuarioTema::class, 'usuario');
+    }
+    public function getTemaAplicadoAttribute()
+    {
+        $tema = $this->temas()->first();
+        if (!$tema) {
+            $tema = new UsuarioTema();
+            $tema->disenio = 'all-headers';
+            $tema->disenio_old = 'a';
+            $tema->color = 'navy';
+            $tema->modo_oscuro = 0;
+            $tema->tema = 'dark';
+        }
+
+        $auto = false;
+        switch ($tema->disenio) {
+            case 'full-header':
+                $url = "all-headers/{$tema->color}";
+                $url_old = "type-d/theme-{$tema->color}";
+                $tags = 'mn--sticky';
+                break;
+            case 'brand':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-b/theme-{$tema->color}";
+                $tags = '';
+                break;
+            case 'fair-header':
+                $url = "all-headers/{$tema->color}";
+                $url_old = "type-a/theme-{$tema->color}";
+                $tags = 'hd--fair mn--sticky';
+                break;
+            case 'primary-nav':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-c/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+            case 'all-headers':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-e/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+            default:
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-e/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+        }
+        $url_default = $url;
+        switch ($tema->modo_oscuro) {
+            case 0:
+                break;
+            case 1:
+                $url = 'light';
+                $url_old = "type-full/theme-light-full";
+                break;
+            case 2:
+                $url = 'dark';
+                $url_old = "type-full/theme-dark-full";
+                break;
+            case 3:
+                $url = $tema->tema;
+                $url_old = "type-full/theme-dark-full";
+                $auto = true;
+                break;
+            default:
+                $auto = false;
+                break;
+        }
+        return compact('url', 'tags', 'auto', 'url_default', 'url_old');
     }
 }

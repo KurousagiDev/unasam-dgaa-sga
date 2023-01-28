@@ -26,6 +26,10 @@ class PlanEstudio extends Model
         'fecha_observacion', 'nombre_revisor'
     ];
 
+    protected $casts = [
+        'editable' => 'boolean'
+    ];
+
     public function areasdesempenio()
     {
         return $this->hasMany(AreaDesempenio::class, 'plan_estudios_id', 'id');
@@ -34,6 +38,11 @@ class PlanEstudio extends Model
     public function modelo_educativo()
     {
         return $this->hasOne(ModeloEducativo::class, 'id', 'modelo_educativo_id');
+    }
+
+    public function vinculaciones()
+    {
+        return $this->hasMany(Vinculacion::class, 'plan_estudios_id', 'id');
     }
 
     public function tipo_ambiente()
@@ -49,6 +58,11 @@ class PlanEstudio extends Model
     public function resoluciones()
     {
         return $this->hasMany(PlanResolucion::class, 'plan_estudios_id', 'id');
+    }
+
+    public function estudio_demanda()
+    {
+        return $this->hasOne(EstudioDemanda::class, 'plan_estudios_id', 'id');
     }
 
     public function mision()
@@ -121,6 +135,10 @@ class PlanEstudio extends Model
         return $this->belongsToMany(Trabajador::class, 'plan_curricular.plan_docentes',
             'plan_estudios_id', 'Trabajador')->withPivot('id', 'titulo', 'especialidad');
     }
+    public function docentes()
+    {
+        return $this->hasMany(PlanDocentes::class, 'plan_estudios_id', 'id');
+    }
 
     public function recursosdidacticos()
     {
@@ -145,6 +163,11 @@ class PlanEstudio extends Model
     public function cursos_electivos()
     {
         return $this->hasMany(CicloElectivo::class, 'plan_estudios_id', 'id');
+    }
+
+    public function valoraciones()
+    {
+        return $this->hasMany(Valoracion::class, 'plan_estudios_id', 'id');
     }
 
     public function escuela()

@@ -196,6 +196,10 @@ class ClaseController extends Controller
 
     public function regularizar(Trabajador $trabajador, $curso_programado_id, Request $request)
     {
+
+       // return abort(403, 'Fuera de fechas');
+
+
         $tipo = $request->get('tipo');
         $clase_id = $request->get('clase_id');
         $curso_programado_type = $request->get('curso_programado_type');

@@ -1,4 +1,4 @@
-|@extends('layout.principal')
+@extends('layout.principal')
 
 @section('pagetitle', 'Validación de horarios - ' . $escuela->abreviatura)
 @section('title')

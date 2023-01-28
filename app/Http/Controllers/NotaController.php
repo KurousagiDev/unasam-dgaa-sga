@@ -28,7 +28,8 @@ class NotaController extends Controller
     {
 
         if (request()->ajax()) {
-            $cursos = user()->cursoprogramado(request()->get('semestre'))->get();
+            $cursos = user()->cursoprogramado(request()->get('semestre'))->select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+                'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
             $cursos->map(function ($curso, $key) {
                 return [
                     $curso->escuela_id = $curso->Escuela,
@@ -38,7 +39,6 @@ class NotaController extends Controller
                     $curso->curso = trim($curso->Curso),
                     $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
-
                     $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
                     $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                     $curso->docente = $curso->Trabajador,
@@ -46,8 +46,7 @@ class NotaController extends Controller
                     $curso->curso_programado_id = $curso->CursoProgramado,
                     $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->aprobado ? 2 : 1) : 0,
                     $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
-                    $curso->notas = Nota::with('formula.cursoprogramado')
-                        ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
+                    $curso->notas = Nota::whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
                             ->lists('id'))->get()->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
                     //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
                 ];
@@ -56,11 +55,15 @@ class NotaController extends Controller
 
             return $cursos;
         }
-        $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
+        $cursos = user()->cursoprogramado(config('settings')->semestre)
+            ->select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+                'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')
+            ->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
             return [
                 $curso->escuela_id = $curso->Escuela,
+                $curso->Nombredocente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
                 $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
@@ -75,11 +78,11 @@ class NotaController extends Controller
                 $curso->curso_programado_id = $curso->CursoProgramado,
                 $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->aprobado ? 2 : 1) : 0,
                 $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
-                $curso->notas = Nota::with('formula.cursoprogramado')
-                    ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
+                $curso->notas = Nota::whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
                         ->lists('id'))->get()->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
             ];
         });
+        //$cursos = $this->convierteModelosAObjeto($cursos);
 
 
         return view('pages.nota.index', compact('cursos', 'semestres'));
@@ -231,9 +234,13 @@ class NotaController extends Controller
         $curso = CursoProgramado::find($cursoProgramado);
 
         if (guard() == 'docente') {
-            //   return;
+            //abort(403, 'Proceso de validación finalizada');
             if ($curso->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
+            }
+
+            if(!$curso->no_presencial){
+              //  abort(403, 'El coordinador de nivelación no ha señalado que este curso se puede dictar de manera no presencial.');
             }
         }
         if (guard() == 'admin') {
@@ -339,7 +346,9 @@ class NotaController extends Controller
     public function getNotas($alumnos, $variables, $notas_bd, $curso = '')
     {
         $notas = [];
-
+        if ($curso) {
+            $aplazados = Aplazado::where('curso_programado_id', $curso->CursoProgramado)->get();
+        }
         foreach ($alumnos as $key => $alumno) {
             $nota = [];
             $nota['alumno'] = $alumno->getId();
@@ -347,7 +356,7 @@ class NotaController extends Controller
             $nota['variables'] = [];
 
             if ($curso) {
-                $aplazado = Aplazado::where('alumno', $alumno->getId())->where('curso_programado_id', $curso->CursoProgramado)->first();
+                $aplazado = $aplazados->whereLoose('alumno', $alumno->getId())->first();
                 $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
                 $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
                 $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
@@ -402,6 +411,13 @@ class NotaController extends Controller
                             array_push($ids, $variable['id']);
                         }
                     }
+                    else {
+                        $nota = Nota::create([
+                            'alumno' =>  $variables['alumno'],
+                            'formula_id' => $variable['id'],
+                            'modificable' => 1
+                        ]);
+                    }
                 }
 
                 foreach ($variable['detalles'] as $nota) {
@@ -413,6 +429,13 @@ class NotaController extends Controller
                                 'valor' => $nota['valor'] != '' ? $nota['valor'] : '21'
                             ]);
                             array_push($ids, $nota['id']);
+                        }
+                        else {
+                            $detalle = Nota::create([
+                                'alumno' =>  $variables['alumno'],
+                                'formula_id' => $nota['id'],
+                                'modificable' => 1
+                            ]);
                         }
                     }
                 }

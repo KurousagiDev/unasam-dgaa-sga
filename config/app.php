@@ -40,6 +40,7 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
+    'url_tesoreria' => env('APP_URL_TESORERIA', 'http://localhost'),
 
     /*
     |--------------------------------------------------------------------------
@@ -65,7 +66,8 @@ return [
     |
     */
 
-    'locale' => 'es',
+    'locale' => env('LOCALE', 'es'),
+    'locale_carbon' => env('LOCALE_CARBON', 'es'),
 
     /*
     |--------------------------------------------------------------------------
@@ -177,6 +179,11 @@ return [
         //Appzcoder\CrudGenerator\CrudGeneratorServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
         Spatie\LaravelAnalytics\LaravelAnalyticsServiceProvider::class,
+        Maatwebsite\Excel\ExcelServiceProvider::class,
+        Milon\Barcode\BarcodeServiceProvider::class,
+
+        Barryvdh\Debugbar\ServiceProvider::class,
+        //   Fruitcake\Cors\CorsServiceProvider::class
 
     ],
 
@@ -238,7 +245,10 @@ return [
         'HTML' => Collective\Html\HtmlFacade::class,
         'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class,
         'Analytics' => Spatie\LaravelAnalytics\LaravelAnalyticsFacade::class,
-
+        'Excel' => Maatwebsite\Excel\Facades\Excel::class,
+        'DNS1D' => Milon\Barcode\Facades\DNS1DFacade::class,
+        'DNS2D' => Milon\Barcode\Facades\DNS2DFacade::class,
+        'Debugbar' => Barryvdh\Debugbar\Facades\Debugbar::class
     ],
 
 ];

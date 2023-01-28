@@ -38,8 +38,9 @@ class Horario2Controller extends Controller
         if (!user()->administrador()) {
 
         }
+        $semestre = $this->inicializarSemestreAdelantado($request);
+        $sede = $this->inicializarSede($request);
 
-        list($semestre, $sede) = $this->recolectarParametros($request);
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_horario_lista_cursos ?,?,?', [
             $sede, $escuela->escuela_id, $semestre
         ]));
@@ -50,13 +51,14 @@ class Horario2Controller extends Controller
                 $sede, $escuela->escuela_id, $semestre, $laboratorio
             ]));
         }
-
-        if (user()->id == 66 && !in_array($escuela->escuela_id, user()->escuelas->pluck('escuela_id')->toArray())) {
+        
+/*
+        if (!in_array($escuela->escuela_id, user()->escuelas->pluck('escuela_id')->toArray())) {
             $laboratorio = $this->asignarVariable('laboratorio', user()->laboratorios()->first() ? user()->laboratorios()->first()->id : 0, $request);
             $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_horario_lista_cursos_laboratorio_todo ?,?,?,?', [
                 $sede, $escuela->escuela_id, $semestre, user()->id
             ]));
-        }
+        }*/
 
         $cursos->map(function ($curso) {
             $curso->nombre = utf8_encode($curso->nombre);
@@ -85,6 +87,7 @@ class Horario2Controller extends Controller
         $secciones->map(function ($seccion) {
             return $seccion->docente = utf8_encode($seccion->docente);
         });
+
 
         $curso->secciones = $secciones;
         return response(compact('curso'), 200);
@@ -126,24 +129,33 @@ class Horario2Controller extends Controller
 
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
             $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
+                ->join('CursoProgramado', function ($join) {
+                    $join->on('CursoProgramado.Sede', '=', 'CargaLectivaZet.Sede');
+                    $join->on('CursoProgramado.Semestre', '=', 'CargaLectivaZet.Semestre');
+                    $join->on('CursoProgramado.Escuela', '=', 'CargaLectivaZet.Escuela');
+                    $join->on('CursoProgramado.Curricula', '=', 'CargaLectivaZet.Curricula');
+                    $join->on('CursoProgramado.Curso', '=', 'CargaLectivaZet.Curso');
+                    $join->on('CursoProgramado.Seccion', '=', 'CargaLectivaZet.Seccion');
+                })
                 ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                 ->where('Horario.Dia', $turno->Dia)
+                ->where('CursoProgramado.tipo', '!=', 'H')
                 ->select('CargaLectivaZet.Horario')
                 ->distinct('CargaLectivaZet.Horario')
                 ->get()
                 ->count();
-            if ($horas_por_dia + 1 > 6) {
+            if ($horas_por_dia + 1 > 5) {
                 $sin_errores = false;
-                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.)';
+                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.';
             }
         }
 
         if ($sin_errores) {
             try {
-                $resultado = DB::connection('sqlsrv')->select("EXEC sga.kw_escuela_horario_store ?,?,?,?,?,?,?,?,?,?,?,?,?,?", [
+                $resultado = DB::connection('sqlsrv')->select("EXEC sga.kw_escuela_horario_store ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", [
                     $sede, $escuela->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
                     , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id,
-                    0, user()->getId(), get_class(user())]);
+                    0, user()->getId(), get_class(user()), user()->administrador()?1:0]);
 
                 if ($resultado != Null) {
                     $mensaje = utf8_encode($resultado[0]->mensaje);

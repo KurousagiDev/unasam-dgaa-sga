@@ -63,7 +63,7 @@ class HorarioController extends Controller
         list($semestre, $sede) = $this->recolectarParametros($request);
 
         $curso = Curso::select('Curso as codigo', 'Nombre as nombre', 'Ciclo as ciclo', 'TipoCurso as tipo', 'Escuela as escuela_id',
-            'Curricula as curricula', 'HorasTeoria as horas_teoria', 'HorasPractica as horas_practica', 'HorasReales as horas_reales')
+            'Curricula as curricula', 'HorasTeoria as horas_teoria', 'HorasPractica as horas_practica', 'HorasReales as horas_reales', 'virtual')
             ->where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))
             ->where('Curso', $curso)->firstOrFail();
 

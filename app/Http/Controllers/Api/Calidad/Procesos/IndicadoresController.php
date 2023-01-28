@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Api\Calidad\Procesos;
 
 use App\Models\Calidad\Indicador;
 use App\Models\Calidad\Proceso;
+use App\Models\Calidad\Valor;
 use Illuminate\Http\Request;
+use DB;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -17,17 +19,25 @@ class IndicadoresController extends Controller
      * @param Proceso $proceso
      * @return \Illuminate\Http\Response
      */
-    public function index(Proceso $proceso )
+    public function index(Proceso $proceso)
     {
-        $proceso->load('indicadores.periodos','indicadores.variables');
-        $proceso->indicadores->map(function ($indicador){
-            $indicador->numerador = implode(' + ' , $indicador->variables->whereLoose('numerador', true)->pluck('nombre')->toArray());
-            $indicador->denominador = implode(' + ' , $indicador->variables->whereLoose('numerador', false)->pluck('nombre')->toArray());
+        $this->authorizeForUser(user(), 'edit', $proceso);
+
+        $proceso->load('indicadores.periodos', 'indicadores.variables');
+        $proceso->indicadores->map(function ($indicador) {
+            $indicador->numerador = implode(' + ', $indicador->variables->whereLoose('numerador', true)->pluck('nombre')->toArray());
+            $indicador->denominador = implode(' + ', $indicador->variables->whereLoose('numerador', false)->pluck('nombre')->toArray());
             return $indicador;
         });
-        $procesos = collect();
-        $procesos->push($proceso);
-        $proceso = $procesos->first();
+
+        $proceso = collect([
+            'id' => $proceso->id,
+            'nombre' => utf8_encode($proceso->nombre),
+            'color' => $proceso->color,
+            'indicadores' => $this->convierteModelosAObjeto($proceso->indicadores)
+        ]);
+
+
         return compact('proceso');
     }
 
@@ -71,11 +81,25 @@ class IndicadoresController extends Controller
      */
     public function edit(Proceso $proceso, Indicador $indicador)
     {
-        $indicador->load('periodos','variables');
-        $indicador->numerador = implode(' + ' , $indicador->variables->whereLoose('numerador', true)->pluck('nombre')->toArray());
-        $indicador->denominador = implode(' + ' , $indicador->variables->whereLoose('numerador', false)->pluck('nombre')->toArray());
+        $this->authorizeForUser(user(), 'edit', $indicador);
 
-        return compact('proceso','indicador');
+
+        //  $indicador->load('periodos','variables');
+        $indicador->numerador = implode(' + ', $indicador->variables()->where('numerador', true)->pluck('nombre')->toArray());
+        $indicador->denominador = implode(' + ', $indicador->variables()->where('numerador', false)->pluck('nombre')->toArray());
+
+        $indicador->periodos = $this->convierteModelosAObjeto($indicador->periodos()->get());
+        $indicador->variables = $this->convierteModelosAObjeto($indicador->variables()->get());
+
+        $indicador->nombre = utf8_encode($indicador->nombre);
+        $indicador->objetivo = utf8_encode($indicador->objetivo);
+        $indicador->numerador = utf8_encode($indicador->numerador);
+        $indicador->denominador = utf8_encode($indicador->denominador);
+        $proceso->nombre = utf8_encode($proceso->nombre);
+
+        $valores = $indicador->obtenerValores();
+
+        return compact('proceso', 'indicador', 'valores');
     }
 
     /**
@@ -85,9 +109,38 @@ class IndicadoresController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Proceso $proceso, Indicador $indicador)
     {
-        //
+        $this->authorizeForUser(user(), 'edit', $indicador);
+
+        $data = $request->all();
+        $data['objetivo'] = utf8_decode($data['objetivo']);
+        $indicador->update($data);
+        $indicador->objetivo = utf8_encode($data->objetivo);
+        return compact('indicador');
+    }
+
+    public function valores(Request $request, Proceso $proceso, Indicador $indicador)
+    {
+        $this->authorizeForUser(user(), 'edit', $indicador);
+
+        $valores = collect($request->get('valores'));
+        foreach ($indicador->periodos as $periodo){
+            $periodo->valores()->where('escuela_id', $valores->first()['escuela_id'])->delete();
+        }
+        foreach ($indicador->variables as $variable){
+            $variable->valores()->where('escuela_id', $valores->first()['escuela_id'])->delete();
+        }
+
+        foreach($valores as $valor){
+            if(!$valor['valor']){
+                continue;
+            }
+           // $valor['escuela_id'] = $request->get('escuela');
+            Valor::create($valor);
+        }
+
+        return compact('valores');
     }
 
     /**

@@ -18,7 +18,7 @@ class SemestreController extends Controller
     {
         if ($request->ajax()) {
             $semestres = Semestre::select('Semestre')->orderBy('Semestre','Desc')->get();
-            $semestre = config('settings')->semestre;
+            $semestre = semestre_adelanto();
             return response([
                 'semestres' => $semestres,
                 'semestre_activo' => $semestre

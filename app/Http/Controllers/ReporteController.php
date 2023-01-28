@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Alumno;
 use App\Escuela;
+use App\Models\Sva\User;
 use App\Rendimiento;
 use App\Semestre;
 use App\Traits\AsignaVariables;
@@ -38,6 +39,22 @@ class ReporteController extends Controller
     public function sva()
     {
         return view('report.sva');
+    }
+
+    public function svaResetPassword(Request $request)
+    {
+        $this->validate($request, [
+            'password' => 'required|confirmed'
+        ]);
+        $usuario = User::where('username', user()->getUsername())->first();
+
+        if(!$usuario){
+            return back()->with('status', 'No se encontró un usuario, contactarse con la Oficina General de Estudios')->with('color', 'danger');
+        }
+
+        $usuario->password = bcrypt($request->get('password'));
+        $usuario->save();
+        return back()->with('status', 'Contraseña cambiada')->with('color', 'mint');
     }
 
     public function privacidad()
@@ -135,5 +152,20 @@ class ReporteController extends Controller
             'docentes_nombrados' => $docentes->nombrados,
             'docentes_contratados' => $docentes->contratados
         ]);
+    }
+
+    public function egresados()
+    {
+        $semestre = $this->inicializarSemestre(request());
+        $por_facultad = request()->has('facultad') ? true : false;
+        if ($por_facultad) {
+            $escuelas = collect(DB::connection('sqlsrv')->select('EXEC kw_facultad_alumnos_egresados_general ?', [$semestre]));
+        } else {
+            $escuelas = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_alumnos_egresados_general ?', [$semestre]));
+        }
+
+
+        return PDF::loadView('app.escuela.egresados.print', compact('escuelas', 'semestre', 'por_facultad'))->stream('Lista de alumnos egresados por ' . ($por_facultad ? 'facultad' : 'programa de estudio') . ' - ' . $semestre . '.pdf');
+
     }
 }

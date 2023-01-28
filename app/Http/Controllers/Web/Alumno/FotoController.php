@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\Web\Alumno;
 
 use App\Alumno;
+use App\Foto;
 use App\Http\Requests\MatriculaRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 
 class FotoController extends Controller
 {
@@ -49,7 +53,8 @@ class FotoController extends Controller
                 abort(403);
             }
         }
-        Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
+
+        Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('file')));
         Session::put('message', 'Foto subida');
         Foto::updateOrCreate(['alumno_id' => $alumno->alumno, 'semestre' => config('settings')->semestre], [
             'alumno_id' => $alumno->alumno,
@@ -59,6 +64,7 @@ class FotoController extends Controller
             'revisado' => false,
             'notificar' => true
         ]);
+
         return back();
     }
 

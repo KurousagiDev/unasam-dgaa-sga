@@ -47,11 +47,13 @@ class ActividadSemestralController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
+        $semestre = $this->inicializarSemestre($request);
+        //$semestre = '2022-1';
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga_horas_reales ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
-            config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));
+            $semestre, 'C', $trabajador->Trabajador, 'N')));
         //  dd($cursos);
 
-        $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
+        $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', $semestre)
             ->whereIn('tipo', ['N', 'P'])
             ->get();
 
@@ -62,9 +64,9 @@ class ActividadSemestralController extends Controller
 
         if (request()->has('ajax')) {
             //dd(ActividadSemestral::where('trabajador_id', $trabajador->getId())->get());
-            return ActividadSemestral::where('semestre', config('settings')->semestre)->where('trabajador_id', $trabajador->getId())->first();
+            return ActividadSemestral::where('semestre', $semestre)->where('trabajador_id', $trabajador->getId())->first();
         }
-        return view('pages.trabajador.actividad_semestral.create', compact('trabajador', 'cursos', 'actividades', 'cargas'));
+        return view('pages.trabajador.actividad_semestral.create', compact('trabajador', 'cursos', 'actividades', 'cargas', 'semestre'));
     }
 
     /**
@@ -78,10 +80,13 @@ class ActividadSemestralController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
-        ActividadSemestral::where('trabajador_id', $trabajador->getId())->delete();
+        $semestre = $this->inicializarSemestre($request);
+        //$semestre = '2022-1';
+
+        ActividadSemestral::where('semestre', $semestre)->where('trabajador_id', $trabajador->getId())->delete();
         ActividadSemestral::create([
             'trabajador_id' => $trabajador->getId(),
-            'semestre' => '2019-2',
+            'semestre' => config('settings.semestre'),
             'contenido' => json_encode($request->all()),
         ]);
 

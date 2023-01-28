@@ -15,8 +15,13 @@ class OrdenMeritoController extends Controller
     Use AsignaVariables;
     public function index($Escuela)
     {
-        $resultados=OrdenMerito::select('Alumno', 'Escuela', 'ciclo_actual','ponderado', 'total_ciclos','orden_merito','sede')
+        if(!user()->administrador()){
+            abort(403, 'El proceso de emisión de constancias de rendimiento no está activo');
+        }
+
+        $resultados=OrdenMerito::select('id','alumno_id', 'escuela', 'ciclo_actual','ponderado', 'total_ciclos','orden_merito','sede')
             ->where('escuela_id', $Escuela)
+            ->where('semestre', '2019-2')
             ->where('orden_merito', '!=', 'Debajo del medio superior')
             ->get();
 

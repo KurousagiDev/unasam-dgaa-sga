@@ -23,7 +23,7 @@ class CheckIfDirectorEscuela
          *
          * Normamlizar permisos
          */
-        if (user()->administrador() || user()->roles->contains('codigo', 'consultas') || user()->roles->contains('codigo', 'coordinador')) {
+        if (user()->administrador() || user()->roles->contains('codigo', 'consultas') || user()->roles->contains('codigo', 'coordinador') || user()->roles->contains('codigo', 'silabus')) {
             return $next($request);
         }
         if (user()->esDirectorEscuela()) {

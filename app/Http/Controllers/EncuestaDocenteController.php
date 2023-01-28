@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Encuesta;
 use App\Models\Alumno\Colegio;
+use Evaluacion\Models\TecnologiaDigital;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -18,8 +19,25 @@ class EncuestaDocenteController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-        //    $colegios = Colegio::where('activo', 1)->orderBy('ColegioProcedencia', 'Desc')->get();
             return view('pages.encuesta_alumno');
+            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.tecnologias.index'));
+            }
+            return redirect('/');
+        }
+        if (guard() == 'admin') {
+            return view('pages.encuesta_admin');
+        }
+        return view('pages.encuesta');
+    } 
+    public function index2()
+    {
+        if (guard() == 'alumno') {
+            return view('pages.encuesta_alumno2');
+            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.tecnologias.index'));
+            }
+            return redirect('/');
         }
         if (guard() == 'admin') {
             return view('pages.encuesta_admin');

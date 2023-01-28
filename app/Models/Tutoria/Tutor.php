@@ -10,6 +10,9 @@ class Tutor extends Model
     protected $connection = 'sqlsrv';
     protected $table = 'tutoria.tutores';
 
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
 
     protected $fillable = [
         'semestre'

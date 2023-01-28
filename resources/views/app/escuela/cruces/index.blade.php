@@ -4,15 +4,15 @@
 @section('pagetitle','Matriculas eliminadas - ' . $escuela->nombre)
 
 @section('title')
-    <h1 class="page-header text-overflow">Matriculas eliminadas por cruces de horario -  {{ $escuela->nombre}} </h1>
+    <h1 class="page-header text-overflow">Matriculas eliminadas -  {{ $escuela->nombre}} </h1>
 @endsection
 {{--Contenido--}}
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="panel panel-primary panel-bordered-primary" id="app">
+            <div class="panel" id="app">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Matriculas eliminadas por cruces de horario
+                    <h3 class="panel-title">Matriculas eliminadas
                         <small>{{$escuela->nombre}}</small>
                     </h3>
                 </div>
@@ -26,6 +26,13 @@
                                 <th>Alumno</th>
                                 <th>Curso</th>
                                 <th>Nombre del curso</th>
+                                <th>Seccion</th>
+                                <th>Grupo</th>
+                                <th>Usuario <br> que registra</th>
+                                <th>Fecha <br> de registro</th>
+                                <th>Usuario <br> que elimina</th>
+                                <th>Fecha <br> de eliminación</th>
+                                <th>Motivo</th>
                                 <th></th>
                             </tr>
                             </thead>
@@ -39,6 +46,13 @@
                                 <td>{{$alumno->datos_alumno->NombreCompleto}}</td>
                                 <td>{{$alumno->curso->Curso}}</td>
                                 <td>{{$alumno->curso->Nombre}}</td>
+                                <td>{{$alumno->Seccion}}</td>
+                                <td>{{$alumno->Grupo}}</td>
+                                <td>{{$alumno->UsuarioRegistro}}</td>
+                                <td>{{$alumno->FechaRegistro}}</td>
+                                <td>{{$alumno->usuario}}</td>
+                                <td>{{$alumno->fecha_eliminacion}}</td>
+                                <td>{{$alumno->razon_eliminacion}}</td>
                                 <td>
                                     <a target="_blank" href="{{route('alumno.matricula.create', [$alumno->datos_alumno])}}"
                                        class="btn btn-xs btn-success">Matrícula</a>

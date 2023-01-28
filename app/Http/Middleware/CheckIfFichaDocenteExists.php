@@ -19,13 +19,13 @@ class CheckIfFichaDocenteExists
         if (guard() == 'docente') {
             if (config('settings')->pedir_ficha) {
                 if (Docente::where('trabajador', user()->Trabajador)->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
-                    return redirect(route('docente.create'));
+                    return redirect(route('trabajador.docente.create', user()->Trabajador));
                 }
             }
         }
         if (guard() == 'admin') {
             if (!user()->administrador() && !user()->esCoordinadorNivelacion()) {
-                abort(403, 'No puede acceder a este módulo');
+                //abort(403, 'No puede acceder a este módulo');
             }
         }
         return $next($request);

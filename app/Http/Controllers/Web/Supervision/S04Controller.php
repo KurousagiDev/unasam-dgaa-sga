@@ -29,13 +29,22 @@ class S04Controller extends Controller
      */
     public function index($departamento, Request $request)
     {
+        /*   $departamento = DepartamentoAcademico::findOrFail($departamento);
+           $semestre = $this->inicializarSemestre($request);
+
+           $docentes = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_docentes_index ?,?', [$departamento->id, $semestre]);
+
+           dd($docentes);
+           return view('supervisiones.s04.index', compact('docentes'));
+        */
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->inicializarSemestre($request);
+        $supervisiones = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_s04_index ?,?', [$departamento->id, $semestre]);
+        $supervisiones = $this->convierteConsultaAObjeto($supervisiones);
+        list($departamentos, $semestres) = $this->inicializarSelectorDepartamentos();
+        return view('supervisiones.s04.index', compact('supervisiones', 'semestre', 'departamentos', 'semestres','departamento'));
 
-        $docentes = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_docentes_index ?,?', [$departamento->id, $semestre]);
 
-        dd($docentes);
-        return view('supervisiones.s04.index', compact('docentes'));
     }
 
     /**
@@ -61,7 +70,7 @@ class S04Controller extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -85,7 +94,7 @@ class S04Controller extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function show()
@@ -97,7 +106,7 @@ class S04Controller extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($departamento, $clase, Request $request)
@@ -119,8 +128,8 @@ class S04Controller extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param \Illuminate\Http\Request $request
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request)
@@ -131,7 +140,7 @@ class S04Controller extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy()

@@ -20,7 +20,6 @@
             <h4>II. Datos personales</h4>
         </div>
         @include('tutoria.alumno.ficha._show._datos_personales')
-
         <div class="row">
             <h4>III. ¿Cómo apoya tu familia tu rol como universitario?</h4>
         </div>

@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers\Api\Departamento\Supervision;
 
+use App\ActividadSemestral;
 use App\CursoProgramado;
 use App\DepartamentoAcademico;
+use App\Docente;
 use App\Formula;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use App\Semestre;
 use App\Silabo;
 use App\Trabajador;
 use Illuminate\Http\Request;
+use DB;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -81,7 +84,44 @@ class CumplimientoController extends Controller
             'departamento' => $departamento_academico
         ];
     }
+    public function index2($departamento_academico, Request $request)
+    {
 
+        $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $time_start = microtime(true);
+        $trabajadores = DB::connection('sqlsrv')->select('EXEC sga.kw_coordinador_indicadores_cumplimiento ?,?', [$departamento_academico->id, $semestre]);
+        $trabajadores = $this->convierteConsultaAObjeto($trabajadores);
+        $trabajadores_id = $trabajadores->pluck('codigo')->toArray();
+        $legajos = Docente::whereIn('trabajador', $trabajadores_id)->where('semestre', $semestre)->get();
+        $actividades = ActividadSemestral::whereIn('trabajador_id', $trabajadores_id)->where('semestre', $semestre)->get();
+
+        $cursos_programados = Trabajador::conCarga($semestre)->select('Trabajador.Trabajador', 'CursoProgramado')->where('Trabajador.DepartamentoAcademico', $departamento_academico->id)->get();
+        $cursos_programados = $cursos_programados->groupBy('Trabajador');
+        $trabajadores->map(function ($trabajador) use ($semestre, $legajos, $actividades, $cursos_programados) {
+
+            $cargas = $cursos_programados->get($trabajador->codigo)->pluck('CursoProgramado')->toArray();
+
+            $trabajador->legajo = $legajos->whereLoose('trabajador', $trabajador->codigo)->first();
+            $trabajador->actividad_semestral =  $actividades->whereLoose('trabajador_id', $trabajador->codigo)->first();
+            $trabajador->formulas = Formula::select('curso_programado_id')->distinct('curso_programado_id')->whereIn('curso_programado_id', $cargas)->where('variable_id', '0')->get()->count();
+            $trabajador->notas = Formula::select('curso_programado_id')->distinct('curso_programado_id')->whereIn('curso_programado_id', $cargas)->where('modificado', 1)->get()->count();
+            return $trabajador;
+        });
+
+
+        $time_end = microtime(true);
+
+//dividing with 60 will give the execution time in minutes otherwise seconds
+        $execution_time = ($time_end - $time_start);
+        //  dd($execution_time);
+        //zz  dd(DB::connection('sqlsrv')->getQueryLog());
+        return [
+            'docentes' => $trabajadores,
+            'semestre' => Semestre::findOrFail($semestre),
+            'departamento' => $departamento_academico
+        ];
+    }
     /**
      * Show the form for creating a new resource.
      *
@@ -103,7 +143,13 @@ class CumplimientoController extends Controller
         $notificacion = NotificacionIncumplimiento::create([
             'trabajador_id' => $request->get('docente')['Trabajador'],
             'semestre' => $request->get('semestre'),
-            'motivo_notificacion' => $request->get('motivo')
+            'motivo_notificacion' => $request->get('motivo'),
+            'notificador_id' => user()->getId(),
+            'notificador_type' => get_class(user()),
+            'mensaje' => $request->get('mensaje'),
+            'color' => $request->get('color'),
+            'corregido' => 0,
+            'url' => $request->get('url')
         ]);
         return $notificacion;
     }

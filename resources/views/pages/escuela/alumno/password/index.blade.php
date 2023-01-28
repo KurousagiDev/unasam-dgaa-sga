@@ -13,7 +13,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12" id="ficha_index">
-            <div class="panel panel-primary panel-bordered-primary">
+            <div class="panel">
                 <div class="panel-heading">
                     <h3 class="panel-title">Lista de contraseñas de los alumnos - {{$escuela->nombre}}</h3>
                 </div>
