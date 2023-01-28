@@ -22,7 +22,7 @@
                             <a href="#" class="list-group-item">
                                 <i class="demo-pli-male icon-lg icon-fw"></i> Perfil
                             </a>
-                            <a href="#" class="list-group-item">
+                            <a href="/preferencias" class="list-group-item">
                                 <i class="demo-pli-gear icon-lg icon-fw"></i> Configuración
                             </a>
                             <a href="#" class="list-group-item">
