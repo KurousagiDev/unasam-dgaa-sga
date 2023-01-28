@@ -386,7 +386,7 @@ class Trabajador extends Authenticatable
             $tema = new UsuarioTema();
             $tema->disenio = 'all-headers';
             $tema->disenio_old = 'a';
-            $tema->color = 'ocean';
+            $tema->color = 'navy';
             $tema->modo_oscuro = 0;
             $tema->tema = 'dark';
         }
