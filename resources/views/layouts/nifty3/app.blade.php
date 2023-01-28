@@ -34,7 +34,7 @@
     <style>
         td,
         th {
-            vertical-align: middle !important;
+            vertical-align: middle;
         }
 
         /*

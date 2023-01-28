@@ -153,6 +153,20 @@ class AlumnoPolicy
     {
         return false;
     }
+    public function ver_matriculas_eliminadas($usuario, Alumno $alumno)
+    {
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela);
+        }
+        if (guard() == 'alumno') {
+            return $usuario->id == $alumno->id;
+        }
+        return false;
+    }
+    public function ver_usuario_eliminador_matriculas($usuario, Alumno $alumno)
+    {
+        return false;
+    }
 
     /** Subir recibos */
 

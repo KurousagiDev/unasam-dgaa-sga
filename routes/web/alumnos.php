@@ -64,6 +64,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
      */
 
     /**  Matrícula y Prematrícula */
+    Route::get('alumno/{alumno}/matricula/eliminadas', 'Web\Alumno\MatriculaController@verEliminadas')->name('alumno.matricula.eliminadas');
     Route::get('alumno/{alumno}/matricula/crear', 'Web\Alumno\MatriculaController@create2');
     Route::resource('alumno.matricula', 'Web\Alumno\MatriculaController');
     Route::resource('alumno.prematricula', 'Web\Alumno\PreMatriculaController');

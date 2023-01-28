@@ -10,8 +10,7 @@
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a href="#">Alumno</a></li>
                     <li class="breadcrumb-item"><a href="{{ route('alumno.show', $alumno) }}">{{ $alumno->NombreCompleto }}</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('alumno.matricula.index', $alumno) }}">Matrícula</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Crear</li>
+                    <li class="breadcrumb-item active" aria-current="page"><a href="{{ route('alumno.matricula.index', $alumno) }}">Matrícula</a></li>
                 </ol>
             </nav>
             <!-- END : Breadcrumb -->
@@ -93,6 +92,12 @@
                                        data-bs-original-title="Modificar el estado del alumno" data-bs-toggle="tooltip">
                                         <i class="pli-profile d-block fs-3 mb-2"></i> Modificar estado
                                     </a>
+                                    @if (user()->can('ver_matriculas_eliminadas', $alumno))
+                                        <a class="btn btn-outline-light text-nowrap" href="{{route('alumno.matricula.eliminadas', $alumno)}}"
+                                                data-bs-toggle="tooltip" data-bs-original-title="Ver matrículas eliminadas" target="_blank">
+                                            <i class="pli-close d-block fs-3 mb-2"></i> Ver eliminadas
+                                        </a>
+                                    @endif
                                     <button class="btn text-nowrap" @click="convalidar" :disabled="convalidando"
                                             :class="!convalidando ? 'btn-outline-light' : 'btn-info'"
                                             data-bs-original-title="Actualizar currícula a la activa actualmente" data-bs-toggle="tooltip">
@@ -154,6 +159,7 @@
             data() {
                 return {
                     cargando: false,
+                    convalidando: false,
                     loading: false,
                     cursos: [],
                     mostrar_especiales: false,
@@ -243,16 +249,19 @@
                 },
                 convalidar: function() {
                     this.cargando = true;
+                    this.convalidando = true;
 
                     axios.post(document.getElementById('ruta_actualizar_curriculas').value).then(({
                         data
                     }) => {
                         this.obtenerCursos();
+                        this.convalidando = false;
                         this.cargando = false;
                     }).catch(({
                         response
                     }) => {
                         this.cargando = false;
+                        this.convalidando = false;
                         Swal.fire('No permitido', response.data.mensaje, 'error');
                     });
                 }

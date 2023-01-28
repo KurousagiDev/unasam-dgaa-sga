@@ -88,6 +88,16 @@ class MatriculaController extends Controller
         );
     }
 
+    public function verEliminadas(Alumno $alumno, Request $request)
+    {
+
+        $semestre = $this->inicializarSemestre($request);
+        $this->authorizeForUser(user(), 'ver_matriculas_eliminadas', [$alumno, $semestre]);
+        $matriculas_eliminadas = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ver_eliminadas ?, ?', [$alumno->codigo, $semestre]));
+
+        return view('app.alumno.matricula.eliminadas', compact('semestre', 'alumno', 'matriculas_eliminadas'));
+    }
+
     /**
      * Store a newly created resource in storage.
      *
@@ -233,7 +243,7 @@ class MatriculaController extends Controller
         $dato_rendimiento = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_destroy_calcula_matriculados ?', [$rendimiento->Rendimiento]);
         $dato_rendimiento = $this->convierteConsultaAObjeto($dato_rendimiento)->first();
 
-        if(!$dato_rendimiento){
+        if (!$dato_rendimiento) {
             return response([
                 'message' => "No se puede eliminar, ya está eliminado o no se encuentra la matrícula",
                 'minimo' => $dato_rendimiento->alumnos_requeridos,
