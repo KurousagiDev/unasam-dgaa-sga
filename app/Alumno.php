@@ -579,6 +579,7 @@ class Alumno extends Authenticatable
         if (!$tema) {
             $tema = new UsuarioTema();
             $tema->disenio = 'all-headers';
+            $tema->disenio_old = 'a';
             $tema->color = 'ocean';
             $tema->modo_oscuro = 0;
             $tema->tema = 'dark';
@@ -588,18 +589,32 @@ class Alumno extends Authenticatable
         switch ($tema->disenio) {
             case 'full-header':
                 $url = "all-headers/{$tema->color}";
+                $url_old = "type-d/theme-{$tema->color}";
                 $tags = 'mn--sticky';
                 break;
             case 'brand':
                 $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-b/theme-{$tema->color}";
                 $tags = '';
                 break;
             case 'fair-header':
                 $url = "all-headers/{$tema->color}";
+                $url_old = "type-a/theme-{$tema->color}";
                 $tags = 'hd--fair mn--sticky';
+                break;
+            case 'primary-nav':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-c/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
+                break;
+            case 'all-headers':
+                $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-e/theme-{$tema->color}";
+                $tags = "hd--fair hd--expanded mn--sticky";
                 break;
             default:
                 $url = "{$tema->disenio}/{$tema->color}";
+                $url_old = "type-e/theme-{$tema->color}";
                 $tags = "hd--fair hd--expanded mn--sticky";
                 break;
         }
@@ -609,19 +624,22 @@ class Alumno extends Authenticatable
                 break;
             case 1:
                 $url = 'light';
+                $url_old = "type-full/theme-light-full";
                 break;
             case 2:
                 $url = 'dark';
+                $url_old = "type-full/theme-dark-full";
                 break;
             case 3:
                 $url = $tema->tema;
+                $url_old = "type-full/theme-dark-full";
                 $auto = true;
                 break;
             default:
                 $auto = false;
                 break;
         }
-        return compact('url', 'tags', 'auto', 'url_default');
+        return compact('url', 'tags', 'auto', 'url_default', 'url_old');
     }
 
     public function justificaciones_matricula_especial()

@@ -14,7 +14,7 @@
 @section('content')
     <div class="row" id="app">
         <div class="col-md-12">
-            <div class="panel panel-primary panel-bordered-primary">
+            <div class="panel">
                 <div class="panel-heading">
                     <h3 class="panel-title">
                         Fotos de los Alumnos

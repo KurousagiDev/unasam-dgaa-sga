@@ -9,7 +9,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="panel panel-primary panel-bordered-primary" id="app">
+            <div class="panel" id="app">
                 <div class="panel-heading">
                     <h3 class="panel-title">Horarios
                         <small>{{$escuela->nombre}}</small>

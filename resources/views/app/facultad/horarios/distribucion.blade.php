@@ -54,7 +54,7 @@
         </div>
 
         <div class="col-md-4">
-            <div class="panel panel-primary panel-bordered-primary" id="app">
+            <div class="panel" id="app">
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
@@ -127,7 +127,7 @@
 
         </div>
         <div class="col-md-8">
-            <div class="panel panel-primary panel-bordered-primary">
+            <div class="panel">
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
@@ -171,7 +171,7 @@
                     </div>
                 </div>
             </div>
-            <div class="panel panel-primary panel-bordered-primary">
+            <div class="panel">
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
