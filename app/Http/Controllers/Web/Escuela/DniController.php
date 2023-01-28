@@ -19,7 +19,7 @@ class DniController extends Controller
     public function index(Escuela $escuela, Request $request)
     {
         $escuelas = user()->escuelas()->orderBy('nombre')->get();
-        $dnis = Dni::where('semestre', config('settings')->semestre)->where('escuela_id', $escuela->id)
+        $dnis = Dni::where('escuela_id', $escuela->id)
             ->with(['alumno' => function ($query) {
                 $query->select('NombreCompleto', 'alumno', 'Dni', 'Email', 'Direccion', 'Telefono', 'Celular', 'FechaNacimiento', 'PaginaWeb');
             }, 'escuela'])->orderBy('revisado','Asc')->get()->groupBy('alumno_id');
