@@ -53,10 +53,12 @@
             </div>
         </div>
         <div class="row">
-            <div style="position: absolute; padding-left: 20px; margin-top: 100px" class="rotate">
-                <h1 class="text-danger" style="position:absolute; opacity: .25; font-size: 100px">NO VALIDADO</h1>
-            </div>
 
+            @if (!$validacion)
+                <div style="position: absolute; padding-left: 20px; margin-top: 100px" class="rotate">
+                    <h1 class="text-danger" style="position:absolute; opacity: .25; font-size: 100px">NO VALIDADO</h1>
+                </div>
+            @endif
 
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed" width="100%" style="font-size: 12px">
@@ -89,7 +91,8 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="3" class="text-right"><span style="font-size: 8px; color: #FFFFFF">{{ $alumno->NombreCompleto }} - {{ $alumno->getId() }} -
+                            <td colspan="3" class="text-right"><span style="font-size: 8px; color: #FFFFFF">{{ $alumno->NombreCompleto }} -
+                                    {{ $alumno->getId() }} -
                                     {{ $alumno->id }} - {{ $estado_alumno ? $estado_alumno->id : 0 }}</span></td>
                             <td class="text-bold">Créditos:</td>
                             <td class="text-bold text-center">{{ $cursos->sum('numero_creditos') }}</td>
@@ -98,7 +101,10 @@
                         </tr>
                         <tr>
                             <td colspan="4" rowspan="2" class="text-center">
-                                {!! DNS1D::getBarcodeHTML($cursos->count(). 0 . $cursos->pluck('curso_id')->implode(0) . 0 . $alumno->id . 0 . ($estado_alumno ? $estado_alumno->id : 0), 'I25+') !!}
+                                {!! DNS1D::getBarcodeHTML(
+                                    $cursos->count() . 0 . $cursos->pluck('curso_id')->implode(0) . 0 . $alumno->id . 0 . ($estado_alumno ? $estado_alumno->id : 0),
+                                    'I25+',
+                                ) !!}
                             </td>
                             <td colspan="2" class="text-bold">Costo por matrícula:</td>
                             <td class="text-bold text-right">
