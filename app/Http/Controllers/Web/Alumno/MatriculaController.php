@@ -131,6 +131,7 @@ class MatriculaController extends Controller
         if ($constancia_generada) {
             return redirect('/constancias/verificar/' . $validacion->uuid);
         }
+        return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
 
 
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
