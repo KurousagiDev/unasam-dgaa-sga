@@ -101,10 +101,7 @@
                         </tr>
                         <tr>
                             <td colspan="4" rowspan="2" class="text-center">
-                                {!! DNS1D::getBarcodeHTML(
-                                    $cursos->count() . 0 . $cursos->pluck('curso_id')->implode(0) . 0 . $alumno->id . 0 . ($estado_alumno ? $estado_alumno->id : 0),
-                                    'I25+',
-                                ) !!}
+                                {!! DNS1D::getBarcodeHTML( $cursos->count() . 0 . $cursos->pluck('curso_id')->implode(0) . 0 . $alumno->id . 0 . ($estado_alumno ? $estado_alumno->id : 0), 'I25+', ) !!}
                             </td>
                             <td colspan="2" class="text-bold">Costo por matrícula:</td>
                             <td class="text-bold text-right">
