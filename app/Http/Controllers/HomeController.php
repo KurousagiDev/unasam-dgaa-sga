@@ -57,13 +57,9 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            
-            
-            /*
-            if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
-                return redirect('/evaluaciones/fe_retorno_clases/create');
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 33)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
             }
-*/
             return redirect(route('alumno.show', user()->getId()));
         }
 
