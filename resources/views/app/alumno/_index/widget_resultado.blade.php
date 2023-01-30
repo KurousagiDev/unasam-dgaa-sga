@@ -44,7 +44,7 @@
 
         <div class="text-center pad-to">
             <div class="btn-group">
-                @if (config('settings.matricula') || config('settings.retiro_matricula'))
+                @if (config('settings.matricula') || config('settings.retiro_matricula') || user()->administrador())
                     <a href="{{ route('alumno.matricula.index', [$resultado->alumno, config('settings.semestre')]) }}"
                        class="btn btn-sm btn-default"><i
                            class="pli-consulting icon-lg icon-fw"></i> Matrícula</a>
@@ -62,10 +62,10 @@
                        class="btn btn-sm btn-default"><i
                                 class="pli-pen-5 icon-lg icon-fw"></i>
                         Certificados</a-->
-                    <a href="/alumno/{{$resultado->alumno}}/voucher/{{config('settings.semestre')}}"
+                    <a href="/alumno/{{$resultado->alumno}}/recibos"
                        class="btn btn-sm btn-default"><i
                                 class="pli-pen-5 icon-lg icon-fw"></i>
-                        Vouchers</a>
+                        Recibos</a>
                 @endif
             </div>
         </div>
