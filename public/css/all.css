@@ -12642,6 +12642,8 @@ h6,
     color: #fff
 }
 
+
+/*
 .floating-container {
     position: fixed;
     right: 7px;
@@ -12664,7 +12666,7 @@ h6,
 }
 
 #floating-top-container {
-    top: 7px
+    top: 7px,
 }
 
 #floating-center-container {
@@ -12730,6 +12732,53 @@ h6,
     #floating-bottom-center,
     #floating-bottom-left {
         bottom: 7px
+    }
+}
+*/
+
+
+/* Floating */
+
+
+/*======================================*/
+
+#floating-top-right {
+    position: fixed;
+    text-align: right;
+    top: 7px;
+    right: 7px;
+    left: 7px;
+    z-index: 99999;
+}
+
+#floating-top-right .alert-wrap {
+    display: inline-block;
+    clear: right;
+    float: right;
+    margin-bottom: 5px;
+    position: relative;
+    opacity: 1;
+    z-index: 99999;
+}
+
+@media (min-width: 768px) {
+    #floating-top-right {
+        left: auto;
+        max-width: 727px;
+    }
+}
+
+@media (min-width: 992px) {
+    #floating-top-right {
+        left: auto;
+        max-width: 50%;
+    }
+}
+
+@media (min-width: 1200px) {
+    #floating-top-right {
+        left: auto;
+        max-width: 35%;
     }
 }
 
