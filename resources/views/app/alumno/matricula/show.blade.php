@@ -138,7 +138,7 @@
                 </div>
             </div>
         @endif
-        @if ($validacion)
+        @if ($validacion && $validacion->uuid)
             <div class="row">
                 <div class="col-xs-8 mt-5" style="font-size: 10px; margin-top: 50px">
                     <p class="text-muted"><b> Puede verificar la validez de esta constancia en la siguiente url: </b>
