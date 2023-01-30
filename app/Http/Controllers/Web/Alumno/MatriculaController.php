@@ -16,7 +16,6 @@ use DB;
 use PDF;
 use Illuminate\Http\Request;
 
-use Faker\Provider\Uuid;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -124,45 +123,15 @@ class MatriculaController extends Controller
         $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->first();
         $validacion = $alumno->matriculas()->where('semestre', $semestre->Semestre)->first();
 
-        return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
-
         if (!$validacion) {
             return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
         }
-
+        
         $constancia_generada = !is_null($alumno->matriculas()->where('semestre', $semestre->Semestre)->first()->uuid);
         if ($constancia_generada) {
             return redirect('/constancias/verificar/' . $validacion->uuid);
         }
 
-        $tipo = 'matricula/' . $semestre->Semestre;
-
-        $numero = Constancia::where('tipo', $tipo)->get()->count();
-
-        $constancia = Constancia::create([
-            'uuid' => Uuid::uuid(),
-            'codigo' => 'C' . $semestre->Semestre . '-MATRICULA-' . Carbon::now()->timestamp . '-' . $alumno->id,
-            'numero' => $numero + 1,
-            'tipo' => $tipo,
-            'receptor_id' => $alumno->getId(),
-            'receptor_type' => get_class($alumno),
-            'emisor_id' => user()->getId(),
-            'emisor_type' => get_class(user())
-        ]);
-
-
-        $validacion->uuid = $constancia->uuid;
-        $validacion->save();
-
-        $alumno->rendimientosSinCurricula($semestre->Semestre)->update([
-            'modificable' => false
-        ]);
-
-
-        $pdf = PDF::loadView('app.alumno.matricula.show',  compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))
-            ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
-
-        return redirect('/constancias/verificar/' . $constancia->uuid);
 
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }

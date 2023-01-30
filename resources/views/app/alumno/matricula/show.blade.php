@@ -142,6 +142,11 @@
                         <br>
                         <span class="text-muted">{{ config('app.url') . '/constancias/verificar/' . $validacion->uuid }}</span>
                     </p>
+                    <p class="text-muted">
+                        Su matrícula fue validada por <b>{{ $validacion->validador->NombreCompleto }}</b>
+                        en fecha y hora <b>{{ Carbon::parse($validacion->fecha_validacion)->format('d/m/Y h:i A') }}</b>, con
+                        <b>{{ $validacion->cursos }}</b> curso(s) registrados.
+                    </p>
                 </div>
                 <div class="col-xs-4 text-right">
                     {!! QrCode::errorCorrection('M')->margin(0)->size(140)->generate(config('app.url') . '/constancias/verificar/' . $validacion->uuid) !!}

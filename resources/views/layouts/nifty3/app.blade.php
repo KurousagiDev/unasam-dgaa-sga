@@ -193,7 +193,6 @@
 
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
                 let theme = event.matches ? "dark" : "light";
-                console.log(theme);
                 axios.patch('/preferencias/tema', {
                     theme: theme
                 }).then(function() {

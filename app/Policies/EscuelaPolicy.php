@@ -40,11 +40,11 @@ class EscuelaPolicy
         return false;
     }
 
-    public function validarMatriculas($usuario, Escuela $escuela, $guard = null)
+    public function validarMatriculas($usuario, Escuela $escuela)
     {
-        $guard = guard();
-        if ($guard === 'admin') {
-            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.vouchers');
+        guard();
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.validacion_matricula');
         }
         return false;
     }

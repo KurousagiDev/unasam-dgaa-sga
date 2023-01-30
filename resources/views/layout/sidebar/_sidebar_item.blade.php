@@ -1,4 +1,4 @@
-<li id="{{$id}}">
+<li id="{{$id}}" class="{{ ends_with(request()->url(), $url) ? 'active-link' : '' }}">
     <a href="{{$url}}" class="{{isset($class)?$class:''}}" target="{{isset($target)?$target:''}}">
         @if(isset($icon))
             <i class="{{$icon}}"></i>

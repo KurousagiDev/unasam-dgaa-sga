@@ -57,7 +57,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12 table-responsive">
+                    <div class="col-xs-12 table-responsive">
                         <table class="table table-hover table-condensed table-bordered" id="tabla_silabos" style="font-size: 11px">
                             <thead>
                                 <tr>
@@ -99,12 +99,12 @@
                                         <div v-for="recibo in alumno.recibos">
                                             <a target="_blank" :href="'{{ config('app.url_tesoreria') }}/verificar/' + recibo.archivo"
                                                style="border: none" v-if="recibo.en_tesoreria"
-                                               class="btn btn-bordered-info btn-hover-info btn-xs" data-fancybox="alumno" data-caption="Recibos">
+                                               class="btn text-info btn-hover-info btn-xs" data-fancybox="alumno" data-caption="Recibos">
                                                 @{{ recibo.numero }}
                                             </a>
                                             <a target="_blank" :href="'/res/vouchers/' + recibo.archivo"
                                                style="border: none" v-else
-                                               class="btn btn-bordered-mint btn-hover-mint btn-xs" data-fancybox="alumno" data-caption="Recibos">
+                                               class="btn text-mint btn-hover-mint btn-xs" data-fancybox="alumno" data-caption="Recibos">
                                                 @{{ recibo.numero }}
                                             </a>
                                         </div>
@@ -113,20 +113,23 @@
                                         <button v-if="!alumno.validado" class="btn btn-xs btn-bordered-mint btn-labeled fa fa-check" @click="validar(alumno, false)"
                                                 :disabled="alumno.loading">Validar
                                         </button>
-                                        <button v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)"
-                                                :disabled="alumno.loading">Quitar
-                                            validación
-                                        </button>
+                                        <div v-else class="btn-group">
+                                            <a class="btn btn-xs btn-primary btn-labeled fa fa-file-check":href="'/constancias/verificar/' + alumno.uuid">Ver ficha validada</a>
+                                            <button class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)"
+                                                    :disabled="alumno.loading">Quitar
+                                                validación
+                                            </button>
+                                        </div>
                                     </td>
                                     <td class="text-center" v-else>
                                         <!--button v-if="!alumno.validado" class="btn btn-xs btn-bordered-warning btn-labeled fa fa-check"
-                                                @click="validar(alumno, true)"
-                                                :disabled="alumno.loading">Validar
-                                        </button>
-                                        <button-- v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)"
-                                                :disabled="alumno.loading">Quitar
-                                            validación
-                                        </button-->
+                                                    @click="validar(alumno, true)"
+                                                    :disabled="alumno.loading">Validar
+                                            </button>
+                                            <button-- v-else class="btn btn-xs btn-bordered-danger btn-labeled fa fa-remove" @click="eliminar(alumno)"
+                                                    :disabled="alumno.loading">Quitar
+                                                validación
+                                            </button-->
                                         <div class="label label-default">No subió váuchers</div>
                                     </td>{{--
 								<td class="text-center" v-else>
@@ -198,7 +201,8 @@
                     }).then(function(response) {
                         alumno.validado = true;
                         alumno.loading = false;
-                    }).catch(function() {
+                        alumno.uuid = response.data.uuid;
+                    }).catch(function(response) {
                         $.niftyNoty({
                             type: 'danger',
                             container: "floating",
