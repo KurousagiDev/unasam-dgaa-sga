@@ -15237,7 +15237,11 @@ a.list-group-item-dark:focus {
 
 .modal {
     text-align: center;
-    z-index: 10000
+    z-index: 1000 !important
+}
+
+.select2-results {
+    z-index: 10001 !important;
 }
 
 .modal:before {
