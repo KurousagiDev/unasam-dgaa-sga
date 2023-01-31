@@ -29,7 +29,7 @@
                             </div>
                             <div class="col-xs-12 col-sm-6 col-md-4">
                                 <label for="semestres">Semestre: </label>
-                                <select class="form-control" id="semestres" aria-label="Semestre" name="semestre">
+                                <select class="form-control" id="semestres" aria-label="Semestre" name="semestre" v-model="semestre">
                                     @foreach ($semestres as $s)
                                         <option value="{{ $s->id }}" {{ $s->id === $semestre ? 'selected' : '' }}>{{ $s->nombre }}
                                         </option>
@@ -38,7 +38,7 @@
                             </div>
                             <div class="col-xs-12 col-sm-6 col-md-4">
                                 <label>&nbsp;</label><br>
-                                <button type="submit" class="btn btn-primary">Seleccionar</button>
+                                <a :href="url_depa" class="btn btn-primary">Seleccionar</a>
                             </div>
                         </form>
                     </div>
@@ -96,6 +96,20 @@
     <script>
         $(document).ready(function() {
             $("#tabla_cursos").dataTable();
-        })
+        });
+
+        new Vue({
+            el: "#app",
+            data: {
+                departamento: {{$departamento->id}},
+                semestre: '{{$semestre}}'
+            },
+            computed: {
+                url_depa: function(){
+                    return '/departamento/' + this.departamento + '/cursos?semestre=' + this.semestre;
+                }
+            }
+
+        });
     </script>
 @endsection
