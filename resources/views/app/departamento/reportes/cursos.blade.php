@@ -15,18 +15,32 @@
                 <div class="panel-body">
                     <h5 class="panel-title">Cursos en el departamento</h5>
                     <div class="row">
-                        <div class="col-xs-12 col-sm-6 col-md-3">
-                            <form id="form_semestre">
-                                <label for="semestres">Semestre: </label>
-                                    <select class="form-control" id="semestres" aria-label="Semestre" name="semestre"
-                                            onchange="document.getElementById('form_semestre').submit();">
-                                        @foreach ($semestres as $s)
-                                            <option value="{{ $s->id }}" {{ $s->id === $semestre ? 'selected' : '' }}>{{ $s->nombre }}
-                                            </option>
+                        <form id="form_semestre">
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <div class="form-group">
+                                    <label for="escuela" class="control-label text-bold">Cambiar departamento
+                                        académico</label>
+                                    <select v-model="departamento" id="departamento" class="form-control">
+                                        @foreach (user()->departamentos as $dep)
+                                            <option value="{{ $dep->id }}">{{ $dep->nombre }}</option>
                                         @endforeach
                                     </select>
-                            </form>
-                        </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <label for="semestres">Semestre: </label>
+                                <select class="form-control" id="semestres" aria-label="Semestre" name="semestre">
+                                    @foreach ($semestres as $s)
+                                        <option value="{{ $s->id }}" {{ $s->id === $semestre ? 'selected' : '' }}>{{ $s->nombre }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-4">
+                                <label>&nbsp;</label><br>
+                                <button type="submit" class="btn btn-primary">Seleccionar</button>
+                            </div>
+                        </form>
                     </div>
                     <hr>
                     <div class="row">
@@ -79,9 +93,9 @@
     </div>
 @endsection
 @section('js')
-<script>
-    $(document).ready(function(){
-        $("#tabla_cursos").dataTable();
-    })
-</script>
+    <script>
+        $(document).ready(function() {
+            $("#tabla_cursos").dataTable();
+        })
+    </script>
 @endsection
