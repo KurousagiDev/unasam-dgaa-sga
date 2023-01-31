@@ -211,14 +211,23 @@ class MatriculaController extends Controller
         $rendimiento = Rendimiento::findOrFail($id);
 
         $dato_rendimiento = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_destroy_calcula_matriculados ?', [$rendimiento->Rendimiento]);
-        $dato_rendimiento = $this->convierteConsultaAObjeto($dato_rendimiento)->first();
+        $dato_rendimiento = $this->convierteConsultaAObjeto($dato_rendimiento)->first;
 
         if (!$dato_rendimiento) {
+
+            $rendimiento_audit = $rendimiento->toArray();
+            $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado manualmente, no se encontró matrícula o sección');
+            $rendimiento_audit['usuario'] = user()->getId();
+            $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
+            RendimientoEliminado::create($rendimiento_audit);
+    
+            $rendimiento->delete();
+
             return response([
-                'message' => "No se puede eliminar, ya está eliminado o no se encuentra la matrícula",
+                'message' => "Eliminado. Mínimo: {$dato_rendimiento->alumnos_requeridos}, Matriculados: {$dato_rendimiento->matriculados}",
                 'minimo' => $dato_rendimiento->alumnos_requeridos,
                 'matriculados' => $dato_rendimiento->matriculados
-            ], 403);
+            ], 200);
         }
 
         if (!user()->administrador()) {
