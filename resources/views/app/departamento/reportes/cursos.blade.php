@@ -1,0 +1,70 @@
+@extends('layout.principal')
+@section('pagetitle', 'Matriculados por curso - ' . $departamento->nombre . ', ' . $semestre)
+@section('title')
+    <hr class="new-section-sm bord-no mar-no">
+    <div class="">
+        <h3>Matriculados por curso</h3>
+        <p class="text-light">{{ $departamento->nombre }}, {{ $semestre }}</p>
+    </div>
+    <hr class="new-section-md bord-no  mar-no">
+@endsection
+@section('content')
+    <div class="row" id="app">
+        <div class="col-xs-12">
+            <div class="panel">
+                <div class="panel-body">
+                    <h5 class="panel-title">Cursos en el departamento</h5>
+                    <div class="row">
+                        <div class="col-xs-12 table-responsive">
+                            <table class="table table-bordered" id="tabla_cursos">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Código</th>
+                                        <th>Curso</th>
+                                        <th class="text-center">Tipo</th>
+                                        <th class="text-center">Ciclo</th>
+                                        <th class="text-center">Cr</th>
+                                        <th class="text-center">HT</th>
+                                        <th class="text-center">HP</th>
+                                        <th>Docente</th>
+                                        <th class="text-center">Sección</th>
+                                        <th class="text-center">Grupos</th>
+                                        <th class="text-center">Alumnos</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($cursos as $curso)
+                                        <tr>
+                                            <td class="text-center">{{ $curso->codigo }}</td>
+                                            <td>{{ $curso->nombre }}</td>
+                                            <td class="text-center">{{ $curso->tipo }}</td>
+                                            <td class="text-center">{{ $curso->ciclo->romano }}</td>
+                                            <td class="text-center">{{ $curso->creditos }}</td>
+                                            <td class="text-center">{{ $curso->horas_teoria }}</td>
+                                            @if ($curso->horas_practica === $curso->horas_practica_reales)
+                                                <td class="text-center">{{ $curso->horas_practica }}</td>
+                                            @else
+                                                <td class="text-center">{{ $curso->horas_practica }} ({{ $curso->horas_practica_reales }})</td>
+                                            @endif
+                                            <td>{{ $curso->docente->nombre_completo }}</td>
+                                            <td class="text-center">{{ $curso->seccion }}</td>
+                                            <td class="text-center">{{ $curso->grupos }}</td>
+                                            <td class="text-center">{{ $curso->alumnos }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@section('js')
+<script>
+    $(document).ready(function(){
+        $("#tabla_cursos").dataTable();
+    })
+</script>
+@endsection

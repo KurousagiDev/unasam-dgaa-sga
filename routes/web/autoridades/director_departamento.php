@@ -41,6 +41,12 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      */
     Route::resource('departamento.formula', 'Web\Departamento\ValidacionFormulasController');
 
+    /**
+     * Reportes
+     */
+    Route::get('departamento/{departamento}/cursos', 'Web\Departamento\ReportesController@cursos')->name('departamento.reportes.cursos');
+
+
 
     Route::resource('departamento', 'Web\Departamento\DepartamentoController');
 });
