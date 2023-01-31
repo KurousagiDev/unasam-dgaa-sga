@@ -15,11 +15,27 @@
                 <div class="panel-body">
                     <h5 class="panel-title">Cursos en el departamento</h5>
                     <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-3">
+                            <form id="form_semestre">
+                                <label for="semestres">Semestre: </label>
+                                    <select class="form-control" id="semestres" aria-label="Semestre" name="semestre"
+                                            onchange="document.getElementById('form_semestre').submit();">
+                                        @foreach ($semestres as $s)
+                                            <option value="{{ $s->id }}" {{ $s->id === $semestre ? 'selected' : '' }}>{{ $s->nombre }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                            </form>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
                         <div class="col-xs-12 table-responsive">
                             <table class="table table-bordered" id="tabla_cursos">
                                 <thead>
                                     <tr>
                                         <th class="text-center">Código</th>
+                                        <th>Escuela</th>
                                         <th>Curso</th>
                                         <th class="text-center">Tipo</th>
                                         <th class="text-center">Ciclo</th>
@@ -36,6 +52,7 @@
                                     @foreach ($cursos as $curso)
                                         <tr>
                                             <td class="text-center">{{ $curso->codigo }}</td>
+                                            <td>{{ $curso->escuela->nombre }}</td>
                                             <td>{{ $curso->nombre }}</td>
                                             <td class="text-center">{{ $curso->tipo }}</td>
                                             <td class="text-center">{{ $curso->ciclo->romano }}</td>

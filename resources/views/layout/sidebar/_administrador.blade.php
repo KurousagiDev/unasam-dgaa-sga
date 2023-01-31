@@ -141,6 +141,7 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_cursos_index', 'url' => route('departamento.reportes.cursos', [user()->departamentos->first()]), 'text' => 'Matriculados por curso', 'is_title' => false])
         {{--Encuesta Académica--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index', ['departamento' => user()->departamentos()->first()->id]),
         'icon' => 'ti-calendar', 'text' => 'Resultados encuestas', 'is_title' => true])
