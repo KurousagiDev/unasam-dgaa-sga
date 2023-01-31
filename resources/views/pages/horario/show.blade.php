@@ -51,7 +51,7 @@
             <div class="col-md-12">
                 <table class="table table-bordered table-hover table-condensed" id="docentes_table"
                        style="width: 100%">
-                    <thead class="bg-gray-dark">
+                    <thead>
                     <tr>
                         <th>N°</th>
                         <th>Código</th>

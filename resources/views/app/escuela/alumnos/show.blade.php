@@ -23,8 +23,7 @@
                         <div class="row">
                             <div class="form-group" v-for="grupo in secciones">
                                 <label class="form-radio form-icon btn btn-labeled form-text"
-                                       :class="{'btn-active-mint':seccion==0,'btn-active-danger':seccion>0,'active':seccion==grupo}"
-                                >
+                                       :class="{'btn-active-mint':seccion==0,'btn-active-danger':seccion>0,'active':seccion==grupo}" >
                                     <input type="radio" v-model="seccion" name="seccion"
                                            :value="grupo">
                                     @{{ grupo==0?'Teoría':('Practica - ' + grupo) }}
@@ -90,7 +89,7 @@
                         <div class="col-md-12" v-if="alumnos.length > 0">
                             <table class="table table-bordered table-hover table-condensed" id="tabla_alumnos"
                                    style="width: 100%">
-                                <thead class="bg-gray-dark">
+                                <thead>
                                 <tr>
                                     <th width="5%">N°</th>
                                     <th>Código</th>

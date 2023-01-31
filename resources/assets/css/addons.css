@@ -3,7 +3,7 @@
     color: #3c3c3c;
 }
 
-.menu-popover .sub-menu ul li > a {
+.menu-popover .sub-menu ul li>a {
     padding: 6px 17px;
 }
 
@@ -43,4 +43,8 @@
     vertical-align: middle;
     text-align: left;
     margin-top: -1%;
+}
+
+.select2-results {
+    z-index: 10001 !important;
 }
