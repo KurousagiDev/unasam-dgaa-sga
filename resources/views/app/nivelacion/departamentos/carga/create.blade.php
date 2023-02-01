@@ -44,7 +44,7 @@
                             <table class="table table-hover table-condensed" id="table_teoria"
                                    style="width: 100%; font-size: 11px">
                                 <thead>
-                                <tr class="bg-gray-dark">
+                                <tr>
                                     <th @click.prevent="criterio_orden = 'escuela.abreviatura'">Escuela</th>
                                     <th @click.prevent="criterio_orden = 'Curso'">Código</th>
                                     <th>Curr.</th>

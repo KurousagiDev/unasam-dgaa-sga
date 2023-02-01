@@ -62,7 +62,7 @@
                         <td colspan="3" class="bg-gray">
                             <table class="table table-condensed table-bordered">
                                 <thead>
-                                <tr class="bg-gray-dark">
+                                <tr>
                                     <th>Código</th>
                                     <th>Curso</th>
                                     <th>Ciclo</th>

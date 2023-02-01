@@ -15,7 +15,7 @@
                             <table class="table table-condensed table-bordered" style="font-size: 11px">
 
                                 <thead>
-                                <tr class="bg-gray-dark">
+                                <tr>
                                     <th>N°</th>
                                     <th>ESCUELA</th>
                                     <th>DOCENTE</th>

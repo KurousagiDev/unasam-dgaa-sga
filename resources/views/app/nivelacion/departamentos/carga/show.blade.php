@@ -17,7 +17,7 @@
                             <table class="table table-hover table-condensed" id="table_teoria"
                                    style="width: 100%; font-size: 11px">
                                 <thead>
-                                <tr class="bg-gray-dark">
+                                <tr>
                                     <th>Escuela</th>
                                     <th>Código</th>
                                     <th>Curr.</th>

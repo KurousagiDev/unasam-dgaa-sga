@@ -53,7 +53,7 @@
                 <th>TEMA</th>
                 <td colspan="5">{{utf8_encode($clase->tema)}}</td>
             </tr>
-            <tr class="bg-gray-dark">
+            <tr>
                 <th class="text-center">N°</th>
                 <th colspan="5" class="text-center">Apellidos y Nombres</th>
                 <th class="text-center">Código</th>

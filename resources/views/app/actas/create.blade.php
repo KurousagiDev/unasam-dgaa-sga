@@ -54,7 +54,7 @@
                 <div class="col-md-12 table-responsive">
                     <table class="table table-bordered table-condensed" id="table_actas" style="font-size: 11px">
                         <thead>
-                        <tr class="bg-gray-dark">
+                        <tr>
                             <th>Codigo</th>
                             <th>Escuela</th>
                             <th>Curricula</th>

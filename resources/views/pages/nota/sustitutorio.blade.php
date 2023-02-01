@@ -46,7 +46,7 @@
                             <div class="col-md-12 table-responsive">
                                 <table class="table table-bordered table-condensed table-hover">
                                     <thead>
-                                    <tr class="bg-gray-dark">
+                                    <tr>
                                         <th>N°</th>
                                         <th>Código</th>
                                         <th>Alumno</th>

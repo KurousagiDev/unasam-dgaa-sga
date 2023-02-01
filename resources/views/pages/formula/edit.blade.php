@@ -117,7 +117,7 @@
                                         </button>
                                     </td>
                                 </tr>
-                                <tr class="bg-gray-dark"
+                                <tr
                                     v-show="variable.visible && variable.detalles.length>0">
                                     <td colspan="6">
                                         <table class="table">

@@ -109,10 +109,40 @@ class AlumnoPolicy
         if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.matricula');
         }
+        if (guard() == 'docente') {
+            return false;
+        }
         return $usuario->id == $alumno->id && config('settings.matricula') && $permitido;
         // abort(403, 'Es de otro semestre');
         // abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
         // abort(403, utf8_encode($estado?$estado->detalle_estado->descripcion:'Sin estado'));
+    }
+
+    public function matricular_extemporaneamente($usuario, Alumno $alumno, $semestre)
+    {
+
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        $permitido = $semestre === config('settings.semestre');
+        //Proceso
+        $proceso = $alumno->escuela->procesos()->wherePivot('permitido', true)->wherePivot('semestre_id', $semestre)
+            ->wherePivot('proceso_id', config('settings.proceso_matricula_id'))->first();
+
+        $permitido = $permitido &&  (!!$proceso && $proceso->pivot->permitido);
+        // Horario
+        $horario = $alumno->escuela->horarios()->where('semestre', $semestre)->where('validado', true)->first();
+        $permitido = $permitido &&  (!!$horario && $horario->validado);
+
+        //Estado
+        $estado = $alumno->estado()->where('semestre', $semestre)->first();
+        $permitido = $permitido &&  (!!$estado && $estado->puede_matricularse);
+
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.matricula_extemporanea');
+        }
+        return false;
     }
 
     public function prematricular($usuario, Alumno $alumno)
