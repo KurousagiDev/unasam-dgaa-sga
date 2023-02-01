@@ -49,7 +49,10 @@ class MatriculaController extends Controller
         $resumen_academico = $alumno->getCondicionAcademica($semestre);
         $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
         $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
-        return view('app.alumno.matricula.index', compact('alumno', 'semestre', 'estado_alumno', 'proceso', 'horario', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo'));
+
+        $validacion = $alumno->matriculas()->where('semestre', $semestre)->first();
+
+        return view('app.alumno.matricula.index', compact('alumno', 'semestre', 'estado_alumno', 'proceso', 'horario', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo', 'validacion'));
     }
 
     /**
@@ -126,7 +129,7 @@ class MatriculaController extends Controller
         if (!$validacion) {
             return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
         }
-        
+
         $constancia_generada = !is_null($alumno->matriculas()->where('semestre', $semestre->Semestre)->first()->uuid);
         if ($constancia_generada) {
             return redirect('/constancias/verificar/' . $validacion->uuid);
@@ -220,7 +223,7 @@ class MatriculaController extends Controller
             $rendimiento_audit['usuario'] = user()->getId();
             $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
             RendimientoEliminado::create($rendimiento_audit);
-    
+
             $rendimiento->delete();
 
             return response([

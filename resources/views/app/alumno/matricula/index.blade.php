@@ -56,14 +56,37 @@
                         </div>
 
                         <div class="col-12 col-md-4">
-                            @if (user()->can('matricular', $alumno))
-                                <div class="d-grid mt-md-3">
-                                    <a href="{{ route('alumno.matricula.create', $alumno) }}" class="btn btn-primary btn-lg" type="button">
-                                        Ir a la matrícula {{ config('settings.matricula_extemporanea') ? 'extemporánea' : '' }}
-                                        <i class="psi-right-4 ms-3 fs-5"></i>
-                                    </a>
+
+                            <div class="row g-2">
+                                <div class="col-12 text-center">
+                                    @if (user()->can('matricular', $alumno))
+                                        <div class="d-grid">
+                                            <a href="{{ route('alumno.matricula.create', $alumno) }}" class="btn btn-primary btn-lg" type="button">
+                                                Ir a la matrícula {{ config('settings.matricula_extemporanea') ? 'extemporánea' : '' }}
+                                                <i class="psi-right-4 ms-3 fs-5"></i>
+                                            </a>
+                                        </div>
+                                    @endif
                                 </div>
-                            @endif
+
+                                <div class="col-12 text-center">
+                                    <div class="btn-group">
+                                        <a href="{{ route('alumno.matricula.show', [$alumno, $semestre]) }}" target="_blank"
+                                        class="btn btn-outline-secondary border-0 fw-bold text-uppercase rounded-0" type="button">
+                                            <i class="psi-diploma me-2 fs-4"></i>
+                                            Ver ficha
+                                        </a>
+                                        @if (!$validacion)
+                                            <a href="{{ route('alumno.recibos.index', $alumno) }}" target="_blank"
+                                            class="btn btn-outline-info border-0 fw-bold text-uppercase rounded-0" type="button">
+                                                Registrar recibos
+                                                <i class="psi-dollar ms-2 fs-4"></i>
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                         <div class="col-12 col-md-8">
                             <div class="row g-3">
@@ -223,6 +246,25 @@
                                                 </div>
                                             </div>
                                         </li>
+                                        @if (config('settings.matricula_extemporanea'))
+                                            <li class="list-group-item list-group-item-action ">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0 me-2">
+                                                        <div class="img-sm ratio ratio-1x1 text-warning rounded-circle">
+                                                            <i class="d-flex align-items-center justify-content-center pli-danger fs-2"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h5 class="mb-1">Matrícula extemporánea</h5>
+                                                        <p class="mb-1">La matrícula extemporánea se realiza solamente en su dirección de escuela.</p>
+                                                        <small>
+                                                            Sólo se permiten matrículas nuevas sin modificar lo ya programado y planificado, no se pueden modificar
+                                                            matrículas ya realizadas.
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        @endif
                                     </ul>
                                 </div>
                             </div>
