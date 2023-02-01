@@ -104,6 +104,10 @@ class MatriculaController extends Controller
         }
 
         $semestre = $this->inicializarSemestre($request);
+        
+        $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
+
+
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
         if (!$estado_alumno->puede_matricularse) {
             return response(['message' => 'Alumno Desactivado'], 403);
