@@ -44,7 +44,7 @@
 
         <div class="text-center pad-to">
             <div class="btn-group">
-                @if (config('settings.matricula') || config('settings.retiro_matricula') || user()->administrador())
+                @if (config('settings.matricula') || config('settings.matricula_extemporanea') || config('settings.retiro_matricula') || user()->administrador())
                     <a href="{{ route('alumno.matricula.index', [$resultado->alumno, config('settings.semestre')]) }}"
                        class="btn btn-sm btn-default"><i
                            class="pli-consulting icon-lg icon-fw"></i> Matrícula</a>
