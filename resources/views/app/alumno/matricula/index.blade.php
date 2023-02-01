@@ -59,7 +59,7 @@
                             @if (user()->can('matricular', $alumno))
                                 <div class="d-grid mt-md-3">
                                     <a href="{{ route('alumno.matricula.create', $alumno) }}" class="btn btn-primary btn-lg" type="button">
-                                        Ir a la matrícula
+                                        Ir a la matrícula {{ config('settings.matricula_extemporanea') ? 'extemporánea' : '' }}
                                         <i class="psi-right-4 ms-3 fs-5"></i>
                                     </a>
                                 </div>
@@ -140,7 +140,8 @@
                                                     @if (!$proceso)
                                                         <small>
                                                             Se ha suspendido el proceso de matrícula para su escuela, esto puede suceder por que el
-                                                            <a href="/res/cronogramas/{{ $semestre }}.pdf" target="_blank">calendario académico</a> da una fecha
+                                                            <a href="/res/cronogramas/{{ $semestre }}.pdf" target="_blank">calendario académico</a> da una
+                                                            fecha
                                                             específica para la matrícula de su escuela.
                                                         </small>
                                                     @endif
@@ -151,7 +152,8 @@
                                             <li class="list-group-item list-group-item-action">
                                                 <div class="d-flex align-items-center">
                                                     <div class="flex-shrink-0 me-2">
-                                                        <div class="img-sm ratio ratio-1x1 text-{{ !$estado_alumno->puede_matricularse ? 'danger' : 'success' }} rounded-circle">
+                                                        <div
+                                                             class="img-sm ratio ratio-1x1 text-{{ !$estado_alumno->puede_matricularse ? 'danger' : 'success' }} rounded-circle">
                                                             @if ($estado_alumno->puede_matricularse)
                                                                 <i class="d-flex align-items-center justify-content-center pli-yes fs-2"></i>
                                                             @else
@@ -168,7 +170,8 @@
                                                         @endif
                                                         @if (!$estado_alumno->puede_matricularse)
                                                             <small>
-                                                                Si cree que es un error, póngase en contacto con su dirección de escuela o la Oficina General de Estudios.
+                                                                Si cree que es un error, póngase en contacto con su dirección de escuela o la Oficina General de
+                                                                Estudios.
                                                             </small>
                                                         @endif
                                                     </div>
@@ -212,7 +215,8 @@
                                                     @endif
                                                     @if (!$horario)
                                                         <small>
-                                                            Póngase en contacto con su dirección de escuela para que concluya con el proceso de ingreso y validación de los
+                                                            Póngase en contacto con su dirección de escuela para que concluya con el proceso de ingreso y validación
+                                                            de los
                                                             horarios.
                                                         </small>
                                                     @endif
