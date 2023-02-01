@@ -242,7 +242,7 @@
                                 @if ($validacion)
                                     <div class="col-12">
                                         <div class="alert alert-success">
-                                            Su matrícula fue validada por <span class="fw-bold">{{ utf8_encode($validacion->validador->NombreCompleto) }}</span>
+                                            Su matrícula fue validada por <span class="fw-bold">{{ ($validacion->validador->NombreCompleto) }}</span>
                                             en fecha y hora
                                             <span class="fw-bold">{{ Carbon::parse($validacion->fecha_validacion)->format('d/m/Y h:i A') }}</span>, con
                                             <span class="fw-bold">{{ $validacion->cursos }}</span> curso(s) registrados.
