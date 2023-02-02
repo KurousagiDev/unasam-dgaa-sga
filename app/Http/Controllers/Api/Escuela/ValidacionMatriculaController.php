@@ -114,6 +114,7 @@ class ValidacionMatriculaController extends Controller
         $alumno->save();
 
         $alumno->rendimientosSinCurricula($semestre->Semestre)->update([
+            'matricula_id' => $validacion->id,
             'modificable' => false
         ]);
 
