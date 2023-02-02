@@ -97,7 +97,7 @@ class ValidacionMatriculaController extends Controller
             'emisor_id' => user()->getId(),
             'emisor_type' => get_class(user())
         ]);
-
+        $alumno->matriculas()->where('semestre', $semestre->Semestre)->delete();
         $validacion = $alumno->matriculas()->create([
             'validador_id' => user()->getId(),
             'validador_type' => get_class(user()),
