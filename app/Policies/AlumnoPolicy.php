@@ -42,7 +42,7 @@ class AlumnoPolicy
     public function ver_reportes_academicos($usuario, $alumno)
     {
         if (guard() == 'admin') {
-            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && !user()->esConsultas();
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) /*&& !user()->esConsultas()*/;
         }
         if (guard() == 'docente') {
             return false;
