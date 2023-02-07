@@ -91,7 +91,9 @@ class AlumnoPolicy
         if (is_null($semestre)) {
             $semestre = config('settings.semestre');
         }
-
+        if($usuario->esConsultas()){
+            return false;
+        }
         $permitido = $semestre === config('settings.semestre');
         //Proceso
         $proceso = $alumno->escuela->procesos()->wherePivot('permitido', true)->wherePivot('semestre_id', $semestre)
