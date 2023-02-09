@@ -21,7 +21,7 @@
         </div>
         <div class="align-self-center">
             <div class="d-inline-flex justify-content-end pt-xl-5 gap-2 ms-auto">
-                <a href="{{ route('alumno.recibos.create', [$alumno, 'semestre' => $semestre->Semestre]) }}" class="btn btn-light hstack gap-2">
+                <a href="{{ route('alumno.horario.show', [$alumno, 'semestre' => $semestre->Semestre, 'pdf' => 1]) }}" class="btn btn-light hstack gap-2">
                     <i class="pli-printer icon-2x fs-4"></i>
                     <span class="vr"></span>
                     Imprimir
