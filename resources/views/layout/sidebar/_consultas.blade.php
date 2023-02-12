@@ -96,7 +96,7 @@
         {{--Carga--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
         'text' => 'Carga y horarios docentes', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => '/actas/create',
         'text' => 'Preactas', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
         'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
