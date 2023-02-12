@@ -137,7 +137,7 @@
                             <td>@{{curso.Matriculado}}</td>
                             <td>@{{curso.tipo}}</td>
                             <td v-if="curso.acta">
-                                <a class="btn-link" :href="'/res/actas/'+curso.acta+'.pdf'" target="_blank">@{{curso.nombre}}</a>
+                                <a class="btn-link" :href="'/res/actas/'+curso.acta.codigo+'.pdf'" target="_blank">@{{curso.nombre}}</a>
                             </td>  
                             <td v-if="!curso.acta">
                                 @{{curso.nombre}}
