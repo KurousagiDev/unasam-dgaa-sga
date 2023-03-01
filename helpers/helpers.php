@@ -98,7 +98,7 @@ if (!function_exists('encode')) {
      */
     function encode($v)
     {
-        return utf8_encode($v);
+        return ($v);
     }
 }
 if (!function_exists('decode')) {
@@ -109,6 +109,6 @@ if (!function_exists('decode')) {
      */
     function decode($v)
     {
-        return decode($v);
+        return ($v);
     }
 }
