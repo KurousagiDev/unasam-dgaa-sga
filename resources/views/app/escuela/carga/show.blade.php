@@ -23,32 +23,32 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <p><b>Docente: </b>{{utf8_encode($docente->nombretrabajador)}}</p>
+                                <p><b>Docente: </b>{{encode($docente->nombretrabajador)}}</p>
                             </div>
                             <div class="col-md-3">
-                                <p><b>Código: </b>{{utf8_encode($docente->trabajador)}}</p>
+                                <p><b>Código: </b>{{encode($docente->trabajador)}}</p>
                             </div>
                             <div class="col-md-3">
-                                <p><b>Semestre: </b>{{utf8_encode($docente->semestre)}}</p>
+                                <p><b>Semestre: </b>{{encode($docente->semestre)}}</p>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <p><b>Departamento académico: </b>{{utf8_encode($docente->departamento)}}</p>
+                                <p><b>Departamento académico: </b>{{encode($docente->departamento)}}</p>
                             </div>
                             <div class="col-md-6">
-                                <p><b>Cargo: </b>{{utf8_encode($docente->cargo)}}</p>
+                                <p><b>Cargo: </b>{{encode($docente->cargo)}}</p>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-3">
-                                <p><b>Condición: </b>{{utf8_encode($docente->condicion)}}</p>
+                                <p><b>Condición: </b>{{encode($docente->condicion)}}</p>
                             </div>
                             <div class="col-md-3">
-                                <p><b>Categoría: </b>{{utf8_encode($docente->categoria)}}</p>
+                                <p><b>Categoría: </b>{{encode($docente->categoria)}}</p>
                             </div>
                             <div class="col-md-6">
-                                <p><b>Dedicación: </b>{{utf8_encode($docente->dedicacion)}}</p>
+                                <p><b>Dedicación: </b>{{encode($docente->dedicacion)}}</p>
                             </div>
                         </div>
 
@@ -78,10 +78,10 @@
                                             <tr>
                                                 @if($key == 0)
                                                     <td>{{$hora->codigo}}</td>
-                                                    <td>{{utf8_encode($hora->nombre)}}</td>
+                                                    <td>{{encode($hora->nombre)}}</td>
                                                     <td class="text-center">{{$hora->numerocreditos}}</td>
                                                     <td class="text-center">{{$hora->ciclo}}</td>
-                                                    <td>{{utf8_encode($hora->escuelita) }}</td>
+                                                    <td>{{encode($hora->escuelita) }}</td>
                                                     <td class="text-center">{{$hora->matriculados?:'--'}}</td>
                                                 @else
                                                     <td colspan="6"></td>

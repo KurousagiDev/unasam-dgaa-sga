@@ -31,13 +31,13 @@
                                             <tr>
                                                 <th width="15%" class="text-middle">Capacidad</th>
                                                 @foreach($capacidad->indicadores as $indicador)
-                                                    <th>{{utf8_encode($indicador->nombre)}}</th>
+                                                    <th>{{encode($indicador->nombre)}}</th>
                                                 @endforeach
                                             </tr>
                                             </thead>
                                             <tbody>
                                             <tr>
-                                                <td class="text-middle">{{utf8_encode($capacidad->nombre)}}</td>
+                                                <td class="text-middle">{{encode($capacidad->nombre)}}</td>
                                                 @foreach($capacidad->indicadores as $indicador)
                                                     <td class="text-middle">
                                                         <ul class="list-group" style="margin-bottom: 0 !important">
@@ -66,13 +66,13 @@
                                             <tr>
                                                 <th width="15%" class="text-middle">Capacidad</th>
                                                 @foreach($capacidad->indicadores as $indicador)
-                                                    <th width="{{(75 - count($capacidad->indicadores))/4}}%">{{utf8_encode($indicador->nombre)}}</th>
+                                                    <th width="{{(75 - count($capacidad->indicadores))/4}}%">{{encode($indicador->nombre)}}</th>
                                                 @endforeach
                                             </tr>
                                             </thead>
                                             <tbody>
                                             <tr>
-                                                <td class="text-middle">{{utf8_encode($capacidad->nombre)}}</td>
+                                                <td class="text-middle">{{encode($capacidad->nombre)}}</td>
                                                 @foreach($capacidad->indicadores as $indicador)
                                                     <td class="text-middle text-center">
                                                         <input type="hidden" value="{{$cumplido = mt_rand(1,4)}}">

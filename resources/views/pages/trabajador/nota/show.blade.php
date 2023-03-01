@@ -51,7 +51,7 @@
                         </tr>
                         <tr>
                             <td><b>Docente: </b></td>
-                            <td>{{utf8_encode(user()->NombreCompleto)}}</td>
+                            <td>{{encode(user()->NombreCompleto)}}</td>
                         </tr>
                     </table>
                 </div>
@@ -85,7 +85,7 @@
                         <td class="bold" style="width:259px;text-align: center; vertical-align: bottom"
                             rowspan="4"><br>
                             <br><br>______________________________________<br>
-                            {{utf8_encode(user()->NombreCompleto)}}
+                            {{encode(user()->NombreCompleto)}}
                         </td>
                     </tr>
                     <tr>

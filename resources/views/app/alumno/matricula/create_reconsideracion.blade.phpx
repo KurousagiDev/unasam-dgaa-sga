@@ -158,11 +158,11 @@
                                 <tr>
                                     <td>{{$rendimiento->Curso}}</td>
                                     <td>{{$rendimiento->Curricula}}</td>
-                                    <td>{{utf8_encode($rendimiento->Nombre)}}</td>
+                                    <td>{{encode($rendimiento->Nombre)}}</td>
                                     <td>{{$rendimiento->TipoCurso}}</td>
                                     <td>{{$rendimiento->Ciclo}}</td>
                                     <td>{{$rendimiento->NumeroCreditos}}</td>
-                                    <td>{{utf8_encode($rendimiento->razon_eliminacion)}}</td>
+                                    <td>{{encode($rendimiento->razon_eliminacion)}}</td>
                                 </tr>
                             @endforeach
                             </tbody>

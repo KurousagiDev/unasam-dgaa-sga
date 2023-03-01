@@ -47,7 +47,7 @@
                         <th>FECHA</th>
                         <td>{{Carbon::parse($clase->fecha_inicio)->format('d/m/Y')}}</td>
                         <th>DOCENTE</th>
-                        <td colspan="5">{{utf8_encode($trabajador->NombreCompleto)}}</td>
+                        <td colspan="5">{{encode($trabajador->NombreCompleto)}}</td>
                     </tr>
                     <tr>
                         <th>HORA</th>
@@ -66,7 +66,7 @@
                         <th>ASISTENTES</th>
                         <td>{{count($alumnos) - $alumnos->whereLoose('asistio', true)->count()}}</td>
                         <th>TEMA</th>
-                        <td colspan="5">{{utf8_decode($clase->tema)}}</td>
+                        <td colspan="5">{{decode($clase->tema)}}</td>
                     </tr>
                     <tr>
                         <th class="text-center">N°</th>

@@ -60,8 +60,8 @@ class ValidacionHorarioController extends Controller
             [$escuela->escuela_id, $request->get('curso'), $request->get('seccion'), $request->get('curricula'), $horario->semestre]));
 
         $cruces->map(function ($cruce) {
-            $cruce->curso = utf8_encode($cruce->curso);
-            $cruce->alumno = utf8_encode($cruce->alumno);
+            $cruce->curso = encode($cruce->curso);
+            $cruce->alumno = encode($cruce->alumno);
             $hora_inicio = Carbon::parse($cruce->hora_inicio);
             $cruce->hora_inicio = $hora_inicio ? $hora_inicio->format('h:i A') : '--';
             $hora_fin = Carbon::parse($cruce->hora_fin);
@@ -91,7 +91,7 @@ class ValidacionHorarioController extends Controller
         }
         $cruces_por_curso = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_cruces_horario_curso ?,?', [$escuela->escuela_id, $horario->semestre]));
         $cruces_por_curso->map(function ($cruce) {
-            $cruce->curso = utf8_encode($cruce->curso);
+            $cruce->curso = encode($cruce->curso);
             $cruce->porcentaje_cruces = round(($cruce->cruces * 100 / $cruce->alumnos), 2);
             $cruce->cruces = (int)$cruce->cruces;
             return $cruce;
@@ -119,7 +119,7 @@ class ValidacionHorarioController extends Controller
             'validador_id' => user()->getId(),
             'validador_type' => get_class(user()),
             'fecha_validacion' => Carbon::now(),
-            'snapshot' => utf8_decode(json_encode($snapshot))
+            'snapshot' => decode(json_encode($snapshot))
         ]);
 
         CargaLectiva::where('Semestre', $horario->semestre)->where('Escuela', $escuela->escuela_id)->update([

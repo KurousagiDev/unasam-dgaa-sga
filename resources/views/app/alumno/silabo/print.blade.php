@@ -117,7 +117,7 @@
                 <p><b>1.10. Docente:</b></p>
             </div>
             <div class="col-xs-6">
-                {{utf8_encode($silabo->curso_programado->trabajador->NombreCompleto)}}
+                {{encode($silabo->curso_programado->trabajador->NombreCompleto)}}
             </div>
         </div>
         <div class="row mar-lft">
@@ -410,7 +410,7 @@
 
             <div class="row" style="margin-top: 150px">
                 <div class="col-xs-6 col-xs-offset-6 text-center" style="border-top: 2px solid">
-                    {{utf8_encode(trim($silabo->curso_programado->trabajadorteoria->NombreCompleto))}}
+                    {{encode(trim($silabo->curso_programado->trabajadorteoria->NombreCompleto))}}
                 </div>
             </div>
             <div class="row">

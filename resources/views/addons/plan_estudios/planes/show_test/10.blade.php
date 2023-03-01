@@ -21,7 +21,7 @@
             <br>
             <div class="row pad-lft">
                 <div class="col-xs-12">
-                    <p><b>{{utf8_encode($linea->linea)}}</b></p>
+                    <p><b>{{encode($linea->linea)}}</b></p>
                 </div>
             </div>
             <br>
@@ -30,7 +30,7 @@
                     <p><b>A. Líneas de investigación</b></p>
                 </div>
                 <div class="col-xs-12">
-                    <p>{{utf8_encode($linea->definicion)}}</p>
+                    <p>{{encode($linea->definicion)}}</p>
                 </div>
             </div>
             <br>
@@ -39,7 +39,7 @@
                     <p><b>B. Sublíneas de Investigación</b></p>
                 </div>
                 <div class="col-xs-12">
-                    <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
+                    <p>{!! encode(nl2br($linea->objetivos))!!}</p>
                 </div>
             </div>
         </div>

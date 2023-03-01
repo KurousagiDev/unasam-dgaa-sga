@@ -30,7 +30,7 @@
                 <th>FECHA</th>
                 <td>{{Carbon::parse($clase->fecha_inicio)->format('d/m/Y')}}</td>
                 <th>DOCENTE</th>
-                <td colspan="5">{{utf8_encode($trabajador->NombreCompleto)}}</td>
+                <td colspan="5">{{encode($trabajador->NombreCompleto)}}</td>
             </tr>
             <tr>
                 <th>HORA</th>

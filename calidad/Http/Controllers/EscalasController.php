@@ -16,7 +16,7 @@ class EscalasController extends Controller
     {
 
         $data = $request->all();
-        $data['nombre'] = utf8_decode($data['nombre']);
+        $data['nombre'] = decode($data['nombre']);
         Escala::create($data);
     }
 
@@ -30,7 +30,7 @@ class EscalasController extends Controller
     {
         $escala = Escala::findOrFail($escala);
         $data = $request->all();
-        $data['nombre'] = utf8_decode($data['nombre']);
+        $data['nombre'] = decode($data['nombre']);
         $escala->update($data);
     }
 

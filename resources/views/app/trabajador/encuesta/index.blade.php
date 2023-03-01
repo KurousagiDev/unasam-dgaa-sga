@@ -81,7 +81,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <h4 class="text-justify">
-                                El docente {{utf8_encode($trabajador->NombreCompleto)}} obtuvo en el
+                                El docente {{encode($trabajador->NombreCompleto)}} obtuvo en el
                                 semestre {{$semestre->Semestre}} el calificativo promedio
                                 de <b>{{round($cursos->sum('ponderacion')/$cursos->sum('totalalumnosencuesta'),2)}}</b>,
                                 lo cual

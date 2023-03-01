@@ -100,12 +100,12 @@ class PlanesController extends Controller
             $c = Curso::whereId($curso['id'])->firstOrFail();
 
             $c->update([
-                'resumen' => utf8_decode($curso['resumen'])
+                'resumen' => decode($curso['resumen'])
             ]);
             $c->problemas()->delete();
             foreach ($curso['problemas'] as $problema) {
                 $c->problemas()->create([
-                    'descripcion' => utf8_decode($problema['descripcion'])
+                    'descripcion' => decode($problema['descripcion'])
                 ]);
             }
         }
@@ -153,11 +153,11 @@ class PlanesController extends Controller
         $vision_original = $plan->vision;
 
         $data_mision = $request->get('mision');
-        $data_mision['descripcion_mision'] = utf8_decode($data_mision['descripcion_mision']);
+        $data_mision['descripcion_mision'] = decode($data_mision['descripcion_mision']);
         $mision = Mision::create($data_mision);
 
         $data_vision = $request->get('vision');
-        $data_vision['descripcion_vision'] = utf8_decode($data_vision['descripcion_vision']);
+        $data_vision['descripcion_vision'] = decode($data_vision['descripcion_vision']);
         $vision = Vision::create($data_vision);
 
         $data = $request->only(['justificacion']);
@@ -207,7 +207,7 @@ class PlanesController extends Controller
 
         $data = $request->get('estudio_demanda');
         foreach ($data as $key => $columna) {
-            $data[$key] = utf8_decode($columna);
+            $data[$key] = decode($columna);
             //  $data[$key] = ($columna);
         }
         $plan->estudio_demanda()->create($data);
@@ -372,7 +372,7 @@ class PlanesController extends Controller
             'Curso' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $curso['codigo'],
             'codigo' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $curso['codigo'],
             'Mascara' => $curso['codigo'],
-            'Nombre' => utf8_decode($curso['nombre']),
+            'Nombre' => decode($curso['nombre']),
             'TipoCurso' => $curso['tipo'],
             'Ciclo' => $curso['ciclo'],
             'DepartamentoAcademico' => $curso['departamento_academico'],
@@ -414,7 +414,7 @@ class PlanesController extends Controller
             $ciclo = Ciclo::where('Ciclo', trim($datos['ciclo']))->firstOrFail();
 
             $c->update([
-                'Nombre' => utf8_decode($datos['nombre']),
+                'Nombre' => decode($datos['nombre']),
                 'TipoCurso' => $datos['tipo'],
                 //  'Ciclo' => $datos['ciclo'],
                 //    'Curso' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $datos['numero'],
@@ -569,11 +569,11 @@ class PlanesController extends Controller
                     }
 
                     $capa->update([
-                        'nombre' => utf8_decode($capacidad['nombre'])
+                        'nombre' => decode($capacidad['nombre'])
                     ]);
                 } else {
                     $curso->capacidades()->create([
-                        'nombre' => utf8_decode($capacidad['nombre'])
+                        'nombre' => decode($capacidad['nombre'])
                     ]);
                 }
             }
@@ -725,17 +725,17 @@ class PlanesController extends Controller
         $plan->vinculaciones()->delete();
 
         foreach ($request->get('vinculaciones') as $vinculacion) {
-            $v = $plan->vinculaciones()->create(['programa' => utf8_decode($vinculacion['programa'])]);
+            $v = $plan->vinculaciones()->create(['programa' => decode($vinculacion['programa'])]);
             foreach ($vinculacion['proyectos'] as $proyecto) {
-                $p = $v->proyectos()->create(['nombre' => utf8_decode($proyecto['nombre'])]);
+                $p = $v->proyectos()->create(['nombre' => decode($proyecto['nombre'])]);
                 foreach ($proyecto['actividades_rsu'] as $rsu) {
-                    $p->actividades_rsu()->create(['descripcion' => utf8_decode($rsu['descripcion'])]);
+                    $p->actividades_rsu()->create(['descripcion' => decode($rsu['descripcion'])]);
                 }
                 foreach ($proyecto['actividades_investigacion'] as $investigacion) {
-                    $p->actividades_investigacion()->create(['descripcion' => utf8_decode($investigacion['descripcion'])]);
+                    $p->actividades_investigacion()->create(['descripcion' => decode($investigacion['descripcion'])]);
                 }
                 foreach ($proyecto['asignaturas_integradas'] as $asignatura) {
-                    $p->asignaturas_integradas()->create(['descripcion' => utf8_decode($asignatura['descripcion'])]);
+                    $p->asignaturas_integradas()->create(['descripcion' => decode($asignatura['descripcion'])]);
                 }
             }
         }
@@ -1193,7 +1193,7 @@ class PlanesController extends Controller
         foreach ($data[$arreglo] as $item) {
             $columnas_procesadas = collect();
             foreach ($columnas as $key => $columna) {
-                $columnas_procesadas[$columna] = $decode ? utf8_decode($item[$columna]) : $item[$columna];
+                $columnas_procesadas[$columna] = $decode ? decode($item[$columna]) : $item[$columna];
             }
             $plan->$relacion()->create($columnas_procesadas->toArray());
         }
@@ -1214,7 +1214,7 @@ class PlanesController extends Controller
     private function guardarAreas($plan, $areas)
     {
         foreach ($areas as $a) {
-            $a['descripcion'] = utf8_decode($a['descripcion']);
+            $a['descripcion'] = decode($a['descripcion']);
             if ($a['nuevo']) {
                 $area = $plan->areasdesempenio()->create($a);
             }
@@ -1227,7 +1227,7 @@ class PlanesController extends Controller
             }
             if (isset($a['competenciasespecificas'])) {
                 foreach ($a['competenciasespecificas'] as $c) {
-                    $c['descripcion'] = utf8_decode($c['descripcion']);
+                    $c['descripcion'] = decode($c['descripcion']);
                     if (isset($c['nuevo']) && $c['nuevo']) {
                         $competencia = $area->competenciasespecificas()->create($c);
                     }
@@ -1240,8 +1240,8 @@ class PlanesController extends Controller
                     }
                     if (isset($c['unidadescompetenciasespecificas'])) {
                         foreach ($c['unidadescompetenciasespecificas'] as $u) {
-                            $u['codigo'] = utf8_decode($u['codigo']);
-                            $u['descripcion'] = utf8_decode($u['descripcion']);
+                            $u['codigo'] = decode($u['codigo']);
+                            $u['descripcion'] = decode($u['descripcion']);
                             if (isset($u['nuevo']) && $u['nuevo']) {
                                 $u['competencia_type'] = 'App\Models\Sga\CompetenciaEspecifica';
                                 $unidad = $competencia->unidadescompetenciasespecificas()->create($u);
@@ -1327,7 +1327,7 @@ class PlanesController extends Controller
             $valoracion_encontrada = $v->whereLoose('variable_id', $variable->id)->first();
             $valoraciones[$variable->id] = [
                 'calificacion' => $valoracion_encontrada ? $valoracion_encontrada->calificacion : '',
-                'observaciones' => $valoracion_encontrada ? utf8_encode($valoracion_encontrada->observaciones) : '',
+                'observaciones' => $valoracion_encontrada ? encode($valoracion_encontrada->observaciones) : '',
                 'variable_id' => $variable->id
             ];
         }

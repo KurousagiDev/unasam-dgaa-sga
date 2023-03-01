@@ -19,7 +19,7 @@
                                 <select name="semestre" id="semestre" class="form-control">
                                     @foreach ($semestres as $semestre)
                                         <option value="{{ $semestre->Semestre }}" {{ $semestre->Semestre === config('settings.semestre') ? 'selected' : '' }}>
-                                            {{ utf8_encode($semestre->Semestre) }}
+                                            {{ encode($semestre->Semestre) }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -30,7 +30,7 @@
                                 <label for="docente_original">Docente original: </label>
                                 <select name="docente_original" id="docente_original" class="form-control">
                                     @foreach ($docentes as $docente)
-                                        <option value="{{ $docente->Trabajador }}">{{ utf8_encode($docente->NombreCompleto) }}</option>
+                                        <option value="{{ $docente->Trabajador }}">{{ encode($docente->NombreCompleto) }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -40,7 +40,7 @@
                                 <label for="docente_nuevo">Docente nuevo: </label>
                                 <select name="docente_nuevo" id="docente_nuevo" class="form-control">
                                     @foreach ($docentes as $docente)
-                                        <option value="{{ $docente->Trabajador }}">{{ utf8_encode($docente->NombreCompleto) }}</option>
+                                        <option value="{{ $docente->Trabajador }}">{{ encode($docente->NombreCompleto) }}</option>
                                     @endforeach
                                 </select>
                             </div>

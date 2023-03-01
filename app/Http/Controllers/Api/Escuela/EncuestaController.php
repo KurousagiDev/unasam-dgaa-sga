@@ -26,7 +26,7 @@ class EncuestaController extends Controller
         $cursos->map(function ($curso) use ($trabajadores) {
            // $curso->nombre = $curso->nombre;
             $trabajador = $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first() ? $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first()->NombreCompleto : '--';
-            $curso->docente = utf8_encode($trabajador);
+            $curso->docente = encode($trabajador);
             return $curso;
         });
         return response([

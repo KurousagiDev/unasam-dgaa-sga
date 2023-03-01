@@ -24,7 +24,7 @@
         @foreach($plan->objetivos as $objetivo)
             <div class="row pad-lft">
                 <div class="col-xs-12" style="padding-top-top: 10px">
-                    <p>- {{utf8_encode($objetivo->descripcion)}}</p>
+                    <p>- {{encode($objetivo->descripcion)}}</p>
                 </div>
             </div>
         @endforeach
@@ -40,7 +40,7 @@
     <div class="col-xs-12  mar-top pad-lft-2">
         @foreach($plan->competenciasacademicas as $compe)
             <div class="row pad-lft">
-                <p><b>- </b>{{utf8_encode($compe->descripcion)}}</p>
+                <p><b>- </b>{{encode($compe->descripcion)}}</p>
             </div>
         @endforeach
     </div>

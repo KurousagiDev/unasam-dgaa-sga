@@ -24,7 +24,7 @@
             <div class="row">
                 <div class="col-xs-10">
                     <h3 class="pad-no mar-no">Facultad:
-                        <small>{{utf8_encode($curso->facultad)}}</small>
+                        <small>{{encode($curso->facultad)}}</small>
                     </h3>
                 </div>
                 <div class="col-xs-2 pull-right">
@@ -37,14 +37,14 @@
                 <div class="row">
                     <div class="col-xs-8">
                         <h4>Escuela:
-                            <small>{{utf8_encode($curso->escuela_nombre)}}</small>
+                            <small>{{encode($curso->escuela_nombre)}}</small>
                         </h4>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-6">
                         <h4>Curso:
-                            <small>{{utf8_encode($curso->Nombre)}}</small>
+                            <small>{{encode($curso->Nombre)}}</small>
                         </h4>
                     </div>
                     <div class="col-xs-6">
@@ -56,7 +56,7 @@
                 <div class="row">
                     <div class="col-xs-6">
                         <h4>Docente:
-                            <small>{{utf8_encode($curso->Nombredocente)}}</small>
+                            <small>{{encode($curso->Nombredocente)}}</small>
                         </h4>
                     </div>
                 </div>
@@ -76,7 +76,7 @@
                             <tr style="page-break-inside: avoid; height: 30px">
                                 <td class="pad-no text-center">{{$key+1}}</td>
                                 <td class="pad-no">{{$alumno->Alumno}}</td>
-                                <td class="pad-no">{{utf8_encode($alumno->NombreCompleto)}}</td>
+                                <td class="pad-no">{{encode($alumno->NombreCompleto)}}</td>
                                 <td></td>
                                 <td></td>
                             </tr>

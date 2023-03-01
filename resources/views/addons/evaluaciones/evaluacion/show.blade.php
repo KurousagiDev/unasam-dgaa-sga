@@ -2,7 +2,7 @@
 {{--Titulo--}}
 @section('title')
     <h2 class="page-header text-overflow">Resultados
-        <small>{{utf8_encode($evaluacion->titulo)}}</small>
+        <small>{{encode($evaluacion->titulo)}}</small>
     </h2>
 @endsection
 {{--Contenido--}}
@@ -50,7 +50,7 @@
                                     <?php $suma = 0;?>
                                     <td style="white-space: nowrap;">{{$progreso->usuario->getFacultad() }}</td>
                                     <td style="white-space: nowrap;">{{$progreso->usuario->getDepartamento() }}</td>
-                                    <td style="white-space: nowrap;">{{utf8_encode($progreso->usuario->getName()) }}</td>
+                                    <td style="white-space: nowrap;">{{encode($progreso->usuario->getName()) }}</td>
                                     @foreach($evaluacion->preguntas as $pregunta)
                                         <?php $respuesta = $progreso->respuestas->whereloose('pregunta_id', $pregunta->id)->first();?>
                                         <?php $suma = $suma + ($respuesta ? ($respuesta->alternativa->correcta * $respuesta->alternativa->valor) : 0);?>

@@ -117,7 +117,7 @@ class AlumnoPolicy
         return $usuario->id == $alumno->id && (config('settings.matricula') && !config('settings.matricula_extemporanea')) && $permitido;
         // abort(403, 'Es de otro semestre');
         // abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-        // abort(403, utf8_encode($estado?$estado->detalle_estado->descripcion:'Sin estado'));
+        // abort(403, encode($estado?$estado->detalle_estado->descripcion:'Sin estado'));
     }
 
     
@@ -229,7 +229,7 @@ class AlumnoPolicy
 
         if (!$permiso) {
             $razon = !is_null($estado) ? $estado->detalle_estado->descripcion : 'No tiene permiso para acceder a esta página';
-            abort(403, utf8_encode($razon));
+            abort(403, encode($razon));
         }
         return true;
     }

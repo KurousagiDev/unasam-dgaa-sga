@@ -149,9 +149,9 @@
                                         <tr>
                                             @if($key == 0)
                                                 <td style="background-color: {{$curso->color}}">{{$x}}
-                                                    . {{utf8_encode($hora->nombre)}}</td>
+                                                    . {{encode($hora->nombre)}}</td>
                                                 <td class="text-center">{{$hora->ciclo}}</td>
-                                                <td>{{utf8_encode($hora->escuelita) }}</td>
+                                                <td>{{encode($hora->escuelita) }}</td>
                                                 <td class="text-center">{{$hora->numerocreditos}}</td>
                                             @else
                                                 <td colspan="4"></td>

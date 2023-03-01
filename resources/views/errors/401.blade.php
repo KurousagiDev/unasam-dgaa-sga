@@ -8,11 +8,11 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <h3>{{utf8_encode($alumno->NombreCompleto)}}</h3>
+                        <h3>{{encode($alumno->NombreCompleto)}}</h3>
                     </div>
                     <hr>
                     <div class="alert">
-                        <h4><i class="fa fa-warning fa-2x"></i> {!! utf8_encode($razon) !!}</h4>
+                        <h4><i class="fa fa-warning fa-2x"></i> {!! encode($razon) !!}</h4>
                     </div>
                 </div>
             </div>

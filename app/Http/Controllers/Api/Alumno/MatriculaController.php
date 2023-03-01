@@ -79,7 +79,7 @@ class MatriculaController extends Controller
         ];
 
         $justificacion = $alumno->justificaciones_matricula_especial()->select('id', DB::raw('CAST(justificacion AS VARCHAR(1000)) AS justificacion'))->first();
-        $justificacion = $justificacion ? utf8_encode($justificacion->justificacion) : '';
+        $justificacion = $justificacion ? encode($justificacion->justificacion) : '';
 
 
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno', 'curricula', 'justificacion');
@@ -155,7 +155,7 @@ class MatriculaController extends Controller
                 $alumno->errores_matricula()->create([
                     'semestre' => $semestre,
                     'tipo' => 'Otro',
-                    'detalle' => $request->get('curso') .'-'. utf8_decode($valida_matricula->mensaje)
+                    'detalle' => $request->get('curso') .'-'. decode($valida_matricula->mensaje)
                 ]);
                 return response([
                     'message' => $valida_matricula->mensaje
@@ -173,7 +173,7 @@ class MatriculaController extends Controller
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Horario',
-                'detalle' => $request->get('curso') .'-'. utf8_decode($error)
+                'detalle' => $request->get('curso') .'-'. decode($error)
             ]);
             return response([
                 'message' => $error,
@@ -191,7 +191,7 @@ class MatriculaController extends Controller
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Cupos',
-                'detalle' => $request->get('curso') .'-'. utf8_decode('No se puede matricular a este curso, su capacidad esta completa')
+                'detalle' => $request->get('curso') .'-'. decode('No se puede matricular a este curso, su capacidad esta completa')
             ]);
             return response([
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
@@ -323,7 +323,7 @@ class MatriculaController extends Controller
 
         $rendimiento_audit = $rendimiento->toArray();
         //  unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 4ta semana');
+        $rendimiento_audit['razon_eliminacion'] = decode('Retiro de materias 4ta semana');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
@@ -519,7 +519,7 @@ class MatriculaController extends Controller
         ]);
 
         array_map(function ($cruce) {
-            return $cruce->Nombre = utf8_encode($cruce->Nombre);
+            return $cruce->Nombre = encode($cruce->Nombre);
         }, $cruces);
         $cruces = json_decode(json_encode($cruces), true);
         return $cruces;
@@ -556,7 +556,7 @@ class MatriculaController extends Controller
             $promedios->creditos_posibles
         ]))->first();
 
-        $valida_matricula->mensaje = utf8_encode($valida_matricula->mensaje);
+        $valida_matricula->mensaje = encode($valida_matricula->mensaje);
         $valida_matricula->estado = $valida_matricula->estado == 1 ? true : false;
         return $valida_matricula;
     }
@@ -571,7 +571,7 @@ class MatriculaController extends Controller
         $alumno->justificaciones_matricula_especial()->delete();
         $alumno->justificaciones_matricula_especial()->create([
             'semestre' => $semestre,
-            'justificacion' => utf8_decode($request->get('justificacion'))
+            'justificacion' => decode($request->get('justificacion'))
         ]);
 
         return response([

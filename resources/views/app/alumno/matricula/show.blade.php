@@ -133,7 +133,7 @@
             <div class="row">
                 <div class="col-xs-12">
                     <div class="alert alert-danger">
-                        <p class="text-danger">Motivo: {{ utf8_encode($estado_alumno->detalle_estado->descripcion) }}</p>
+                        <p class="text-danger">Motivo: {{ encode($estado_alumno->detalle_estado->descripcion) }}</p>
                     </div>
                 </div>
             </div>

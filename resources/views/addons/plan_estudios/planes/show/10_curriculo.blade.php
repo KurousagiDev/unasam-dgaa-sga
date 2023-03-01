@@ -31,30 +31,30 @@
                      <tr>
                          @if($key2 == 0)
                              <td rowspan="{{$vinculacion->proyectos->count()}}">
-                                 {{utf8_encode($vinculacion->programa)}}
+                                 {{encode($vinculacion->programa)}}
                              </td>
                          @endif
                          <td>
-                             {{utf8_encode($proyecto->nombre)}}
+                             {{encode($proyecto->nombre)}}
                          </td>
                          <td>
                              <ul>
                                  @foreach($proyecto->actividades_rsu as $rsu)
-                                     <li>{{utf8_encode($rsu->descripcion)}}</li>
+                                     <li>{{encode($rsu->descripcion)}}</li>
                                  @endforeach
                              </ul>
                          </td>
                          <td>
                              <ul>
                                  @foreach($proyecto->actividades_investigacion as $investigacion)
-                                     <li>{{utf8_encode($investigacion->descripcion)}}</li>
+                                     <li>{{encode($investigacion->descripcion)}}</li>
                                  @endforeach
                              </ul>
                          </td>
                          <td>
                              <ul>
                                  @foreach($proyecto->asignaturas_integradas as $asignatura)
-                                     <li>{{utf8_encode($asignatura->descripcion)}}</li>
+                                     <li>{{encode($asignatura->descripcion)}}</li>
                                  @endforeach
                              </ul>
                          </td>
@@ -62,7 +62,7 @@
                  @else
                      <tr>
                          <td>
-                             {{utf8_encode($vinculacion->programa)}}
+                             {{encode($vinculacion->programa)}}
                          </td>
                          <td></td>
                          <td></td>
@@ -88,7 +88,7 @@
             <br>
             <div class="row pad-lft">
                 <div class="col-xs-12">
-                    <p><b>{{utf8_encode($linea->linea)}}</b></p>
+                    <p><b>{{encode($linea->linea)}}</b></p>
                 </div>
             </div>
             <br>
@@ -97,7 +97,7 @@
                     <p><b>A. Líneas de investigación</b></p>
                 </div>
                 <div class="col-xs-12">
-                    <p>{{utf8_encode($linea->definicion)}}</p>
+                    <p>{{encode($linea->definicion)}}</p>
                 </div>
             </div>
             <br>
@@ -106,7 +106,7 @@
                     <p><b>B. Sublíneas de Investigación</b></p>
                 </div>
                 <div class="col-xs-12">
-                    <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
+                    <p>{!! encode(nl2br($linea->objetivos))!!}</p>
                 </div>
             </div>
         </div>
@@ -359,10 +359,10 @@
             @foreach($plan->certificacionprogresiva as $key=>$certificacion)
                 <tr>
                     <td>{{$key+1}}</td>
-                    <td>{{utf8_encode($certificacion->requisitos)}}</td>
-                    <td>{{utf8_encode($certificacion->denominacioncertificado)}}</td>
-                    <td>{{utf8_encode($certificacion->periodoevaluacion)}}</td>
-                    <td>{{utf8_encode($certificacion->unidadresponsable)}}</td>
+                    <td>{{encode($certificacion->requisitos)}}</td>
+                    <td>{{encode($certificacion->denominacioncertificado)}}</td>
+                    <td>{{encode($certificacion->periodoevaluacion)}}</td>
+                    <td>{{encode($certificacion->unidadresponsable)}}</td>
                 </tr>
             @endforeach
             </tbody>

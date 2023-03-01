@@ -32,7 +32,7 @@
             </div>
             <div class="row">
                 <div class="col-xs-8">
-                    <h3>{{utf8_encode($docente->nombre)}}
+                    <h3>{{encode($docente->nombre)}}
                         <small>{{$docente->codigo}}</small>
                     </h3>
                 </div>
@@ -40,21 +40,21 @@
             <hr>
             <div class="row">
                 <div class="col-xs-6">
-                    <p><b>Departamento académico: </b>{{utf8_encode($departamento->nombre)}}</p>
+                    <p><b>Departamento académico: </b>{{encode($departamento->nombre)}}</p>
                 </div>
                 <div class="col-xs-6">
-                    <p><b>Cargo: </b>{{utf8_encode($docente->cargo)}}</p>
+                    <p><b>Cargo: </b>{{encode($docente->cargo)}}</p>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-3">
-                    <p><b>Condición: </b>{{utf8_encode($docente->condicion)}}</p>
+                    <p><b>Condición: </b>{{encode($docente->condicion)}}</p>
                 </div>
                 <div class="col-xs-3">
-                    <p><b>Categoría: </b>{{utf8_encode($docente->categoria)}}</p>
+                    <p><b>Categoría: </b>{{encode($docente->categoria)}}</p>
                 </div>
                 <div class="col-xs-6">
-                    <p><b>Dedicación: </b>{{utf8_encode($docente->dedicacion)}}</p>
+                    <p><b>Dedicación: </b>{{encode($docente->dedicacion)}}</p>
                 </div>
             </div>
             <hr>
@@ -85,9 +85,9 @@
                             @if($key == 0)
                                 <td>0{{$curso->color}}</td>
                                 <td style="background-color: {{$curso->codigo_color}}"></td>
-                                <td>{{utf8_encode($hora->nombre)}}</td>
+                                <td>{{encode($hora->nombre)}}</td>
                                 <td class="text-center">{{$hora->ciclo}}</td>
-                                <td>{{utf8_encode($hora->escuelita) }}</td>
+                                <td>{{encode($hora->escuelita) }}</td>
                                 <td class="text-center">{{$hora->numerocreditos}}</td>
                             @else
                                 <td colspan="6"></td>

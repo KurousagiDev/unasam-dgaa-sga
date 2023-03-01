@@ -40,7 +40,7 @@ class CumplimientoController extends Controller
             ->where('DepartamentoAcademico', $departamento_academico->id)->distinct()->get();
 
         $trabajadores->map(function ($trabajador) use ($semestre) {
-            $trabajador->NombreCompleto = utf8_encode($trabajador->NombreCompleto);
+            $trabajador->NombreCompleto = encode($trabajador->NombreCompleto);
             $trabajador->legajo = $trabajador->docente($semestre)->select('id')->first();
 
             $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->select('id')->first();

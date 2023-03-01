@@ -53,12 +53,12 @@ class ReporteController extends Controller
 
         $datos = collect($datos);
         $datos->map(function ($dato) {
-            $dato->Docente = utf8_encode($dato->Docente);
-            $dato->Escuela = utf8_encode($dato->Escuela);
-            $dato->tema = utf8_encode($dato->tema);
-            $dato->Facultad = utf8_encode($dato->Facultad);
-            $dato->Depacad = utf8_encode($dato->Depacad);
-            $dato->curso = utf8_encode($dato->curso);
+            $dato->Docente = encode($dato->Docente);
+            $dato->Escuela = encode($dato->Escuela);
+            $dato->tema = encode($dato->tema);
+            $dato->Facultad = encode($dato->Facultad);
+            $dato->Depacad = encode($dato->Depacad);
+            $dato->curso = encode($dato->curso);
             return $dato;
         });
         return response()->json($datos);
@@ -75,7 +75,7 @@ class ReporteController extends Controller
 
         $a = collect($a);
         $a->map(function ($b) {
-            return $b->est = utf8_encode($b->est);
+            return $b->est = encode($b->est);
         });
         return response()->json($a);
     }
@@ -145,7 +145,7 @@ class ReporteController extends Controller
         if ($request->has('pdf')) {
             return PDF::loadView('asistencia.docente.reportes.asistencia_docente_print',
                 compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
-                ->stream('Reporte de asistencia docente - '. utf8_encode($trabajador->NombreCompleto) .'.pdf');
+                ->stream('Reporte de asistencia docente - '. encode($trabajador->NombreCompleto) .'.pdf');
         }
 
         return view('asistencia.docente.curso.asistencia_docente', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));

@@ -76,8 +76,8 @@ class ClaseController extends Controller
         $alumnos = collect($alumnos);
         $alumnos = $this->convierteConsultaAObjeto($alumnos);
         $clase = Clases::findOrFail($clase_id);
-        $clase->tema = utf8_encode($clase->tema);
-        $clase->tema_programado = utf8_encode($clase->tema_programado);
+        $clase->tema = encode($clase->tema);
+        $clase->tema_programado = encode($clase->tema_programado);
         return compact('alumnos', 'clase');
     }
 
@@ -147,7 +147,7 @@ class ClaseController extends Controller
             }
 
             $clase->update([
-                'tema' => utf8_decode($request->get('tema')),
+                'tema' => decode($request->get('tema')),
                 'validado' => true,
                 'estado' => 'COMPLETADO',
                 'validador_id' => user()->getId(),
@@ -163,7 +163,7 @@ class ClaseController extends Controller
             ]);
             $alumno = Alumno::findOrFail($request->get('delegado'));
             $contrabd = strtolower($alumno->password);
-            $password = strtolower(utf8_decode($request->get('contra')));
+            $password = strtolower(decode($request->get('contra')));
             if (trim($password) == trim($contrabd)) {
                 $clase->update(['validado' => 1, 'estado' => 'COMPLETADO', 'validador_id' => user()->getId(), 'validador_type' => get_class(user()),
                     'fecha_ingreso' => $date, 'alumno' => $request->get('delegado')]);

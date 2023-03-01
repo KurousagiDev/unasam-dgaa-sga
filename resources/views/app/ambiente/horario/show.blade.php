@@ -58,19 +58,19 @@
                     @foreach($horasProgramadas as $hora)
                         <tr style="font-size: 8px">
                             <td class="text-center"
-                                style="background: {{substr($hora->horario,0,7)}}">{{utf8_encode($hora->horario)}}</td>
+                                style="background: {{substr($hora->horario,0,7)}}">{{encode($hora->horario)}}</td>
                             <td width="14.28%" class="text-center"
-                                style="background: {{substr($hora->lunes,0,7)}}">{{utf8_encode(substr($hora->lunes,7)) }}</td>
+                                style="background: {{substr($hora->lunes,0,7)}}">{{encode(substr($hora->lunes,7)) }}</td>
                             <td width="14.28%" class="text-center"
-                                style="background: {{substr($hora->martes,0,7)}}">{{utf8_encode(substr($hora->martes,7)) }}</td>
+                                style="background: {{substr($hora->martes,0,7)}}">{{encode(substr($hora->martes,7)) }}</td>
                             <td width="14.28%" class="text-center"
-                                style="background: {{substr($hora->miercoles,0,7)}}">{{utf8_encode(substr($hora->miercoles,7)) }}</td>
+                                style="background: {{substr($hora->miercoles,0,7)}}">{{encode(substr($hora->miercoles,7)) }}</td>
                             <td width="14.28%" class="text-center"
-                                style="background: {{substr($hora->jueves,0,7)}}">{{utf8_encode(substr($hora->jueves,7)) }}</td>
+                                style="background: {{substr($hora->jueves,0,7)}}">{{encode(substr($hora->jueves,7)) }}</td>
                             <td width="14.28%" class="text-center"
-                                style="background: {{substr($hora->viernes,0,7)}}">{{utf8_encode(substr($hora->viernes,7)) }}</td>
+                                style="background: {{substr($hora->viernes,0,7)}}">{{encode(substr($hora->viernes,7)) }}</td>
                             <td width="14.28%" class="text-center"
-                                style="background: {{substr($hora->sabado,0,7)}}">{{utf8_encode(substr($hora->sabado,7)) }}</td>
+                                style="background: {{substr($hora->sabado,0,7)}}">{{encode(substr($hora->sabado,7)) }}</td>
                         </tr>
 
                     @endforeach

@@ -25,8 +25,8 @@ class CursoController extends Controller
         $cursos = $cursos->load('ciclo', 'escuela');
         $cursos->map(function ($curso) {
             $curso->Nombre = $curso->Nombre;
-            $curso->Mascara = utf8_encode($curso->Mascara);
-            $curso->nombre_equipo_especializado = utf8_encode($curso->nombre_equipo_especializado);
+            $curso->Mascara = encode($curso->Mascara);
+            $curso->nombre_equipo_especializado = encode($curso->nombre_equipo_especializado);
 
             return $curso;
         });
@@ -91,7 +91,7 @@ class CursoController extends Controller
             ->where('Curso', $curso)->where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))
             ->first();
 
-        $curso->Nombre = utf8_encode($curso->Nombre);
+        $curso->Nombre = encode($curso->Nombre);
         $curso->seccion = CursoProgramado::where('Semestre', $request->get('semestre'))->where('Curso', $curso->Curso)
             ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)->where('Seccion', $request->get('seccion'))
             ->first();

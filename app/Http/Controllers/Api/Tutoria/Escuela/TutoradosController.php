@@ -105,7 +105,7 @@ class TutoradosController extends Controller
         ]);
 
         $tutor = $alumno->tutores()->where('tutores.id', $request->get('tutor_id'))->first();
-        $tutor = utf8_encode($tutor->trabajador->NombreCompleto);
+        $tutor = encode($tutor->trabajador->NombreCompleto);
         return compact('alumno', 'tutor');
     }
 

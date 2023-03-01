@@ -54,8 +54,8 @@ class CertificadosController extends Controller
             DB::enableQueryLog();
             $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela', 'Dni', 'Varon')
                 ->where('alumno', 'LIKE', '%' . $criterio . '%')
-                ->orWhere('NombreCompleto', 'LIKE', '%' . utf8_decode($criterio) . '%')
-                ->orWhere('Dni', 'LIKE', '%' . utf8_decode($criterio) . '%')
+                ->orWhere('NombreCompleto', 'LIKE', '%' . decode($criterio) . '%')
+                ->orWhere('Dni', 'LIKE', '%' . decode($criterio) . '%')
                 ->get()
                 ->whereInLoose('Escuela', user()->escuelas()->pluck('id')->toArray());
             $time = array_get(DB::getQueryLog(), '0.time');

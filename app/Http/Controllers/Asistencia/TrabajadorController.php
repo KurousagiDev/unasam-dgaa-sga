@@ -53,8 +53,8 @@ class TrabajadorController extends Controller
     {
         $cursos = Curso::where('Trabajador', $trabajador->Trabajador)->get();
         $cursos->map(function ($curso) {
-            $curso->escuela = utf8_encode($curso->escuela);
-            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->escuela = encode($curso->escuela);
+            $curso->nombre = encode($curso->nombre);
 
             return $curso;
         });

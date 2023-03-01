@@ -39,7 +39,7 @@
                             </tr>
                             <tr>
                                 <td><b>Docente: </b></td>
-                                <td colspan="2">{{utf8_encode($docente->NombreCompleto)}}</td>
+                                <td colspan="2">{{encode($docente->NombreCompleto)}}</td>
                             </tr>
                         </table>
                         <br>
@@ -84,7 +84,7 @@
                             <tr>
                                 <td align="right">{{($k+1)}}</td>
                                 <td align="center">{{($alumno->alumno)}}</td>
-                                <td>{{(utf8_encode($alumno->nombres))}}</td>
+                                <td>{{(encode($alumno->nombres))}}</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
@@ -119,7 +119,7 @@
                                 <td style="width:650px;text-align: center"></td>
                                 <td rowspan="4" style="width:220px;text-align: center"><br>
                                     <br><br>______________________________________<br>
-                                    {{utf8_encode($docente->NombreCompleto)}}
+                                    {{encode($docente->NombreCompleto)}}
                                 </td>
                             </tr>
                         </table>
@@ -140,7 +140,7 @@
                     </td>
                     <td class="text-bold" style="width:259px;text-align: center" rowspan="4"><br>
                         <br><br>______________________________________<br>
-                        {{utf8_encode($docente->NombreCompleto)}}
+                        {{encode($docente->NombreCompleto)}}
                     </td>
                 </tr>
                 <tr>

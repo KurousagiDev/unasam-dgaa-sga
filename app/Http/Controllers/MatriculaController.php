@@ -61,10 +61,10 @@ class MatriculaController extends Controller
         // $horarios = Horario::all();
 
         $cursos->map(function ($curso) use ($semestre, $alumno) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
-            $curso->nombreescuela = utf8_encode($curso->nombreescuela);
-            $curso->correlativo = utf8_encode($curso->correlativo);
+            $curso->nombre = encode($curso->nombre);
+            $curso->nombrecompleto = encode($curso->nombrecompleto);
+            $curso->nombreescuela = encode($curso->nombreescuela);
+            $curso->correlativo = encode($curso->correlativo);
             $grupo = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
                 [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
@@ -86,10 +86,10 @@ class MatriculaController extends Controller
         $cursos = json_encode($cursos);
         $promedios = json_encode($promedios);
 
-        $alumno->Nombre = utf8_encode($alumno->Nombre);
+        $alumno->Nombre = encode($alumno->Nombre);
         $alumno->NombreCompleto = $alumno->NombreCompleto;
-        $alumno->Direccion = utf8_encode($alumno->Direccion);
-        $alumno->Observaciones = utf8_encode($alumno->Observaciones);
+        $alumno->Direccion = encode($alumno->Direccion);
+        $alumno->Observaciones = encode($alumno->Observaciones);
         // $alumno->razon_desactivado =  $alumno->razon_desactivado;
         $alumno->escuela = $alumno->escuela()->first();
         return view('pages.alumno.matricula.create', compact('alumno', 'cursos', 'promedios'));
@@ -176,10 +176,10 @@ class MatriculaController extends Controller
             ->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [$alumno->getId(), $alumno->Escuela, $curricula, $semestre, 'E', 'A', 'Z']));
         // $horarios = Horario::all();
         $cursos->map(function ($curso) use ($semestre, $alumno) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
-            $curso->nombreescuela = utf8_encode($curso->nombreescuela);
-            $curso->correlativo = utf8_encode($curso->correlativo);
+            $curso->nombre = encode($curso->nombre);
+            $curso->nombrecompleto = encode($curso->nombrecompleto);
+            $curso->nombreescuela = encode($curso->nombreescuela);
+            $curso->correlativo = encode($curso->correlativo);
             $grupo = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
                 [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
@@ -201,10 +201,10 @@ class MatriculaController extends Controller
         $cursos = json_encode($cursos);
         $promedios = json_encode($promedios);
 
-        $alumno->Nombre = utf8_encode($alumno->Nombre);
+        $alumno->Nombre = encode($alumno->Nombre);
         $alumno->NombreCompleto = $alumno->NombreCompleto;
-        $alumno->Direccion = utf8_encode($alumno->Direccion);
-        $alumno->Observaciones = utf8_encode($alumno->Observaciones);
+        $alumno->Direccion = encode($alumno->Direccion);
+        $alumno->Observaciones = encode($alumno->Observaciones);
         // $alumno->razon_desactivado =  $alumno->razon_desactivado;
         $alumno->escuela = $alumno->escuela()->first();
 

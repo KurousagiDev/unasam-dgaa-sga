@@ -45,7 +45,7 @@ class NecesidadesCapacitacionController extends Controller
         $data = $request->all();
         $data['usuario_id'] = user()->getId();
         $data['usuario_type'] = get_class(user());
-        $data['comentarios'] = utf8_decode($data['comentarios']);
+        $data['comentarios'] = decode($data['comentarios']);
         $necesidades = NecesidadCapacitacion::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get();
         foreach ($necesidades as $n) {
             $n->cursos()->delete();
@@ -57,13 +57,13 @@ class NecesidadesCapacitacionController extends Controller
         $necesidad = NecesidadCapacitacion::create($data);
 
         foreach ($request->get('cursos') as $curso) {
-            $curso['nombre'] = utf8_decode($curso['nombre']);
-            $curso['justificacion'] = utf8_decode($curso['justificacion']);
+            $curso['nombre'] = decode($curso['nombre']);
+            $curso['justificacion'] = decode($curso['justificacion']);
             $necesidad->cursos()->create($curso);
         }
         foreach ($request->get('funciones') as $funcion) {
 
-            $funcion['nombre'] = utf8_decode($funcion['nombre']);
+            $funcion['nombre'] = decode($funcion['nombre']);
             $necesidad->funciones()->create($funcion);
         }
 
@@ -88,7 +88,7 @@ class NecesidadesCapacitacionController extends Controller
         }
 
         //$necesidad->load('cursos', 'funciones');
-        $necesidad->comentarios = utf8_encode($necesidad->comentarios);
+        $necesidad->comentarios = encode($necesidad->comentarios);
         $necesidad->cursos = $this->convierteModelosAObjeto($necesidad->cursos()->get());
         $necesidad->funciones = $this->convierteModelosAObjeto($necesidad->funciones()->get());
         return response([

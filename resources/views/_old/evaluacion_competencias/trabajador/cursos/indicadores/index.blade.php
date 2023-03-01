@@ -23,13 +23,13 @@
                                     <tr>
                                         <th width="25%" class="text-middle">Capacidad</th>
                                         @foreach($capacidad->indicadores as $indicador)
-                                            <th>{{utf8_encode($indicador->nombre)}}</th>
+                                            <th>{{encode($indicador->nombre)}}</th>
                                         @endforeach
                                     </tr>
                                     </thead>
                                     <tbody>
                                     <tr>
-                                        <td class="text-middle">{{utf8_encode($capacidad->nombre)}}</td>
+                                        <td class="text-middle">{{encode($capacidad->nombre)}}</td>
                                         @foreach($capacidad->indicadores as $indicador)
                                             <td class="text-middle">
                                                 <ul>

@@ -64,7 +64,7 @@ class SilabosController extends Controller
             $curso->datos_curso = $curso->curso()->select('Curso', 'Nombre')->first();
 
             if ($curso->datos_curso) {
-                $curso->datos_curso->Nombre = utf8_encode($curso->datos_curso->Nombre);
+                $curso->datos_curso->Nombre = encode($curso->datos_curso->Nombre);
             }
 
 

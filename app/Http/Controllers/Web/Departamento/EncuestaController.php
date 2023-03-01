@@ -38,7 +38,7 @@ class EncuestaController extends Controller
         foreach ($encuestas as $key => $campo) {
             $array = [];
             foreach ($campo as $key => $value) {
-                $valor = utf8_encode($value);
+                $valor = encode($value);
                 array_set($array, $key, $valor);
             }
             $docentes->push($array);

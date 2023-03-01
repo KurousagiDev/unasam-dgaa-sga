@@ -36,21 +36,21 @@
                                 <div class="form-group">
                                     <label for="dni" class="control-label">Número de DNI: <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="dni" name="dni"
-                                           value="{{utf8_encode($actualizacion->dni)}}">
+                                           value="{{encode($actualizacion->dni)}}">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="email" class="control-label">Correo personal: <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="email" name="email"
-                                           value="{{utf8_encode($actualizacion->email)}}">
+                                           value="{{encode($actualizacion->email)}}">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="email_institucional" class="control-label">Correo institucional: </label>
                                     <input type="text" class="form-control" id="email_institucional" name="email_institucional"
-                                           value="{{utf8_encode($actualizacion->email_institucional)}}">
+                                           value="{{encode($actualizacion->email_institucional)}}">
                                 </div>
                             </div>
                         </div>
@@ -59,21 +59,21 @@
                                 <div class="form-group">
                                     <label for="apellido_paterno" class="control-label">Apellido paterno: <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="apellido_paterno" name="apellido_paterno"
-                                           value="{{utf8_encode($actualizacion->apellido_paterno)}}">
+                                           value="{{encode($actualizacion->apellido_paterno)}}">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="apellido_materno" class="control-label">Apellido materno: <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="apellido_materno" name="apellido_materno"
-                                           value="{{utf8_encode($actualizacion->apellido_materno)}}">
+                                           value="{{encode($actualizacion->apellido_materno)}}">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="nombres" class="control-label">Nombres: <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="nombres" name="nombres"
-                                           value="{{utf8_encode($actualizacion->nombres)}}">
+                                           value="{{encode($actualizacion->nombres)}}">
                                 </div>
                             </div>
                         </div>
@@ -82,21 +82,21 @@
                                 <div class="form-group">
                                     <label for="direccion" class="control-label">Dirección: <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="direccion" name="direccion"
-                                           value="{{utf8_encode($actualizacion->direccion)}}">
+                                           value="{{encode($actualizacion->direccion)}}">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="ubigeo" class="control-label">Ubigeo: <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="ubigeo" name="ubigeo"
-                                           value="{{utf8_encode($actualizacion->ubigeo)}}">
+                                           value="{{encode($actualizacion->ubigeo)}}">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="fecha_nacimiento" class="control-label">Fecha de nacimiento: <span class="text-danger">*</span></label>
                                     <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento"
-                                           value="{{utf8_encode($actualizacion->fecha_nacimiento)}}">
+                                           value="{{encode($actualizacion->fecha_nacimiento)}}">
                                 </div>
                             </div>
                         </div>
@@ -105,7 +105,7 @@
                                 <div class="form-group">
                                     <label for="imagen_dni" class="control-label">Imagen de su DNI: <span class="text-danger">*</span></label>
                                     <input type="file" class="form-control" id="imagen_dni" name="imagen_dni"
-                                           value="{{utf8_encode($actualizacion->imagen_dni)}}">
+                                           value="{{encode($actualizacion->imagen_dni)}}">
                                 </div>
                             </div>
                         </div>

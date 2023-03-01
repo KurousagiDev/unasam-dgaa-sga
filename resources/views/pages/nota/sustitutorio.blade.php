@@ -1,5 +1,5 @@
 @extends('layout.principal')
-@section('pagetitle', utf8_encode($datoscurso->Nombre) . ' - Sustitorio y Aplazados')
+@section('pagetitle', encode($datoscurso->Nombre) . ' - Sustitorio y Aplazados')
 
 {{--Cabecera--}}
 @section('title')

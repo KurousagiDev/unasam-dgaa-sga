@@ -56,16 +56,16 @@ class FichaSaludController extends Controller
         ]);
 
         $trabajador->Dni = $request->get('dni');
-        $trabajador->Email = utf8_decode($request->get('email'));
-        $trabajador->Direccion = utf8_decode($request->get('direccion'));
+        $trabajador->Email = decode($request->get('email'));
+        $trabajador->Direccion = decode($request->get('direccion'));
         $trabajador->Celular = $request->get('celular');
         $trabajador->FechaNacimiento = $request->get('fecha_nacimiento');
         $trabajador->save();
 
         $ficha = $request->get('ficha');
         $ficha['semestre'] = $this->inicializarSemestre($request);
-        $ficha['enfermedad_inmunologica'] = utf8_decode($ficha['enfermedad_inmunologica']);
-        $ficha['otros'] = utf8_decode($ficha['otros']);
+        $ficha['enfermedad_inmunologica'] = decode($ficha['enfermedad_inmunologica']);
+        $ficha['otros'] = decode($ficha['otros']);
         $ficha['user_id'] = user()->getId();
         $ficha['user_type'] = get_class(user());
         $trabajador->fichas_salud()->delete();

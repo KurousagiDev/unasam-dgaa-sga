@@ -20,10 +20,10 @@ class MineduMatriculadosController extends Controller
         $matriculados = collect(DB::connection('sqlsrv')->select('EXEC kw_minedu_matriculados ?', [$semestre]));
 
         /*   $matriculados->map(function ($matriculado) {
-               $matriculado->nombre_carrera = utf8_encode($matriculado->nombre_carrera);
-               $matriculado->apellido_paterno = utf8_encode($matriculado->apellido_paterno);
-               $matriculado->apellido_materno = utf8_encode($matriculado->apellido_materno);
-               $matriculado->nombres = utf8_encode($matriculado->nombres);
+               $matriculado->nombre_carrera = encode($matriculado->nombre_carrera);
+               $matriculado->apellido_paterno = encode($matriculado->apellido_paterno);
+               $matriculado->apellido_materno = encode($matriculado->apellido_materno);
+               $matriculado->nombres = encode($matriculado->nombres);
                return $matriculado;
            });
         */

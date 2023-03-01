@@ -77,12 +77,12 @@ class EstadoController extends Controller
             abort(403, 'No puede ver esta pagina');
         }
         $estado->load('detalle_estado');
-        $estado->detalle_estado->nombre = utf8_encode($estado->detalle_estado->nombre);
-        $estado->detalle_estado->descripcion = utf8_encode($estado->detalle_estado->descripcion);
+        $estado->detalle_estado->nombre = encode($estado->detalle_estado->nombre);
+        $estado->detalle_estado->descripcion = encode($estado->detalle_estado->descripcion);
         $estados_posibles = DetalleEstado::get();
         $estados_posibles->map(function ($e) {
-            $e->nombre = utf8_encode($e->nombre);
-            $e->descripcion = utf8_encode($e->descripcion);
+            $e->nombre = encode($e->nombre);
+            $e->descripcion = encode($e->descripcion);
             return $e;
         });
         return view('app.alumno.estado.edit', compact('alumno', 'estado', 'estados_posibles'));

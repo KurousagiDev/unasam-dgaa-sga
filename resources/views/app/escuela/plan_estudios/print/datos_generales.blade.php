@@ -56,7 +56,7 @@
     <div class="col-xs-11">
         <ul>
             @foreach($plan->resoluciones as $resolucion)
-                <li>{{utf8_encode($resolucion->descripcion)}}</li>
+                <li>{{encode($resolucion->descripcion)}}</li>
             @endforeach
         </ul>
     </div>

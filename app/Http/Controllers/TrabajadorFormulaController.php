@@ -29,14 +29,14 @@ class TrabajadorFormulaController extends Controller
                 'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
             $cursos->map(function ($curso, $key) {
                 $curso->escuela_id = $curso->Escuela;
-                $curso->nombre_docente = utf8_encode($curso->Nombredocente);
+                $curso->nombre_docente = encode($curso->Nombredocente);
                 $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first();
 
                 $curso->nombre_escuela = $curso->escuela->nombre;
                 $curso->nombre_curso = $curso->datoscurso->Nombre;
                 $curso->curricula = $curso->Curricula;
-                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
-                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara);
+                $curso->datoscurso->Nombre = encode($curso->datoscurso->Nombre);
+                $curso->datoscurso->Mascara = encode($curso->datoscurso->Mascara);
                 $curso->curso = trim($curso->Curso);
                 $curso->docente = $curso->Trabajador;
                 $curso->seccion = $curso->Seccion;
@@ -70,7 +70,7 @@ class TrabajadorFormulaController extends Controller
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
             $curso->escuela_id = $curso->Escuela;
-            $curso->nombre_docente = utf8_encode($curso->Nombredocente);
+            $curso->nombre_docente = encode($curso->Nombredocente);
             $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first();
 
             $curso->nombre_escuela = $curso->escuela->nombre;
@@ -78,8 +78,8 @@ class TrabajadorFormulaController extends Controller
             $curso->curricula = $curso->Curricula;
             $curso->curso = trim($curso->Curso);
             $curso->docente = $curso->Trabajador;
-            $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
-            $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara);
+            $curso->datoscurso->Nombre = encode($curso->datoscurso->Nombre);
+            $curso->datoscurso->Mascara = encode($curso->datoscurso->Mascara);
             $curso->seccion = $curso->Seccion;
             $curso->curso_programado_id = $curso->CursoProgramado;
             $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
@@ -196,13 +196,13 @@ class TrabajadorFormulaController extends Controller
 
         $curso->escuela_id = $curso->Escuela;
         $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first();
-        $curso->nombre_docente = utf8_encode($curso->Nombredocente);
+        $curso->nombre_docente = encode($curso->Nombredocente);
         $curso->nombre_escuela = $curso->escuela->nombre;
         $curso->nombre_curso = $curso->datoscurso->Nombre;
         $curso->curricula = $curso->Curricula;
         $curso->curso = trim($curso->Curso);
-        $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
-        $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara);
+        $curso->datoscurso->Nombre = encode($curso->datoscurso->Nombre);
+        $curso->datoscurso->Mascara = encode($curso->datoscurso->Mascara);
         $curso->docente = $curso->Trabajador;
         $curso->seccion = $curso->Seccion;
         $curso->curso_programado_id = $curso->CursoProgramado;

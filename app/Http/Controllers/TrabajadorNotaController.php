@@ -42,12 +42,12 @@ class TrabajadorNotaController extends Controller
             $cursos->map(function ($curso, $key) {
                 return [
                     $curso->escuela_id = $curso->Escuela,
-                    $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                    $curso->nombre_docente = encode($curso->Nombredocente),
                     $curso->nombre_escuela = $curso->escuela->nombre,
                     $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
-                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                    $curso->datoscurso->Nombre = encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->Mascara = encode($curso->datoscurso->Mascara),
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
                     $curso->docente = $curso->Trabajador,
@@ -67,12 +67,12 @@ class TrabajadorNotaController extends Controller
         $cursos->map(function ($curso, $key) {
             return [
                 $curso->escuela_id = $curso->Escuela,
-                $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                $curso->nombre_docente = encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
                 $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
                 $curso->nombre_curso = $curso->datoscurso->Nombre,
-                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                $curso->datoscurso->Nombre = encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara = encode($curso->datoscurso->Mascara),
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
                 $curso->docente = $curso->Trabajador,

@@ -29,11 +29,11 @@ class VerificacionController extends Controller
             $matriculas = $alumno->matriculas()->with('validador', 'verificador')->get();
             $estado = $matriculas->whereLoose('semestre', $semestre->semestre)->first();
             $semestre->estado = $estado ?: (object)['verificador' => (object)['NombreCompleto' => '--'], 'validador' => (object)['NombreCompleto' => '--']];
-            $semestre->estado->nombre_verificador = utf8_encode($semestre->estado->verificador ? $semestre->estado->verificador->NombreCompleto : '--');
-            $semestre->estado->nombre_validador = utf8_encode($semestre->estado->validador ? $semestre->estado->validador->NombreCompleto : '--');
+            $semestre->estado->nombre_verificador = encode($semestre->estado->verificador ? $semestre->estado->verificador->NombreCompleto : '--');
+            $semestre->estado->nombre_validador = encode($semestre->estado->validador ? $semestre->estado->validador->NombreCompleto : '--');
 
             $semestre->seleccionado = false;
-            $semestre->escuela = utf8_encode($semestre->escuela);
+            $semestre->escuela = encode($semestre->escuela);
 
             unset($semestre->estado->verificador);
             unset($semestre->estado->validador);
@@ -85,8 +85,8 @@ class VerificacionController extends Controller
                     ->where('Semestre', '<', $curso->semestre)
                     ->count() + 1;
             $curso->fecha_registro = Carbon::parse($curso->fecha_registro)->format('d/m/Y H:m:i');
-            $curso->nombre = utf8_encode($curso->curso ? $curso->curso->Nombre : '--');
-            $curso->ciclo = utf8_encode($curso->curso ? $curso->curso->Ciclo : '--');
+            $curso->nombre = encode($curso->curso ? $curso->curso->Nombre : '--');
+            $curso->ciclo = encode($curso->curso ? $curso->curso->Ciclo : '--');
             $curso->creditos = $curso->curso ? $curso->curso->NumeroCreditos : '--';
             unset($curso->curso);
             return $curso;

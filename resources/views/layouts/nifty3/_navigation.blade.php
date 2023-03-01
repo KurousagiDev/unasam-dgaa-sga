@@ -24,7 +24,7 @@
                         <button class="d-block btn shadow-none p-2" data-bs-toggle="collapse" data-bs-target="#usernav" aria-expanded="false"
                                 aria-controls="usernav">
                             <span class="{{-- dropdown-toggle --}} d-flex justify-content-center align-items-center">
-                                <h6 class="mb-0 me-3">{{ utf8_encode(ucwords(strtolower(user()->NombreCompleto))) }}</h6>
+                                <h6 class="mb-0 me-3">{{ encode(ucwords(strtolower(user()->NombreCompleto))) }}</h6>
                             </span>
                             <small class="text-muted">{{ user()->resource_type }}</small>
                         </button>

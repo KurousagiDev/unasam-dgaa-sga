@@ -73,8 +73,8 @@
                         <tr style="page-break-inside: avoid">
                             <td>{{$key+1}}</td>
                             <td>{{$alumno->Alumno}}</td>
-                            <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
-                            <td>{{utf8_encode($alumno->correo_institucional)}}</td>
+                            <td>{{encode($alumno->NombreCompleto)}}</td>
+                            <td>{{encode($alumno->correo_institucional)}}</td>
                             <td>{{$alumno->veces}}
                                 @if(user()->administrador() && $alumno->veces <= 1)
                                     <i class="fa fa-check text-success"></i>
@@ -153,8 +153,8 @@
                             <tr style="page-break-inside: avoid">
                                 <td>{{$key+1}}</td>
                                 <td>{{$a->Alumno}}</td>
-                                <td>{{utf8_encode($a->NombreCompleto)}}</td>
-                                <td>{{utf8_encode($a->correo_institucional)}}</td>
+                                <td>{{encode($a->NombreCompleto)}}</td>
+                                <td>{{encode($a->correo_institucional)}}</td>
                                 <td>{{$a->veces}}
                                     @if(user()->administrador() && $a->veces <= 1)
                                         <i class="fa fa-check text-success"></i>

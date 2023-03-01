@@ -51,7 +51,7 @@
                                     <td class="text-center">{{$curso->totalalumnosencuesta}}</td>
                                     <td class="text-center">{{round($curso->promedio,2)}}</td>
                                     <td class="text-center">{{$curso->descripcion}}</td>
-                                    <td class="text-center">{{utf8_encode($curso->objetividad)}}</td>
+                                    <td class="text-center">{{encode($curso->objetividad)}}</td>
                                     <td class="text-center">
                                         <form action="{{route('trabajador.encuesta.show', $trabajador->Trabajador)}}" method="POST" style="display: inline">
                                             {{csrf_field()}}
@@ -83,7 +83,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <h4 class="text-justify">
-                                El docente {{utf8_encode($trabajador->NombreCompleto)}} obtuvo en el
+                                El docente {{encode($trabajador->NombreCompleto)}} obtuvo en el
                                 semestre {{$semestre->Semestre}} el calificativo promedio
                                 de <b>{{round($cursos->sum('ponderacion')/$cursos->sum('totalalumnosencuesta'),2)}}</b>,
                                 lo cual

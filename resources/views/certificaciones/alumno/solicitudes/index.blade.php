@@ -108,8 +108,8 @@
                                         </td>
                                         <td>{{$solicitud->semestre}}</td>
                                         <td>{{$solicitud->numeroSolicitud()}}</td>
-                                        <td>{{utf8_encode($solicitud->tipo?$solicitud->tipo->descripcion:'--')}}</td>
-                                        <td>{{utf8_encode($solicitud->excepcionalidad?$solicitud->excepcionalidad->descripcion:'--')}}</td>
+                                        <td>{{encode($solicitud->tipo?$solicitud->tipo->descripcion:'--')}}</td>
+                                        <td>{{encode($solicitud->excepcionalidad?$solicitud->excepcionalidad->descripcion:'--')}}</td>
                                         <td class="text-right text-bold">S/ {{number_format($solicitud->monto,2)}}</td>
                                         <td class="text-right">{{$solicitud->cantidad}}</td>
                                         <td>

@@ -4,7 +4,7 @@
         <q-toolbar-title>
             Ficha de satisfacción de tutoría
             <div class="text-subtitle2 text-weight-light">
-                {{utf8_encode($alumno->NombreCompleto)}}
+                {{encode($alumno->NombreCompleto)}}
             </div>
         </q-toolbar-title>
     </div>

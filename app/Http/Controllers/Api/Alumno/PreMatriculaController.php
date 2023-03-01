@@ -397,7 +397,7 @@ class PreMatriculaController extends Controller
         ]);
 
         array_map(function ($cruce) {
-            return $cruce->Nombre = utf8_encode($cruce->Nombre);
+            return $cruce->Nombre = encode($cruce->Nombre);
         }, $cruces);
         $cruces = json_decode(json_encode($cruces), true);
         return $cruces;
@@ -434,7 +434,7 @@ class PreMatriculaController extends Controller
             $promedios->creditos_posibles
         ]))->first();
 
-        $valida_matricula->mensaje = utf8_encode($valida_matricula->mensaje);
+        $valida_matricula->mensaje = encode($valida_matricula->mensaje);
         $valida_matricula->estado = $valida_matricula->estado == 1 ? true : false;
         return $valida_matricula;
     }

@@ -53,7 +53,7 @@ class CursosVirtualesController extends Controller
         ]);
 
         // $curso->virtual = true;
-        //  $curso->formato_virtual = utf8_decode($request->get('formato'));
+        //  $curso->formato_virtual = decode($request->get('formato'));
         //  $curso->save();
 
         return compact('curso');

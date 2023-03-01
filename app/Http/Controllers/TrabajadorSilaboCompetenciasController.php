@@ -55,14 +55,14 @@ class TrabajadorSilaboCompetenciasController extends Controller
             $cursos->map(function ($curso) use ($semestre) {
                 return [
                     $curso->escuela_id = $curso->Escuela,
-                    $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                    $curso->nombre_docente = encode($curso->Nombredocente),
                     $curso->nombre_escuela = $curso->escuela->nombre,
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
-                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
-                    $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                    $curso->datoscurso->Nombre = encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->Mascara = encode($curso->datoscurso->Mascara),
+                    $curso->datoscurso->nombre_equipo_especializado = encode($curso->datoscurso->nombre_equipo_especializado),
 
                     $curso->docente = $curso->Trabajador,
                     $curso->seccion = $curso->Seccion,
@@ -94,14 +94,14 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $cursos->map(function ($curso, $key) {
             return [
                 $curso->escuela_id = $curso->Escuela,
-                $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                $curso->nombre_docente = encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
                 $curso->nombre_curso = $curso->datoscurso->Nombre,
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
-                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
-                $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                $curso->datoscurso->Nombre = encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara = encode($curso->datoscurso->Mascara),
+                $curso->datoscurso->nombre_equipo_especializado = encode($curso->datoscurso->nombre_equipo_especializado),
 
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
@@ -243,7 +243,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 ->setOption('javascript-delay', 2500)
                 ->setPaper('A4')
                 ->setOption('no-stop-slow-scripts', true)
-                ->download('Silabo ' . utf8_encode($trabajador->NombreCompleto) . ' - ' . $cursoprogramado->datoscurso->Nombre . '.pdf');
+                ->download('Silabo ' . encode($trabajador->NombreCompleto) . ' - ' . $cursoprogramado->datoscurso->Nombre . '.pdf');
         }
         if ($request->has('pdf')) {
             //   return view('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
@@ -252,7 +252,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 ->setOption('javascript-delay', 2500)
                 ->setPaper('A4')
                 ->setOption('no-stop-slow-scripts', true)
-                ->stream('Silabo ' . utf8_encode($trabajador->NombreCompleto) . ' - ' . $cursoprogramado->datoscurso->Nombre . '.pdf');
+                ->stream('Silabo ' . encode($trabajador->NombreCompleto) . ' - ' . $cursoprogramado->datoscurso->Nombre . '.pdf');
         }
         return view('app.trabajador.silabo_competencias.reporte', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
     }
@@ -283,18 +283,18 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
         $cursoprogramado->capacidades = $cursoprogramado->datoscurso->capacidades;
         $cursoprogramado->capacidades->map(function ($capacidad) {
-            $capacidad->capacidad = utf8_encode($capacidad->nombre);
+            $capacidad->capacidad = encode($capacidad->nombre);
             return $capacidad;
         });
         $cursoprogramado->problemas = $cursoprogramado->datoscurso->problemas;
         $cursoprogramado->problemas->map(function ($problema) {
-            $problema->problema = utf8_encode($problema->descripcion);
-            $problema->descripcion = utf8_encode($problema->descripcion);
+            $problema->problema = encode($problema->descripcion);
+            $problema->descripcion = encode($problema->descripcion);
             return $problema;
         });
         $cursoprogramado->unidades = $cursoprogramado->datoscurso->capacidades;
         $cursoprogramado->unidades->map(function ($unidad) {
-            $unidad->nombre = utf8_encode($unidad->nombre);
+            $unidad->nombre = encode($unidad->nombre);
             $unidad->semanas = [];
             $unidad->unidad = '';
             $unidad->numero = '';
@@ -587,8 +587,8 @@ class TrabajadorSilaboCompetenciasController extends Controller
     {
         RecomendacionSilabo::where('CursoProgramado',$cursoprogramado)->delete();
         RecomendacionSilabo::create([
-            'problema' => utf8_decode($request->get('problema')),//Se debe de sacar la decodificación cuando se usa en el local para que sirva, en la nube se guardará con decodoficación
-            'solucion' => utf8_decode($request->get('solucion')),
+            'problema' => decode($request->get('problema')),//Se debe de sacar la decodificación cuando se usa en el local para que sirva, en la nube se guardará con decodoficación
+            'solucion' => decode($request->get('solucion')),
             'CursoProgramado' => $cursoprogramado,
             'usuario_id'=>user()->getId(),
             'usuario_type'=>get_class(user())

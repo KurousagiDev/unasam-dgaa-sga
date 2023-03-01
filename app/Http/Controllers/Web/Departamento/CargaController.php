@@ -76,9 +76,9 @@ class CargaController extends Controller
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
 
         $cursos->map(function ($curso) use ($semestre) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
-            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
-            $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
+            $curso->Nombre = encode($curso->Nombre);
+            $curso->nombre_escuela = encode($curso->nombre_escuela);
+            $curso->abreviatura_escuela = encode($curso->abreviatura_escuela);
             $curso->ingresantes = (int)$curso->ingresantes;
 
             $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
@@ -91,12 +91,12 @@ class CargaController extends Controller
                     ->get();
                 $grupos->transform(function ($grupo) {
                     $trabajador = Trabajador::find($grupo->Trabajador);
-                    $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
+                    $grupo->Nombredocente = $trabajador ? encode($trabajador->NombreCompleto) : '---';
                     return $grupo;
                 });
                 $seccion->grupos = $grupos;
                 $seccion->longitud = $grupos->count();
-                $seccion->nombre_docente = utf8_encode($seccion->Nombredocente);
+                $seccion->nombre_docente = encode($seccion->Nombredocente);
                 return $seccion;
             });
 

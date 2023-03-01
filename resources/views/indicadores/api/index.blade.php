@@ -16,7 +16,7 @@
                     </div>
                     @foreach ($grupos as $grupo)
                         <div class="panel-heading">
-                            <h3 class="panel-title">{{ utf8_encode($grupo->nombre) }}</h3>
+                            <h3 class="panel-title">{{ encode($grupo->nombre) }}</h3>
                         </div>
                         <div class="panel-body">
                             <div class="row">
@@ -36,7 +36,7 @@
                                                 <tr>
                                                     <td class="text-center">{{ $indicador->numero }}</td>
                                                     <td>
-                                                        <strong>{{ utf8_encode($indicador->requerimiento) }}</strong> <br>
+                                                        <strong>{{ encode($indicador->requerimiento) }}</strong> <br>
                                                         <small><a target="_blank" href="{{ $indicador->url }}" class="btn-link">{{ $indicador->url }}</small>
                                                     </td>
                                                     <td class="text-center">

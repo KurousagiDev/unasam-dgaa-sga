@@ -4,7 +4,7 @@
         <q-toolbar-title>
             Informes del docente tutor
             <div class="text-subtitle2 text-weight-light">
-                {{utf8_encode($tutorado->alumno->NombreCompleto)}}
+                {{encode($tutorado->alumno->NombreCompleto)}}
             </div>
         </q-toolbar-title>
     </div>
@@ -70,7 +70,7 @@
                         @foreach($informe->dificultades as $dificultad)
                             <q-item tag="label" v-ripple>
                                 <q-item-section>
-                                    <q-item-label>{{ utf8_encode($dificultad->nombre) }}</q-item-label>
+                                    <q-item-label>{{ encode($dificultad->nombre) }}</q-item-label>
                                 </q-item-section>
                             </q-item>
                         @endforeach

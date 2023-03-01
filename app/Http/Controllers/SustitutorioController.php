@@ -49,9 +49,9 @@ class SustitutorioController extends Controller
         $formulas = $curso->formulas->whereLoose('sustituible', '1');
 
         foreach ($alumnos as $alumno) {
-            $alumno->Email = utf8_encode($alumno->Email);
-            $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
-            $alumno->Direccion = utf8_encode($alumno->Direccion);
+            $alumno->Email = encode($alumno->Email);
+            $alumno->NombreCompleto = encode($alumno->NombreCompleto);
+            $alumno->Direccion = encode($alumno->Direccion);
             $notas_alumno = Nota::where('alumno', $alumno->alumno)->whereIn('formula_id', $curso->formulas->lists('id'))->get();
             $sustiturio = Sustitutorio::whereIn('nota_id', $notas_alumno->lists('id'))->orderBy('updated_at', 'DESC')->first();
             if ($sustiturio) {
@@ -85,7 +85,7 @@ class SustitutorioController extends Controller
     {
         //    return;
         $curso = CursoProgramado::findOrFail($curso);
-        $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
+        $curso->justificacion_no_presencial = encode($curso->justificacion_no_presencial);
         if ($curso->acta) {
             if ($curso->acta->aprobado) {
                 return response(['No puede modificar esta acta'], 403);
@@ -127,9 +127,9 @@ class SustitutorioController extends Controller
         $formulas = $curso->formulas->whereLoose('sustituible', '1');
 
         foreach ($alumnos as $alumno) {
-            $alumno->Email = utf8_encode($alumno->Email);
-            $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
-            $alumno->Direccion = utf8_encode($alumno->Direccion);
+            $alumno->Email = encode($alumno->Email);
+            $alumno->NombreCompleto = encode($alumno->NombreCompleto);
+            $alumno->Direccion = encode($alumno->Direccion);
             $notas_alumno = Nota::where('alumno', $alumno->alumno)->whereIn('formula_id', $curso->formulas->lists('id'))->get();
             $sustiturio = Sustitutorio::whereIn('nota_id', $notas_alumno->lists('id'))->orderBy('updated_at', 'DESC')->first();
             if ($sustiturio) {

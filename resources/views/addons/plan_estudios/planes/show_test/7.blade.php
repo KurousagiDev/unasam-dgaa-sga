@@ -725,7 +725,7 @@
                     <p>ÁREA CURRICULAR:</p>
                 </div>
                 <div class="col-xs-6">
-                    <p>{{$curso->area_formativa?utf8_encode($curso->area_formativa->nombre):''}}</p>
+                    <p>{{$curso->area_formativa?encode($curso->area_formativa->nombre):''}}</p>
                 </div>
             </div>
             <div class="row pad-lft">
@@ -754,7 +754,7 @@
             <div class="row pad-lft">
                 <div class="row" style="margin-top: 20px">
                     <div class="col-xs-12">
-                        <p>{{$curso->resumen?utf8_encode($curso->resumen):''}}</p>
+                        <p>{{$curso->resumen?encode($curso->resumen):''}}</p>
                     </div>
                 </div>
             </div>
@@ -774,7 +774,7 @@
                 </div>
                 <div class="row pad-lft">
                     <div class="col-xs-12">
-                        <p>{{$curso->competencia?utf8_encode($curso->competencia->descripcion):''}} </p>
+                        <p>{{$curso->competencia?encode($curso->competencia->descripcion):''}} </p>
                     </div>
                 </div>
             </div>
@@ -787,7 +787,7 @@
                     <div class="col-xs-12">
                         <p>
                             <b>{{$curso->unidadescompetencias?$curso->unidadescompetencias->codigo:''}}
-                                .</b> {{$curso->unidadescompetencias?utf8_encode($curso->unidadescompetencias->descripcion):''}}
+                                .</b> {{$curso->unidadescompetencias?encode($curso->unidadescompetencias->descripcion):''}}
                         </p>
                     </div>
                 </div>
@@ -802,7 +802,7 @@
             <div class="row pad-lft">
                 <div class="col-xs-12">
                     @foreach($curso->capacidades as $capacidad)
-                        <p><b>-</b> {{utf8_encode($capacidad->nombre)}} <br></p>
+                        <p><b>-</b> {{encode($capacidad->nombre)}} <br></p>
                     @endforeach
                 </div>
             </div>
@@ -816,7 +816,7 @@
             <div class="row pad-lft">
                 <div class="col-xs-12">
                     @foreach($curso->problemas as $problema)
-                        <p><b>-</b> {{utf8_encode($problema->descripcion)}} <br></p>
+                        <p><b>-</b> {{encode($problema->descripcion)}} <br></p>
                     @endforeach
                 </div>
             </div>

@@ -67,7 +67,7 @@
 
                         <tr style="page-break-inside: avoid">
                             <td>{{$row->curso}}</td>
-                            <td style="text-align: left">{{utf8_encode($row->nombre)}}</td>
+                            <td style="text-align: left">{{encode($row->nombre)}}</td>
                             <td>{{$row->tipocurso}}</td>
                             <td>{{$row->horasteoria}}</td>
                             <td>{{$row->horaspractica}}</td>

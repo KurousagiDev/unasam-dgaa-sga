@@ -16,8 +16,8 @@ class ReporteController extends Controller
         $cursos = DB::connection('sqlsrv')->select("exec asistencia.trabajador_curso ?", [$trabajador->Trabajador]);
         $cursos = collect($cursos);
         $cursos->map(function ($curso) {
-            $curso->Escuela = utf8_encode($curso->Escuela);
-            $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->Escuela = encode($curso->Escuela);
+            $curso->Nombre = encode($curso->Nombre);
             return $curso;
         });
         return view('asistencia.docente.reportes.index', ['docente' => $trabajador, 'cursos' => $cursos]);
@@ -51,12 +51,12 @@ class ReporteController extends Controller
 
         $datos = collect($datos);
         $datos->map(function ($dato) {
-            $dato->Docente = utf8_encode($dato->Docente);
-            $dato->Escuela = utf8_encode($dato->Escuela);
-            $dato->tema = utf8_encode($dato->tema);
-            $dato->Facultad = utf8_encode($dato->Facultad);
-            $dato->Depacad = utf8_encode($dato->Depacad);
-            $dato->curso = utf8_encode($dato->curso);
+            $dato->Docente = encode($dato->Docente);
+            $dato->Escuela = encode($dato->Escuela);
+            $dato->tema = encode($dato->tema);
+            $dato->Facultad = encode($dato->Facultad);
+            $dato->Depacad = encode($dato->Depacad);
+            $dato->curso = encode($dato->curso);
             return $dato;
         });
         return response()->json($datos);
@@ -73,7 +73,7 @@ class ReporteController extends Controller
 
         $a = collect($a);
         $a->map(function ($b) {
-            return $b->est = utf8_encode($b->est);
+            return $b->est = encode($b->est);
         });
         return response()->json($a);
     }

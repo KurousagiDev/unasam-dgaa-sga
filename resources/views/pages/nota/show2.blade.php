@@ -57,7 +57,7 @@
                         </tr>
                         <tr>
                             <td><b>Docente: </b></td>
-                            <td>{{utf8_encode($curso_programado->Nombredocente)}}</td>
+                            <td>{{encode($curso_programado->Nombredocente)}}</td>
                         </tr>
                     </table>
                 </div>
@@ -80,7 +80,7 @@
             </div>
             <div class="row" style="page-break-after: always">
                 <notas :notas="nota" :pagina="pagina" :variables="variables"
-                       docente="{{utf8_encode($curso_programado->Nombredocente)}}"></notas>
+                       docente="{{encode($curso_programado->Nombredocente)}}"></notas>
                 @if($curso_programado->acta)
                     @if(!$curso_programado->acta->aprobado)
                         <div style="position: absolute; opacity: 0.35">
@@ -135,7 +135,7 @@
                             <br>
                             ______________________________________
                             <br>
-                            {{$trabajador?utf8_encode($trabajador->NombreCompleto):''}}
+                            {{$trabajador?encode($trabajador->NombreCompleto):''}}
                         </td>
                     </tr>
                     <tr>

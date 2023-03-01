@@ -68,16 +68,16 @@ class EquivalenciasController extends Controller
 
         if ($tipo == 'simple'){
             $cursos->map(function($curso){
-                $curso->nombre = utf8_encode($curso->nombre);
-                $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+                $curso->nombre = encode($curso->nombre);
+                $curso->nombrecurso = encode($curso->nombrecurso);
                 return $curso;
             });
         }
         if ($tipo == 'doble'){
             $cursos->map(function($curso){
-                $curso->nombrecursoequivalente1 = utf8_encode($curso->nombrecursoequivalente1);
-                $curso->nombrecursoequivalente2 = utf8_encode($curso->nombrecursoequivalente2);
-                $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+                $curso->nombrecursoequivalente1 = encode($curso->nombrecursoequivalente1);
+                $curso->nombrecursoequivalente2 = encode($curso->nombrecursoequivalente2);
+                $curso->nombrecurso = encode($curso->nombrecurso);
                 return $curso;
             });
         }

@@ -25,14 +25,14 @@ class ActualizacionPerfilController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
-        $data['dni'] = utf8_encode($data['dni']);
-        $data['apellido_paterno'] = utf8_encode($data['apellido_paterno']);
-        $data['apellido_materno'] = utf8_encode($data['apellido_materno']);
-        $data['nombres'] = utf8_encode($data['nombres']);
-        $data['direccion'] = utf8_encode($data['direccion']);
-        $data['ubigeo'] = utf8_encode($data['ubigeo']);
-        $data['email'] = utf8_encode($data['email']);
-        $data['email_institucional'] = utf8_encode($data['email_institucional']);
+        $data['dni'] = encode($data['dni']);
+        $data['apellido_paterno'] = encode($data['apellido_paterno']);
+        $data['apellido_materno'] = encode($data['apellido_materno']);
+        $data['nombres'] = encode($data['nombres']);
+        $data['direccion'] = encode($data['direccion']);
+        $data['ubigeo'] = encode($data['ubigeo']);
+        $data['email'] = encode($data['email']);
+        $data['email_institucional'] = encode($data['email_institucional']);
         
         $data['usuario_type'] = get_class(user());
         $data['usuario_id'] = user()->getId();

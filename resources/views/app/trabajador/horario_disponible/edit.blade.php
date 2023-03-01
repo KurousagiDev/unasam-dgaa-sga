@@ -1,7 +1,7 @@
 @extends('layout.principal')
 @section('title')
     <h1 class="page-header text-overflow">Disponibilidad de horarios</h1>
-    <p class="text-light">{{utf8_encode($trabajador->NombreCompleto)}}</p>
+    <p class="text-light">{{encode($trabajador->NombreCompleto)}}</p>
 @endsection
 @section('content')
     <div class="row" id="app">

@@ -46,7 +46,7 @@
                                     <tr>
                                         <td>{{$key + 1}}</td>
                                         <td>{{$alumno->Alumno}}</td>
-                                        <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
+                                        <td>{{encode($alumno->NombreCompleto)}}</td>
                                         <td>
                                             <a href="{{route('alumno.matricula.create', [$alumno->Alumno])}}"
                                                class="btn btn-xs btn-mint" target="_blank">Seleccionar</a>

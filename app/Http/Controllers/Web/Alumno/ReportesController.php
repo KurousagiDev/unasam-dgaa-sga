@@ -262,7 +262,7 @@ class ReportesController extends Controller
                 }
                 if ($contador == 1) {
                     $semestre_index = $curso->semestre;
-                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . utf8_encode($curso->nombreescuela) . "</td></tr>";
+                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . encode($curso->nombreescuela) . "</td></tr>";
                 }
                 if ($contador >= 2 and $semestre_index != $curso->semestre) {
                     $semestre_index = $curso->semestre;
@@ -274,7 +274,7 @@ class ReportesController extends Controller
                                         <b>Promedio Aprob: " . ($totalCreditosSemestre == 0 ? 0 : round($totalSemestre / $totalCreditosSemestre, 2)) . "</b>
                                     </td>";
                     $table .= "</tr>";
-                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . utf8_encode($curso->nombreescuela) . "</td></tr>";
+                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . encode($curso->nombreescuela) . "</td></tr>";
 
                     $totalSemestre = $curso->numerocreditos * $curso->promedio;
                     $totalCreditosSemestre = $curso->numerocreditos;
@@ -293,7 +293,7 @@ class ReportesController extends Controller
                 $table .= "<td></td>";
                 $table .= "<td>$curso->curriculax &nbsp; $curso->codigo</td>";
                 $table .= "<td class='centerText'>$curso->tipocurso</td>";
-                $table .= "<td>" . utf8_encode($curso->nombre) . "</td>";
+                $table .= "<td>" . encode($curso->nombre) . "</td>";
                 $table .= "<td class='centerText'>$curso->numerocreditos</td>";
                 $table .= "<td class='centerText'>$curso->promedio</td>";
                 $table .= "</tr>";
@@ -424,7 +424,7 @@ class ReportesController extends Controller
                 $table .= "<tr style='page-break-inside: avoid'>";
                 $table .= "<td>" . $curso->curricula . '&nbsp;' . $curso->curso . "</td>";
                 $table .= "<td>" . $curso->seccion . "</td>";
-                $table .= "<td style='text-align:left'>" . utf8_encode($curso->nombre) . "</td>";
+                $table .= "<td style='text-align:left'>" . encode($curso->nombre) . "</td>";
                 $table .= "<td>" . $curso->numerocreditos . "</td>";
                 $table .= "<td>" . $curso->promedio . "</td>";
                 $table .= "</tr>";

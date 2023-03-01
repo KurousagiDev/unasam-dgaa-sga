@@ -77,7 +77,7 @@ class CargaController extends Controller
                     $docentes = Trabajador::select('Trabajador', 'NombreCompleto')->get();
                 }
                 $docentes->map(function ($docente) {
-                    return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
+                    return $docente->NombreCompleto = encode($docente->NombreCompleto);
                 });
                 return response([
                     'docentes' => $docentes
@@ -108,7 +108,7 @@ class CargaController extends Controller
                                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                                 ->where('Trabajador', $docente->trabajador_id)->first();
 
-                            $docente->nombre = utf8_encode($docente->trabajador()->first()->NombreCompleto);
+                            $docente->nombre = encode($docente->trabajador()->first()->NombreCompleto);
                             $docente->teoria_confirmada = !is_null($curso_teoria);
                             $docente->practica_confirmada = !is_null($curso_practica);
                             $docente->seccion = $curso_teoria ? $curso_teoria->Seccion : 0;
@@ -127,7 +127,7 @@ class CargaController extends Controller
                             $docente->curso = $docente->Curso;
                             $docente->curricula = $docente->Curricula;
                             $docente->escuela_id = $docente->Escuela;
-                            $docente->nombre = utf8_encode($docente->Nombredocente);
+                            $docente->nombre = encode($docente->Nombredocente);
                             $docente->practica = $curso_teoria ? 1 : 0;
                             $docente->practica_confirmada = $curso_teoria ? true : false;
                             $docente->grupo = $curso_teoria ? $curso_teoria->Grupo : 1;

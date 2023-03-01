@@ -53,10 +53,10 @@ class CargaController extends Controller
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_precarga_docente ?,?,?', [$trabajador->Trabajador, '2013-1', '2016-1']));
         $cursos->map(function ($curso) {
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->nombre_curso = encode($curso->nombre_curso);
             $curso->teoria_activo = $curso->teoria_activo == 1;
             $curso->practica_activo = $curso->practica_activo == 1;
-            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            $curso->nombre_escuela = encode($curso->nombre_escuela);
             return $curso;
         });
 
@@ -71,8 +71,8 @@ class CargaController extends Controller
             ->where('DepartamentoAcademico', $departamentoAcademico)->get();
 
         $cursos_alternativos->map(function ($curso) {
-            $curso->nombre_escuela = utf8_encode($curso->escuela->abreviatura);
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->nombre_escuela = encode($curso->escuela->abreviatura);
+            $curso->nombre_curso = encode($curso->nombre_curso);
             $curso->teoria_activo = false;
             $curso->practica_activo = false;
             $curso->semestre = null;
@@ -159,10 +159,10 @@ class CargaController extends Controller
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_precarga_docente ?,?,?', ['AJC076', '2013-1', '2016-1']));
         $cursos->map(function ($curso) {
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->nombre_curso = encode($curso->nombre_curso);
             $curso->teoria_activo = $curso->teoria_activo == 1;
             $curso->practica_activo = $curso->practica_activo == 1;
-            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            $curso->nombre_escuela = encode($curso->nombre_escuela);
             return $curso;
         });
         return view('app.nivelacion.docentes.carga.edit', compact('cursos', 'semestre', 'semestre_equivalente'));

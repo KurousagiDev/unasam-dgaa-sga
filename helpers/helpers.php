@@ -89,3 +89,26 @@ if (!function_exists('existe_semestre_adelanto')) {
         return semestre_actual() !== semestre_adelanto();
     }
 }
+
+if (!function_exists('encode')) {
+    /**
+     * Get the notifications for current user
+     *
+     * @return mixed
+     */
+    function encode($v)
+    {
+        return utf8_encode($v);
+    }
+}
+if (!function_exists('decode')) {
+    /**
+     * Get the notifications for current user
+     *
+     * @return mixed
+     */
+    function decode($v)
+    {
+        return decode($v);
+    }
+}

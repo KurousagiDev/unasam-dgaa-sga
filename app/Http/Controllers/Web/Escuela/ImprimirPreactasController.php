@@ -27,9 +27,9 @@ class ImprimirPreactasController extends Controller
         $cursos = Curso::programados($semestre)->where('Curso.Escuela', $escuela->getId())->orderBy('Nombre', 'Asc')->get();
         $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $cursos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
         $cursos->map(function ($curso) use ($trabajadores) {
-            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->nombre = encode($curso->nombre);
             $trabajador = $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first() ? $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first()->NombreCompleto : '--';
-            $curso->docente = utf8_encode($trabajador);
+            $curso->docente = encode($trabajador);
             return $curso;
         });
 

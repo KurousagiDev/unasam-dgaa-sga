@@ -26,7 +26,7 @@ class SilaboController extends Controller
     public function index(Trabajador $trabajador, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $trabajador->NombreCompleto = utf8_encode($trabajador->NombreCompleto);
+        $trabajador->NombreCompleto = encode($trabajador->NombreCompleto);
         $semestres = $trabajador->cursoprogramado()->distinct('Semestre')->select('Semestre')->orderBy('Semestre', 'Desc')->get();
 
         return view('app.trabajador.silabo.index', compact('semestre', 'trabajador', 'semestres'));

@@ -16,7 +16,7 @@
                     <hr>
                     <div class="row">
                         <div class="col-md-12" align="center">
-                            <p><b>SILABO DE {{utf8_encode($silabo->curso_programado->datoscurso->Nombre)}}</b></p>
+                            <p><b>SILABO DE {{encode($silabo->curso_programado->datoscurso->Nombre)}}</b></p>
                         </div>
                     </div>
                     <div class="row">
@@ -102,7 +102,7 @@
                             <p><b>1.10. Docente:</b></p>
                         </div>
                         <div class="col-md-6">
-                            {{utf8_encode($silabo->curso_programado->trabajador->NombreCompleto)}}
+                            {{encode($silabo->curso_programado->trabajador->NombreCompleto)}}
                         </div>
                     </div>
                     <div class="row mar-lft">

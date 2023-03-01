@@ -48,13 +48,13 @@
     <div class="col-xs-4">
         <div class="form-group">
             <label for="email" class="control-label">Email</label><br>
-            {{ utf8_encode($alumno->Email) }}
+            {{ encode($alumno->Email) }}
         </div>
     </div>
     <div class="col-xs-5">
         <div class="form-group">
             <label for="persona_contacto" class="control-label">Persona a contactar en caso de emergencia</label><br>
-            {{utf8_encode($ficha->persona_contacto)}}
+            {{encode($ficha->persona_contacto)}}
         </div>
     </div>
     <div class="col-xs-3">
@@ -84,7 +84,7 @@
             <tbody>
             @foreach($ficha->familiares as $familiar)
                 <tr>
-                    <td>{{utf8_encode($familiar->nombre_familiar)}}</td>
+                    <td>{{encode($familiar->nombre_familiar)}}</td>
                     <td>{{$familiar->nivel_instruccion->nombre}}</td>
                     <td>{{implode(',',$familiar->idiomas->pluck('nombre')->toArray())}}</td>
                     <td>{{$familiar->telefono}}</td>

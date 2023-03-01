@@ -1,5 +1,5 @@
 <div class="col-xs-12">
-    <p><b>2. Diagnóstico de la carrera profesional de {{utf8_encode(strtolower($escuela->nombre))}}</b></p>
+    <p><b>2. Diagnóstico de la carrera profesional de {{encode(strtolower($escuela->nombre))}}</b></p>
     <br>
     <div class="row mar-lft">
         <div class="col-xs-12">
@@ -9,7 +9,7 @@
     @foreach($plan->diagnosticocarrera as $diagnostico)
     <div class="row mar-lft no-break">
             <div class="col-xs-12">
-                <p><b>- {{utf8_encode($diagnostico->titulo)}}</b></p><br>
+                <p><b>- {{encode($diagnostico->titulo)}}</b></p><br>
                 <table class="table table-responsive table-bordered table-condensed"
                        style="border-radius: 50px; !important; width: 100%; font-size: 30px;"
                        align="center">
@@ -19,9 +19,9 @@
                         <td><b>DEBILIDADES</b></td>
                     </tr>
                     <tr>
-                        <td><p>{!! utf8_encode(nl2br($diagnostico->fortalezas)) !!}</p>
+                        <td><p>{!! encode(nl2br($diagnostico->fortalezas)) !!}</p>
                         </td>
-                        <td><p>{!! utf8_encode(nl2br($diagnostico->debilidades)) !!}</p>
+                        <td><p>{!! encode(nl2br($diagnostico->debilidades)) !!}</p>
                         </td>
                     </tr>
                     </tbody>
@@ -32,9 +32,9 @@
                     </tr>
                     <tr>
                         <td>
-                            <p>{!! utf8_encode(nl2br($diagnostico->oportunidades)) !!}</p>
+                            <p>{!! encode(nl2br($diagnostico->oportunidades)) !!}</p>
                         </td>
-                        <td><p>{!! utf8_encode(nl2br($diagnostico->amenazas)) !!}</p>
+                        <td><p>{!! encode(nl2br($diagnostico->amenazas)) !!}</p>
                         </td>
                     </tr>
                     </tbody>

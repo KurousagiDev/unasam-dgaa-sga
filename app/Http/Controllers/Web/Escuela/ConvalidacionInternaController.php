@@ -76,7 +76,7 @@ class ConvalidacionInternaController extends Controller
             ], 403);
         }
 
-        $alumno->nombres = utf8_encode($alumno->nombres);
+        $alumno->nombres = encode($alumno->nombres);
 
 
         $alumno->cursos_convalidados = collect(DB::connection('sqlsrv')->select('kw_escuela_convalidacion_interna_cursos_listar ?,?,?', [$alumno->codigo, $alumno->Escuela, 'TI']));
@@ -86,13 +86,13 @@ class ConvalidacionInternaController extends Controller
 
 
         $alumno->cursos_nuevos->map(function ($curso) {
-            return $curso->nombre = utf8_encode($curso->nombre);
+            return $curso->nombre = encode($curso->nombre);
         });
         $alumno->cursos_anteriores->map(function ($curso) {
-            return $curso->nombre = utf8_encode($curso->nombre);
+            return $curso->nombre = encode($curso->nombre);
         });
         $alumno->cursos_convalidados->map(function ($curso) {
-            return $curso->nombre = utf8_encode($curso->nombre);
+            return $curso->nombre = encode($curso->nombre);
         });
 
         $alumno->curso_nuevo = $alumno->cursos_nuevos->first() ? $alumno->cursos_nuevos->first()->cursito : '';

@@ -41,7 +41,7 @@
                 @foreach($plan->baseslegales as $base)
                     <div class="row pad-lft">
                         <div class="col-xs-12">
-                            <p><b>- </b>{{utf8_encode($base->nombre)}}</p>
+                            <p><b>- </b>{{encode($base->nombre)}}</p>
                         </div>
                     </div>
                 @endforeach
@@ -54,7 +54,7 @@
                         <p><b>1.3.1. Nuestra Misión</b></p>
                         <div class="row pad-lft">
                             <div class="col-xs-12">
-                                <p>{{utf8_encode($plan->misionu->descripcion_mision)}}</p>
+                                <p>{{encode($plan->misionu->descripcion_mision)}}</p>
                             </div>
                         </div>
                     </div>
@@ -63,7 +63,7 @@
                         <p><b>1.3.2. Nuestra Visión</b></p>
                         <div class="row pad-lft">
                             <div class="col-xs-12">
-                                <p>{{utf8_encode($plan->visionu->descripcion_vision)}}</p>
+                                <p>{{encode($plan->visionu->descripcion_vision)}}</p>
                             </div>
                         </div>
                     </div>
@@ -77,7 +77,7 @@
                         <p><b>1.4.1. Nuestra Misión</b></p>
                         <div class="row pad-lft">
                             <div class="col-xs-12">
-                                <p>{{utf8_encode($plan->mision->descripcion_mision)}}</p>
+                                <p>{{encode($plan->mision->descripcion_mision)}}</p>
                             </div>
                         </div>
                     </div>
@@ -86,7 +86,7 @@
                         <p><b>1.4.2. Nuestra Visión</b></p>
                         <div class="row pad-lft">
                             <div class="col-xs-12">
-                                <p>{{utf8_encode($plan->vision->descripcion_vision)}}</p>
+                                <p>{{encode($plan->vision->descripcion_vision)}}</p>
                             </div>
                         </div>
                     </div>

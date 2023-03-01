@@ -4,7 +4,7 @@
         <q-toolbar-title>
             Informes del docente tutor
             <div class="text-subtitle2 text-weight-light">
-                {{utf8_encode($tutorado->alumno->NombreCompleto)}}, {{$tutorado->tutor->semestre}}
+                {{encode($tutorado->alumno->NombreCompleto)}}, {{$tutorado->tutor->semestre}}
             </div>
         </q-toolbar-title>
     </div>

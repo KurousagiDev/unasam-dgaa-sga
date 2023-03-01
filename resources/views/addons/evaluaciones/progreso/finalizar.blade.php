@@ -37,7 +37,7 @@
                                     <tbody>
                                     @foreach($progreso->respuestas as $respuesta)
                                         <tr>
-                                            <td>{{utf8_encode($respuesta->pregunta->descripcion)}}</td>
+                                            <td>{{encode($respuesta->pregunta->descripcion)}}</td>
                                             <td>
                                                 @if($respuesta->alternativa->correcta)
                                                     <div class="label label-success">Sí</div>

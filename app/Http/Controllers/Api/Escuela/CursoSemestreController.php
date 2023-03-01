@@ -32,8 +32,8 @@ class CursoSemestreController extends Controller
         $cursos = $this->convierteConsultaAObjeto($cursos);
         // dd($cursos);
         /* $cursos->map(function ($curso) {
-             $curso->curso = utf8_encode($curso->curso);
-             $curso->departamento = utf8_encode($curso->departamento);
+             $curso->curso = encode($curso->curso);
+             $curso->departamento = encode($curso->departamento);
              $curso->solicitado = $curso->solicitado ? $curso->solicitado == 1 : false;
              return $curso;
          });

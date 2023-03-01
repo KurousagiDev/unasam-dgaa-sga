@@ -34,10 +34,10 @@
             </div>
             <div class="row">
                 <div class="col-xs-6">
-                    <p><b>Nombre: </b> {{utf8_encode($formato->usuario->NombreCompleto)}}</p>
+                    <p><b>Nombre: </b> {{encode($formato->usuario->NombreCompleto)}}</p>
                 </div>
                 <div class="col-xs-6">
-                    <p><b>Categoría: </b>{{utf8_encode($formato->usuario->categoria->Descripcion)}}</p>
+                    <p><b>Categoría: </b>{{encode($formato->usuario->categoria->Descripcion)}}</p>
                 </div>
             </div>
             <div class="row">
@@ -45,15 +45,15 @@
                     <p><b>Entidad: </b></p>
                 </div>
                 <div class="col-xs-6">
-                    <p><b>Dedicación: </b>{{utf8_encode($formato->usuario->dedicacion->Descripcion)}}</p>
+                    <p><b>Dedicación: </b>{{encode($formato->usuario->dedicacion->Descripcion)}}</p>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-6">
-                    <p><b>Email: </b>{{utf8_encode($formato->usuario->Email)}}</p>
+                    <p><b>Email: </b>{{encode($formato->usuario->Email)}}</p>
                 </div>
                 <div class="col-xs-6">
-                    <p><b>Telefono: </b>{{utf8_encode($formato->usuario->Celular)}}</p>
+                    <p><b>Telefono: </b>{{encode($formato->usuario->Celular)}}</p>
                 </div>
             </div>
             <div class="row">
@@ -99,7 +99,7 @@
                     <div class="col-xs-12">
                         <ul>
                             @foreach($formato->funciones as $funcion)
-                                <li>{{utf8_encode($funcion->nombre)}}</li>
+                                <li>{{encode($funcion->nombre)}}</li>
                             @endforeach
                         </ul>
                     </div>
@@ -311,13 +311,13 @@
                             <tbody>
                             @foreach($formato->cursos as $curso)
                                 <tr>
-                                    <td>{{utf8_encode($curso->nombre)}}</td>
+                                    <td>{{encode($curso->nombre)}}</td>
                                     @for ($i = 1; $i <= 3; $i++)
                                         <td class="text-center">
                                             {{$curso->prioridad == $i?'X':''}}
                                         </td>
                                     @endfor
-                                    <td>{{utf8_encode($curso->justificacion)}}</td>
+                                    <td>{{encode($curso->justificacion)}}</td>
                                 </tr>
                             @endforeach
                             </tbody>
@@ -338,7 +338,7 @@
             <div class="row">
                 <div class="col-xs-12">
                     <p>Comentarios adicionales: </p>
-                    {{utf8_encode($formato->comentarios)}}
+                    {{encode($formato->comentarios)}}
                 </div>
             </div>
             <hr>

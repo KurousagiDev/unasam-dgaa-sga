@@ -76,7 +76,7 @@
                             <select v-model="docente" name="docente" id="docente" class="form-control">
                                 <option value="0">Seleccione el docente:</option>
                                 @foreach($docentes as $key=>$docente)
-                                    <option value="{{$docente->Trabajador}}">{{utf8_encode($docente->NombreCompleto)}}</option>
+                                    <option value="{{$docente->Trabajador}}">{{encode($docente->NombreCompleto)}}</option>
                                 @endforeach
                             </select>
                         </div>

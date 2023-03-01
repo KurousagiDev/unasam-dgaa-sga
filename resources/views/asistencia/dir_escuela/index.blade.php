@@ -34,9 +34,9 @@
                                 @foreach($escuela->reprogramaciones as  $esc)
                                     <tr>
                                         <th class="text-center">{{$contador++}}</th>
-                                        <th>{{utf8_encode($esc->escuela->nombre)}}</th>
-                                        <th>{{utf8_encode($esc->clase->sesion->curso_programado->trabajador->NombreCompleto)}}</th>
-                                        <th>{{utf8_encode($esc->clase->sesion->curso_programado->datoscurso->Nombre)}}</th>
+                                        <th>{{encode($esc->escuela->nombre)}}</th>
+                                        <th>{{encode($esc->clase->sesion->curso_programado->trabajador->NombreCompleto)}}</th>
+                                        <th>{{encode($esc->clase->sesion->curso_programado->datoscurso->Nombre)}}</th>
                                         <th class="text-center">{{$esc->clase->sesion->curso_programado->Seccion}}</th>
                                         <th class="text-center">{{$esc->clase->numero_semana}}</th>
                                         <th class="text-center">{{$esc->fecha_inicio}}</th>

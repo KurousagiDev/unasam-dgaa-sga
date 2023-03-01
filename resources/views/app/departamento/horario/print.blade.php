@@ -32,7 +32,7 @@
             </div>
             <div class="row">
                 <div class="col-xs-8">
-                    <h3>{{utf8_encode($docente->nombre)}}
+                    <h3>{{encode($docente->nombre)}}
                         <small>{{$docente->codigo}}</small>
                     </h3>
                 </div>
@@ -40,21 +40,21 @@
             <hr>
             <div class="row">
                 <div class="col-xs-6">
-                    <p><b>Departamento académico: </b>{{utf8_encode($departamento->nombre)}}</p>
+                    <p><b>Departamento académico: </b>{{encode($departamento->nombre)}}</p>
                 </div>
                 <div class="col-xs-6">
-                    <p><b>Cargo: </b>{{utf8_encode($docente->cargo)}}</p>
+                    <p><b>Cargo: </b>{{encode($docente->cargo)}}</p>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-3">
-                    <p><b>Condición: </b>{{utf8_encode($docente->condicion)}}</p>
+                    <p><b>Condición: </b>{{encode($docente->condicion)}}</p>
                 </div>
                 <div class="col-xs-3">
-                    <p><b>Categoría: </b>{{utf8_encode($docente->categoria)}}</p>
+                    <p><b>Categoría: </b>{{encode($docente->categoria)}}</p>
                 </div>
                 <div class="col-xs-6">
-                    <p><b>Dedicación: </b>{{utf8_encode($docente->dedicacion)}}</p>
+                    <p><b>Dedicación: </b>{{encode($docente->dedicacion)}}</p>
                 </div>
             </div>
             <hr>
@@ -77,9 +77,9 @@
                         <td> 0{{ $color }}</td>
                         <td style="background:{{ $cab->codigo }}"></td>
                         <td>{{ $cab->curricula }}-{{ $cab->curso }}</td>
-                        <td>{{ utf8_encode($cab->nombre_escuela) }}</td>
+                        <td>{{ encode($cab->nombre_escuela) }}</td>
                         <td>{{ $cab->seccion }}</td>
-                        <td>{{ utf8_encode($cab->nombrecurso) }}</td>
+                        <td>{{ encode($cab->nombrecurso) }}</td>
                         <td>{{ $cab->creditos }}</td>
                         <td>{{ $cab->horasteoria }}</td>
                         <td>{{ $cab->horaspractica }}</td>

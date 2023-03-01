@@ -80,7 +80,7 @@ class ResolucionController extends Controller
             $rendimientos->each(function ($rendimiento) {
                 $rendimiento_audit = $rendimiento->toArray();
                 // unset($rendimiento_audit['Rendimiento']);
-                $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado por reserva de matrícula');
+                $rendimiento_audit['razon_eliminacion'] = decode('Eliminado por reserva de matrícula');
                 $rendimiento_audit['usuario'] = user()->getName();
                 $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
                 RendimientoEliminado::create($rendimiento_audit);
@@ -99,7 +99,7 @@ class ResolucionController extends Controller
             $rendimientos->each(function ($rendimiento) {
                 $rendimiento_audit = $rendimiento->toArray();
                 // unset($rendimiento_audit['Rendimiento']);
-                $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado por retiro de matrícula');
+                $rendimiento_audit['razon_eliminacion'] = decode('Eliminado por retiro de matrícula');
                 $rendimiento_audit['usuario'] = user()->getName();
                 $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
                 RendimientoEliminado::create($rendimiento_audit);

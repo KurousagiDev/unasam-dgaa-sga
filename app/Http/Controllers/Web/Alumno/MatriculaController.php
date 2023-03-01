@@ -172,8 +172,8 @@ class MatriculaController extends Controller
         ]));
 
         $cursos->map(function ($curso) use ($alumno) {
-            $curso->usuario = utf8_encode($curso->usuario);
-            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->usuario = encode($curso->usuario);
+            $curso->nombre = encode($curso->nombre);
             $curso->veces = $alumno->rendimientosSinCurricula()
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
                 ->where('Semestre', '!=', '2017-0')
@@ -219,7 +219,7 @@ class MatriculaController extends Controller
         if (!$dato_rendimiento) {
 
             $rendimiento_audit = $rendimiento->toArray();
-            $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado manualmente, no se encontró matrícula o sección');
+            $rendimiento_audit['razon_eliminacion'] = decode('Eliminado manualmente, no se encontró matrícula o sección');
             $rendimiento_audit['usuario'] = user()->getId();
             $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
             RendimientoEliminado::create($rendimiento_audit);
@@ -245,7 +245,7 @@ class MatriculaController extends Controller
         $this->authorizeForUser(user(), 'eliminar', $rendimiento);
 
         $rendimiento_audit = $rendimiento->toArray();
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado manualmente ');
+        $rendimiento_audit['razon_eliminacion'] = decode('Eliminado manualmente ');
         $rendimiento_audit['usuario'] = user()->getId();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
         RendimientoEliminado::create($rendimiento_audit);

@@ -28,10 +28,10 @@ class RenovacionDatosMovilesController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
-        $data['direccion'] = utf8_decode($data['direccion']);
-        $data['centro_poblado'] = utf8_decode($data['centro_poblado']);
-        $data['cacerio'] = utf8_decode($data['cacerio']);
-        $data['aahh'] = utf8_decode($data['aahh']);
+        $data['direccion'] = decode($data['direccion']);
+        $data['centro_poblado'] = decode($data['centro_poblado']);
+        $data['cacerio'] = decode($data['cacerio']);
+        $data['aahh'] = decode($data['aahh']);
         $data['usuario_type'] = get_class(user());
         $data['usuario_id'] = user()->getId();
 

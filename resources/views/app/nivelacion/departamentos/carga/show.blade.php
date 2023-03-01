@@ -33,7 +33,7 @@
                                         <td style="white-space: nowrap;">{{$curso->escuela?$curso->escuela->abreviatura:'--'}}</td>
                                         <td style="white-space: nowrap;">{{$curso->curso->Curso}}</td>
                                         <td>{{$curso->curso->Curricula}}</td>
-                                        <td style="white-space: nowrap;"><b>{{utf8_encode($curso->curso->Nombre)}}</b>
+                                        <td style="white-space: nowrap;"><b>{{encode($curso->curso->Nombre)}}</b>
                                         </td>
                                         <td>{{$curso->curso->Ciclo}}</td>
                                         <td class="text-right">

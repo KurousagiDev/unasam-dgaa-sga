@@ -9,7 +9,7 @@
     <tr>
         @foreach($datos_coherencias['areas'] as $area)
             <th class="text-center" colspan="{{count($area['competenciasespecificas'])}}">
-                {{ utf8_encode($area->descripcion) }}
+                {{ encode($area->descripcion) }}
             </th>
         @endforeach
     </tr>
@@ -32,8 +32,8 @@
     <tbody>
     @foreach($datos_coherencias['cursos_coherencias'] as $key=>$curso_coherencia)
         <tr>
-            <td class="text-center">{{ utf8_encode($curso_coherencia->ciclo) }}</td>
-            <td class="">{{ utf8_encode($curso_coherencia->nombre_curso) }}</td>
+            <td class="text-center">{{ encode($curso_coherencia->ciclo) }}</td>
+            <td class="">{{ encode($curso_coherencia->nombre_curso) }}</td>
             @foreach($datos_coherencias['competencias_genericas'] as $key=>$competencia_generica)
                 <td class="text-center pad-no">
                     {{$datos_coherencias['coherencias']['G-'.$curso_coherencia->id.'-'.$competencia_generica->id]['calificacion']}}

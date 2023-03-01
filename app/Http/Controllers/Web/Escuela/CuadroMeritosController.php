@@ -93,8 +93,8 @@ class CuadroMeritosController extends Controller
         }
 
         array_map(function ($alumno) {
-            $alumno->nombrecompleto = utf8_encode($alumno->nombrecompleto);
-            $alumno->escuelita = utf8_encode($alumno->escuelita);
+            $alumno->nombrecompleto = encode($alumno->nombrecompleto);
+            $alumno->escuelita = encode($alumno->escuelita);
 
             return $alumno;
         }, $alumnos);

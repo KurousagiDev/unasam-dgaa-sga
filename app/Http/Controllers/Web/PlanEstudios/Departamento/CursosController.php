@@ -66,7 +66,7 @@ class CursosController extends Controller
         $this->authorizeForUser(user(), 'hacerObservacionesSumillas', $curso);
 
         $curso->observaciones_sumilla()->create([
-            'observacion' => utf8_decode($request->get('observacion')),
+            'observacion' => decode($request->get('observacion')),
             'observador_id' => user()->getId(),
             'observador_type' => get_class(user())
         ]);

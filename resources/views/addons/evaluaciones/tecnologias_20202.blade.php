@@ -63,7 +63,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <input type="text" value="{{utf8_encode($tecnologia->discapacidad)}}" class="form-control" id="discapacidad" name="discapacidad" required v-model="departamento">
+                                    <input type="text" value="{{encode($tecnologia->discapacidad)}}" class="form-control" id="discapacidad" name="discapacidad" required v-model="departamento">
                                 </div>
                             </div>
                         </div>

@@ -43,7 +43,7 @@ class AmbienteController extends Controller
 
         $ambientes->map(function ($ambiente) {
             $ambiente->seleccionado = false;
-            $ambiente->nombre = utf8_encode($ambiente->nombre);
+            $ambiente->nombre = encode($ambiente->nombre);
             return $ambiente;
         });
 
@@ -81,13 +81,13 @@ class AmbienteController extends Controller
     {
         $horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioAmbienteNuevo ?,?,?", array('01', $request->get('semestre'), $ambiente));
         array_map(function ($horario) {
-            $horario->lunes = utf8_encode($horario->lunes);
-            $horario->martes = utf8_encode($horario->martes);
-            $horario->miercoles = utf8_encode($horario->miercoles);
-            $horario->jueves = utf8_encode($horario->jueves);
-            $horario->viernes = utf8_encode($horario->viernes);
-            $horario->sabado = utf8_encode($horario->sabado);
-            $horario->domingo = utf8_encode($horario->domingo);
+            $horario->lunes = encode($horario->lunes);
+            $horario->martes = encode($horario->martes);
+            $horario->miercoles = encode($horario->miercoles);
+            $horario->jueves = encode($horario->jueves);
+            $horario->viernes = encode($horario->viernes);
+            $horario->sabado = encode($horario->sabado);
+            $horario->domingo = encode($horario->domingo);
             return $horario;
         }, $horarios);
 

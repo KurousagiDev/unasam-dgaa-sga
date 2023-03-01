@@ -37,7 +37,7 @@
                 <p><b>1.1. Facultad:</b></p>
             </div>
             <div class="col-xs-6">
-                {{ utf8_encode($cursoprogramado->escuela->facultad->nombre) }}
+                {{ encode($cursoprogramado->escuela->facultad->nombre) }}
             </div>
         </div>
         <div class="row mar-lft">
@@ -45,7 +45,7 @@
                 <p><b>1.2. Escuela Profesional:</b></p>
             </div>
             <div class="col-xs-6">
-                {{ utf8_encode($cursoprogramado->escuela->nombre) }}
+                {{ encode($cursoprogramado->escuela->nombre) }}
             </div>
         </div>
         <div class="row mar-lft">
@@ -150,7 +150,7 @@
                 <p><b>1.14. Docente:</b></p>
             </div>
             <div class="col-xs-6">
-                {{ utf8_encode($cursoprogramado->trabajador->NombreCompleto) }}
+                {{ encode($cursoprogramado->trabajador->NombreCompleto) }}
             </div>
         </div>
         <div class="row mar-lft">
@@ -452,7 +452,7 @@
 
             <div class="row" style="margin-top: 150px">
                 <div class="col-xs-6 col-xs-offset-6 text-center" style="border-top: 2px solid">
-                    {{ utf8_encode(trim($trabajador->NombreCompleto)) }}
+                    {{ encode(trim($trabajador->NombreCompleto)) }}
                 </div>
             </div>
             <div class="row">

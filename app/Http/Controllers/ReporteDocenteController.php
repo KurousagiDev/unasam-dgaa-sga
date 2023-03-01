@@ -74,8 +74,8 @@ class ReporteDocenteController extends Controller
             $semestre->Semestre, '01', '20', '', '', '', $trabajador->Trabajador, '', '', '', '', 'A', 'Y'
         ]);
         array_map(function ($curso) {
-            $curso->nombredocente = utf8_encode($curso->nombredocente);
-            $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+            $curso->nombredocente = encode($curso->nombredocente);
+            $curso->nombrecurso = encode($curso->nombrecurso);
             $curso->ponderacion = $curso->totalalumnosencuesta * $curso->promedio;
             return $curso;
         }, $cursos);
@@ -140,7 +140,7 @@ class ReporteDocenteController extends Controller
             $semestre->Semestre, '01', '20', '', '', '', $trabajador->Trabajador, '', '', '', '', 'A', 'Y'
         ]);
         array_map(function ($curso) {
-            $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+            $curso->nombrecurso = encode($curso->nombrecurso);
             $curso->ponderacion = $curso->totalalumnosencuesta * $curso->promedio;
             return $curso;
         }, $cursos);

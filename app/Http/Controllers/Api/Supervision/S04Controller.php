@@ -44,15 +44,15 @@ class S04Controller extends Controller
          */
         $trabajador = Trabajador::select('Trabajador', 'NombreCompleto as nombres', 'DepartamentoAcademico')->with('departamento')
             ->where('Trabajador', $docente)->firstOrFail();
-        $trabajador->nombres = utf8_encode($trabajador->nombres);
+        $trabajador->nombres = encode($trabajador->nombres);
 
         /*
          * Supervisiones que ya se le hizo
          */
         $supervisiones = $escuela->supervisiones_s04()->where('semestre', $semestre)->where('trabajador_id', $docente)->get();
         $supervisiones->map(function ($supervision) {
-            $supervision->tema = utf8_encode($supervision->tema);
-            $supervision->observaciones = utf8_encode($supervision->observaciones);
+            $supervision->tema = encode($supervision->tema);
+            $supervision->observaciones = encode($supervision->observaciones);
             return $supervision;
         });
         $supervisiones = $supervisiones->keyBy('numero_supervision');
@@ -65,7 +65,7 @@ class S04Controller extends Controller
         ]));
 
         $cursos->map(function ($curso) {
-            return $curso->curso = utf8_encode($curso->curso);
+            return $curso->curso = encode($curso->curso);
         });
 
         return compact('supervisiones', 'cursos', 'trabajador');

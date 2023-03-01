@@ -58,7 +58,7 @@
                                 <td class="rightText">{{$curso->numerocreditos}}</td>
                                 <td class="centerText"> ></td>
                                 <td>{{$curso->curriculaequivalente.' '.$curso->cursitoequivalente}}</td>
-                                <td>{{utf8_encode($curso->nombrecurso)}}</td>
+                                <td>{{encode($curso->nombrecurso)}}</td>
                                 <td class="rightText">{{$curso->numerocreditosequivalentes}}</td>
                             </tr>
                         @endforeach
@@ -73,7 +73,7 @@
                         @foreach ($cursos as $k=>$curso)
                             <tr>
                                 <td>{{$curso->planestudios.' '.$curso->cursito}}</td>
-                                <td>{{utf8_encode($curso->nombrecurso)}}</td>
+                                <td>{{encode($curso->nombrecurso)}}</td>
                                 <td class="rightText">{{$curso->numerocreditos}}</td>
 
                             </tr>
@@ -84,7 +84,7 @@
                             </tr>
                             <tr>
                                 <td style="padding-left: 20px">{{$curso->cursito2}}</td>
-                                <td style="padding-left: 20px">{{utf8_encode($curso->nombrecursoequivalente2)}}</td>
+                                <td style="padding-left: 20px">{{encode($curso->nombrecursoequivalente2)}}</td>
                                 <td class="rightText">{{$curso->creditos2}}</td>
                             </tr>
                         @endforeach

@@ -42,7 +42,7 @@ class EncuestaController extends Controller
         $preguntas = DB::connection('sqlsrv')->select("spIT_CAPreguntas ?,?", array($rendimiento->Semestre, 'N'));
 
         array_map(function ($pregunta) {
-            return $pregunta->descripcion = utf8_encode($pregunta->descripcion);
+            return $pregunta->descripcion = encode($pregunta->descripcion);
         }, $preguntas);
 
         $preguntas = json_encode($preguntas);

@@ -33,7 +33,7 @@ class TrabajadorController extends Controller
         ]);
         $semestre = $this->inicializarSemestre($request);
 
-        $criterio = $request->has('q') ? utf8_decode($request->get('q')) : '';
+        $criterio = $request->has('q') ? decode($request->get('q')) : '';
         $incluir_todos = $request->has('a') ? $request->get('a') : false;
 
 
@@ -179,13 +179,13 @@ class TrabajadorController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
-        $trabajador->Direccion = utf8_encode($trabajador->Direccion);
-        $trabajador->ApellidoPaterno = utf8_encode($trabajador->ApellidoPaterno);
-        $trabajador->ApellidoMaterno = utf8_encode($trabajador->ApellidoMaterno);
-        $trabajador->Nombre = utf8_encode($trabajador->Nombre);
-        $trabajador->NombreCompleto = utf8_encode($trabajador->NombreCompleto);
-        $trabajador->Observaciones = utf8_encode($trabajador->Observaciones);
-        $trabajador->Profesion = utf8_encode($trabajador->Profesion);
+        $trabajador->Direccion = encode($trabajador->Direccion);
+        $trabajador->ApellidoPaterno = encode($trabajador->ApellidoPaterno);
+        $trabajador->ApellidoMaterno = encode($trabajador->ApellidoMaterno);
+        $trabajador->Nombre = encode($trabajador->Nombre);
+        $trabajador->NombreCompleto = encode($trabajador->NombreCompleto);
+        $trabajador->Observaciones = encode($trabajador->Observaciones);
+        $trabajador->Profesion = encode($trabajador->Profesion);
 
         return view('pages.trabajador.edit')->withTrabajador($trabajador);
     }
@@ -225,7 +225,7 @@ class TrabajadorController extends Controller
             ], 200);
         }
         $datos = $request->all();
-        $datos['Direccion'] = utf8_decode($datos['Direccion']);
+        $datos['Direccion'] = decode($datos['Direccion']);
         $trabajador->update($datos);
         return back();
         return response([

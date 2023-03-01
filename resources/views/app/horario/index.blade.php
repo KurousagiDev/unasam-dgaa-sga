@@ -184,7 +184,7 @@
                                                 <option value="0" disabled>Seleccione un docente...</option>
                                                 @foreach($docentes as $docente)
                                                     <option value="{{ $docente->Trabajador }}">
-                                                        {{ utf8_encode($docente->NombreCompleto) }}
+                                                        {{ encode($docente->NombreCompleto) }}
                                                     </option>
                                                 @endforeach
                                             </select>

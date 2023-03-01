@@ -86,7 +86,7 @@ class AlumnosController extends Controller
             ->orderBy('Alumno.NombreCompleto', 'Asc')->get();
 
         $alumnos->map(function ($alumno) use ($request, $escuela, $semestre) {
-            $alumno->nombre = utf8_encode($alumno->nombre);
+            $alumno->nombre = encode($alumno->nombre);
             $alumno->veces = Rendimiento::where('Alumno', $alumno->codigo)->where('Escuela', $escuela->escuela_id)
                     ->where('Curso', $request->get('curso'))
                     ->conAmnistia()->where('Promedio', '<', '11')

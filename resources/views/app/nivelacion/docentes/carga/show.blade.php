@@ -62,7 +62,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <h3>Docente: {{utf8_encode($trabajador->NombreCompleto)}}</h3>
+                        <h3>Docente: {{encode($trabajador->NombreCompleto)}}</h3>
                         <h4>Departamento
                             Académico: {{$trabajador->departamento?$trabajador->departamento->nombre:'- Sin registrar -'}}</h4>
                     </div>

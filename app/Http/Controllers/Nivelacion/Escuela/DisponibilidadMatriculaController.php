@@ -37,10 +37,10 @@ class DisponibilidadMatriculaController extends Controller
         ]));
 
         $cursos->map(function ($curso) use ($semestre, $alumno) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
-            $curso->nombreescuela = utf8_encode($curso->nombreescuela);
-            $curso->correlativo = utf8_encode($curso->correlativo);
+            $curso->nombre = encode($curso->nombre);
+            $curso->nombrecompleto = encode($curso->nombrecompleto);
+            $curso->nombreescuela = encode($curso->nombreescuela);
+            $curso->correlativo = encode($curso->correlativo);
             $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
                 ->where('Curso', $curso->curso)->first();
             $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
