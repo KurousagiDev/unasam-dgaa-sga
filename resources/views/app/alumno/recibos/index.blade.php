@@ -86,8 +86,7 @@
                                             <tr>
                                                 <td>{{ $key + 1 }}</td>
                                                 <td class="text-center">{{ $voucher->numero }}</td>
-                                                <!--td class="text-center">{{-- Carbon::parse($voucher->fecha)->format('d/m/Y') --}}</!--td-->
-                                                <td class="text-center">{{ $voucher->fecha->format('d/m/Y') }}</td>
+                                                <td class="text-center">{{ Carbon::parse($voucher->fecha)->format('d/m/Y') }}</td>
                                                 <td class="text-center">S/ {{ number_format($voucher->monto, 2) }}</td>
                                                 <td class="text-center">
                                                     @if ($voucher->externo)
