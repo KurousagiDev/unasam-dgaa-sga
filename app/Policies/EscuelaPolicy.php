@@ -69,14 +69,19 @@ class EscuelaPolicy
         if (is_null($semestre)) {
             $semestre = config('settings.semestre');
         }
+
         if ($semestre !== config('settings.semestre')) {
             return abort(403, 'Es de otro semestre');
         }
+
         if (guard() === 'admin') {
-            return $usuario->escuelas->contains('id', $escuela->id);
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.retiro_matricula');
         }
+
         return false;
     }
+
+
     public function puede_ver_solicitudes_tramite($usuario, Escuela $escuela, $semestre = null)
     {
         if (is_null($semestre)) {
@@ -91,19 +96,6 @@ class EscuelaPolicy
         return false;
     }
     public function puede_realizar_retiro_semestres($usuario, Escuela $escuela, $semestre = null)
-    {
-        if (is_null($semestre)) {
-            $semestre = config('settings.semestre');
-        }
-        if ($semestre !== config('settings.semestre')) {
-            return abort(403, 'Es de otro semestre');
-        }
-        if (guard() === 'admin') {
-            return $usuario->escuelas->contains('id', $escuela->id);
-        }
-        return false;
-    }
-    public function puede_aprobar_retiro_semestres($usuario, Escuela $escuela, $semestre = null)
     {
         if (is_null($semestre)) {
             $semestre = config('settings.semestre');

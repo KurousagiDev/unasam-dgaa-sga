@@ -163,31 +163,16 @@ class MatriculaController extends Controller
      */
     public function edit(Alumno $alumno, $semestre)
     {
-        /*if (!user()->administrador()) {
-            //  abort(403, 'El proceso de matrícula no ha comenzado');
-        }
+        $this->authorizeForUser(user(), 'puede_realizar_retiro_materias', [$alumno->escuela, $semestre]);
 
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_cursos_matriculados ?,?,?', [
-            $alumno->getId(), $alumno->Escuela, $semestre
-        ]));
+        $semestre = Semestre::findOrFail($semestre);
 
-        $cursos->map(function ($curso) use ($alumno) {
-            $curso->usuario = encode($curso->usuario);
-            $curso->nombre = encode($curso->nombre);
-            $curso->veces = $alumno->rendimientosSinCurricula()
-                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
-                ->where('Semestre', '!=', '2017-0')
-                ->where('Semestre', '!=', '2018-0')
-                ->where('Semestre', '!=', '2019-0')
-                ->where('Semestre', '!=', '2020-0')
-                ->where('Semestre', '!=', '2021-0')
-                ->where('Semestre', '!=', '2022-0')
-                ->where('Semestre', '!=', '20221R')
-                ->count();
-            return $curso;
-        });
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre->Semestre]);
+        $cursos = collect($this->convierteConsultaAObjeto($cursos));
+
         $retiros = $alumno->retiros_materia()->get();
-        return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre', 'retiros'));*/
+        
+        return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre', 'retiros'));
     }
 
     /**
