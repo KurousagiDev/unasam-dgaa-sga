@@ -43,6 +43,7 @@
                     {{ $alumno->correo_institucional == '' ? 'Desconocida' : $alumno->correo_institucional }} </li>
                 <li class="mb-2"><i class="psi-telephone-2 fs-5 me-3"></i> {{ $alumno->Telefono == '' ? 'Desconocida' : $alumno->Telefono }} </li>
                 <li class="mb-2"><i class="psi-telephone fs-5 me-3"></i> {{ $alumno->Celular == '' ? 'Desconocida' : $alumno->Celular }} </li>
+                <li class="mb-2"><i class="psi-id-card fs-5 me-3"></i> {{ $alumno->Dni == '' ? 'Desconocida' : $alumno->Dni }} </li>
             </ul>
 
 
