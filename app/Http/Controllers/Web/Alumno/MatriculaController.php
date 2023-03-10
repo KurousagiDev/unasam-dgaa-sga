@@ -116,7 +116,7 @@ class MatriculaController extends Controller
      */
     public function show(Alumno $alumno, $semestre, Request $request)
     {
-
+        return 'En proceso de migración';
         $this->authorizeForUser(user(), 'verFichaMatricula', [$alumno, $semestre]);
 
         $semestre = Semestre::findOrFail($semestre);
