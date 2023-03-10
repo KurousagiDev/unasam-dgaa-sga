@@ -107,11 +107,15 @@ class DashboardController extends Controller
             $alumnos->push([Carbon::parse($uso->dia)->day, (int)$uso->alumnos]);
             $docentes->push([Carbon::parse($uso->dia)->day, (int)$uso->docentes]);
         }
+        /*
         $datos->docentes_usuarios = DB::connection('pgsql')->selectOne("SELECT COUNT(DISTINCT codigo) AS docentes FROM sga.kw_escuela_docentes_usan_campus_todos(?)", [$semestre]);
         $datos->alumnos_usuarios = DB::connection('pgsql')->selectOne("SELECT COUNT(DISTINCT codigo) AS alumnos FROM sga.kw_escuela_alumnos_usan_campus_todos(?)", [$semestre]);
 
         $datos->docentes_usuarios = $datos->docentes_usuarios->docentes?:0;
-        $datos->alumnos_usuarios = $datos->alumnos_usuarios->alumnos?:0;
+        $datos->alumnos_usuarios = $datos->alumnos_usuarios->alumnos?:0;*/
+        
+        $datos->docentes_usuarios = 0;
+        $datos->alumnos_usuarios = 0;
         return view('app.dashboard.coordinador', compact('datos', 'semestre', 'alumnos', 'docentes', 'usos'));
     }
 }
