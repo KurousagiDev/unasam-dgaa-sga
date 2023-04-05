@@ -199,7 +199,7 @@
 
                                     @if (user()->can('ver_reportes_academicos', $alumno))
                                         <div class="list-group list-group-borderless">
-                                            <a href="{{ route('alumno.reporteInasistencias', [$alumno, $semestre]) }}"
+                                            <a href="{{ route('alumno.reporteInasistencias', [$alumno, 'semestre' => $semestre]) }}"
                                                class="list-group-item list-group-item-action d-flex align-items-start mb-3">
                                                 <div class="flex-shrink-0">
                                                     <div class="img-sm bg-warning ratio ratio-1x1 text-white rounded-circle m-1 p-4">
