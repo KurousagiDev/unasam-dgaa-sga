@@ -57,7 +57,7 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 35)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 36)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             return redirect(route('alumno.show', user()->getId()));
@@ -68,6 +68,9 @@ class HomeController extends Controller
                 if (Docente::where('trabajador', user()->Trabajador)->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
                     return redirect(route('trabajador.docente.create', user()->Trabajador));
                 }
+            }
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 36)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
             }
             /*
             if (AutoevaluacionCampus::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
