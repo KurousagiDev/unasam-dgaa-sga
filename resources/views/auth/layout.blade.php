@@ -13,9 +13,14 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_mujeres_emprendedoras_2023.jpeg);
+                     style="background-image:url(/images/bg/intriga_1.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
+                 <div class="item" style="background-image:url(/images/bg/intriga_2.png); background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;"> </div>
+                 <div class="item" style="background-image:url(/images/bg/intriga_3.png); background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;"> </div>
+                 <div class="item" style="background-image:url(/images/bg/intriga_4.png); background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;"> </div>
+                 <div class="item" style="background-image:url(/images/bg/intriga_5.png); background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;"> </div>
+                 <div class="item" style="background-image:url(/images/bg/intriga_6.png); background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;"> </div>
 
                 <!--div class="item"
                      style="background-image:url(/images/bg/bg_post_oge.png);
