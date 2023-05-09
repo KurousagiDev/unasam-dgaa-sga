@@ -206,7 +206,7 @@
 
     <!--Scripts Layout-->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script type="text/javascript" src="js/scriptmodelbot.js"></script>
+    <script type="text/javascript" src="/js/scriptmodelbot.js"></script>
     <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
     <!--Fin Scripts Layout-->
     <!-- Chatbot -->
