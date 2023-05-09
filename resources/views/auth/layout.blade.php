@@ -21,7 +21,7 @@
                  <div class="item" style="background-image:url(/images/bg/intriga_4.png); background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;"> </div>
                  <div class="item" style="background-image:url(/images/bg/intriga_5.png); background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;"> </div>
                  <div class="item" style="background-image:url(/images/bg/intriga_6.png); background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;"> </div>
-
+ 
                 <!--div class="item"
                      style="background-image:url(/images/bg/bg_post_oge.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
