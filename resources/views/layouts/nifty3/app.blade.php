@@ -216,6 +216,8 @@
             /*--df-messenger-chat-background-color: rgb(255, 255, 255);*/
             --df-messenger-send-icon: white;
             --df-messenger-chip-color-text: red;
+            position: absolute;
+            z-index: 10002;
         }
     </style>
     <df-messenger
