@@ -180,28 +180,7 @@
         @endif
     </script>
     
-<!--Scripts Layout-->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script type="text/javascript" src="js/scriptmodelbot.js"></script>
-<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
-<!--Fin Scripts Layout-->
- <!-- Chatbot -->
-     
-<style>
-    df-messenger {
-        --df-messenger-button-titlebar-color: linear-gradient(135deg, rgb(42, 39, 218) 0%, rgb(0, 204, 255) 100%);
-        /*--df-messenger-chat-background-color: rgb(255, 255, 255);*/
-        --df-messenger-send-icon: white;
-        --df-messenger-chip-color-text: red;
-        } 
-</style>
-<df-messenger 
-chat-icon="https://firebasestorage.googleapis.com/v0/b/chatbotoge.appspot.com/o/ogechatbot.png?alt=media&token=d3846f07-18d8-49f6-a29b-0a84ba64674d"
-intent="WELCOME"
-chat-title="OGEBOT"
-agent-id="62a4fdec-25f9-4f21-a860-6ba96e4ae614"
-language-code="es"
-></df-messenger>
+
 
 </body>
 
