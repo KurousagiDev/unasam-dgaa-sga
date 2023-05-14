@@ -52,6 +52,7 @@
                                 </q-avatar>
                             </q-td>
                             <q-td key="alumno" :props="props">@{{ props.row.alumno.nombre_completo }}</q-td>
+                            <q-td key="alumno" :props="props">@{{ props.row.escuela.nombre }}</q-td>
                             <q-td key="tutor" :props="props">@{{ props.row.tutor.docente.nombre_completo }}</q-td>
                             <q-td key="sesion" :props="props">@{{ props.row.numero_sesion }}</q-td>
                             <q-td key="acciones" :props="props">
@@ -97,6 +98,14 @@
                             align: 'left',
                             label: 'Alumno',
                             field: row => row.alumno.nombre_completo,
+                            sortable: true,
+                            exportable: false
+                        },
+                        {
+                            name: 'escuela',
+                            align: 'left',
+                            label: 'Escuela',
+                            field: row => row.escuela.nombre,
                             sortable: true,
                             exportable: false
                         },
