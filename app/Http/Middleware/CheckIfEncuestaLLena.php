@@ -28,7 +28,7 @@ class CheckIfEncuestaLlena
     public function handle($request, Closure $next)
     {
         if (guard() == 'docente') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 36)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 38)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             /*
@@ -48,7 +48,7 @@ class CheckIfEncuestaLlena
             return $next($request);
         }
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 36)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 38)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
         }

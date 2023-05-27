@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 use DB;
 use App\Http\Controllers\Controller;
+use App\Models\Tutoria\Seguimiento;
 
 class DerivacionesController extends Controller
 {
@@ -21,5 +22,14 @@ class DerivacionesController extends Controller
         $seguimientos = $this->convierteConsultaAObjeto($seguimientos);
 
         return compact('semestre', 'semestres', 'seguimientos');
+    }
+
+
+    public function update(Seguimiento $seguimiento, Request $request)
+    {
+        $seguimiento->atendido = !!$request->atendido;
+        $seguimiento->save();
+
+        return $seguimiento;
     }
 }

@@ -28,25 +28,8 @@
     @include('layouts.nifty3.navigation.autoridades._jefes_laboratorio')
 @endif
 @if (user()->esPersonalBienestar())
-    <li id="ficha_index">
-        <a href="{{route('ficha.index')}}">
-            <i class="fa fa-search"></i>
-           <span class="menu-title">
-              <strong>Ver fichas registradas</strong>
-           </span>
-        </a>
-    </li>
-    <li id="tercera">
-        <a href="{{route('riesgo_academico.index')}}">
-            <i class="fa fa-briefcase"></i>
-           <span class="menu-title">
-              <strong>Alumnos en riesgo académico</strong>
-           </span>
-        </a>
-    </li>
-    {{--Búsqueda de alumnos--}}
-    @include('layouts.nifty3.navigation.autoridades._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda de alumnos', 'is_title' => true])
 
+@include('layouts.nifty3.navigation.autoridades._bienestar')
 @endif
 @if (user()->esDirectorEscuela())
     @include('layouts.nifty3.navigation.autoridades._director_escuela')

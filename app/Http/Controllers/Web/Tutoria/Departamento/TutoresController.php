@@ -25,6 +25,14 @@ class TutoresController extends Controller
         return view('tutoria.departamento.tutores.index', compact('departamento', 'semestre'));
     }
 
+    public function monitoreo($departamento, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+
+        return view('tutoria.departamento.tutores.monitoreo', compact('departamento', 'semestre'));
+    }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -60,6 +68,16 @@ class TutoresController extends Controller
         $docentes = $docentes->whereLoose('es_tutor', true);
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         return PDF::loadView('tutoria.departamento.tutores.show', compact('docentes', 'departamento', 'semestre'))
+            ->stream('Tutores - ' . $departamento->nombre . ', ' . $semestre);
+    }
+    public function monitoreoShow($departamento, $semestre, Request $request)
+    {
+
+        $docentes = DB::connection('sqlsrv')->select('EXEC tutoria.kw_departamento_seguimientos_index ?,?', [$departamento, $semestre]);
+        $docentes = $this->convierteConsultaAObjeto($docentes);
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        return PDF::loadView('tutoria.departamento.tutores.show_monitoreo', compact('docentes', 'departamento', 'semestre'))
+            ->setOrientation('landscape')
             ->stream('Tutores - ' . $departamento->nombre . ', ' . $semestre);
     }
 
