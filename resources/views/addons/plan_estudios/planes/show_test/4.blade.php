@@ -8,7 +8,7 @@
     <div class="col-xs-12 mar-top pad-lft-2">
         <ul>
         @foreach($plan->modelo_educativo->competenciasgenericas as $genericas)
-          <li>{{utf8_encode($genericas->descripcion)}}</li>
+          <li>{{encode($genericas->descripcion)}}</li>
         @endforeach
         </ul>
     </div>
@@ -21,7 +21,7 @@
         <ul>
         @foreach($plan->areasdesempenio as $area)
             @foreach($area->competenciasespecificas as $especifica)
-                <li>{{utf8_encode($especifica->descripcion)}}</li>
+                <li>{{encode($especifica->descripcion)}}</li>
             @endforeach
         @endforeach
         </ul>

@@ -36,7 +36,7 @@
                             <label for="trabajador_id" class="control-label">Docente</label>
                             <select class="form-control" id="trabajador_id" v-model="trabajador_id">
                                 @foreach($docentes as $docente)
-                                    <option value="{{$docente->Trabajador}}">{{utf8_encode($docente->NombreCompleto)}}</option>
+                                    <option value="{{$docente->Trabajador}}">{{encode($docente->NombreCompleto)}}</option>
                                 @endforeach
                             </select>
                         </div>

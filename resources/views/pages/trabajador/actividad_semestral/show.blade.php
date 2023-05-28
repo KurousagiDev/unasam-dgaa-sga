@@ -53,11 +53,11 @@
                 </tbody>
                 <tbody>
                 <tr>
-                    <td>{{utf8_encode($trabajador->NombreCompleto)}}</td>
-                    <td>{{utf8_encode($trabajador->condicion->Descripcion)}}</td>
-                    <td>{{utf8_encode($trabajador->categoria->Descripcion)}}</td>
-                    <td>{{utf8_encode($trabajador->dedicacion->Descripcion)}}</td>
-                    <td>{{utf8_encode($trabajador->departamento->nombre)}}</td>
+                    <td>{{encode($trabajador->NombreCompleto)}}</td>
+                    <td>{{encode($trabajador->condicion->Descripcion)}}</td>
+                    <td>{{encode($trabajador->categoria->Descripcion)}}</td>
+                    <td>{{encode($trabajador->dedicacion->Descripcion)}}</td>
+                    <td>{{encode($trabajador->departamento->nombre)}}</td>
                 </tr>
                 </tbody>
                 <tbody>
@@ -71,7 +71,7 @@
                 </tbody>
                 <tbody>
                 <tr>
-                    <td>{{utf8_encode($trabajador->Direccion)}}</td>
+                    <td>{{encode($trabajador->Direccion)}}</td>
                     <td>{{$trabajador->Telefono}}</td>
                     <td>{{$trabajador->Celular}}</td>
                     <td>{{$trabajador->FechaNacimiento}}</td>
@@ -105,9 +105,9 @@
                 <tbody>
                 @foreach($cursos as $key=>$curso)
                     <tr>
-                        <td colspan="2">{{$key+1}}. {{utf8_encode($curso->nombre)}}</td>
+                        <td colspan="2">{{$key+1}}. {{encode($curso->nombre)}}</td>
                         <td>{{$curso->ciclo}}</td>
-                        <td>{{utf8_encode($curso->escuelita) }}</td>
+                        <td>{{encode($curso->escuelita) }}</td>
                         <td>{{$curso->numerocreditos}}</td>
                         <td>{{$curso->horasteoria}}</td>
                         <td>{{$curso->horaspractica}}</td>

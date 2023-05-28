@@ -148,7 +148,7 @@
                                         @php($sum=$dist->where('dia',$d->cod)->sum('horas_registradas'))
                                     <tr>
                                         <td class="text-center">0{{$n+1}}</td>
-                                        <td class="text-center">{{utf8_decode($d->dia)}}</td>
+                                        <td class="text-center">{{decode($d->dia)}}</td>
                                         <td class="text-center">{{$sum}}</td>
                                         <td class="no-bord-rgt text-center">
                                             {{sprintf('%0.2f',$sum/$total*100)}}

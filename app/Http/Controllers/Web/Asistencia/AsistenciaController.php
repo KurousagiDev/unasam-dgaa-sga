@@ -22,7 +22,7 @@ class AsistenciaController extends Controller
 
         foreach ($resultados as $row) {
             DB::connection('sqlsrv')->select('exec asistencia.reg_asist ?,?,?,?,?,?', [$row->cod, $row->curso, $tk, $row->semestre, $row->grupo, $row->seccion]);
-            $row->est = utf8_encode($row->est);
+            $row->est = encode($row->est);
             $json[] = $row;
         }
 
@@ -39,7 +39,7 @@ class AsistenciaController extends Controller
         $json = array();
 
         foreach ($resultados as $row) {
-            $row->course_name = utf8_encode($row->course_name);
+            $row->course_name = encode($row->course_name);
             $json[] = $row;
         }
 

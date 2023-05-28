@@ -20,7 +20,7 @@ class ResolucionController extends Controller
         }
 
         $alumnos->map(function ($alumno) {
-            return $alumno->nombre_completo = utf8_encode($alumno->nombre_completo);
+            return $alumno->nombre_completo = encode($alumno->nombre_completo);
         });
 
         return compact('alumnos');

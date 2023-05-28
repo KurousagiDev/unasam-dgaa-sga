@@ -28,9 +28,9 @@
                 </tr>
                 <tr>
                     <th class="bg-gray-dark text-center" style="vertical-align: middle;" rowspan="2">DOCENTE</th>
-                    <th class="text-center" style="vertical-align: middle;" width="20%" rowspan="2">{{utf8_encode($trabajador->trabajador->NombreCompleto)}}</th>
+                    <th class="text-center" style="vertical-align: middle;" width="20%" rowspan="2">{{encode($trabajador->trabajador->NombreCompleto)}}</th>
                     <th class="bg-gray-dark text-center" style="vertical-align: middle;" rowspan="2" width="12%">ASIGNATURA</th>
-                    <th class=" text-center" colspan="6">{{utf8_encode($nombre_curso->Nombre)}}</th>
+                    <th class=" text-center" colspan="6">{{encode($nombre_curso->Nombre)}}</th>
                     <th class="bg-gray-dark text-center" width="8%">ESCUELA</th>
                     <th class=" text-center" colspan="3">{{$nombre_esc->nombre}}</th>
                 </tr>
@@ -97,7 +97,7 @@
                         <tr>
                             <td>{{$k+1}}</td>
                             <td>{{$alumno->Alumno}}</td>
-                            <td style="white-space: nowrap">{{utf8_encode($alumno->NombreCompleto)}}</td>
+                            <td style="white-space: nowrap">{{encode($alumno->NombreCompleto)}}</td>
                             @foreach($num_semana as $semana)
                                 @foreach($alumno->sesiones as $sesion)
                                     <td class="text-center" style="vertical-align: middle; padding: 2px">

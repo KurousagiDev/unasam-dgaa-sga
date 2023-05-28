@@ -28,8 +28,8 @@ class ObtenerInconsistencias
             ->select('EXEC sga.kw_inconsistencias_escuela_turno_par_impar ?,?,?', [$semestre, $escuela, $seccion]));
 
         $horarios_par_impar->map(function ($horario) {
-            $horario->curso = utf8_encode($horario->curso);
-            $horario->docente = utf8_encode($horario->docente);
+            $horario->curso = encode($horario->curso);
+            $horario->docente = encode($horario->docente);
             $horario->tipos = collect(explode(',', $horario->tipo_hora));
             $horario->tipos->transform(function ($hora) {
                 return $hora = trim($hora) == 'T' ? 'Teoría' : 'Práctica';
@@ -58,10 +58,10 @@ class ObtenerInconsistencias
         $cursos_sobrepasan_cupos = collect(DB::connection('sqlsrv')
             ->select('EXEC sga.kw_inconsistencias_escuela_limite_matriculados ?,?,?,?', [$sede, $semestre, $escuela, $cantidad_maxima_estudiantes]));
         $cursos_sobrepasan_cupos->map(function ($curso) {
-            $curso->departamento = utf8_encode($curso->departamento);
-            $curso->escuela = utf8_encode($curso->escuela);
-            $curso->curso = utf8_encode($curso->curso);
-            $curso->docente = utf8_encode($curso->docente);
+            $curso->departamento = encode($curso->departamento);
+            $curso->escuela = encode($curso->escuela);
+            $curso->curso = encode($curso->curso);
+            $curso->docente = encode($curso->docente);
             $curso->detalles_visible = false;
             $curso->justificacion = '';
             return $curso;
@@ -79,10 +79,10 @@ class ObtenerInconsistencias
         $cursos_sin_numero_minimo = collect(DB::connection('sqlsrv')
             ->select('EXEC sga.kw_inconsistencias_escuela_minimo_matriculados ?,?,?', [$sede, $semestre, $escuela]));
         $cursos_sin_numero_minimo->map(function ($curso) {
-            $curso->departamento = utf8_encode($curso->departamento);
-            $curso->escuela = utf8_encode($curso->escuela);
-            $curso->curso = utf8_encode($curso->curso);
-            $curso->docente = utf8_encode($curso->docente);
+            $curso->departamento = encode($curso->departamento);
+            $curso->escuela = encode($curso->escuela);
+            $curso->curso = encode($curso->curso);
+            $curso->docente = encode($curso->docente);
             $curso->detalles_visible = false;
             $curso->alumnos_requeridos_minimos = (int)$curso->alumnos_requeridos_minimos;
             $curso->alumnos_requeridos = (int)$curso->alumnos_requeridos;

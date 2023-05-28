@@ -21,7 +21,7 @@
         </div>
         <div class="align-self-center">
             <div class="d-inline-flex justify-content-end pt-xl-5 gap-2 ms-auto">
-                <a href="{{ route('alumno.recibos.create', [$alumno, 'semestre' => $semestre->Semestre]) }}" class="btn btn-light hstack gap-2">
+                <a href="{{ route('alumno.horario.show', [$alumno, 'semestre' => $semestre->Semestre, 'pdf' => 1]) }}" class="btn btn-light hstack gap-2">
                     <i class="pli-printer icon-2x fs-4"></i>
                     <span class="vr"></span>
                     Imprimir
@@ -47,16 +47,16 @@
                                             [{{ sprintf('%02d', $key) }}]
                                         </th>
                                         <th colspan="6"
-                                            width="95%">{{ utf8_encode($titulo->first() ? $titulo->first()->nombre_curso : '??') }}</th>
+                                            width="95%">{{ encode($titulo->first() ? $titulo->first()->nombre_curso : '??') }}</th>
                                     </tr>
                                     <tr>
                                         <th style="background-color: {{ $titulo->first()->color }}"></th>
                                         <th width="10%">Teoría</th>
                                         <th width="5%">{{ $titulo->where('TipoHora', 'T')->first() ? $titulo->where('TipoHora', 'T')->first()->Seccion : '??' }}</th>
-                                        <td>{{ utf8_encode($titulo->where('TipoHora', 'T')->first() ? $titulo->where('TipoHora', 'T')->first()->docente : '??') }}</td>
+                                        <td>{{ encode($titulo->where('TipoHora', 'T')->first() ? $titulo->where('TipoHora', 'T')->first()->docente : '??') }}</td>
                                         <th width="10%">Práctica</th>
                                         <th width="5%">{{ $titulo->where('TipoHora', 'P')->first() ? $titulo->where('TipoHora', 'P')->first()->Grupo : '??' }}</th>
-                                        <td>{{ utf8_encode($titulo->where('TipoHora', 'P')->first() ? $titulo->where('TipoHora', 'P')->first()->docente : '??') }}</td>
+                                        <td>{{ encode($titulo->where('TipoHora', 'P')->first() ? $titulo->where('TipoHora', 'P')->first()->docente : '??') }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>

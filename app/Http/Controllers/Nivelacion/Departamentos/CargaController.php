@@ -69,7 +69,7 @@ class CargaController extends Controller
             if ($request->get('ajax') == 'docentes') {
                 $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
                 $docentes->map(function ($docente) {
-                    return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
+                    return $docente->NombreCompleto = encode($docente->NombreCompleto);
                 });
                 return response([
                     'docentes' => $docentes
@@ -97,11 +97,11 @@ class CargaController extends Controller
                         $grupos->map(function ($grupo) {
                             $trabajador = Trabajador::find($grupo->Trabajador);
                             //     dd($trabajador);
-                            $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
+                            $grupo->Nombredocente = $trabajador ? encode($trabajador->NombreCompleto) : '---';
                             return $grupo;
                         });
                         $seccion->grupos = $grupos;
-                        $seccion->nombre_docente = utf8_encode($seccion->Nombredocente);
+                        $seccion->nombre_docente = encode($seccion->Nombredocente);
 
                         return $seccion;
                     });

@@ -1,27 +1,3 @@
-<li class="list-divider"></li>
-<li class="list-header">Fichas socioeconómicas</li>
-
-<li id="ficha_index">
-    <a href="{{route('ficha.index')}}">
-        <i class="fa fa-search"></i>
-        <span class="menu-title">
-              <strong>Ver fichas registradas</strong>
-           </span>
-    </a>
-</li>
-
-@if(user()->id === 97)
-    <li class="list-divider"></li>
-    <li class="list-header">Procesos</li>
-    @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digita2les_index', 'url' => '/certificaciones/alumnos','icon' => 'pli-check', 'text' => 'Emisión de certificados', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
-    @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digitales_index', 'url' => route('escuela.evaluacion_recursos_digitales.index', [user()->escuelas->first()]),'icon' => 'pli-check-2', 'text' => 'Evaluación de recursos digitales', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
-
-    <li class="list-divider"></li>
-    <li class="list-header">Campus Digital</li>
-    @include('layout.sidebar._sidebar_item', ['id' => 'departamento_sva_show', 'url' => route('escuela.sva.seleccion',[user()->escuelas()->first(),config('settings.semestre')]),
-        'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => true])
-@endif
-<li class="list-divider"></li>
 
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
@@ -75,6 +51,33 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios', 'is_title' => false])
     </ul>
 </li>
+
+<li class="list-divider"></li>
+<li class="list-header">Fichas socioeconómicas</li>
+
+<li id="ficha_index">
+    <a href="{{route('ficha.index')}}">
+        <i class="fa fa-search"></i>
+        <span class="menu-title">
+              <strong>Ver fichas registradas</strong>
+           </span>
+    </a>
+</li>
+
+@if(user()->id === 97)
+    <li class="list-divider"></li>
+    <li class="list-header">Procesos</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digita2les_index', 'url' => '/certificaciones/alumnos','icon' => 'pli-check', 'text' => 'Emisión de certificados', 'is_title' => true])
+    @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digitales_index', 'url' => route('escuela.evaluacion_recursos_digitales.index', [user()->escuelas->first()]),'icon' => 'pli-check-2', 'text' => 'Evaluación de recursos digitales', 'is_title' => true])
+
+    <li class="list-divider"></li>
+    <li class="list-header">Campus Digital</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'departamento_sva_show', 'url' => route('escuela.sva.seleccion',[user()->escuelas()->first(),config('settings.semestre')]),
+        'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => true])
+@endif
+<li class="list-divider"></li>
+
+
 <li>
     <a href="#">
         <i class="ti-bookmark-alt"></i>
@@ -96,6 +99,8 @@
         {{--Carga--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
         'text' => 'Carga y horarios docentes', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => '/actas/create',
+        'text' => 'Preactas', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
         'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
         'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])

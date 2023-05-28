@@ -26,10 +26,10 @@ class AsistenciaController extends Controller
 
         $cursos->map(function ($curso){
             $curso->datoscurso=$curso->datoscurso()->select('Curso','Nombre','Escuela','Curricula')->first();
-            $curso->datoscurso->Nombre=utf8_encode($curso->datoscurso->Nombre);
+            $curso->datoscurso->Nombre=encode($curso->datoscurso->Nombre);
             $curso->trabajador=$curso->trabajador()->select('NombreCompleto')->first();
             if($curso->trabajador){
-            $curso->trabajador->NombreCompleto=utf8_encode($curso->trabajador->NombreCompleto);
+            $curso->trabajador->NombreCompleto=encode($curso->trabajador->NombreCompleto);
             }
             return $curso;
         });

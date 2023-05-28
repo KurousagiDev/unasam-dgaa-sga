@@ -45,7 +45,7 @@
                                         <tr>
                                             <td>{{$key+1}}</td>
                                             <td style="white-space: nowrap !important">{{$alumno->alumno}}</td>
-                                            <td style="white-space: nowrap !important">{{utf8_encode($alumno->NombreCompleto)}}</td>
+                                            <td style="white-space: nowrap !important">{{encode($alumno->NombreCompleto)}}</td>
                                             <?php
                                             $asistencias_por_alumno = 0;
                                             $inasistencias_por_alumno = 0;

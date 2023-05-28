@@ -32,8 +32,8 @@ class CursoSemestreController extends Controller
         $cursos = $this->convierteConsultaAObjeto($cursos);
         // dd($cursos);
         /* $cursos->map(function ($curso) {
-             $curso->curso = utf8_encode($curso->curso);
-             $curso->departamento = utf8_encode($curso->departamento);
+             $curso->curso = encode($curso->curso);
+             $curso->departamento = encode($curso->departamento);
              $curso->solicitado = $curso->solicitado ? $curso->solicitado == 1 : false;
              return $curso;
          });
@@ -81,7 +81,7 @@ class CursoSemestreController extends Controller
     public function store(Escuela $escuela, Request $request)
     {
 
-        $this->authorizeForUser(user(), 'solicitar_curso_semestre', $escuela);
+        $this->authorizeForUser(user(), 'solicitar_curso_semestre', [$escuela, $request->get('semestre')]);
 
         $curso = Curso::where('id', $request->get('id'))->firstOrFail();
         if ($escuela->escuela_id != $curso->Escuela) {
@@ -152,9 +152,10 @@ class CursoSemestreController extends Controller
      */
     public function destroy(Escuela $escuela, $curso, Request $request)
     {
-        $this->authorizeForUser(user(), 'solicitar_curso_semestre', $escuela);
-
         $curso = CursoSemestre::findOrFail($curso);
+
+        $this->authorizeForUser(user(), 'solicitar_curso_semestre', [$escuela, $curso->semestre_id]);
+
         if ($escuela->escuela_id != $curso->curso->Escuela) {
             $mensaje = 'No puede manejar los cursos de otra escuela';
             return compact('mensaje');

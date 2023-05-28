@@ -37,7 +37,7 @@ class EncuestaObjeController extends Controller
 
         $preguntas = verPregunta::get();
         $preguntas->map(function ($pregunta) {
-            return $pregunta->PREGUNTA = utf8_encode($pregunta->PREGUNTA);
+            return $pregunta->PREGUNTA = encode($pregunta->PREGUNTA);
         });
         $preguntas = json_encode($preguntas->toArray());
 

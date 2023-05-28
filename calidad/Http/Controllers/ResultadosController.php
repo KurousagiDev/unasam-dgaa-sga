@@ -15,8 +15,8 @@ class ResultadosController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
-        $data['nombre'] = utf8_decode($data['nombre']);
-        $data['descripcion'] = utf8_decode($data['descripcion']);
+        $data['nombre'] = decode($data['nombre']);
+        $data['descripcion'] = decode($data['descripcion']);
         Resultado::create($data);
     }
 
@@ -31,8 +31,8 @@ class ResultadosController extends Controller
         $resultado = Resultado::findOrFail($resultado);
 
         $data = $request->all();
-        $data['nombre'] = utf8_decode($data['nombre']);
-        $data['descripcion'] = utf8_decode($data['descripcion']);
+        $data['nombre'] = decode($data['nombre']);
+        $data['descripcion'] = decode($data['descripcion']);
 
         $resultado->update($data);
     }

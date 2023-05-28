@@ -27,17 +27,17 @@ class ReporteDirectorDepartamentoController extends Controller
         $alternativas_curso = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_curso_departamento ?', [$departamentoacademico->id]));
 
         $alternativas_curso->map(function ($curso) {
-            $curso->docente = utf8_encode($curso->docente);
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
-            $curso->departamento = utf8_encode($curso->departamento);
+            $curso->docente = encode($curso->docente);
+            $curso->nombre_curso = encode($curso->nombre_curso);
+            $curso->departamento = encode($curso->departamento);
         });
 
         $alternativas_docente = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_docente_departamento ?', [$departamentoacademico->id]));
 
         $alternativas_docente->map(function ($curso) {
-            $curso->docente = utf8_encode($curso->docente);
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
-            $curso->departamento = utf8_encode($curso->departamento);
+            $curso->docente = encode($curso->docente);
+            $curso->nombre_curso = encode($curso->nombre_curso);
+            $curso->departamento = encode($curso->departamento);
         });
         $departamentos = user()->departamentos()->orderBy('Nombre', 'Asc')->get();
         $departamento = $departamentoacademico;
@@ -56,15 +56,15 @@ class ReporteDirectorDepartamentoController extends Controller
         $alternativas_curso = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_curso_departamento ?', [$departamentoacademico->id]));
 
         $alternativas_curso->map(function ($curso) {
-            $curso->docente = utf8_encode($curso->docente);
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->docente = encode($curso->docente);
+            $curso->nombre_curso = encode($curso->nombre_curso);
         });
 
         $alternativas_docente = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_docente_departamento ?', [$departamentoacademico->id]));
 
         $alternativas_docente->map(function ($curso) {
-            $curso->docente = utf8_encode($curso->docente);
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->docente = encode($curso->docente);
+            $curso->nombre_curso = encode($curso->nombre_curso);
         });
         $departamento = $departamentoacademico;
         $semestre = config('settings')->semestre;

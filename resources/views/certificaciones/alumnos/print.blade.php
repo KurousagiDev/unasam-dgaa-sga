@@ -125,8 +125,8 @@
         </div>
         <div class="row" style="margin-top: 55px">
             <div class="col-xs-5 text-center" style="border-top: 1px solid">
-                Dr. Alberto Martin Medina Villacorta
-                <br> <span class="signature-subtitle">Secretario General</span>
+                Dr. Alberto Martín Medina Villacorta
+                <br> <span class="signature-subtitle">Director General de la Oficina General de Estudios</span>
             </div>
             <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
                 Ms. Erick Giovanny Flores Chacón
@@ -141,17 +141,30 @@
                         class="signature-subtitle">Directora de Registro y Certificación Académica</span>
             </div>
         </div>
-        <div class="row" style="margin-top: 30px">
-            <div class="col-xs-9"  style="font-size: 10px">
+        <div class="row" style="margin-top: 30px" style="vertical-align: middle">
+            <!--div class="col-xs-9"  style="font-size: 10px">
                 <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span
                             class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
                 </div>
-            </div>
-            <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
-                Mag. Eva Delfina Zarzosa Márquez
-                <br> <span class="signature-subtitle">Secretario General</span>
             </div-->
-            <div class="col-xs-3 pad-no mar-no text-right">
+            <div class="col-xs-8 text-right" style="padding-top: 25px">
+                <div class="row mar-no pad-no">
+                    <div class="col-xs-6 mar-no pad-no text-nowrap">
+                        <div style="padding-top: 75px; font-size: 10px; vertical-align: bottom">
+                            Puede verificar la validez de este certificado en la siguiente url: </b><span
+                            class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
+                        </div>
+
+                    </div>
+                    <div class="col-xs-6 mar-no pad-no text-center">
+                        <div style="border-top: 1px solid">
+                            Mag. Nélida Rosario Broncano Osorio
+                            <br> <span class="signature-subtitle">Secretaria General de la UNASAM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-4 pad-no mar-no text-right">
                 <div style="margin-bottom: 0">{!! QrCode::errorCorrection('L')->margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
             </div>
         </div>

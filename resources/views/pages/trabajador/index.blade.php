@@ -61,7 +61,7 @@
                                 <tr>
                                     <td>{{$resultado->Dni}}</td>
                                     <td>{{$resultado->Trabajador}}</td>
-                                    <td>{{utf8_encode($resultado->NombreCompleto)}}</td>
+                                    <td>{{encode($resultado->NombreCompleto)}}</td>
                                     <td>{{$resultado->departamento?$resultado->departamento->nombre:'-No asignado-'}}</td>
                                     <td class="text-center min-width">
                                         <div class="btn-groups">

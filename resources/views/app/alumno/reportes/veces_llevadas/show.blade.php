@@ -68,7 +68,7 @@
                         <?php $totalCreditos += $curso->Veces ?>
                         <tr>
                             <td>{{$curso->Curricula.' '.$curso->Curso}}</td>
-                            <td>{{utf8_encode($curso->Nombre)}}</td>
+                            <td>{{encode($curso->Nombre)}}</td>
                             <td class="text-center">{{$curso->Ciclo}}</td>
                             <td class="text-center">{{$curso->TipoCurso}}</td>
                             <td class="text-right">{{$curso->NumeroCreditos}}</td>

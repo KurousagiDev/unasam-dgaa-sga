@@ -50,7 +50,7 @@ class HorarioController extends Controller
         }
 
         $cursos->map(function ($curso) {
-            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->nombre = encode($curso->nombre);
             $curso->seleccionado = $curso->seleccionado == 0 ? false : true;
             return $curso;
         });
@@ -74,7 +74,7 @@ class HorarioController extends Controller
         ]));
 
         $secciones->map(function ($seccion) {
-            return $seccion->docente = utf8_encode($seccion->docente);
+            return $seccion->docente = encode($seccion->docente);
         });
 
         $curso->secciones = $secciones;
@@ -137,7 +137,7 @@ class HorarioController extends Controller
                     , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id));
 
                 if ($resultado != Null) {
-                    $mensaje = utf8_encode($resultado[0]->mensaje);
+                    $mensaje = encode($resultado[0]->mensaje);
                 } else {
                     $mensaje = "Error...";
                 }
@@ -174,7 +174,7 @@ class HorarioController extends Controller
                 $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
                 $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
         $horario_programado->map(function ($hora) {
-            $hora->nombrecompleto = utf8_encode($hora->nombrecompleto);
+            $hora->nombrecompleto = encode($hora->nombrecompleto);
 
             return $hora;
         });
@@ -204,7 +204,7 @@ class HorarioController extends Controller
                 $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
                 $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
         $horario_programado->map(function ($hora) {
-            $hora->nombrecompleto = utf8_encode($hora->nombrecompleto);
+            $hora->nombrecompleto = encode($hora->nombrecompleto);
 
             return $hora;
         });
@@ -309,7 +309,7 @@ class HorarioController extends Controller
                     array_set($array, $key, $valor);
                     continue;
                 }
-                $valor = utf8_encode($value);
+                $valor = encode($value);
                 array_set($array, $key, $valor);
                 array_set($array, 'habilitado', true);
             }

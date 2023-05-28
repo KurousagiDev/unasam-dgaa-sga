@@ -8,11 +8,11 @@
                                 aria-hidden="true">&times;</span></button>
                 @endif
                 <h4 class="modal-title">
-                    {{ utf8_encode($compromiso->nombre)}}
+                    {{ encode($compromiso->nombre)}}
                 </h4>
             </div>
             <div class="modal-body">
-                {!! utf8_encode($compromiso->descripcion) !!}
+                {!! encode($compromiso->descripcion) !!}
             </div>
             <div class="modal-footer">
                 <div class="row">

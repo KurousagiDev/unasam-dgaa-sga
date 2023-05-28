@@ -67,9 +67,9 @@ class IntegrarController extends Controller
             $curso->Seccion, $curso->Semestre, 'P']);
 
         array_map(function ($curso) {
-            $curso->descripcion = utf8_encode($curso->descripcion);
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->nombrei = utf8_encode($curso->nombrei);
+            $curso->descripcion = encode($curso->descripcion);
+            $curso->nombre = encode($curso->nombre);
+            $curso->nombrei = encode($curso->nombrei);
         }, $integrados);
         $total_padre = 0;
         //obteniendo el total de matriculados en el curso padre
@@ -94,9 +94,9 @@ class IntegrarController extends Controller
             $curso->Escuela . $curso->Curricula . $curso->Curso,
             $curso->Semestre]);
         array_map(function ($curso) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->nombredocente = utf8_encode($curso->nombredocente);
-            $curso->mascara = utf8_encode($curso->mascara);
+            $curso->nombre = encode($curso->nombre);
+            $curso->nombredocente = encode($curso->nombredocente);
+            $curso->mascara = encode($curso->mascara);
         }, $para_integrar);
         return compact('para_integrar');
     }

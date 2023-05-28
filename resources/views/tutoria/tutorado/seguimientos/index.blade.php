@@ -4,7 +4,7 @@
         <q-toolbar-title>
             Ficha de seguimiento de tutoría por sesión
             <div class="text-subtitle2 text-weight-light">
-                {{utf8_encode($tutorado->alumno->NombreCompleto)}}, {{$tutorado->tutor->semestre}}
+                {{encode($tutorado->alumno->NombreCompleto)}}, {{$tutorado->tutor->semestre}}
             </div>
         </q-toolbar-title>
     </div>

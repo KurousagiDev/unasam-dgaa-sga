@@ -133,6 +133,7 @@ Route::group(['middleware' => ['administrador']], function () {
  * Tutoria
  */
 Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    Route::get('departamento/{departamento}/tutores/monitoreo', 'Api\Tutoria\Departamento\TutoresController@monitoreo')->name('api.tutoria.departamento.tutores.monitoreo');
     Route::resource('departamento.tutores', 'Api\Tutoria\Departamento\TutoresController');
 
     Route::resource('escuela.tutorados', 'Api\Tutoria\Escuela\TutoradosController');
@@ -148,6 +149,7 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
 
 
     Route::get('bienestar/derivaciones', 'Api\Tutoria\Bienestar\DerivacionesController@index')->name('api.tutoria.bienestar.derivaciones.index');
+    Route::patch('bienestar/derivaciones/{seguimiento}', 'Api\Tutoria\Bienestar\DerivacionesController@update')->name('api.tutoria.bienestar.derivaciones.update');
 
 
     /**

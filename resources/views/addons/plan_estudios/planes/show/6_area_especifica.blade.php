@@ -10,7 +10,7 @@
 @foreach($plan->areasdesempenio as $area)
     <div class="row pad-lft page break-after">
         <div class="col-xs-12" style="padding-top: 10px; page-break-before: always !important">
-            <p align="center"><b>{{utf8_encode($area->descripcion)}}</b></p>
+            <p align="center"><b>{{encode($area->descripcion)}}</b></p>
         </div>
         <div class="col-xs-12"><br>
             <table class="table table-responsive table-bordered table-condensed">
@@ -25,9 +25,9 @@
                     @foreach($especifica->unidadescompetenciasespecificas as $key=>$uniespecifica)
                         @if($key==0)
                             <tr>
-                                <td rowspan="{{count($especifica->unidadescompetenciasespecificas)}}">{{utf8_encode($especifica->descripcion)}}</td>
+                                <td rowspan="{{count($especifica->unidadescompetenciasespecificas)}}">{{encode($especifica->descripcion)}}</td>
                                 <td><b>{{$uniespecifica->codigo}}
-                                        .</b> {{utf8_encode($uniespecifica->descripcion)}}</td>
+                                        .</b> {{encode($uniespecifica->descripcion)}}</td>
                                 <td>@foreach($uniespecifica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $numc=>$curso)
                                         {{$curso->Nombre}}
                                     @endforeach
@@ -35,7 +35,7 @@
                                 <td>
                                     @foreach($uniespecifica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $curso)
                                         @foreach($curso->capacidades as $cap=>$capacidad)
-                                            <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br></p>
+                                            <p><b>{{$cap+1}}. </b>{{encode($capacidad->nombre)}} <br></p>
                                         @endforeach
                                     @endforeach
                                 </td>
@@ -43,7 +43,7 @@
                         @else
                             <tr>
                                 <td><b>{{$uniespecifica->codigo}}
-                                        .</b> {{utf8_encode($uniespecifica->descripcion)}}</td>
+                                        .</b> {{encode($uniespecifica->descripcion)}}</td>
                                 <td>@foreach($uniespecifica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $numc=>$curso)
                                         {{$curso->Nombre}}
                                     @endforeach
@@ -51,7 +51,7 @@
                                 <td>
                                     @foreach($uniespecifica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $curso)
                                         @foreach($curso->capacidades as $cap=>$capacidad)
-                                            <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br></p>
+                                            <p><b>{{$cap+1}}. </b>{{encode($capacidad->nombre)}} <br></p>
                                         @endforeach
                                     @endforeach
                                 </td>

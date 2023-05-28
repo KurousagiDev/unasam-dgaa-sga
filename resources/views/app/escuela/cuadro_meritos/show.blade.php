@@ -63,7 +63,7 @@
                                     <tr data-user="{{count($alumnos)/5>$key+1?'2':(count($alumnos)/3>$key+1?'1':'0')}}">
                                         <td>{{($key+1)}}</td>
                                         <td>{{$alumno->alumno}}</td>
-                                        <td>{{utf8_encode($alumno->nombrecompleto)}}</td>
+                                        <td>{{encode($alumno->nombrecompleto)}}</td>
                                         <td>{{$alumno->curricula}}</td>
                                         <td>
                                             @if($valor==4)

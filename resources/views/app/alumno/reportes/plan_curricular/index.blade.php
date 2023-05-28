@@ -36,7 +36,7 @@
                     </div>
                     <div class="pt-3 text-center">
                         <span class="h1 fw-light">{{ $alumno->curricula->Curricula }}</span>
-                        <p>{{ utf8_encode($alumno->curricula->Descripcion) }}</p>
+                        <p>{{ encode($alumno->curricula->Descripcion) }}</p>
                         <small class="lh-1">Plan de estudios activo para el estudiante en {{$alumno->escuela->nombre}}</small>
                     </div>
                     <div class="py-3 text-center">
@@ -96,7 +96,7 @@
                                     @foreach ($curriculas as $c)
                                         <tr>
                                             <td class="text-center">{{$c->Curricula}}</td>
-                                            <td>{{utf8_encode($c->Descripcion)}}</td>
+                                            <td>{{encode($c->Descripcion)}}</td>
                                             <td class="text-center">{{$c->CreditosMinimosObligatorios}}</td>
                                             <td class="text-center">{{$c->CreditosMinimosElectivos}}</td>
                                             <td class="text-center">{{$c->Ciclo}}</td>

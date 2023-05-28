@@ -44,10 +44,15 @@
 
         <div class="text-center pad-to">
             <div class="btn-group">
-                @if (config('settings.matricula') || config('settings.retiro_matricula'))
+                @if (config('settings.matricula') || config('settings.matricula_extemporanea') || user()->administrador())
                     <a href="{{ route('alumno.matricula.index', [$resultado->alumno, config('settings.semestre')]) }}"
                        class="btn btn-sm btn-default"><i
                            class="pli-consulting icon-lg icon-fw"></i> Matrícula</a>
+                @endif
+                @if (user()->can('puede_realizar_retiro_materias', $resultado->escuela))
+                    <a href="{{ route('alumno.matricula.edit', [$resultado->alumno, config('settings.semestre')]) }}"
+                       class="btn btn-sm btn-default"><i
+                           class="pli-consulting icon-lg icon-fw"></i> Retiro de materias</a>
                 @endif
                 @if (config('settings.prematricula'))
                     <a href="{{ route('alumno.prematricula.create', [$resultado->alumno, config('settings.semestre')]) }}"
@@ -62,10 +67,10 @@
                        class="btn btn-sm btn-default"><i
                                 class="pli-pen-5 icon-lg icon-fw"></i>
                         Certificados</a-->
-                    <a href="/alumno/{{$resultado->alumno}}/voucher/{{config('settings.semestre')}}"
+                    <a href="/alumno/{{$resultado->alumno}}/recibos"
                        class="btn btn-sm btn-default"><i
                                 class="pli-pen-5 icon-lg icon-fw"></i>
-                        Vouchers</a>
+                        Recibos</a>
                 @endif
             </div>
         </div>

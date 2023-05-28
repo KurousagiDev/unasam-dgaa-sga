@@ -105,15 +105,15 @@ class AlumnosController extends Controller
         if ($tipo != 2) {
             $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $alumnos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
             $alumnos->map(function ($curso) use ($trabajadores) {
-                $curso->nombre = utf8_encode($curso->nombre);
+                $curso->nombre = encode($curso->nombre);
                 $trabajador = $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first() ? $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first()->NombreCompleto : '--';
-                $curso->docente = utf8_encode($trabajador);
+                $curso->docente = encode($trabajador);
                 return $curso;
             });
         } else {
             $alumnos->map(function ($curso) {
-                $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
-                $curso->escuelita = utf8_encode($curso->escuelita);
+                $curso->nombrecompleto = encode($curso->nombrecompleto);
+                $curso->escuelita = encode($curso->escuelita);
                 return $curso;
             });
         }

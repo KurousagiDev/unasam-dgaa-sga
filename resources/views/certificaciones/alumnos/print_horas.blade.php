@@ -144,7 +144,7 @@
         </div>
         <div class="row" style="margin-top: 55px">
             <div class="col-xs-5 text-center" style="border-top: 1px solid">
-                Mag. Eva Delfina Zarzosa Márquez
+                Mag. Nélida Rosario Broncano Osorio
                 <br> <span class="signature-subtitle">Secretaria General</span>
             </div>
             <!--div class="col-xs-4 text-center" style="border-top: 1px solid">

@@ -5,7 +5,7 @@
     <div class="col-xs-12 mar-top pad-lft-2">
         <ul>
             @foreach($plan->perfildocente as $perfil)
-               <li>{{utf8_encode($perfil->descripcion)}}</li>
+               <li>{{encode($perfil->descripcion)}}</li>
             @endforeach
         </ul>
     </div>

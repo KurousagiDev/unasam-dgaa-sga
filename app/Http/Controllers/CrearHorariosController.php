@@ -25,8 +25,8 @@ class CrearHorariosController extends Controller
         $escuela = $this->asignarVariable('escuela', '08', request());
         $cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre, $escuela, '0']));
         $cursos->map(function ($curso) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
-            $curso->NombreCompleto = utf8_encode($curso->NombreCompleto);
+            $curso->Nombre = encode($curso->Nombre);
+            $curso->NombreCompleto = encode($curso->NombreCompleto);
             $curso->estado = false;
             return $curso;
         });

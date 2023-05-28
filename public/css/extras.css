@@ -11,31 +11,27 @@
 }
 
 .btn-bordered-danger {
-    background-color: #fff;
     border-color: #ef5350 !important;
     color: #ee4a47;
 }
 
 .btn-bordered-primary {
-    background-color: #fff;
     border-color: #42a5f5 !important;
     color: #38a0f4;
 }
 
 .btn-bordered-mint {
-    background-color: #fff;
     border-color: #1f897f !important;
     color: #1d8177;
 }
 
 .btn-bordered-info {
-    background-color: #fff;
+    /*background-color: rgba(255, 255, 255, 0);*/
     border-color: #03a9f4 !important;
     color: #03a1f4;
 }
 
 .btn-bordered-warning {
-    background-color: #fff;
     border-color: #c47c0e !important;
     color: #d58512;
 }

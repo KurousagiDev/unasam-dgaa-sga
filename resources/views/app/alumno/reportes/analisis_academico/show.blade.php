@@ -291,7 +291,7 @@
                 <tr>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Curso}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Curricula}}</td>
-                    <td style="padding-bottom: 0px;padding-top: 0px;">{{utf8_encode($curso->Nombre)}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{encode($curso->Nombre)}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->TipoCurso}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->NumeroCreditos}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Veces}}</td>
@@ -322,7 +322,7 @@
                 {{--!Quitar PHP--}}
                 <tr>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Curso}}</td>
-                    <td style="padding-bottom: 0px;padding-top: 0px;">{{utf8_encode($curso->Nombre)}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{encode($curso->Nombre)}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->TipoCurso}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->NumeroCreditos}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Veces}}</td>

@@ -39,6 +39,7 @@
                     {{ $alumno->correo_institucional == '' ? 'Desconocida' : $alumno->correo_institucional }} </li>
                 <li class="mb-2"><i class="psi-telephone-2 fs-5 me-3"></i> {{ $alumno->Telefono == '' ? 'Desconocida' : $alumno->Telefono }} </li>
                 <li class="mb-2"><i class="psi-telephone fs-5 me-3"></i> {{ $alumno->Celular == '' ? 'Desconocida' : $alumno->Celular }} </li>
+                <li class="mb-2"><i class="psi-id-card fs-5 me-3"></i> {{ $alumno->Dni == '' ? 'Desconocida' : $alumno->Dni }} </li>
             </ul>
 
 
@@ -198,7 +199,7 @@
 
                                     @if (user()->can('ver_reportes_academicos', $alumno))
                                         <div class="list-group list-group-borderless">
-                                            <a href="{{ route('alumno.reporteInasistencias', [$alumno, $semestre]) }}"
+                                            <a href="{{ route('alumno.reporteInasistencias', [$alumno, 'semestre' => $semestre]) }}"
                                                class="list-group-item list-group-item-action d-flex align-items-start mb-3">
                                                 <div class="flex-shrink-0">
                                                     <div class="img-sm bg-warning ratio ratio-1x1 text-white rounded-circle m-1 p-4">

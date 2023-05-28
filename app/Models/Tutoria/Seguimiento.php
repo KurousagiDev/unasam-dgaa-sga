@@ -15,7 +15,7 @@ class Seguimiento extends Model
     ];
 
     protected $fillable = [
-        'numero_sesion', 'problemas_academicos', 'problemas_personales', 'soluciones_academicos', 'soluciones_personales', 'observaciones_academicos', 'observaciones_personales', 'derivado_bienestar', 'derivado_director_escuela'
+        'numero_sesion', 'problemas_academicos', 'problemas_personales', 'soluciones_academicos', 'soluciones_personales', 'observaciones_academicos', 'observaciones_personales', 'derivado_bienestar', 'derivado_director_escuela', 'atendido'
     ];
 
     protected $hidden = [

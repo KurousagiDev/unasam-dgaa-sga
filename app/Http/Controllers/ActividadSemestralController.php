@@ -102,7 +102,7 @@ class ActividadSemestralController extends Controller
      */
     public function show(Request $request, Trabajador $trabajador, $id)
     {
-        $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->firstOrFail();
+        $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->orderBy('created_at','DESC')->firstOrFail();
         $semestre = $actividad_semestre->semestre;
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             $semestre, 'C', $trabajador->Trabajador, 'N')));

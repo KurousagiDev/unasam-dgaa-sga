@@ -3,7 +3,7 @@
 @section('title')
     <h1 class="page-header text-overflow">Lista de matriculados - {{$curso_programado->datoscurso->Nombre}}
         - {{$curso_programado->Semestre}}<br>
-        <small>{{utf8_encode($trabajador->NombreCompleto)}}</small>
+        <small>{{encode($trabajador->NombreCompleto)}}</small>
     </h1>
 @endsection
 {{--Content--}}
@@ -23,7 +23,7 @@
                         </div>
                         <div class="col-md-6">
                             <h4>Docente:
-                                <small>{{utf8_encode($trabajador->NombreCompleto)}}</small>
+                                <small>{{encode($trabajador->NombreCompleto)}}</small>
                             </h4>
                         </div>
                     </div>
@@ -54,7 +54,7 @@
                         <div class="col-md-12">
                             <table class="table table-bordered table-hover table-condensed" id="docentes_table"
                                    style="width: 100%">
-                                <thead class="bg-gray-dark">
+                                <thead>
                                 <tr>
                                     <th>N°</th>
                                     <th>Código</th>
@@ -68,8 +68,8 @@
                                     <tr>
                                         <td>{{$key+1}}</td>
                                         <td>{{$alumno->Alumno}}</td>
-                                        <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
-                                        <td>{{utf8_encode($alumno->correo_institucional)}}</td>
+                                        <td>{{encode($alumno->NombreCompleto)}}</td>
+                                        <td>{{encode($alumno->correo_institucional)}}</td>
                                         <td>{{$alumno->veces}}</td>
                                     </tr>
                                 @endforeach

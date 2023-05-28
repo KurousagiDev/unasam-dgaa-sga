@@ -23,7 +23,7 @@
                            href="{{route('departamento.cumplimiento.show', [$departamento_academico,'semestre'=>$semestre])}}">Imprimir</a>
                     </div-->
                     <h3 class="panel-title">
-                        Listado general de docentes
+                        Listado general de docentes 
                     </h3>
                 </div>
                 <div class="panel-body" id="panel_cumplimiento_docente">

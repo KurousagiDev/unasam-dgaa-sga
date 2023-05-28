@@ -261,7 +261,7 @@
                                     <div class="checkbox">
                                         <input id="preocupacion{{ $preocupacion->id }}" class="magic-checkbox" type="checkbox" :value="{{ $preocupacion->id }}"
                                                v-model="principales_preocupaciones" name="principales_preocupaciones[]">
-                                        <label for="preocupacion{{ $preocupacion->id }}">{{ utf8_encode($preocupacion->nombre) }}</label>
+                                        <label for="preocupacion{{ $preocupacion->id }}">{{ encode($preocupacion->nombre) }}</label>
                                     </div>
                                 @endforeach
                             </div>
@@ -278,7 +278,7 @@
                                     <div class="checkbox">
                                         <input id="medida{{ $medida->id }}" class="magic-checkbox" type="checkbox" :value="{{ $medida->id }}"
                                                v-model="medidas_retorno" name="medidas_retorno[]">
-                                        <label for="medida{{ $medida->id }}">{{ utf8_encode($medida->nombre) }}</label>
+                                        <label for="medida{{ $medida->id }}">{{ encode($medida->nombre) }}</label>
                                     </div>
                                 @endforeach
                             </div>

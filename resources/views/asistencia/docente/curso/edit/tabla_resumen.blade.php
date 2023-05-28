@@ -1,6 +1,6 @@
 <table class="table table-condensed table-bordered" style="font-size: 12px; font-color: #444">
     <thead>
-    <tr class="bg-gray-dark">
+    <tr>
         <th class="text-center">CONDICIÓN</th>
         <th class="text-center">CANTIDAD</th>
         <th class="text-center">%</th>

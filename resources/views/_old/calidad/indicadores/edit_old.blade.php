@@ -2,7 +2,7 @@
 @section('title')
     <div class="col-xs-12 text-center">
         <q-toolbar-title>
-            {{utf8_encode($proceso->nombre)}}: {{utf8_encode($indicador->nombre)}}
+            {{encode($proceso->nombre)}}: {{encode($indicador->nombre)}}
         </q-toolbar-title>
     </div>
 @endsection

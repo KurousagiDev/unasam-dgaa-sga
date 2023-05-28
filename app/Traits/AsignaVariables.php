@@ -105,7 +105,7 @@ trait AsignaVariables
                     array_set($array, $key, (int)$value);
                     continue;
                 }
-                $valor = utf8_encode($value);
+                $valor = encode($value);
                 array_set($array, $key, $valor);
             }
             $items->push($array);
@@ -157,7 +157,7 @@ trait AsignaVariables
                     array_set($array, substr($key, 0, (strlen($key) - 4)), (int)$value);
                     continue;
                 }
-                $valor = utf8_encode($value);
+                $valor = encode($value);
                 array_set($array, $key, $valor);
             }
             $items->push($array);
@@ -211,7 +211,7 @@ trait AsignaVariables
                     array_set($array, substr($key, 0, (strlen($key) - 9)), $value);
                     continue;
                 }
-                $valor = utf8_encode($value);
+                $valor = encode($value);
                 array_set($array, $key, $valor);
             }
             $items->push($array);
@@ -252,7 +252,7 @@ trait AsignaVariables
                     array_set($array, substr($key, 0, (strlen($key) - 8)), $valor);
                     continue;
                 }
-                $valor = utf8_encode($value);
+                $valor = encode($value);
                 array_set($array, $key, $valor);
             }
             $items->push($array);

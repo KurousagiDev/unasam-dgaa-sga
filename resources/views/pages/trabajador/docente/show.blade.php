@@ -252,7 +252,7 @@
     <div style="page-break-inside: avoid">
         <div class="row">
             <table class="table table-bordered  table-condensed" style="font-size: 8px">
-                <tr class="bg-gray-dark">
+                <tr>
                     <td colspan="3">OTROS DATOS</td>
                 </tr>
                 @foreach($docente->idiomas as $idioma)

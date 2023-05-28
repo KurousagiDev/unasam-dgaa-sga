@@ -51,7 +51,7 @@ class FichaDocenteController extends Controller
         $data['usuario_type'] = get_class(user());
         $items = [];
         foreach ($data as $key => $campo) {
-            $valor = utf8_decode($campo);
+            $valor = decode($campo);
             array_set($items, $key, $valor);
         }
 
@@ -64,9 +64,9 @@ class FichaDocenteController extends Controller
             user()->update([
                 'Dni' => $data_user['Dni'],
                 'sexo' => $data_user['sexo'],
-                'correo_institucional' => utf8_decode($data_user['correo_institucional']),
-                'Celular' => utf8_decode($data_user['Celular']),
-                'Direccion' => utf8_decode($data_user['Direccion']),
+                'correo_institucional' => decode($data_user['correo_institucional']),
+                'Celular' => decode($data_user['Celular']),
+                'Direccion' => decode($data_user['Direccion']),
                 'Grado' => $data_user['Grado']
             ]);
         }

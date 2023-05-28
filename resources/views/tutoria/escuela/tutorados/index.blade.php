@@ -4,7 +4,7 @@
         <q-toolbar-title>
             Asignar tutores
             <div class="text-subtitle2 text-weight-light">
-                {{$escuela->nombre}}, {{$semestre}}
+                {{ $escuela->nombre }}, {{ $semestre }}
             </div>
         </q-toolbar-title>
     </div>
@@ -19,15 +19,16 @@
             <q-card square>
                 <q-card-section>
                     @include('tutoria.escuela._selector_escuelas', [
-                    "ruta" => "'/tutoria/escuela/'+escuela_id+'/tutorados?semestre='+semestre", "printable" => true
+                        'ruta' => "'/tutoria/escuela/'+escuela_id+'/tutorados?semestre='+semestre",
+                        'printable' => true,
                     ])
                 </q-card-section>
                 <q-separator inset></q-separator>
                 <q-card-section>
-                    <input type="hidden" id="escuela_id" value="{{$escuela->id}}">
-                    <input type="hidden" id="semestre" value="{{$semestre}}">
+                    <input type="hidden" id="escuela_id" value="{{ $escuela->id }}">
+                    <input type="hidden" id="semestre" value="{{ $semestre }}">
                     <input type="hidden" id="ruta_index"
-                           value="{{route('api.tutoria.escuela.tutorados.index', [$escuela])}}">
+                           value="{{ route('api.tutoria.escuela.tutorados.index', [$escuela]) }}">
                     <div class="row">
                         <div class="col-12">
                             <q-table :columns="columnas" row-key="id" :data="alumnos" :pagination.sync="pagination"
@@ -81,8 +82,8 @@
         </div>
     </div>
     <usako-exportar :columnas="columnas" :items="alumnos" :mostrar="exportar" @hide="exportar = false"
-                    nombre_archivo="Tutorados por escuela {{$escuela->nombre}}, {{$semestre}}"></usako-exportar>
+                    nombre_archivo="Tutorados por escuela {{ $escuela->nombre }}, {{ $semestre }}"></usako-exportar>
 @endsection
 @section('js')
-    <script src="{{asset('js/tutoria/escuela/tutorados/index.js?12221')}}"></script>
+    <script src="{{ asset('js/tutoria/escuela/tutorados/index.js?' . rand(1, 1000)) }}"></script>
 @endsection

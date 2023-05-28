@@ -34,11 +34,11 @@ class AdmisionController extends Controller
         $resultados = $this->convierteModelosAObjeto($resultados);
 
 
-        $indicador->nombre = utf8_encode($indicador->nombre);
-        $indicador->objetivo = utf8_encode($indicador->objetivo);
-        $indicador->numerador = utf8_encode($indicador->numerador);
-        $indicador->denominador = utf8_encode($indicador->denominador);
-        $proceso->nombre = utf8_encode($proceso->nombre);
+        $indicador->nombre = encode($indicador->nombre);
+        $indicador->objetivo = encode($indicador->objetivo);
+        $indicador->numerador = encode($indicador->numerador);
+        $indicador->denominador = encode($indicador->denominador);
+        $proceso->nombre = encode($proceso->nombre);
 
         return compact('proceso', 'indicador', 'resultados', 'escuela', 'periodos', 'variables');
     }

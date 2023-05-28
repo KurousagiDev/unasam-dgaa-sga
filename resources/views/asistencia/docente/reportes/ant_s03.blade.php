@@ -21,12 +21,12 @@
                             </div>
                             <div class="media-body pad-top">
                                 <a href="#" class="box-inline">
-                                    <span class="text-lg text-semibold text-main">{{ utf8_encode($datos_curso->Nombre) }}</span>
+                                    <span class="text-lg text-semibold text-main">{{ encode($datos_curso->Nombre) }}</span>
                                     <p class="text-sm"> {{ $nombre_esc->nombre }}</p>
                                 </a>
                             </div>
                         </div>
-                        <p class="pad-btm bord-bt text-sm">Código: {{ utf8_encode($datos_curso->Curso) }}<br> Grupo: {{ $grup->Grupo }}
+                        <p class="pad-btm bord-bt text-sm">Código: {{ encode($datos_curso->Curso) }}<br> Grupo: {{ $grup->Grupo }}
                         </p>
                         <div class="text-center pad-to">
                             <div class="btn-group">

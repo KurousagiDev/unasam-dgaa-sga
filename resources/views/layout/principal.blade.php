@@ -11,8 +11,8 @@
 
     {{-- CSS --}}
 
-    <link rel="stylesheet" href="{{ asset('css/all.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/extras.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/all.css') }}?{{rand(1,100)}}">
+    <link rel="stylesheet" href="{{ asset('css/extras.css') }}?{{rand(1,100)}}">
     <link rel="stylesheet" href="{{ asset('css/plugins/datatables.css') }}">
     <link rel="stylesheet" href="{{ asset('icons/themify/themify-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('icons/premium-line-icons.css') }}">
@@ -179,6 +179,9 @@
             @endif
         @endif
     </script>
+    
+
+
 </body>
 
 </html>

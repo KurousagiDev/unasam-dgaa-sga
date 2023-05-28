@@ -28,15 +28,15 @@ class AlumnosController extends Controller
             'Escuela as escuela_id')
             ->whereIn('Escuela', user()->escuelas()->select('escuelas.escuela_id')->pluck('escuela_id')->toArray())
             ->where(function ($query) use ($criterio) {
-                $query->where('alumno', 'LIKE', '%' . utf8_decode($criterio) . '%')
-                    ->orWhere('NombreCompleto', 'LIKE', '%' . utf8_decode($criterio) . '%')
-                    ->orWhere('Dni', 'LIKE', '%' . utf8_decode($criterio) . '%');
+                $query->where('alumno', 'LIKE', '%' . decode($criterio) . '%')
+                    ->orWhere('NombreCompleto', 'LIKE', '%' . decode($criterio) . '%')
+                    ->orWhere('Dni', 'LIKE', '%' . decode($criterio) . '%');
             })
             ->take(100)->get();
 
         $resultados->map(function ($resultado) {
-            $resultado->nombres = utf8_encode($resultado->nombres);
-            $resultado->codigo = utf8_encode($resultado->codigo);
+            $resultado->nombres = encode($resultado->nombres);
+            $resultado->codigo = encode($resultado->codigo);
 
             return $resultado;
         });
@@ -61,8 +61,8 @@ class AlumnosController extends Controller
             ->take(5)->get();
 
         $resultados->map(function ($resultado) {
-            $resultado->nombres = utf8_encode($resultado->nombres);
-            $resultado->codigo = utf8_encode($resultado->codigo);
+            $resultado->nombres = encode($resultado->nombres);
+            $resultado->codigo = encode($resultado->codigo);
 
             return $resultado;
         });

@@ -142,7 +142,7 @@
                                         <input id="motivos_carrera{{ $o->id }}" class="magic-checkbox" type="checkbox"
                                                :value="{{ $o->id }}"
                                                v-model="motivos_carrera" name="motivos_carrera[]">
-                                        <label for="motivos_carrera{{ $o->id }}">{{ utf8_encode($o->nombre) }}</label>
+                                        <label for="motivos_carrera{{ $o->id }}">{{ encode($o->nombre) }}</label>
                                     </div>
                                 @endforeach
                             </div>
@@ -164,7 +164,7 @@
                                         <input id="motivos_universidad{{ $o->id }}" class="magic-checkbox" type="checkbox"
                                                :value="{{ $o->id }}"
                                                v-model="motivos_universidad" name="motivos_universidad[]">
-                                        <label for="motivos_universidad{{ $o->id }}">{{ utf8_encode($o->nombre) }}</label>
+                                        <label for="motivos_universidad{{ $o->id }}">{{ encode($o->nombre) }}</label>
                                     </div>
                                 @endforeach
                             </div>
@@ -174,7 +174,7 @@
                                         <input id="aspectos_apoyo{{ $o->id }}" class="magic-checkbox" type="checkbox"
                                                :value="{{ $o->id }}"
                                                v-model="aspectos_apoyo" name="aspectos_apoyo[]">
-                                        <label for="aspectos_apoyo{{ $o->id }}">{{ utf8_encode($o->nombre) }}</label>
+                                        <label for="aspectos_apoyo{{ $o->id }}">{{ encode($o->nombre) }}</label>
                                     </div>
                                 @endforeach
                             </div>
@@ -268,7 +268,7 @@
                                         <input id="actitudes{{ $o->id }}" class="magic-checkbox" type="checkbox"
                                                :value="{{ $o->id }}"
                                                v-model="actitudes" name="actitudes[]">
-                                        <label for="actitudes{{ $o->id }}">{{ utf8_encode($o->nombre) }}</label>
+                                        <label for="actitudes{{ $o->id }}">{{ encode($o->nombre) }}</label>
                                     </div>
                                 @endforeach
                             </div>
@@ -332,7 +332,7 @@
                                         <input id="actividades_ocio{{ $o->id }}" class="magic-checkbox" type="checkbox"
                                                :value="{{ $o->id }}"
                                                v-model="actividades_ocio" name="actividades_ocio[]">
-                                        <label for="actividades_ocio{{ $o->id }}">{{ utf8_encode($o->nombre) }}</label>
+                                        <label for="actividades_ocio{{ $o->id }}">{{ encode($o->nombre) }}</label>
                                     </div>
                                 @endforeach
                             </div>
@@ -416,7 +416,7 @@
                                         <input id="dispositivo_electronico{{ $o->id }}" class="magic-checkbox" type="checkbox"
                                                :value="{{ $o->id }}"
                                                v-model="dispositivo_electronico" name="dispositivo_electronico[]">
-                                        <label for="dispositivo_electronico{{ $o->id }}">{{ utf8_encode($o->nombre) }}</label>
+                                        <label for="dispositivo_electronico{{ $o->id }}">{{ encode($o->nombre) }}</label>
                                     </div>
                                 @endforeach
                             </div>

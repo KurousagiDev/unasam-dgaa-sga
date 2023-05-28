@@ -47,8 +47,8 @@ class VerificacionController extends Controller
                     ->where('Semestre', '<', $curso->semestre)
                     ->count() + 1;
             $curso->fecha_registro = Carbon::parse($curso->fecha_registro)->format('d/m/Y H:m:i');
-            $curso->nombre = utf8_encode($curso->curso ? $curso->curso->Nombre : '--');
-            $curso->ciclo = utf8_encode($curso->curso ? $curso->curso->Ciclo : '--');
+            $curso->nombre = encode($curso->curso ? $curso->curso->Nombre : '--');
+            $curso->ciclo = encode($curso->curso ? $curso->curso->Ciclo : '--');
             $curso->creditos = $curso->curso ? $curso->curso->NumeroCreditos : '--';
             unset($curso->curso);
             return $curso;

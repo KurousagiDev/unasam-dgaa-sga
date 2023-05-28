@@ -45,12 +45,12 @@
                         <tbody>
                         @foreach($matriculados as $matriculado)
                             <tr>
-                                <td>{{ utf8_encode($matriculado->nombre_carrera) }}</td>
+                                <td>{{ encode($matriculado->nombre_carrera) }}</td>
                                 <td>{{ $matriculado->sede_matricula}}</td>
                                 <td>{{ $matriculado->tipo_documento}}</td>
                                 <td>{{ $matriculado->numero_documento}}</td>
-                                <td>{{ utf8_encode($matriculado->apellido_paterno)}}</td>
-                                <td>{{ utf8_encode($matriculado->apellido_materno)}}</td>
+                                <td>{{ encode($matriculado->apellido_paterno)}}</td>
+                                <td>{{ encode($matriculado->apellido_materno)}}</td>
                                 <td style="white-space: nowrap">{{ $matriculado->nombres}}</td>
                                 <td>{{ $matriculado->nota_promedio}}</td>
                                 <td>{{ $matriculado->escala_pago}}</td>

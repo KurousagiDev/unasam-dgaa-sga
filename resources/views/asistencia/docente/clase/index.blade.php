@@ -24,13 +24,13 @@
             <div class="row">
 
                 <div class="col-md-4">
-                    <p><b>Docente: </b>{{utf8_encode($trabajador->NombreCompleto)}}</p>
+                    <p><b>Docente: </b>{{encode($trabajador->NombreCompleto)}}</p>
                 </div>
                 <div class="col-md-4">
-                    <p><b>Asignatura: </b>{{utf8_encode($curso->datoscurso->Nombre)}}</p>
+                    <p><b>Asignatura: </b>{{encode($curso->datoscurso->Nombre)}}</p>
                 </div>
                 <div class="col-md-4">
-                    <p><b>Créditos: </b>{{utf8_encode($curso->datoscurso->NumeroCreditos)}}</p>
+                    <p><b>Créditos: </b>{{encode($curso->datoscurso->NumeroCreditos)}}</p>
                 </div>
             </div>
             <hr>

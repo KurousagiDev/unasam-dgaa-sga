@@ -23,7 +23,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <table class="table table-bordered table-hover table-condensed">
-                            <thead class="bg-gray-dark">
+                            <thead>
                             <tr>
                                 <th>Semestre</th>
                                 <th>Cursos</th>

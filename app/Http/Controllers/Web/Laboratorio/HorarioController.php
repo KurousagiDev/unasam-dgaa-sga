@@ -41,7 +41,7 @@ class HorarioController extends Controller
 
         $ambientes->map(function ($ambiente) {
             $ambiente->seleccionado = false;
-            $ambiente->nombre = utf8_encode($ambiente->nombre);
+            $ambiente->nombre = encode($ambiente->nombre);
             return $ambiente;
         });
 

@@ -1,10 +1,10 @@
 @extends('layout.principal')
-@section('pagetitle','Crear ficha de salud - ' . utf8_encode($trabajador->NombreCompleto))
+@section('pagetitle','Crear ficha de salud - ' . encode($trabajador->NombreCompleto))
 @section('title')
     <h1 class="page-header text-overflow">Fichas de salud</h1>
 @endsection
 @section('breadcrumb')
-    <li>{{utf8_encode($trabajador->NombreCompleto)}}</li>
+    <li>{{encode($trabajador->NombreCompleto)}}</li>
     <li class="active">Agregar</li>
 @endsection
 @section('content')
@@ -48,7 +48,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-8">
-                                <h5 class="text-thin">{{utf8_encode($trabajador->NombreCompleto)}}</h5>
+                                <h5 class="text-thin">{{encode($trabajador->NombreCompleto)}}</h5>
                             </div>
                         </div>
                         <div class="row">
@@ -63,7 +63,7 @@
                                 <div class="form-group">
                                     <label for="direccion" class="control-label">Dirección: </label>
                                     <input type="text" class="form-control" id="direccion" name="direccion"
-                                           value="{{utf8_encode($trabajador->Direccion)}}" required>
+                                           value="{{encode($trabajador->Direccion)}}" required>
                                 </div>
                             </div>
                         </div>
@@ -130,7 +130,7 @@
                                     <textarea rows="5" type="text" class="form-control" id="enfermedad_inmunologica"
                                               maxlength="255"
                                               name="ficha[enfermedad_inmunologica]"
-                                              v-model="enfermedad_inmunologica">{{utf8_encode($ficha->enfermedad_inmunologica)}}</textarea>
+                                              v-model="enfermedad_inmunologica">{{encode($ficha->enfermedad_inmunologica)}}</textarea>
                                 </div>
                             </div>
                         </div>
@@ -148,7 +148,7 @@
                                 <div class="form-group">
                                     <label for="otros" class="control-label">Otros: </label>
                                     <textarea rows="5" type="text" class="form-control" id="otros" maxlength="255"
-                                              name="ficha[otros]" v-model="otros">{{utf8_encode($ficha->otros)}}</textarea>
+                                              name="ficha[otros]" v-model="otros">{{encode($ficha->otros)}}</textarea>
                                 </div>
                             </div>
                         </div>

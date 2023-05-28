@@ -78,7 +78,7 @@
 									<label for="direccion" class="control-label">Dirección: <span
 														class="text-danger">*</span></label>
 									<input type="text" class="form-control" id="direccion" name="direccion"
-										   value="{{utf8_encode($entrega->direccion)}}" required>
+										   value="{{encode($entrega->direccion)}}" required>
 								</div>
 							</div>
 						</div>
@@ -86,19 +86,19 @@
 							<div class="col-md-4">
 								<div class="form-group">
 									<label for="centro_poblado" class="control-label">Centro poblado: </label>
-									<input type="text" class="form-control" id="centro_poblado" name="centro_poblado" value="{{utf8_encode($entrega->centro_poblado)}}">
+									<input type="text" class="form-control" id="centro_poblado" name="centro_poblado" value="{{encode($entrega->centro_poblado)}}">
 								</div>
 							</div>
 							<div class="col-md-4">
 								<div class="form-group">
 									<label for="cacerio" class="control-label">Cacerio: </label>
-									<input type="text" class="form-control" id="cacerio" name="cacerio" value="{{utf8_encode($entrega->cacerio)}}">
+									<input type="text" class="form-control" id="cacerio" name="cacerio" value="{{encode($entrega->cacerio)}}">
 								</div>
 							</div>
 							<div class="col-md-4">
 								<div class="form-group">
 									<label for="aahh" class="control-label">AA HH: </label>
-									<input type="text" class="form-control" id="aahh" name="aahh" value="{{utf8_encode($entrega->aahh)}}">
+									<input type="text" class="form-control" id="aahh" name="aahh" value="{{encode($entrega->aahh)}}">
 								</div>
 							</div>
 						</div>
@@ -220,7 +220,7 @@
                         this.departamentos = response.data;
                         if (!this.loaded.departamento) {
 							@if($entrega->ubigeo)
-                                this.departamento = '{{utf8_encode($entrega->ubigeo->departamento)}}';
+                                this.departamento = '{{encode($entrega->ubigeo->departamento)}}';
 							@endif
                         } else {
                             this.departamento = response.data.length > 0 ? response.data[0].departamento : '';
@@ -237,7 +237,7 @@
                         this.provincias = response.data;
                         if (!this.loaded.provincia) {
 							@if($entrega->ubigeo)
-                                this.provincia = '{{utf8_encode($entrega->ubigeo->provincia)}}';
+                                this.provincia = '{{encode($entrega->ubigeo->provincia)}}';
 							@endif
                         } else {
                             this.provincia = response.data.length > 0 ? response.data[0].provincia : '';
@@ -254,7 +254,7 @@
                         this.distritos = response.data;
                         if (!this.loaded.distrito) {
 							@if($entrega->ubigeo)
-                                this.distrito = '{{utf8_encode($entrega->ubigeo->distrito)}}';
+                                this.distrito = '{{encode($entrega->ubigeo->distrito)}}';
 							@endif
                         } else {
                             this.distrito = response.data.length > 0 ? response.data[0].distrito : '';

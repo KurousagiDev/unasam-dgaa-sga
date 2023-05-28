@@ -45,13 +45,13 @@
                     </tr>
                     <tr>
                         <th>Docente</th>
-                        <td colspan="6">{{utf8_encode($trabajador->NombreCompleto)}}</td>
+                        <td colspan="6">{{encode($trabajador->NombreCompleto)}}</td>
                     </tr>
                     <tr>
                         <th>Asignatura</th>
-                        <td colspan="4" width="60%">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
+                        <td colspan="4" width="60%">{{encode($curso->datoscurso->Nombre)}}</td>
                         <th>Créditos</th>
-                        <td>{{utf8_encode($curso->datoscurso->NumeroCreditos)}}</td>
+                        <td>{{encode($curso->datoscurso->NumeroCreditos)}}</td>
                     </tr>
                     <tr>
                         <th>Escuela</th>

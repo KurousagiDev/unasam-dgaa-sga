@@ -78,13 +78,13 @@
                                     <tr>
                                         <th style="vertical-align: middle" class="text-center" width="15%"
                                             rowspan="{{$categoria->preguntas()->count()+$categoria->alternativas()->count()}}">
-                                            {{utf8_encode($categoria->descripcion)}}</th>
-                                        <th colspan="3">{{utf8_encode($categoria->preguntas->first()->descripcion)}}</th>
+                                            {{encode($categoria->descripcion)}}</th>
+                                        <th colspan="3">{{encode($categoria->preguntas->first()->descripcion)}}</th>
                                     </tr>
                                     @foreach($categoria->preguntas->first()->alternativas as $key=>$alternativa)
                                         <tr>
                                             <td class="pad-hor"
-                                                width="70%">{{utf8_encode($alternativa->descripcion)}}</td>
+                                                width="70%">{{encode($alternativa->descripcion)}}</td>
                                             <td class="pad-no"
                                                 colspan="{{$alternativa->valor == 0 || $alternativa->id==120?'1':'2'}}">
                                                 <input type="hidden"
@@ -115,13 +115,13 @@
                                     @if($categoria->preguntas()->count() > 1)
                                         @foreach($categoria->preguntas as $key=>$pregunta)
                                             <tr>
-                                                <th colspan="3">{{utf8_encode($pregunta->descripcion)}}</th>
+                                                <th colspan="3">{{encode($pregunta->descripcion)}}</th>
                                             </tr>
                                             @foreach($pregunta->alternativas as $key2=>$alternativa)
 
                                                 <tr>
                                                     <td class="pad-hor"
-                                                        width="70%">{{utf8_encode($alternativa->descripcion)}}</td>
+                                                        width="70%">{{encode($alternativa->descripcion)}}</td>
                                                     <td class="pad-no"
                                                         colspan="{{$alternativa->valor == 0 || $alternativa->id==120?'1':'2'}}">
                                                         <input type="hidden"

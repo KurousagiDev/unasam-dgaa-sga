@@ -55,7 +55,7 @@
                                 <label for="ciclo" class="control-label">Ciclo</label>
                                 <select class="form-control" id="ciclo" name="ciclo" v-model="curso.ciclo">
                                     @foreach($ciclos as $ciclo)
-                                        <option value="{{$ciclo->Ciclo}}">{{utf8_encode($ciclo->Descripcion)}}</option>
+                                        <option value="{{$ciclo->Ciclo}}">{{encode($ciclo->Descripcion)}}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -172,7 +172,7 @@
                                         <td class="text-center pad-no">
                                             <select class="form-control table-control" id="ciclo" name="ciclo" v-model="c.ciclo">
                                                 @foreach($ciclos as $ciclo)
-                                                    <option value="{{$ciclo->Ciclo}}">{{utf8_encode($ciclo->Ciclo)}}</option>
+                                                    <option value="{{$ciclo->Ciclo}}">{{encode($ciclo->Ciclo)}}</option>
                                                 @endforeach
                                             </select>
                                         </td>

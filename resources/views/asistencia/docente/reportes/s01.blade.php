@@ -42,13 +42,13 @@
                     </tr>
                     <tr>
                         <th>Docente</th>
-                        <td colspan="6">{{utf8_encode($trabajador->NombreCompleto)}}</td>
+                        <td colspan="6">{{encode($trabajador->NombreCompleto)}}</td>
                     </tr>
                     <tr>
                         <th>Asignatura</th>
-                        <td colspan="4" width="60%">{{utf8_decode($curso->datoscurso->Nombre)}}</td>
+                        <td colspan="4" width="60%">{{decode($curso->datoscurso->Nombre)}}</td>
                         <th>Créditos</th>
-                        <td>{{utf8_encode($curso->datoscurso->NumeroCreditos)}}</td>
+                        <td>{{encode($curso->datoscurso->NumeroCreditos)}}</td>
                     </tr>
                     <tr>
                         <th>Escuela</th>
@@ -132,7 +132,7 @@
                                         {{method_field('PATCH')}}
                                         <input id="tema_programado" name="tema_programado" class="form-control"
                                                style="width: 100% !important;" type="text"
-                                               value="{{utf8_encode($clase->tema)}}" required>
+                                               value="{{encode($clase->tema)}}" required>
                                 <td class="text-center">
                                     <button class="btn btn-mint btn-hover-mint" type="submit"><i class="fa fa-save"></i>
                                     </button>

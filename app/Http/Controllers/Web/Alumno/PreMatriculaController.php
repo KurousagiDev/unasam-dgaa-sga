@@ -59,7 +59,7 @@ class PreMatriculaController extends Controller
             $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
             $razon = $razon ? $razon->descripcion : '';
             return view('errors.401', compact('alumno', 'razon'));
-            abort(401, utf8_encode($razon));
+            abort(401, encode($razon));
         }
 
         if (!user()->administrador()) {
@@ -193,7 +193,7 @@ class PreMatriculaController extends Controller
         ]));;
 
         $cursos->map(function ($curso) {
-            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->nombre = encode($curso->nombre);
             return $curso;
         });
 
@@ -250,7 +250,7 @@ class PreMatriculaController extends Controller
 
         $rendimiento_audit = $rendimiento->toArray();
         unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
+        $rendimiento_audit['razon_eliminacion'] = decode('Eliminado normalmente');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 

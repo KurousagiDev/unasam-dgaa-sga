@@ -59,14 +59,14 @@
                                 <div class="form-group">
                                     <label for="nombre_familiar" class="control-label">Nombre de un familiar en caso de emergencia: <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="nombre_familiar" name="ficha[nombre_familiar]" v-model="nombre_familiar"
-                                    required value="{{utf8_encode($ficha->nombre_familiar)}}">
+                                    required value="{{encode($ficha->nombre_familiar)}}">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="telefono_familiar" class="control-label">Teléfono de un familiar en caso de emergencia: </label>
                                     <input type="text" class="form-control" id="telefono_familiar" name="ficha[telefono_familiar]" v-model="telefono_familiar"
-                                           required value="{{utf8_encode($ficha->telefono_familiar)}}">
+                                           required value="{{encode($ficha->telefono_familiar)}}">
                                 </div>
                             </div>
                         </div>
@@ -74,19 +74,19 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="departamento" class="control-label">Departamento: <span class="text-danger">*</span> </label>
-                                    <input type="text" value="{{utf8_encode($ficha->departamento)}}" class="form-control" id="departamento" name="ficha[departamento]" required v-model="departamento">
+                                    <input type="text" value="{{encode($ficha->departamento)}}" class="form-control" id="departamento" name="ficha[departamento]" required v-model="departamento">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="provincia" class="control-label">Provincia: <span class="text-danger">*</span> </label>
-                                    <input type="text" value="{{utf8_encode($ficha->provincia)}}" class="form-control" id="provincia" name="ficha[provincia]" required v-model="provincia">
+                                    <input type="text" value="{{encode($ficha->provincia)}}" class="form-control" id="provincia" name="ficha[provincia]" required v-model="provincia">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="distrito" class="control-label">Distrito: <span class="text-danger">*</span> </label>
-                                    <input type="text" value="{{utf8_encode($ficha->distrito)}}" class="form-control" id="distrito" name="ficha[distrito]" required v-model="distrito">
+                                    <input type="text" value="{{encode($ficha->distrito)}}" class="form-control" id="distrito" name="ficha[distrito]" required v-model="distrito">
                                 </div>
                             </div>
                         </div>
@@ -95,7 +95,7 @@
                                 <div class="form-group">
                                     <label for="Direccion" class="control-label">Dirección: <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="Direccion" name="user[Direccion]"
-                                           v-model="Direccion" value="{{utf8_encode(user()->Direccion)}}" required>
+                                           v-model="Direccion" value="{{encode(user()->Direccion)}}" required>
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -131,7 +131,7 @@
                             <div class="col-md-8">
                                     <div class="form-group">
                                     <label for="titulo" class="control-label">Título: <span class="text-danger">*</span> </label>
-                                    <input type="text" value="{{utf8_encode($ficha->titulo)}}" class="form-control"
+                                    <input type="text" value="{{encode($ficha->titulo)}}" class="form-control"
                                            id="titulo" name="ficha[titulo]" required v-model="titulo">
                                 </div>
                             </div>

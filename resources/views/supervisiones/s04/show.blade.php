@@ -97,8 +97,8 @@
                                     <tbody>
                                     <tr>
                                         <th style="vertical-align: middle" class="text-center" width="15%"
-                                            rowspan="{{$categoria->preguntas->count()*2}}">{{utf8_encode($categoria->descripcion)}}</th>
-                                        <th colspan="{{$categoria->preguntas->first()->alternativas->count()*2}}">{{utf8_encode($categoria->preguntas->first()->descripcion)}}</th>
+                                            rowspan="{{$categoria->preguntas->count()*2}}">{{encode($categoria->descripcion)}}</th>
+                                        <th colspan="{{$categoria->preguntas->first()->alternativas->count()*2}}">{{encode($categoria->preguntas->first()->descripcion)}}</th>
                                     </tr>
                                     <tr>
                                         @foreach($categoria->preguntas->first()->alternativas as $key=>$alternativa)
@@ -111,14 +111,14 @@
                                                 ->whereLoose('s07_id', $s07->id)
                                                 ->first()->cantidad:'--'}}
                                             </td>
-                                            <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
+                                            <td class="pad-hor">{{encode($alternativa->descripcion)}}</td>
                                         @endforeach
                                     </tr>
                                     <?php $categoria->preguntas->shift(); ?>
                                     @if($categoria->preguntas()->count() > 1)
                                         @foreach($categoria->preguntas as $key=>$pregunta)
                                             <tr>
-                                                <th colspan="{{$pregunta->alternativas->count()*2}}">{{utf8_encode($pregunta->descripcion)}}</th>
+                                                <th colspan="{{$pregunta->alternativas->count()*2}}">{{encode($pregunta->descripcion)}}</th>
                                             </tr>
                                             <tr>
                                                 @foreach($pregunta->alternativas as $key2=>$alternativa)
@@ -129,7 +129,7 @@
                                                 ->whereLoose('pregunta_id',$pregunta->id)->whereLoose('s07_id', $s07->id)
                                                 ->first()->cantidad:'--'}}
                                                     </td>
-                                                    <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
+                                                    <td class="pad-hor">{{encode($alternativa->descripcion)}}</td>
                                                 @endforeach
                                             </tr>
                                         @endforeach

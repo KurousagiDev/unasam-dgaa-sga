@@ -24,10 +24,10 @@
                         @if($key==0)
                             <tr>
                                 <td rowspan="{{count($generica->unidadescompetenciasgenericas)}}">
-                                    <b>CG{{$num+1}}. </b>{{utf8_encode($generica->descripcion)}}</td>
+                                    <b>CG{{$num+1}}. </b>{{encode($generica->descripcion)}}</td>
                                 @if($plan->escuela_id==(int)($unigenerica->escuela_id))
                                     <td><b>{{$unigenerica->codigo}}
-                                            .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
+                                            .</b> {{encode($unigenerica->descripcion)}}</td>
                                     <td>@foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $numc=>$curso)
                                             {{$curso->Nombre}}
                                         @endforeach
@@ -35,7 +35,7 @@
                                     <td>
                                         @foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $curso)
                                             @foreach($curso->capacidades as $cap=>$capacidad)
-                                                <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}}</p>
+                                                <p><b>{{$cap+1}}. </b>{{encode($capacidad->nombre)}}</p>
                                                 <br>
                                             @endforeach
                                         @endforeach
@@ -46,14 +46,14 @@
                             <tr>
                                 @if($plan->escuela_id==(int)($unigenerica->escuela_id))
                                     <td><b>{{$unigenerica->codigo}}
-                                            .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
+                                            .</b> {{encode($unigenerica->descripcion)}}</td>
                                     <td>@foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $numc=>$curso)
                                             {{$curso->Nombre}}
                                         @endforeach</td>
                                     <td>
                                         @foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $curso)
                                             @foreach($curso->capacidades as $cap=>$capacidad)
-                                                <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br>
+                                                <p><b>{{$cap+1}}. </b>{{encode($capacidad->nombre)}} <br>
                                                 </p>
                                             @endforeach
                                         @endforeach

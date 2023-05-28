@@ -55,7 +55,7 @@
                                     <i class="pli-consulting icon-lg icon-fw"></i>Registrar asistencia</a>
                                     @else
                                 <div class="alert-danger" style="border-radius: 5px">
-                                    {{utf8_decode($curso->estado)}}
+                                    {{decode($curso->estado)}}
                                 </div>
                                     @endif
                             </div>

@@ -46,7 +46,7 @@ class GeneradorHorariosController extends Controller
         ]));
 
         $cursos->map(function ($curso) {
-            $curso->curso = utf8_encode($curso->curso);
+            $curso->curso = encode($curso->curso);
             $curso->estado = $curso->programar == 0 ? false : true;
             $curso->enforzar_ambiente = $curso->enforzar_ambiente == 1 ? true : false;
             $curso->enforzar_horario = $curso->enforzar_horario == 1 ? true : false;
@@ -119,7 +119,7 @@ class GeneradorHorariosController extends Controller
                     , $distribucion->Grupo, $horario->hora_minima + 2, $horario->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null, 2));
 
                 if ($resultado != Null) {
-                    $mensaje = utf8_encode($resultado[0]->mensaje);
+                    $mensaje = encode($resultado[0]->mensaje);
                 } else {
                     $mensaje = "Error...";
                 }
@@ -144,7 +144,7 @@ class GeneradorHorariosController extends Controller
                                 , 1, $i, $horario->ambiente_id, 'T', $trabajador, 2));
                         }
                         if ($resultado != Null) {
-                            $mensaje = utf8_encode($resultado[0]->mensaje);
+                            $mensaje = encode($resultado[0]->mensaje);
                         } else {
                             $mensaje = "Error...";
                         }
@@ -168,7 +168,7 @@ class GeneradorHorariosController extends Controller
                                 , $distribucion->Grupo, $i, $horario->ambiente_id, 'P', $trabajador_practica, 2));
                         }
                         if ($resultado != Null) {
-                            $mensaje = utf8_encode($resultado[0]->mensaje);
+                            $mensaje = encode($resultado[0]->mensaje);
                         } else {
                             $mensaje = "Error...";
                         }
@@ -218,7 +218,7 @@ class GeneradorHorariosController extends Controller
 
         $ambientes->map(function ($ambiente) {
             $ambiente->seleccionado = false;
-            $ambiente->nombre = utf8_encode($ambiente->nombre);
+            $ambiente->nombre = encode($ambiente->nombre);
             return $ambiente;
         });
 

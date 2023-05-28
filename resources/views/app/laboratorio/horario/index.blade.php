@@ -63,7 +63,7 @@
                                             <option value="0" disabled>Seleccione un docente...</option>
                                             @foreach($docentes as $docente)
                                                 <option value="{{ $docente->Trabajador }}">
-                                                    {{ utf8_encode($docente->NombreCompleto) }}
+                                                    {{ encode($docente->NombreCompleto) }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -121,10 +121,10 @@
             <a href="{{route('laboratorio.horario.index', $laboratorio)}}" class="list-group-item">
                 <div class="media-left pos-rel">
                     <img class="img-circle img-xs" src="{{asset('images/square.png')}}"
-                         alt="{{utf8_encode($laboratorio->nombre)}}">
+                         alt="{{encode($laboratorio->nombre)}}">
                 </div>
                 <div class="media-body">
-                    <p class="mar-no">{{utf8_encode($laboratorio->nombre)}}</p>
+                    <p class="mar-no">{{encode($laboratorio->nombre)}}</p>
                 </div>
             </a>
         @endforeach

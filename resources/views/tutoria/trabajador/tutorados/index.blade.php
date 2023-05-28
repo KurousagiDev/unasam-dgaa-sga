@@ -102,10 +102,11 @@
             <td v-if="columnas[0].exportable">@{{ tutorado.alumno.codigo }}</td>
             <td v-if="columnas[1].exportable">@{{ tutorado.alumno.codigo }}</td>
             <td v-if="columnas[2].exportable">@{{ tutorado.alumno.nombre_completo }}</td>
-            <td v-if="columnas[3].exportable">@{{ tutorado.alumno.sexo }}</td>
-            <td v-if="columnas[4].exportable">@{{ tutorado.tiene_ficha?'Sí':'No' }}</td>
-            <td v-if="columnas[5].exportable">@{{ tutorado.seguimientos }}</td>
-            <td v-if="columnas[6].exportable">@{{ tutorado.informes }}</td>
+            <td v-if="columnas[3].exportable">@{{ tutorado.alumno.celular }}</td>
+            <td v-if="columnas[4].exportable">@{{ tutorado.alumno.sexo }}</td>
+            <td v-if="columnas[5].exportable">@{{ tutorado.tiene_ficha?'Sí':'No' }}</td>
+            <td v-if="columnas[6].exportable">@{{ tutorado.seguimientos }}</td>
+            <td v-if="columnas[7].exportable">@{{ tutorado.informes }}</td>
         </tr>
         </tbody>
     </table>
@@ -113,5 +114,5 @@
 
 @endsection
 @section('js')
-    <script src="{{asset('js/tutoria/trabajador/tutorados/index.js?2')}}"></script>
+    <script src="{{asset('js/tutoria/trabajador/tutorados/index.js?3')}}"></script>
 @endsection

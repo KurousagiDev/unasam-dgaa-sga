@@ -13,7 +13,7 @@
                         <img src="/images/unasam-logo2.png" style="height: 95px">
                     </div>
                     <div class="col-md-8">
-                        <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
+                        <p><b>SILABO DE {{encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
                     </div>
                     @if(user()->administrador())
                         <div class="col-md-2">
@@ -71,7 +71,7 @@
 
                 <div class="row">
                     <div class="col-md-5">
-                        <p><b>Docente:</b> {{utf8_encode($trabajador->NombreCompleto)}}</p>
+                        <p><b>Docente:</b> {{encode($trabajador->NombreCompleto)}}</p>
                     </div>
                     <div class="col-md-2">
                         <p><b>Condición:</b> {{$trabajador->condicion->Descripcion}}</p>
@@ -176,7 +176,7 @@
                                         <select class="form-control" v-model="silabo.tipoCompetencia" :disabled="modificable">
                                             <option value="0" selected>Seleccione...</option>
                                             @foreach($tipocompetencia as $tipo)
-                                                <option value="{{$tipo->id}}">{{utf8_encode($tipo->descripcion)}}</option>
+                                                <option value="{{$tipo->id}}">{{encode($tipo->descripcion)}}</option>
                                             @endforeach
                                         </select>
                                     </div>

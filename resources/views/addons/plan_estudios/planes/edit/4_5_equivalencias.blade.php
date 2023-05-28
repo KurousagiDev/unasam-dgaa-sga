@@ -26,7 +26,7 @@
                                         v-model="curricula_equivalente">
                                     @foreach($curriculas as $curricula)
                                         <option value="{{$curricula->Curricula}}">{{$curricula->Curricula }}
-                                            - {{utf8_encode($curricula->Descripcion)}}</option>
+                                            - {{encode($curricula->Descripcion)}}</option>
                                     @endforeach
                                 </select>
                             </div>

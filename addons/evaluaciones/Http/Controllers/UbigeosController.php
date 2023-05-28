@@ -22,21 +22,21 @@ class UbigeosController extends Controller
     }
     public function provincias($departamento)
     {
-        $departamento = utf8_decode($departamento);
+        $departamento = decode($departamento);
         $provincias = Ubigeo::provincias()->where('departamento', $departamento)->get();
         $provincias = $this->convierteModelosAObjeto($provincias);
         return $provincias;
     }
     public function distritos($provincia)
     {
-        $provincia = utf8_decode($provincia);
+        $provincia = decode($provincia);
         $distritos = Ubigeo::distritos()->where('provincia', $provincia)->get();
         $distritos = $this->convierteModelosAObjeto($distritos);
         return $distritos;
     }
     public function localidades($distrito)
     {
-        $distrito = utf8_decode($distrito);
+        $distrito = decode($distrito);
         $localidades = Ubigeo::localidades()->where('distrito', $distrito)->get();
         $localidades = $this->convierteModelosAObjeto($localidades);
         return $localidades;

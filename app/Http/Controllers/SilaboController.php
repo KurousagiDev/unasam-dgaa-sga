@@ -46,11 +46,11 @@ class SilaboController extends Controller
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
-                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-                    $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                    $curso->datoscurso->Nombre = encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->nombre_equipo_especializado = encode($curso->datoscurso->nombre_equipo_especializado),
                     $curso->curso_programado_id = $curso->CursoProgramado,
 
-                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                    $curso->datoscurso->Mascara = encode($curso->datoscurso->Mascara),
                     $curso->docente = $curso->Trabajador,
                     $curso->seccion = $curso->Seccion,
                     $curso->silabo = Silabo::where([
@@ -82,14 +82,14 @@ class SilaboController extends Controller
         $cursos->map(function ($curso, $key) {
             return [
                 $curso->escuela_id = $curso->Escuela,
-                $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                $curso->nombre_docente = encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
                 $curso->nombre_curso = $curso->datoscurso->Nombre,
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
-                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
-                $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                $curso->datoscurso->Nombre = encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara = encode($curso->datoscurso->Mascara),
+                $curso->datoscurso->nombre_equipo_especializado = encode($curso->datoscurso->nombre_equipo_especializado),
 
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,

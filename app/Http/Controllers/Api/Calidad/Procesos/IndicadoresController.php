@@ -32,7 +32,7 @@ class IndicadoresController extends Controller
 
         $proceso = collect([
             'id' => $proceso->id,
-            'nombre' => utf8_encode($proceso->nombre),
+            'nombre' => encode($proceso->nombre),
             'color' => $proceso->color,
             'indicadores' => $this->convierteModelosAObjeto($proceso->indicadores)
         ]);
@@ -91,11 +91,11 @@ class IndicadoresController extends Controller
         $indicador->periodos = $this->convierteModelosAObjeto($indicador->periodos()->get());
         $indicador->variables = $this->convierteModelosAObjeto($indicador->variables()->get());
 
-        $indicador->nombre = utf8_encode($indicador->nombre);
-        $indicador->objetivo = utf8_encode($indicador->objetivo);
-        $indicador->numerador = utf8_encode($indicador->numerador);
-        $indicador->denominador = utf8_encode($indicador->denominador);
-        $proceso->nombre = utf8_encode($proceso->nombre);
+        $indicador->nombre = encode($indicador->nombre);
+        $indicador->objetivo = encode($indicador->objetivo);
+        $indicador->numerador = encode($indicador->numerador);
+        $indicador->denominador = encode($indicador->denominador);
+        $proceso->nombre = encode($proceso->nombre);
 
         $valores = $indicador->obtenerValores();
 
@@ -114,9 +114,9 @@ class IndicadoresController extends Controller
         $this->authorizeForUser(user(), 'edit', $indicador);
 
         $data = $request->all();
-        $data['objetivo'] = utf8_decode($data['objetivo']);
+        $data['objetivo'] = decode($data['objetivo']);
         $indicador->update($data);
-        $indicador->objetivo = utf8_encode($data->objetivo);
+        $indicador->objetivo = encode($data->objetivo);
         return compact('indicador');
     }
 

@@ -31,6 +31,20 @@ class TutoresController extends Controller
         }
         return compact('docentes', 'semestre', 'departamentos', 'semestres', 'departamento', 'semestre');
     }
+    public function monitoreo($departamento, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+
+        $docentes = DB::connection('sqlsrv')->select('EXEC tutoria.kw_departamento_seguimientos_index ?,?', [$departamento, $semestre]);
+        $docentes = $this->convierteConsultaAObjeto($docentes);
+        list($departamentos, $semestres) = $this->inicializarSelectorDepartamentos();
+        $departamento = (integer)$departamento;
+
+        if($departamento == 45){
+            $docentes = $docentes->whereLoose('tiene_carga', true)->values();
+        }
+        return compact('docentes', 'semestre', 'departamentos', 'semestres', 'departamento', 'semestre');
+    }
 
     /**
      * Show the form for creating a new resource.

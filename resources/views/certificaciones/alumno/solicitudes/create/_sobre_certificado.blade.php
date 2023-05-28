@@ -5,7 +5,7 @@
         <select name="tipo_id" class="form-control" v-model="certificado.tipo_id">
             @foreach($tipos as $tipo)
                 <option value="{{$tipo->id}}">
-                    Para {{utf8_encode($tipo->descripcion)}}
+                    Para {{encode($tipo->descripcion)}}
                 </option>
             @endforeach
         </select>

@@ -44,6 +44,8 @@
                     @include('layouts.tutoria.menubar._autoridades.director_departamento')
                 @elseif(user()->esDirectorEscuela())
                     @include('layouts.tutoria.menubar._autoridades.director_escuela')
+                @elseif (user()->esPersonalBienestar())
+                    @include('layouts.tutoria.menubar._autoridades.bienestar')
                 @else
                     @include('layouts.tutoria.menubar.autoridades')
                 @endif

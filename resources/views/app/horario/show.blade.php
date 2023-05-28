@@ -68,8 +68,8 @@
                                 <td style="background:{{$cabecera->codigo }}">{{$key +1 }}</td>
                                 <td style="background:{{$cabecera->codigo }}"></td>
                                 <td style="border-color: #7f7f7f">{{$cabecera->curso }}</td>
-                                <td style="border-color: #7f7f7f">{{utf8_encode($cabecera->nombrecurso) }}</td>
-                                <td style="border-color: #7f7f7f">{{utf8_encode($cabecera->nombrecompleto) }}</td>
+                                <td style="border-color: #7f7f7f">{{encode($cabecera->nombrecurso) }}</td>
+                                <td style="border-color: #7f7f7f">{{encode($cabecera->nombrecompleto) }}</td>
                                 <td style="border-color: #7f7f7f">{{$cabecera->creditos }}</td>
                                 <td style="border-color: #7f7f7f">{{$cabecera->horasteoria }}</td>
                                 <td style="border-color: #7f7f7f">{{$cabecera->horaspractica }}</td>

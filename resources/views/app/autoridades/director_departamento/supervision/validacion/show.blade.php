@@ -47,7 +47,7 @@
                 <h4 class="text-justify">
                     Mediante el presente documento, el Director del Departamento Académico de {{$departamento->nombre}},
                     hace constar que el
-                    docente {{utf8_encode($docente->NombreCompleto)}} ha completado el proceso de validación de preactas para el
+                    docente {{encode($docente->NombreCompleto)}} ha completado el proceso de validación de preactas para el
                     semestre {{$semestre}} según especificado a continuación.
                 </h4>
             </div>

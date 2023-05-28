@@ -33,7 +33,7 @@
                     <tbody>
                     <tr>
                         <th width="50%">Apellidos y Nombres del docente</th>
-                        <td width="50%">{{utf8_encode($tutorado->tutor->trabajador->NombreCompleto)}}</td>
+                        <td width="50%">{{encode($tutorado->tutor->trabajador->NombreCompleto)}}</td>
                     </tr>
                     <tr>
                         <th>DNI del docente</th>

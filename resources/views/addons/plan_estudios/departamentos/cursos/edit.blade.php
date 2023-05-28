@@ -6,7 +6,7 @@
     <li>
         <a href="#">{{$departamento->nombre}}</a>
     </li>
-    <li class="active">{{utf8_decode($curso->Nombre)}}</li>
+    <li class="active">{{decode($curso->Nombre)}}</li>
 @endsection
 @section('content')
     <div class="row" id="app">
@@ -23,7 +23,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {!! utf8_encode(nl2br($curso->resumen)) !!}
+                            {!! encode(nl2br($curso->resumen)) !!}
                         </div>
                     </div>
                     <div class="row">
@@ -48,7 +48,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            {{utf8_encode($curso->unidad_competencia->descripcion)}}
+                            {{encode($curso->unidad_competencia->descripcion)}}
                         </div>
                     </div>
                     <div class="row">
@@ -60,7 +60,7 @@
                         <div class="col-md-12">
                             <ul>
                                 @foreach($curso->capacidades as $capacidad)
-                                    <li>{{utf8_encode($capacidad->nombre)}}</li>
+                                    <li>{{encode($capacidad->nombre)}}</li>
                                 @endforeach
                             </ul>
                         </div>
@@ -73,7 +73,7 @@
                             <div class="col-md-12">
                                 <ul>
                                     @foreach($curso->problemas as $problema)
-                                        <li>{{utf8_encode($problema->descripcion)}}</li>
+                                        <li>{{encode($problema->descripcion)}}</li>
                                     @endforeach
                                 </ul>
                             </div>
@@ -122,7 +122,7 @@
                                                   method="POST">
                                                 {{csrf_field()}}
                                                 {{method_field('DELETE')}}
-                                                {{utf8_encode($observacion->observacion)}}
+                                                {{encode($observacion->observacion)}}
                                                 <button class="btn btn-icon btn-flat-danger fa fa-remove">
                                                     <ui-tooltip>Eliminar observación</ui-tooltip>
                                                 </button>

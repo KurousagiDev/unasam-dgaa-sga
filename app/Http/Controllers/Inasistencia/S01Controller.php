@@ -133,7 +133,7 @@ class S01Controller extends Controller
         if($request->has('tema_programado')){
             $tema_programado=$request->get('tema_programado');
 
-            $clase->update(['tema'=>utf8_decode($tema_programado),'tema_programado'=>utf8_decode($tema_programado)]);
+            $clase->update(['tema'=>decode($tema_programado),'tema_programado'=>decode($tema_programado)]);
             return back()->with('mensaje','Tema guardado');
 
         }else{

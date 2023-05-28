@@ -8,7 +8,7 @@
 @foreach($plan->tipo_ambiente as $key=>$ambiente)
     <div class="row pad-lft no-break" style="page-break-inside: avoid !important;">
         <div class="col-xs-12">
-            <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
+            <p><b>12.2.{{$key+1}}. {{encode($ambiente->descripcion)}}</b></p><br>
         </div>
         <div class="col-xs-12">
             <table class="table table-bordered table-condensed"
@@ -27,14 +27,14 @@
                         <td>
                             <ul>
                                 @foreach($infra->mobiliario as $mobi)
-                                    <li>{{utf8_encode($mobi->descripcion)}}</li>
+                                    <li>{{encode($mobi->descripcion)}}</li>
                                 @endforeach
                             </ul>
                         </td>
                         <td>
                             <ul>
                                 @foreach($infra->equipamiento as $equi)
-                                    <li>{{utf8_encode($equi->descripcion)}}</li>
+                                    <li>{{encode($equi->descripcion)}}</li>
                                 @endforeach
                             </ul>
                         </td>
@@ -64,7 +64,7 @@
             @foreach($plan->recursosdidacticos as $recurso)
                 <tr align="center">
                     <td>{{$recurso->cantidad}}</td>
-                    <td>{{utf8_encode($recurso->descripcion)}}</td>
+                    <td>{{encode($recurso->descripcion)}}</td>
                 </tr>
             @endforeach
             </tbody>
@@ -136,7 +136,7 @@
             <tr class="bg-gray">
                 @foreach($plan->areasdesempenio as $area)
                     <th style="font-size:16px" colspan="{{count($area->competenciasespecificas)}}">
-                        {{ utf8_encode($area->descripcion) }}
+                        {{ encode($area->descripcion) }}
                     </th>
                 @endforeach
             </tr>

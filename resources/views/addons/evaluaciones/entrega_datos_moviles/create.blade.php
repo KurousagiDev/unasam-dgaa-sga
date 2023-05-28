@@ -73,7 +73,7 @@
                                 <div class="form-group">
                                     <label for="localidad" class="control-label">Localidad: </label>
                                     <input type="text" class="form-control" id="localidad" name="localidad"
-                                           value="{{utf8_encode($entrega->localidad)}}">
+                                           value="{{encode($entrega->localidad)}}">
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -81,7 +81,7 @@
                                     <label for="direccion" class="control-label">Dirección: <span
                                                 class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="direccion" name="direccion"
-                                           value="{{utf8_encode($entrega->direccion)}}" required>
+                                           value="{{encode($entrega->direccion)}}" required>
                                 </div>
                             </div>
                         </div>

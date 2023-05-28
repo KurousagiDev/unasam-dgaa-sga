@@ -18,8 +18,8 @@ class CriteriosController extends Controller
     {
 
         $data = $request->all();
-     //   $data['nombre'] = utf8_decode($data['nombre']);
-        //$data['descripcion'] = utf8_decode($data['descripcion']);
+     //   $data['nombre'] = decode($data['nombre']);
+        //$data['descripcion'] = decode($data['descripcion']);
         $criterio = Criterio::create($data);
 
         return $criterio;
@@ -35,8 +35,8 @@ class CriteriosController extends Controller
     {
         $criterio = Criterio::findOrFail($criterio);
         $data = $request->all();
-        $data['nombre'] = utf8_decode($data['nombre']);
-        $data['descripcion'] = utf8_decode($data['descripcion']);
+        $data['nombre'] = decode($data['nombre']);
+        $data['descripcion'] = decode($data['descripcion']);
         $criterio->update($data);
 
         return $this->convierteModelosAObjeto($criterio->resultado->criterios);

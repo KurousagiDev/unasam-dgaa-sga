@@ -42,7 +42,7 @@ class AlumnoPolicy
     public function ver_reportes_academicos($usuario, $alumno)
     {
         if (guard() == 'admin') {
-            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && !user()->esConsultas();
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) /*&& !user()->esConsultas()*/;
         }
         if (guard() == 'docente') {
             return false;
@@ -91,7 +91,9 @@ class AlumnoPolicy
         if (is_null($semestre)) {
             $semestre = config('settings.semestre');
         }
-
+        if($usuario->esConsultas()){
+            return false;
+        }
         $permitido = $semestre === config('settings.semestre');
         //Proceso
         $proceso = $alumno->escuela->procesos()->wherePivot('permitido', true)->wherePivot('semestre_id', $semestre)
@@ -107,13 +109,18 @@ class AlumnoPolicy
         $permitido = $permitido &&  (!!$estado && $estado->puede_matricularse);
 
         if (guard() == 'admin') {
-            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.matricula');
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && (config('settings.matricula') || config('settings.matricula_extemporanea'));
         }
-        return $usuario->id == $alumno->id && config('settings.matricula') && $permitido;
+        if (guard() == 'docente') {
+            return false;
+        }
+        return $usuario->id == $alumno->id && (config('settings.matricula') && !config('settings.matricula_extemporanea')) && $permitido;
         // abort(403, 'Es de otro semestre');
         // abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-        // abort(403, utf8_encode($estado?$estado->detalle_estado->descripcion:'Sin estado'));
+        // abort(403, encode($estado?$estado->detalle_estado->descripcion:'Sin estado'));
     }
+
+    
 
     public function prematricular($usuario, Alumno $alumno)
     {
@@ -222,7 +229,7 @@ class AlumnoPolicy
 
         if (!$permiso) {
             $razon = !is_null($estado) ? $estado->detalle_estado->descripcion : 'No tiene permiso para acceder a esta página';
-            abort(403, utf8_encode($razon));
+            abort(403, encode($razon));
         }
         return true;
     }

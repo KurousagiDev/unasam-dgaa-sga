@@ -26,8 +26,8 @@ class ReporteEscuelaController extends Controller
             $alumnos = $this->getAlumnosDesaprobadosVeces($escuela, $veces);
 
             array_map(function ($alumno) {
-                $alumno->nombres = utf8_encode($alumno->nombres);
-                $alumno->curso = utf8_encode($alumno->curso);
+                $alumno->nombres = encode($alumno->nombres);
+                $alumno->curso = encode($alumno->curso);
                 $alumno->esta_matriculado = !Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2017-2')
                     ->where('curso', $alumno->codigo_curso)->get()->isEmpty();
                 return $alumno;
@@ -55,8 +55,8 @@ class ReporteEscuelaController extends Controller
             $alumnos = $this->getAlumnos($escuela);
 
             array_map(function ($alumno) {
-                $alumno['NombreCompleto'] = utf8_encode($alumno['NombreCompleto']);
-                $alumno['Direccion'] = utf8_encode($alumno['Direccion']);
+                $alumno['NombreCompleto'] = encode($alumno['NombreCompleto']);
+                $alumno['Direccion'] = encode($alumno['Direccion']);
                 return $alumno;
             }, $alumnos);
 
@@ -94,8 +94,8 @@ class ReporteEscuelaController extends Controller
         //  dd($alumnos->items());
         $alumnos->load('alumno');
         $alumnos->transform(function ($alumno) {
-            $alumno->alumno->NombreCompleto = utf8_encode($alumno->alumno->NombreCompleto);
-            $alumno->alumno->Direccion = utf8_encode($alumno->alumno->Direccion);
+            $alumno->alumno->NombreCompleto = encode($alumno->alumno->NombreCompleto);
+            $alumno->alumno->Direccion = encode($alumno->alumno->Direccion);
             return $alumno;
         });
         return view('pages.admin.fotos_general', compact('alumnos'));
@@ -125,7 +125,7 @@ class ReporteEscuelaController extends Controller
         ]));
 
         $cursos->map(function ($curso) {
-            $curso->curso = utf8_encode($curso->curso);
+            $curso->curso = encode($curso->curso);
             return $curso;
         });
 
@@ -182,8 +182,8 @@ class ReporteEscuelaController extends Controller
         }])->get()->toArray();
 
         array_map(function ($alumno) {
-            $alumno['NombreCompleto'] = utf8_encode($alumno['NombreCompleto']);
-            $alumno['Direccion'] = utf8_encode($alumno['Direccion']);
+            $alumno['NombreCompleto'] = encode($alumno['NombreCompleto']);
+            $alumno['Direccion'] = encode($alumno['Direccion']);
             return $alumno;
         }, $alumnos);
         return $alumnos;

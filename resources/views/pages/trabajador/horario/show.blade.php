@@ -31,7 +31,7 @@
         </div>
         <div class="row">
             <div class="col-xs-8">
-                <h3>{{utf8_encode($trabajador->NombreCompleto)}}
+                <h3>{{encode($trabajador->NombreCompleto)}}
                     <small>{{$trabajador->getId()}}</small>
                 </h3>
             </div>
@@ -63,9 +63,9 @@
                     <td> 0{{ $color }}</td>
                     <td style="background:{{ $cab->codigo }}"></td>
                     <td>{{ $cab->curricula }}-{{ $cab->curso }}</td>
-                    <td>{{ utf8_encode(App\Escuela::find($cab->escuela)->nombre) }}</td>
+                    <td>{{ encode(App\Escuela::find($cab->escuela)->nombre) }}</td>
                     <td>{{ $cab->seccion }}</td>
-                    <td>{{ utf8_encode($cab->nombrecurso) }}</td>
+                    <td>{{ encode($cab->nombrecurso) }}</td>
                     <td>{{ $cab->creditos }}</td>
                     <td>{{ $cab->horasteoria }}</td>
                     <td>{{ $cab->horaspractica }}</td>

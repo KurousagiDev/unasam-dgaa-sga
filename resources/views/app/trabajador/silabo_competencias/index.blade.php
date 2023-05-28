@@ -61,7 +61,7 @@
 
             <div class="row">
                 <div class="col-md-5">
-                    <p><b>Docente:</b> {{utf8_encode($trabajador->NombreCompleto)}}</p>
+                    <p><b>Docente:</b> {{encode($trabajador->NombreCompleto)}}</p>
                 </div>
                 <div class="col-md-2">
                     <p><b>Condición:</b> {{$trabajador->condicion->Descripcion}}</p>
@@ -167,7 +167,7 @@
                                         <select class="form-control" v-model="silabo.tipocompetencia" disabled>
 
                                             @foreach($tipocompetencia as $tipo)
-                                                <option value="{{$tipo->id}}">{{utf8_encode($tipo->descripcion)}}</option>
+                                                <option value="{{$tipo->id}}">{{encode($tipo->descripcion)}}</option>
                                             @endforeach
                                         </select>
                                     </div>

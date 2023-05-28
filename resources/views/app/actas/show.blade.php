@@ -36,7 +36,7 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <h4>{{utf8_encode($curso_programado->trabajador->NombreCompleto)}}</h4>
+                <h4>{{encode($curso_programado->trabajador->NombreCompleto)}}</h4>
             </div>
         </div>
         <div class="row">

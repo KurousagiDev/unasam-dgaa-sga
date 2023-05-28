@@ -38,7 +38,7 @@ class SolicitudController extends Controller
 
         $excepcionalidades = Excepcionalidad::select('id', 'descripcion', 'descuento')->activos()->get();
         $excepcionalidades->map(function ($excepcionalidad) {
-            return $excepcionalidad->descripcion = utf8_encode($excepcionalidad->descripcion);
+            return $excepcionalidad->descripcion = encode($excepcionalidad->descripcion);
         });
 
         $alumno->semestres_estudiados_count = $alumno->rendimientos()->distinct('Semestre')->pluck('Semestre')->count();

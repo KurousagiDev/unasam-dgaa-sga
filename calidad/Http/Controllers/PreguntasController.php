@@ -18,8 +18,8 @@ class PreguntasController extends Controller
     {
 
         $data = $request->all();
-     //   $data['nombre'] = utf8_decode($data['nombre']);
-        //$data['descripcion'] = utf8_decode($data['descripcion']);
+     //   $data['nombre'] = decode($data['nombre']);
+        //$data['descripcion'] = decode($data['descripcion']);
         $pregunta = Pregunta::create($data);
 
         return $pregunta;
@@ -35,8 +35,8 @@ class PreguntasController extends Controller
     {
         $pregunta = Pregunta::findOrFail($pregunta);
         $data = $request->all();
-        $data['nombre'] = utf8_decode($data['nombre']);
-        $data['descripcion'] = utf8_decode($data['descripcion']);
+        $data['nombre'] = decode($data['nombre']);
+        $data['descripcion'] = decode($data['descripcion']);
         $pregunta->update($data);
 
         return $this->convierteModelosAObjeto($pregunta->criterio->preguntas);

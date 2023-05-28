@@ -28,7 +28,9 @@ class CheckIfEncuestaLlena
     public function handle($request, Closure $next)
     {
         if (guard() == 'docente') {
-
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 38)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
             /*
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 11)->get()->isEmpty()) {
@@ -46,11 +48,9 @@ class CheckIfEncuestaLlena
             return $next($request);
         }
         if (guard() == 'alumno') {
-            
-            /*
-            if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
-                return redirect('/evaluaciones/fe_retorno_clases/create');
-            }*/
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 38)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
         }
         return $next($request);
     }

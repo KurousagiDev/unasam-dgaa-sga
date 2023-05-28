@@ -121,7 +121,7 @@
                 <h4 style="font-weight: 300 !important;font-size:35px;">
                     <b>Resoluciones de aprobación:</b>
                     @foreach($plan->resoluciones as $resolucion)
-                        <br><br>- {{utf8_encode($resolucion->descripcion)}}
+                        <br><br>- {{encode($resolucion->descripcion)}}
                     @endforeach
                 </h4>
             </div>
@@ -161,9 +161,9 @@
                 <tbody>
                 @foreach($plan->controldocumentos as $control)
                     <tr>
-                        <td class="text-center">{{utf8_encode($control->accion)}}</td>
-                        <td class="text-center">{{utf8_encode($control->cargo)}}</td>
-                        <td class="text-center">{{utf8_encode($control->nombre)}}</td>
+                        <td class="text-center">{{encode($control->accion)}}</td>
+                        <td class="text-center">{{encode($control->cargo)}}</td>
+                        <td class="text-center">{{encode($control->nombre)}}</td>
                         <td class="text-center">{{$control->fecha}}</td>
                         <td></td>
                     </tr>
@@ -182,10 +182,10 @@
                 @foreach($plan->controlcambios as $cambio)
                     <tr>
                         <td class="text-center">{{$cambio->version}}</td>
-                        <td class="text-center">{{utf8_encode($cambio->aprobo)}}</td>
+                        <td class="text-center">{{encode($cambio->aprobo)}}</td>
                         <td class="text-center">{{$cambio->fecha_aprobacion}}</td>
-                        <td class="text-center">{{utf8_encode($cambio->descripcion)}}</td>
-                        <td class="text-center">{{utf8_encode($cambio->instrumento)}}</td>
+                        <td class="text-center">{{encode($cambio->descripcion)}}</td>
+                        <td class="text-center">{{encode($cambio->instrumento)}}</td>
                     </tr>
                 @endforeach
                 </tbody>
@@ -222,9 +222,9 @@
                 <tbody>
                 @foreach($plan->comisionactualizacion as $comision)
                     <tr>
-                        <td class="text-center">{{utf8_encode($comision->cargo)}}</td>
-                        <td class="text-center">{{utf8_encode($comision->nombre)}}</td>
-                        <td class="text-center">{{utf8_encode($comision->vinculacion)}}</td>
+                        <td class="text-center">{{encode($comision->cargo)}}</td>
+                        <td class="text-center">{{encode($comision->nombre)}}</td>
+                        <td class="text-center">{{encode($comision->vinculacion)}}</td>
                         <td></td>
                     </tr>
                 @endforeach
@@ -275,7 +275,7 @@
                         @foreach($plan->baseslegales as $base)
                             <div class="row mar-lft">
                                 <div class="col-xs-12">
-                                    <p><b>- </b>{{utf8_encode($base->nombre)}}</p>
+                                    <p><b>- </b>{{encode($base->nombre)}}</p>
                                 </div>
                             </div>
                         @endforeach
@@ -288,7 +288,7 @@
                                 <p><b>1.3.1. Nuestra Misión</b></p>
                                 <div class="row mar-lft">
                                     <div class="col-xs-12">
-                                        <p>{{utf8_encode($plan->misionu->descripcion_mision)}}</p>
+                                        <p>{{encode($plan->misionu->descripcion_mision)}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -297,7 +297,7 @@
                                 <p><b>1.3.2. Nuestra Visión</b></p>
                                 <div class="row mar-lft">
                                     <div class="col-xs-12">
-                                        <p>{{utf8_encode($plan->visionu->descripcion_vision)}}</p>
+                                        <p>{{encode($plan->visionu->descripcion_vision)}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -311,7 +311,7 @@
                                 <p><b>1.4.1. Nuestra Misión</b></p>
                                 <div class="row mar-lft">
                                     <div class="col-xs-12">
-                                        <p>{{utf8_encode($plan->mision->descripcion_mision)}}</p>
+                                        <p>{{encode($plan->mision->descripcion_mision)}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -320,7 +320,7 @@
                                 <p><b>1.4.2. Nuestra Visión</b></p>
                                 <div class="row mar-lft">
                                     <div class="col-xs-12">
-                                        <p>{{utf8_encode($plan->vision->descripcion_vision)}}</p>
+                                        <p>{{encode($plan->vision->descripcion_vision)}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -341,7 +341,7 @@
         <br><br>
         <div class="row mar-lft">
             <div class="col-xs-12">
-                <p><b>2. Diagnóstico de la carrera profesional de {{utf8_encode(strtolower($escuela->nombre))}}</b></p>
+                <p><b>2. Diagnóstico de la carrera profesional de {{encode(strtolower($escuela->nombre))}}</b></p>
                 <br>
                 <div class="row mar-lft">
                     <div class="col-xs-12">
@@ -352,7 +352,7 @@
                                     <div class="row mar-lft">
                                         @foreach($plan->diagnosticocarrera as $diagnostico)
                                             <div class="col-xs-12 page">
-                                                <p><b>- {{utf8_encode($diagnostico->titulo)}}</b></p><br>
+                                                <p><b>- {{encode($diagnostico->titulo)}}</b></p><br>
                                                 <table class="table table-responsive table-bordered table-condensed"
                                                        style="border-radius: 50px; !important; width: 100%; font-size: 32px;"
                                                        align="center">
@@ -361,9 +361,9 @@
                                                         <td><b>DEBILIDADES</b></td>
                                                     </tr>
                                                     <tr>
-                                                        <td><p>{!! utf8_encode(nl2br($diagnostico->fortalezas)) !!}</p>
+                                                        <td><p>{!! encode(nl2br($diagnostico->fortalezas)) !!}</p>
                                                         </td>
-                                                        <td><p>{!! utf8_encode(nl2br($diagnostico->debilidades)) !!}</p>
+                                                        <td><p>{!! encode(nl2br($diagnostico->debilidades)) !!}</p>
                                                         </td>
                                                     </tr>
                                                     <tr>
@@ -372,9 +372,9 @@
                                                     </tr>
                                                     <tr>
                                                         <td>
-                                                            <p>{!! utf8_encode(nl2br($diagnostico->oportunidades)) !!}</p>
+                                                            <p>{!! encode(nl2br($diagnostico->oportunidades)) !!}</p>
                                                         </td>
-                                                        <td><p>{!! utf8_encode(nl2br($diagnostico->amenazas)) !!}</p>
+                                                        <td><p>{!! encode(nl2br($diagnostico->amenazas)) !!}</p>
                                                         </td>
                                                     </tr>
                                                     <tbody>
@@ -849,7 +849,7 @@
                                     <div class="row mar-lft">
                                         <div class="row mar-lft">
                                             <div class="col-xs-12" style="padding-top-top: 10px">
-                                                <p>- {{utf8_encode($objetivo->descripcion)}}</p>
+                                                <p>- {{encode($objetivo->descripcion)}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -865,7 +865,7 @@
                                         <p><b>3.5.1. Competencias académicas</b></p><br>
                                         @foreach($plan->competenciasacademicas as $compe)
                                             <div class="row mar-lft">
-                                                <p><b>- </b>{{utf8_encode($compe->descripcion)}}</p>
+                                                <p><b>- </b>{{encode($compe->descripcion)}}</p>
                                             </div>
                                         @endforeach
                                     </div>
@@ -899,7 +899,7 @@
                                     <div class="row mar-lft">
                                         <div class="row mar-lft">
                                             <div class="col-xs-12">
-                                                <p><b>- </b>{{utf8_encode($genericas->descripcion)}}</p>
+                                                <p><b>- </b>{{encode($genericas->descripcion)}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -915,7 +915,7 @@
                                     <div class="row mar-lft">
                                         <div class="row mar-lft">
                                             <div class="row mar-lft">
-                                                <p><b>- </b>{{utf8_encode($especifica->descripcion)}}</p>
+                                                <p><b>- </b>{{encode($especifica->descripcion)}}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -953,9 +953,9 @@
                             @if($key==0)
                                 <tr>
                                     <td rowspan="{{count($generica->unidadescompetenciasgenericas)}}">
-                                       <b>CG{{$num+1}}. </b><p>{{utf8_encode($generica->descripcion)}}</p></td>
+                                       <b>CG{{$num+1}}. </b><p>{{encode($generica->descripcion)}}</p></td>
                                     @if($plan->escuela_id==(int)($unigenerica->escuela_id))
-                                        <td><p><b>{{$unigenerica->codigo}}.</b>{{utf8_encode($unigenerica->descripcion)}}</p></td>
+                                        <td><p><b>{{$unigenerica->codigo}}.</b>{{encode($unigenerica->descripcion)}}</p></td>
                                         <td>@foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
                                                 {{$curso->Nombre}}
                                             @endforeach
@@ -963,7 +963,7 @@
                                         <td>
                                             @foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
                                                 @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <p><b>{{$cap+1}}.</b>{{utf8_encode($capacidad->nombre)}}</p><br>
+                                                    <p><b>{{$cap+1}}.</b>{{encode($capacidad->nombre)}}</p><br>
                                                 @endforeach
                                             @endforeach
                                         </td>
@@ -972,14 +972,14 @@
                             @else
                                 <tr>
                                     @if($plan->escuela_id==(int)($unigenerica->escuela_id))
-                                        <td><p><b>{{$unigenerica->codigo}}.</b>{{utf8_encode($unigenerica->descripcion)}}</p></td>
+                                        <td><p><b>{{$unigenerica->codigo}}.</b>{{encode($unigenerica->descripcion)}}</p></td>
                                         <td>@foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
                                                 {{$curso->Nombre}}
                                             @endforeach</td>
                                         <td>
                                             @foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
                                                 @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <p><b>{{$cap+1}}.</b>{{utf8_encode($capacidad->nombre)}} <br></p>
+                                                    <p><b>{{$cap+1}}.</b>{{encode($capacidad->nombre)}} <br></p>
                                                 @endforeach
                                             @endforeach
                                         </td>
@@ -1008,7 +1008,7 @@
                 @foreach($plan->areasdesempenio as $area)
                     <br>
                     <div class="col-xs-12" style="padding-top: 10px; page-break-before: always !important">
-                        <p align="center"><b>{{utf8_encode($area->descripcion)}}</b></p>
+                        <p align="center"><b>{{encode($area->descripcion)}}</b></p>
                     </div>
                     <table class="table table-responsive table-bordered table-condensed"
                            style="font-size: 30px; width: 100% !important;">
@@ -1025,9 +1025,9 @@
                             @foreach($especifica->unidadescompetenciasespecificas as $key=>$uniespecifica)
                                 @if($key==0)
                                     <tr>
-                                        <td rowspan="{{count($especifica->unidadescompetenciasespecificas)}}">{{utf8_encode($especifica->descripcion)}}</td>
+                                        <td rowspan="{{count($especifica->unidadescompetenciasespecificas)}}">{{encode($especifica->descripcion)}}</td>
                                         <td><b>{{$uniespecifica->codigo}}
-                                                .</b> {{utf8_encode($uniespecifica->descripcion)}}</td>
+                                                .</b> {{encode($uniespecifica->descripcion)}}</td>
                                         <td>@foreach($uniespecifica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
                                                 {{$curso->Nombre}}
                                             @endforeach
@@ -1035,7 +1035,7 @@
                                         <td>
                                             @foreach($uniespecifica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
                                                 @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <p><b>{{$cap+1}}.</b>{{utf8_encode($capacidad->nombre)}}</p><br>
+                                                    <p><b>{{$cap+1}}.</b>{{encode($capacidad->nombre)}}</p><br>
                                                 @endforeach
                                             @endforeach
                                         </td>
@@ -1043,7 +1043,7 @@
                                 @else
                                     <tr>
                                         <td><b>{{$uniespecifica->codigo}}
-                                                .</b> {{utf8_encode($uniespecifica->descripcion)}}</td>
+                                                .</b> {{encode($uniespecifica->descripcion)}}</td>
                                         <td>@foreach($uniespecifica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
                                                 {{$curso->Nombre}}
                                             @endforeach
@@ -1051,7 +1051,7 @@
                                         <td>
                                             @foreach($uniespecifica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
                                                 @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <p><b>{{$cap+1}}.</b>{{utf8_encode($capacidad->nombre)}}</p><br>
+                                                    <p><b>{{$cap+1}}.</b>{{encode($capacidad->nombre)}}</p><br>
                                                 @endforeach
                                             @endforeach
                                         </td>
@@ -1538,7 +1538,7 @@
                                         <p>ÁREA CURRICULAR:</p>
                                     </div>
                                     <div class="col-xs-6">
-                                        <p>{{$curso->area_formativa?utf8_encode($curso->area_formativa->nombre):''}}</p>
+                                        <p>{{$curso->area_formativa?encode($curso->area_formativa->nombre):''}}</p>
                                     </div>
                                 </div>
                                 <div class="row mar-lft">
@@ -1567,7 +1567,7 @@
                                 <div class="row mar-lft">
                                     <div class="row" style="margin-top: 20px">
                                         <div class="col-xs-12">
-                                            <p>{{$curso->resumen?utf8_encode($curso->resumen):''}}</p>
+                                            <p>{{$curso->resumen?encode($curso->resumen):''}}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1587,7 +1587,7 @@
                                     </div>
                                     <div class="row mar-lft">
                                         <div class="col-xs-12">
-                                            <p>{{$curso->competencia?utf8_encode($curso->competencia->descripcion):''}} </p>
+                                            <p>{{$curso->competencia?encode($curso->competencia->descripcion):''}} </p>
                                         </div>
                                     </div>
                                 </div>
@@ -1600,7 +1600,7 @@
                                         <div class="col-xs-12">
                                             <p>
                                                 <b>{{$curso->unidadescompetencias?$curso->unidadescompetencias->codigo:''}}
-                                                    .</b> {{$curso->unidadescompetencias?utf8_encode($curso->unidadescompetencias->descripcion):''}}
+                                                    .</b> {{$curso->unidadescompetencias?encode($curso->unidadescompetencias->descripcion):''}}
                                             </p>
                                         </div>
                                     </div>
@@ -1615,7 +1615,7 @@
                                 <div class="row mar-lft">
                                     <div class="col-xs-12">
                                         @foreach($curso->capacidades as $capacidad)
-                                            <p><b>-</b> {{utf8_encode($capacidad->nombre)}} <br></p>
+                                            <p><b>-</b> {{encode($capacidad->nombre)}} <br></p>
                                         @endforeach
                                     </div>
                                 </div>
@@ -1629,7 +1629,7 @@
                                 <div class="row page mar-lft">
                                     <div class="col-xs-12">
                                         @foreach($curso->problemas as $problema)
-                                            <p><b>-</b> {{utf8_encode($problema->descripcion)}} <br></p>
+                                            <p><b>-</b> {{encode($problema->descripcion)}} <br></p>
                                         @endforeach
                                     </div>
                                 </div>
@@ -1647,7 +1647,7 @@
                     <div class="col-xs-12">
                         <div class="row mar-lft">
                             @foreach($plan->perfildocente as $perfil)
-                                <p><b>- </b> {{utf8_encode($perfil->descripcion)}}</p>
+                                <p><b>- </b> {{encode($perfil->descripcion)}}</p>
                             @endforeach
                         </div>
                     </div>
@@ -1977,7 +1977,7 @@
                                         <div class="row mar-lft">
                                             <div class="row mar-lft">
                                                 <div class="col-xs-12">
-                                                    <p><b>{{utf8_encode($linea->linea)}}</b></p>
+                                                    <p><b>{{encode($linea->linea)}}</b></p>
                                                 </div>
                                             </div>
                                         </div>
@@ -1991,7 +1991,7 @@
                                                 </div>
                                                 <div class="row mar-lft">
                                                     <div class="col-xs-12">
-                                                        <p>{{utf8_encode($linea->definicion)}}</p>
+                                                        <p>{{encode($linea->definicion)}}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -2006,7 +2006,7 @@
                                                 </div>
                                                 <div class="row mar-lft">
                                                     <div class="col-xs-12">
-                                                        <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
+                                                        <p>{!! encode(nl2br($linea->objetivos))!!}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -2593,8 +2593,8 @@
                             <tbody>
                             @foreach($plan->personaldirectivo as $personal)
                                 <tr>
-                                    <td>{{utf8_encode($personal->cargo)}}</td>
-                                    <td>{{utf8_encode($personal->nombre_completo)}}</td>
+                                    <td>{{encode($personal->cargo)}}</td>
+                                    <td>{{encode($personal->nombre_completo)}}</td>
                                     <td>{{$personal->ultimo_grado}}</td>
                                     <td>{{$personal->condicion_cargo}}</td>
                                     <td>F.I.: {{$personal->fecha_inicio}}<br>
@@ -2636,10 +2636,10 @@
                             @foreach($plan->nombrados as $key=>$nombrado)
                                 <tr>
                                     <td>{{$key+1}}</td>
-                                    <td>{{utf8_encode($nombrado->NombreCompleto)}}</td>
+                                    <td>{{encode($nombrado->NombreCompleto)}}</td>
                                     <td>{{$nombrado->grado->Descripcion}}</td>
-                                    <td>{{utf8_encode($nombrado->pivot->titulo)}}</td>
-                                    <td>{{utf8_encode($nombrado->pivot->especialidad)}}</td>
+                                    <td>{{encode($nombrado->pivot->titulo)}}</td>
+                                    <td>{{encode($nombrado->pivot->especialidad)}}</td>
                                 </tr>
                             @endforeach
                             </tbody>
@@ -2667,10 +2667,10 @@
                             @foreach($plan->contratados as $key=>$contratados)
                                 <tr>
                                     <td>{{$key+1}}</td>
-                                    <td>{{utf8_encode($contratados->NombreCompleto)}}</td>
+                                    <td>{{encode($contratados->NombreCompleto)}}</td>
                                     <td>{{$contratados->grado->Descripcion}}</td>
-                                    <td>{{utf8_encode($contratados->pivot->titulo)}}</td>
-                                    <td>{{utf8_encode($contratados->pivot->especialidad)}}</td>
+                                    <td>{{encode($contratados->pivot->titulo)}}</td>
+                                    <td>{{encode($contratados->pivot->especialidad)}}</td>
                                 </tr>
                             @endforeach
                             </tbody>
@@ -2686,7 +2686,7 @@
                         <div class="row mar-lft">
                             <div class="row mar-lft">
                                 <div class="col-xs-12">
-                                    <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
+                                    <p><b>12.2.{{$key+1}}. {{encode($ambiente->descripcion)}}</b></p><br>
                                 </div>
                             </div>
                         </div>
@@ -2708,11 +2708,11 @@
                                             <td>{{$infra->cantidad}}</td>
                                             <td>{{$infra->capacidad}}</td>
                                             <td>@foreach($infra->mobiliario as $mobi)
-                                                    - {{utf8_encode($mobi->descripcion)}}<br>
+                                                    - {{encode($mobi->descripcion)}}<br>
                                                 @endforeach</td>
                                             <td>
                                                 @foreach($infra->equipamiento as $equi)
-                                                    - {{utf8_encode($equi->descripcion)}}<br>
+                                                    - {{encode($equi->descripcion)}}<br>
                                                 @endforeach
                                             </td>
                                         </tr>
@@ -2743,7 +2743,7 @@
                                     @foreach($plan->recursosdidacticos as $recurso)
                                         <tr align="center">
                                             <td>{{$recurso->cantidad}}</td>
-                                            <td>{{utf8_encode($recurso->descripcion)}}</td>
+                                            <td>{{encode($recurso->descripcion)}}</td>
                                         </tr>
                                     @endforeach
                                     </tbody>
@@ -2820,7 +2820,7 @@
                     <tr class="bg-gray">
                         @foreach($plan->areasdesempenio as $area)
                             <th colspan="{{count($area->competenciasespecificas)}}">
-                                {{ utf8_encode($area->descripcion) }}
+                                {{ encode($area->descripcion) }}
                             </th>
                         @endforeach
                     </tr>

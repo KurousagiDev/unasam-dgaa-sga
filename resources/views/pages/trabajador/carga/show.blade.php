@@ -31,7 +31,7 @@
         </div>
         <div class="row">
             <div class="col-xs-8">
-                <h3>{{utf8_encode($trabajador->NombreCompleto)}}
+                <h3>{{encode($trabajador->NombreCompleto)}}
                     <small>{{$trabajador->getId()}}</small>
                 </h3>
             </div>
@@ -118,10 +118,10 @@
                     @if(!$paso)
                         <tr>
                             <td>{{$row->curricula.' '.$row->curso}}</td>
-                            <td>{{utf8_encode($row->nombre)}}</td>
+                            <td>{{encode($row->nombre)}}</td>
                             <td class='rightText'>{{$row->numerocreditos}}</td>
                             <td class='rightText'>{{$row->ciclo}}</td>
-                            <td>{{utf8_encode($row->escuelita)}}</td>
+                            <td>{{encode($row->escuelita)}}</td>
                             @if(!is_null($row->tipito))
                                 <td class='rightText'>{{$row->matri}}</td>
                             @else

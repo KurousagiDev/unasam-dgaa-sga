@@ -17,7 +17,7 @@
                             <table class="table table-hover table-condensed" id="table_teoria"
                                    style="width: 100%; font-size: 11px">
                                 <thead>
-                                <tr class="bg-gray-dark">
+                                <tr>
                                     <th>Escuela</th>
                                     <th>Código</th>
                                     <th>Curr.</th>
@@ -62,7 +62,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <h3>Docente: {{utf8_encode($trabajador->NombreCompleto)}}</h3>
+                        <h3>Docente: {{encode($trabajador->NombreCompleto)}}</h3>
                         <h4>Departamento
                             Académico: {{$trabajador->departamento?$trabajador->departamento->nombre:'- Sin registrar -'}}</h4>
                     </div>

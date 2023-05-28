@@ -71,7 +71,7 @@
                         <div class="col-md-12" v-if="alumnos.length > 0">
                             <table class="table table-bordered table-hover table-condensed" id="tabla_alumnos"
                                    style="width: 100%; font-size: 11px">
-                                <thead class="bg-gray-dark">
+                                <thead>
                                 <tr>
                                     <th width="5%">N°</th>
                                     <th>Código</th>

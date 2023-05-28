@@ -3,7 +3,7 @@
 @section('title')
     <h1 class="page-header text-overflow">Lista de matriculados - {{$curso->datoscurso->Nombre}}
         - {{$curso->semestre}}<br>
-        <small>{{utf8_encode($trabajador->NombreCompleto)}}</small>
+        <small>{{encode($trabajador->NombreCompleto)}}</small>
     </h1>
 @endsection
 {{--Content--}}
@@ -23,7 +23,7 @@
                         </div>
                         <div class="col-md-6">
                             <h4>Docente:
-                                <small>{{utf8_encode($trabajador->NombreCompleto)}}</small>
+                                <small>{{encode($trabajador->NombreCompleto)}}</small>
                             </h4>
                         </div>
                     </div>
@@ -48,7 +48,7 @@
                         <div class="col-md-12">
                             <table class="table table-bordered table-hover table-condensed" id="tabla_alumnos"
                                    style="width: 100%">
-                                <thead class="bg-gray-dark">
+                                <thead>
                                 <tr>
                                     <th>N°</th>
                                     <th>Código</th>
@@ -61,7 +61,7 @@
                                     <tr>
                                         <td>{{$key+1}}</td>
                                         <td>{{$alumno->alumno}}</td>
-                                        <td class="nowrap">{{utf8_encode($alumno->nombres)}}</td>
+                                        <td class="nowrap">{{encode($alumno->nombres)}}</td>
                                         <td class="text-center">
                                             @if($alumno->encuesta == 1)
                                                 <span class="label label-success">Sí</span>

@@ -2,6 +2,7 @@
 
 namespace App\Models\Alumno;
 
+use App\Models\Sga\Constancia;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -20,7 +21,8 @@ class Matricula extends Model
     ];
 
     protected $fillable = [
-        'validado', 'verificado', 'validador_id', 'validador_type',  'verificador_id', 'verificador_type', 'fecha_validacion', 'semestre', 'exonerado', 'uuid'
+        'validado', 'verificado', 'validador_id', 'validador_type',  'verificador_id', 'verificador_type', 'fecha_validacion',
+        'semestre', 'exonerado', 'uuid', 'constancia_id', 'cursos'
     ];
 
     /*
@@ -53,5 +55,10 @@ class Matricula extends Model
     {
         return $value;
         // return Carbon::createFromFormat('Y-d-m H:i:s', $value)->format('d/m/Y H:i:s');
+    }
+
+    public function constancia()
+    {
+        return $this->belongsTo(Constancia::class);
     }
 }

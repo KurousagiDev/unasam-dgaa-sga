@@ -30,14 +30,14 @@ class ActasController extends Controller
             ->where('DepartamentoAcademico', $departamento_academico->id)->distinct()->get();
 
         $docentes->map(function ($trabajador) use ($semestre) {
-            $trabajador->NombreCompleto = utf8_encode($trabajador->NombreCompleto);
+            $trabajador->NombreCompleto = encode($trabajador->NombreCompleto);
             $trabajador->cursos = $trabajador->cursoprogramado($semestre)
                 ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
                 ->get();
             $trabajador->viendo_cursos = false;
             $trabajador->cursos->map(function ($curso) use ($semestre) {
                 $curso->acta = Acta::where('curso_programado_id', $curso->CursoProgramado)->first();
-                $curso->nombre_curso = utf8_encode($curso->datoscurso->Nombre);
+                $curso->nombre_curso = encode($curso->datoscurso->Nombre);
                 $curso->escuela;
                 unset($curso->datoscurso);
 		$curso->datoscurso = null;

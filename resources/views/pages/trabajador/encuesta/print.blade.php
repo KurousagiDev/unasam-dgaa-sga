@@ -91,8 +91,8 @@
             @if($resultados)
                 @foreach($resultados as $resultado)
                     <tr>
-                        <td>{{utf8_encode($resultado->pregunta)}}</td>
-                        <td style="color:#5454A6">{{utf8_encode($resultado->descripcionpregunta)}}</td>
+                        <td>{{encode($resultado->pregunta)}}</td>
+                        <td style="color:#5454A6">{{encode($resultado->descripcionpregunta)}}</td>
                         <td style="text-align: right">{{$resultado->v1}}</td>
                         <td style="text-align: right">{{$resultado->v2}}</td>
                         <td style="text-align: right">{{$resultado->v3}}</td>

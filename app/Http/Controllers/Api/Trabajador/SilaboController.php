@@ -49,14 +49,14 @@ class SilaboController extends Controller
             $carga->notificaciones = NotificacionIncumplimiento::select('id', 'mensaje')->where('trabajador_id', $trabajador->Trabajador)
                 ->where('semestre', $semestre)->where('motivo_notificacion', 'silabo_competencias')->where('curso_programado_id', $carga->curso_programado_id)->get();
             $carga->notificaciones->map(function ($notificacion) {
-                $notificacion->mensaje = utf8_encode($notificacion->mensaje);
+                $notificacion->mensaje = encode($notificacion->mensaje);
                 return $notificacion;
             });
             $carga->recomendacion = RecomendacionSilabo::select('id', 'problema', 'solucion')->where('CursoProgramado', $carga->curso_programado_id)
                 ->first();
             if ($carga->recomendacion) {
-                $carga->recomendacion->problema = utf8_encode($carga->recomendacion->problema);
-                $carga->recomendacion->solucion = utf8_encode($carga->recomendacion->solucion);
+                $carga->recomendacion->problema = encode($carga->recomendacion->problema);
+                $carga->recomendacion->solucion = encode($carga->recomendacion->solucion);
             } else {
                 $carga->recomendacion = (object)[
                     'problema' => '',

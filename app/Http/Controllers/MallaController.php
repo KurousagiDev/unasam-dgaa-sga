@@ -111,8 +111,8 @@ class MallaController extends Controller
 
         foreach ($cursos as $curso) {
             $curso->valor = $curso->ciclo->Valor;
-            $curso->Mascara = utf8_encode($curso->Mascara);
-            $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->Mascara = encode($curso->Mascara);
+            $curso->Nombre = encode($curso->Nombre);
         }
 
         $cursos->sortBy('valor');

@@ -24,9 +24,9 @@ class ReporteDirectorEscuelaController extends Controller
             $alumnos = $this->getAlumnosVeces($escuela);
 
             array_map(function ($alumno) {
-                $alumno->alumno = utf8_encode($alumno->alumno);
-                $alumno->curso = utf8_encode($alumno->curso);
-                $alumno->trabajador = utf8_encode($alumno->trabajador);
+                $alumno->alumno = encode($alumno->alumno);
+                $alumno->curso = encode($alumno->curso);
+                $alumno->trabajador = encode($alumno->trabajador);
                 return $alumno;
             }, $alumnos);
 
@@ -60,9 +60,9 @@ class ReporteDirectorEscuelaController extends Controller
         $alternativas_curso = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_curso ?', [$escuela->getId()]));
 
         $alternativas_curso->map(function ($curso) {
-            $curso->docente = utf8_encode($curso->docente);
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
-            $curso->escuela = utf8_encode($curso->escuela);
+            $curso->docente = encode($curso->docente);
+            $curso->nombre_curso = encode($curso->nombre_curso);
+            $curso->escuela = encode($curso->escuela);
 
             return $curso;
         });
@@ -70,9 +70,9 @@ class ReporteDirectorEscuelaController extends Controller
         $alternativas_docente = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_docente ?', [$escuela->getId()]));
 
         $alternativas_docente->map(function ($curso) {
-            $curso->docente = utf8_encode($curso->docente);
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
-            $curso->escuela = utf8_encode($curso->escuela);
+            $curso->docente = encode($curso->docente);
+            $curso->nombre_curso = encode($curso->nombre_curso);
+            $curso->escuela = encode($curso->escuela);
 
             return $curso;
         });
@@ -107,7 +107,7 @@ class ReporteDirectorEscuelaController extends Controller
             if ($incluir_docentes) {
                 if ($rendimiento) {
                     $curso_programado = CursoProgramado::findOrFail($rendimiento->cursoprogramado());
-                    $alumno->docente = $curso_programado->trabajadorteoria ? utf8_encode($curso_programado->trabajadorteoria->NombreCompleto) : '- No asignado -';
+                    $alumno->docente = $curso_programado->trabajadorteoria ? encode($curso_programado->trabajadorteoria->NombreCompleto) : '- No asignado -';
                    // $alumno->docente = $rendimiento->cursoprogramado();
                 } else {
                     $alumno->docente = '- No matriculado -';
@@ -145,15 +145,15 @@ class ReporteDirectorEscuelaController extends Controller
         $alternativas_curso = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_curso ?', [$escuela->getId()]));
 
         $alternativas_curso->map(function ($curso) {
-            $curso->docente = utf8_encode($curso->docente);
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->docente = encode($curso->docente);
+            $curso->nombre_curso = encode($curso->nombre_curso);
         });
 
         $alternativas_docente = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_docente ?', [$escuela->getId()]));
 
         $alternativas_docente->map(function ($curso) {
-            $curso->docente = utf8_encode($curso->docente);
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->docente = encode($curso->docente);
+            $curso->nombre_curso = encode($curso->nombre_curso);
         });
         $semestre = config('settings')->semestre;
         //   $index = 0;

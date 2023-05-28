@@ -95,10 +95,10 @@ class PreMatriculaController extends Controller
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
         ]));
         $cursos->map(function ($curso) use ($semestre, $alumno) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
-            $curso->nombreescuela = utf8_encode($curso->nombreescuela);
-            $curso->correlativo = utf8_encode($curso->correlativo);
+            $curso->nombre = encode($curso->nombre);
+            $curso->nombrecompleto = encode($curso->nombrecompleto);
+            $curso->nombreescuela = encode($curso->nombreescuela);
+            $curso->correlativo = encode($curso->correlativo);
             $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
                 ->where('Curso', $curso->curso)->first();
             $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
@@ -302,15 +302,15 @@ class PreMatriculaController extends Controller
             ->whereIn('Curso', $cursos_actuales)->get();
 //dd($cursos_pendientes);
         $cursos_pendientes->map(function ($curso) use ($alumno) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
-            $curso->Ciclo = utf8_encode($curso->Ciclo);
-            $curso->TipoCurso = utf8_encode($curso->TipoCurso);
-            $curso->Mascara = utf8_encode($curso->Mascara);
-            $curso->Curso = utf8_encode($curso->Curso);
-            $curso->ciclo->Ciclo = utf8_encode($curso->ciclo->Ciclo);
-            $curso->DocentePrincipal = utf8_encode($curso->DocentePrincipal);
-            $curso->DocenteAuxiliar = utf8_encode($curso->DocenteAuxiliar);
-            $curso->Sumilla = utf8_encode($curso->Sumilla);
+            $curso->Nombre = encode($curso->Nombre);
+            $curso->Ciclo = encode($curso->Ciclo);
+            $curso->TipoCurso = encode($curso->TipoCurso);
+            $curso->Mascara = encode($curso->Mascara);
+            $curso->Curso = encode($curso->Curso);
+            $curso->ciclo->Ciclo = encode($curso->ciclo->Ciclo);
+            $curso->DocentePrincipal = encode($curso->DocentePrincipal);
+            $curso->DocenteAuxiliar = encode($curso->DocenteAuxiliar);
+            $curso->Sumilla = encode($curso->Sumilla);
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
@@ -332,14 +332,14 @@ class PreMatriculaController extends Controller
         });
 
         $cursos_actuales->map(function ($curso) use ($alumno) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
-            $curso->Ciclo = utf8_encode($curso->Ciclo);
-            $curso->Mascara = utf8_encode($curso->Mascara);
-            $curso->TipoCurso = utf8_encode($curso->TipoCurso);
-            $curso->Curso = utf8_encode($curso->Curso);
-            $curso->DocentePrincipal = utf8_encode($curso->DocentePrincipal);
-            $curso->Sumilla = utf8_encode($curso->Sumilla);
-            $curso->DocenteAuxiliar = utf8_encode($curso->DocenteAuxiliar);
+            $curso->Nombre = encode($curso->Nombre);
+            $curso->Ciclo = encode($curso->Ciclo);
+            $curso->Mascara = encode($curso->Mascara);
+            $curso->TipoCurso = encode($curso->TipoCurso);
+            $curso->Curso = encode($curso->Curso);
+            $curso->DocentePrincipal = encode($curso->DocentePrincipal);
+            $curso->Sumilla = encode($curso->Sumilla);
+            $curso->DocenteAuxiliar = encode($curso->DocenteAuxiliar);
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();

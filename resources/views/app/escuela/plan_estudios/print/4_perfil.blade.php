@@ -10,7 +10,7 @@
                         <div class="row mar-lft">
                             <div class="row mar-lft">
                                 <div class="col-xs-12">
-                                    <p><b>- </b>{{utf8_encode($genericas->descripcion)}}</p>
+                                    <p><b>- </b>{{encode($genericas->descripcion)}}</p>
                                 </div>
                             </div>
                         </div>
@@ -26,7 +26,7 @@
                         <div class="row mar-lft">
                             <div class="row mar-lft">
                                 <div class="row mar-lft">
-                                    <p><b>- </b>{{utf8_encode($especifica->descripcion)}}</p>
+                                    <p><b>- </b>{{encode($especifica->descripcion)}}</p>
                                 </div>
                             </div>
                         </div>

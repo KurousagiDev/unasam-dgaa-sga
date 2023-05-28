@@ -237,7 +237,7 @@ class Alumno extends Authenticatable
      */
     public function getNombreAttribute($nombre)
     {
-        return utf8_encode($nombre);
+        return encode($nombre);
     }
 
     /**
@@ -248,7 +248,7 @@ class Alumno extends Authenticatable
      */
     public function getApellidopaternoAttribute($nombre)
     {
-        return utf8_encode($nombre);
+        return encode($nombre);
     }
 
     /**
@@ -259,7 +259,7 @@ class Alumno extends Authenticatable
      */
     public function getApellidomaternoAttribute($nombre)
     {
-        return utf8_encode($nombre);
+        return encode($nombre);
     }
 
     /**
@@ -271,7 +271,7 @@ class Alumno extends Authenticatable
      */
     public function getDireccionAttribute($direccion)
     {
-        return utf8_encode($direccion);
+        return encode($direccion);
     }
 
     /**
@@ -282,7 +282,7 @@ class Alumno extends Authenticatable
      */
     public function getNombrecompletoAttribute($nombre)
     {
-        return utf8_encode($nombre);
+        return encode($nombre);
     }
 
     /**

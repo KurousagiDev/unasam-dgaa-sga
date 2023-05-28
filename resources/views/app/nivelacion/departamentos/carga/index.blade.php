@@ -25,8 +25,8 @@
                         @foreach($docentes as $key=>$docente)
                             <tr>
                                 <td>{{$key+1}}</td>
-                                <td>{{utf8_encode($docente->nombre)}}</td>
-                                <td>{{utf8_encode($docente->condicion)}}</td>
+                                <td>{{encode($docente->nombre)}}</td>
+                                <td>{{encode($docente->condicion)}}</td>
                                 <td class="text-right text-bold">{{$docente->carga->sum('horasteoria')}} </td>
                                 <td class="text-right text-bold">{{$docente->carga->sum('horaspractica')}} </td>
                                 <td>
@@ -41,7 +41,7 @@
                                 <td colspan="6" class="bg-gray">
                                     <table class="table table-condensed table-bordered">
                                         <thead>
-                                        <tr class="bg-gray-dark">
+                                        <tr>
                                             <th>Código</th>
                                             <th>Curso</th>
                                             <th>Ciclo</th>
@@ -55,7 +55,7 @@
                                         @foreach($docente->carga as $carga)
                                             <tr>
                                                 <td>{{$carga->curso}}</td>
-                                                <td>{{utf8_encode($carga->nombre)}}</td>
+                                                <td>{{encode($carga->nombre)}}</td>
                                                 <td>{{$carga->ciclo}}</td>
                                                 <td class="text-right">{{$carga->numerocreditos}}</td>
                                                 <td class="text-right">{{$carga->horasteoria}}</td>

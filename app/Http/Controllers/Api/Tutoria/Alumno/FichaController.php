@@ -97,8 +97,8 @@ class FichaController extends Controller
 
         $semestre = $this->inicializarSemestre($request);
         $data = $request->get('alumno');
-        $data['Direccion'] = utf8_decode($data['Direccion']);
-        $data['Email'] = utf8_decode($data['Email']);
+        $data['Direccion'] = decode($data['Direccion']);
+        $data['Email'] = decode($data['Email']);
         $tutor = $alumno->tutores()->where('semestre', $semestre)->first();
 
         if (!$tutor) {

@@ -49,11 +49,11 @@ class CargaController extends Controller
         });
 
         $docentes->map(function ($docente) use ($condiciones) {
-            $docente->nombre = utf8_encode($docente->nombre);
-            $docente->categoria = utf8_encode($docente->categoria);
-            $docente->cargo = utf8_encode($docente->cargo);
-            $docente->condicion = utf8_encode($docente->condicion);
-            $docente->dedicacion = utf8_encode($docente->dedicacion);
+            $docente->nombre = encode($docente->nombre);
+            $docente->categoria = encode($docente->categoria);
+            $docente->cargo = encode($docente->cargo);
+            $docente->condicion = encode($docente->condicion);
+            $docente->dedicacion = encode($docente->dedicacion);
             $docente->color_condicion = $condiciones->whereLoose('nombre', $docente->condicion)->first()['color'];
             return $docente;
         });
@@ -199,7 +199,7 @@ class CargaController extends Controller
             }
 
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
-            $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+            $docente = $docente ? encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $datos['Nombredocente'] = $docente;
             $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria'] ? $datos['TrabajadorTeoria'] : null;
@@ -249,7 +249,7 @@ class CargaController extends Controller
 
             $curso->update($datos);
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
-            $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+            $docente = $docente ? encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $curso->Nombredocente = $docente;
             return response([
@@ -316,9 +316,9 @@ class CargaController extends Controller
     {
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_obtener_carga ?,?', [$escuela->escuela_id, $semestre]));
         $cursos->map(function ($curso) use ($semestre) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
-            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
-            $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
+            $curso->Nombre = encode($curso->Nombre);
+            $curso->nombre_escuela = encode($curso->nombre_escuela);
+            $curso->abreviatura_escuela = encode($curso->abreviatura_escuela);
 
             $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
@@ -330,12 +330,12 @@ class CargaController extends Controller
                     ->get();
                 $grupos->transform(function ($grupo) {
                     $trabajador = Trabajador::find($grupo->Trabajador);
-                    $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
+                    $grupo->Nombredocente = $trabajador ? encode($trabajador->NombreCompleto) : '---';
                     return $grupo;
                 });
                 $seccion->grupos = $grupos;
-                $seccion->nombre_docente = utf8_encode($seccion->Nombredocente);
-                //      $seccion->Nombredocente = utf8_encode($seccion->Nombredocente);
+                $seccion->nombre_docente = encode($seccion->Nombredocente);
+                //      $seccion->Nombredocente = encode($seccion->Nombredocente);
 
                 return $seccion;
             });
@@ -356,7 +356,7 @@ class CargaController extends Controller
         //  $docentes = DepartamentoAcademico::find(52)->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
         $docentes = Trabajador::select('Trabajador', 'NombreCompleto')->where('Condicion', '01')->orWhere('contratado_ro', 1)->get();
         $docentes->map(function ($docente) {
-            return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
+            return $docente->NombreCompleto = encode($docente->NombreCompleto);
         });
         return $docentes;
     }
@@ -378,7 +378,7 @@ class CargaController extends Controller
         }
         $docente = Trabajador::find($seccion->TrabajadorTeoria);
 
-        $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+        $docente = $docente ? encode($docente->NombreCompleto) : '-- Sin asignacion --';
         $datos_seccion = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
             'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador ? $seccion->Trabajador : null, 'TrabajadorTeoria' => $seccion->TrabajadorTeoria ? $seccion->TrabajadorTeoria : null,
@@ -404,7 +404,7 @@ class CargaController extends Controller
     private function guardarGrupo($seccion, $sede, $curso, $semestre)
     {
         $docente = Trabajador::find($seccion->Trabajador);
-        $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+        $docente = $docente ? encode($docente->NombreCompleto) : '-- Sin asignacion --';
         $curso_a_crear = Curso::where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
             ->where('Curso', $curso->Curso)->first();
         if ($curso_a_crear->DepartamentoAcademico == '57' && !user()->departamentos->contains('id', '57')) {

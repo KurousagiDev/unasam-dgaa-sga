@@ -69,11 +69,11 @@
                         <tr style="page-break-inside: avoid">
                             <td>{{ $index=$index+1 }}</td>
                             <td>{{ $alumno->alumno }}</td>
-                            <td>{{ utf8_encode($alumno->nombres) }}</td>
+                            <td>{{ encode($alumno->nombres) }}</td>
                             <td>{{ $alumno->codigo_curso }}</td>
-                            <td>{{ utf8_encode($alumno->curso) }}</td>
+                            <td>{{ encode($alumno->curso) }}</td>
                             @if ($incluir_docentes)
-                                <td>{{ utf8_encode($alumno->docente) }}</td>
+                                <td>{{ encode($alumno->docente) }}</td>
                             @endif
                             <td>{{ $alumno->veces }}</td>
                             <td>

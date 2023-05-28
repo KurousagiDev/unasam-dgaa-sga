@@ -12,7 +12,7 @@
                         <div class="col-md-10">
                             <div class="list-group">
                                 <p><b>Problemas detectados por el docente:</b></p>
-                                <p>{{$recomendacion?utf8_encode($recomendacion->problema):''}}</p>
+                                <p>{{$recomendacion?encode($recomendacion->problema):''}}</p>
                             </div>
                         </div>
                     </div>
@@ -26,7 +26,7 @@
                         <div class="col-md-10">
                             <div class="list-group">
                                 <p><b>Posibles soluciones brindadas por el docente:</b></p>
-                                <p>{{$recomendacion?utf8_encode($recomendacion->solucion):''}}</p>
+                                <p>{{$recomendacion?encode($recomendacion->solucion):''}}</p>
                             </div>
                         </div>
                     </div>

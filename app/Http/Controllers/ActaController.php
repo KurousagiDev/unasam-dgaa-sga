@@ -54,10 +54,10 @@ class ActaController extends Controller
         $cursos_programados = $cursos_programados->load('acta');
         $docentes = Trabajador::select('NombreCompleto', 'Trabajador', 'DepartamentoAcademico')->whereIn('Trabajador', $cursos_programados->pluck('TrabajadorTeoria')->toArray())->get();
         $cursos_programados->map(function ($curso) use ($docentes) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            $curso->nombre = encode($curso->nombre);
+            $curso->nombre_escuela = encode($curso->nombre_escuela);
             $docente = $docentes->whereLoose('Trabajador', $curso->TrabajadorTeoria)->first();
-            $curso->docente = utf8_encode($docente ? $docente->NombreCompleto : '--');
+            $curso->docente = encode($docente ? $docente->NombreCompleto : '--');
             $curso->departamento_academico = $docente ? ($docente->departamento ? $docente->departamento->nombre : '-') : '--';
             return $curso;
         });
@@ -173,7 +173,7 @@ class ActaController extends Controller
 
         $curso_programado = CursoProgramado::findOrFail($curso);
         if (guard() == 'docente') {
-            return response(['message' => 'Proceso de validación finalizada'], 401);
+            //return response(['message' => 'Proceso de validación finalizada'], 401);
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -302,8 +302,8 @@ class ActaController extends Controller
                 $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
                 $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
                 $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
-               // $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
-                $nota['aplazado'] = $aplazado ? '--' : '--'; // En nivelacion
+                $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
+              //  $nota['aplazado'] = $aplazado ? '--' : '--'; // En nivelacion
                 
             }
 

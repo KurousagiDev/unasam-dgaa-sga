@@ -76,7 +76,7 @@ class AutoevaluacionCampusController extends Controller
         }
 
         //$necesidad->load('cursos', 'funciones');
-        $necesidad->comentarios = utf8_encode($necesidad->comentarios);
+        $necesidad->comentarios = encode($necesidad->comentarios);
         $necesidad->cursos = $this->convierteModelosAObjeto($necesidad->cursos()->get());
         $necesidad->funciones = $this->convierteModelosAObjeto($necesidad->funciones()->get());
         return response([

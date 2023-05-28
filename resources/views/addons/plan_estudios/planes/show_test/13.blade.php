@@ -44,7 +44,7 @@
 @foreach($datos_valoraciones['grupos'] as $grupo)
     <div class="row no-break">
         <div class="col-xs-12 mar-top pad-lft-2">
-            <h3>{{ utf8_encode($grupo['nombre']) }}</h3>
+            <h3>{{ encode($grupo['nombre']) }}</h3>
         </div>
         <div class="col-xs-12 mar-top pad-lft-2">
             <table class="table table-bordered">
@@ -61,7 +61,7 @@
                 <tbody>
                 @foreach($grupo['variables'] as $key=>$variable)
                     <tr>
-                        <td>{{ $key+1 }}. {{ utf8_encode($variable->nombre) }}</td>
+                        <td>{{ $key+1 }}. {{ encode($variable->nombre) }}</td>
                         <td>
                             {{$datos_valoraciones['valoraciones'][$variable->id]['calificacion'] == 1?'X':''}}
                         </td>

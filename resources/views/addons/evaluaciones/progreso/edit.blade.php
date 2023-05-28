@@ -16,14 +16,14 @@
                 <form action="{{route('evaluaciones.progreso.update', [$progreso])}}" method="POST">
                     <div class="panel-body">
                         <p class="text-thin text-lg">
-                            {!! utf8_encode($pregunta->descripcion) !!}
+                            {!! encode($pregunta->descripcion) !!}
                         </p>
                         <hr>
                         <div class="row">
                             @foreach($pregunta->alternativas->shuffle() as $key=>$alternativa)
                                 <input type="radio" class="labelauty" name="alternativa_id" value="{{$alternativa->id}}"
                                        required {{$respuesta==$alternativa->id?'checked':''}}
-                                       data-labelauty="{{chr(64 + $key+1)}}) {{utf8_encode($alternativa->descripcion)}}">
+                                       data-labelauty="{{chr(64 + $key+1)}}) {{encode($alternativa->descripcion)}}">
                             @endforeach
                         </div>
                     </div>

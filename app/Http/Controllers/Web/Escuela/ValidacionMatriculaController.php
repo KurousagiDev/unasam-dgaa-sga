@@ -2,16 +2,8 @@
 
 namespace App\Http\Controllers\Web\Escuela;
 
-use App\CursoProgramado;
 use App\Escuela;
-use App\Formula;
-use App\Models\Alumno\Matricula;
-use App\Models\Sga\RecomendacionSilabo;
-use App\Models\Sga\Silabo;
-use App\Rendimiento;
 use App\Traits\AsignaVariables;
-use Carbon\Carbon;
-use DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 

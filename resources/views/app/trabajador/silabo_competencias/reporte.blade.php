@@ -31,7 +31,7 @@
             <hr>
             <div class="row">
                 <div class="col-md-12" align="center">
-                    <p><b>SILABO DE {{ utf8_encode($cursoprogramado->datoscurso->Nombre) }}</b></p>
+                    <p><b>SILABO DE {{ encode($cursoprogramado->datoscurso->Nombre) }}</b></p>
                 </div>
             </div>
             <div class="row">
@@ -42,7 +42,7 @@
                     <p><b>1.1. Facultad:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{ utf8_encode($cursoprogramado->escuela->facultad->nombre) }}
+                    {{ encode($cursoprogramado->escuela->facultad->nombre) }}
                 </div>
             </div>
             <div class="row">
@@ -50,7 +50,7 @@
                     <p><b>1.2. Escuela Profesional:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{ utf8_encode($cursoprogramado->escuela->nombre) }}
+                    {{ encode($cursoprogramado->escuela->nombre) }}
                 </div>
             </div>
             <div class="row">
@@ -148,7 +148,7 @@
                     <p><b>1.14. Docente:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{ utf8_encode($trabajador->NombreCompleto) }}
+                    {{ encode($trabajador->NombreCompleto) }}
                 </div>
             </div>
             <div class="row">

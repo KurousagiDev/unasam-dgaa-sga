@@ -20,7 +20,7 @@
             <hr>
             <div class="row">
                 <div class="col-xs-10">
-                    <h2 class="mar-no">{{utf8_encode($actividad_semestre->trabajador->NombreCompleto)}}
+                    <h2 class="mar-no">{{encode($actividad_semestre->trabajador->NombreCompleto)}}
                     </h2>
                 </div>
                 <div class="col-xs-2 pull-right">
@@ -54,11 +54,11 @@
                         </tbody>
                         <tbody>
                         <tr>
-                            <td>{{utf8_encode($actividad_semestre->trabajador->NombreCompleto)}}</td>
-                            <td>{{utf8_encode($actividad_semestre->trabajador->condicion->Descripcion)}}</td>
-                            <td>{{utf8_encode($actividad_semestre->trabajador->categoria->Descripcion)}}</td>
-                            <td>{{utf8_encode($actividad_semestre->trabajador->dedicacion->Descripcion)}}</td>
-                            <td>{{utf8_encode($actividad_semestre->trabajador->departamento?$actividad_semestre->trabajador->departamento->nombre:'--')}}</td>
+                            <td>{{encode($actividad_semestre->trabajador->NombreCompleto)}}</td>
+                            <td>{{encode($actividad_semestre->trabajador->condicion->Descripcion)}}</td>
+                            <td>{{encode($actividad_semestre->trabajador->categoria->Descripcion)}}</td>
+                            <td>{{encode($actividad_semestre->trabajador->dedicacion->Descripcion)}}</td>
+                            <td>{{encode($actividad_semestre->trabajador->departamento?$actividad_semestre->trabajador->departamento->nombre:'--')}}</td>
                         </tr>
                         </tbody>
                         <tbody>
@@ -72,7 +72,7 @@
                         </tbody>
                         <tbody>
                         <tr>
-                            <td>{{utf8_encode($actividad_semestre->trabajador->Direccion)}}</td>
+                            <td>{{encode($actividad_semestre->trabajador->Direccion)}}</td>
                             <td>{{$actividad_semestre->trabajador->Telefono}}</td>
                             <td>{{$actividad_semestre->trabajador->Celular}}</td>
                             <td>{{$actividad_semestre->trabajador->FechaNacimiento}}</td>
@@ -105,9 +105,9 @@
                         <tbody>
                         @foreach($actividad_semestre->cursos as $key=>$curso)
                             <tr>
-                                <td colspan="2">{{$key+1}}. {{utf8_encode($curso->nombre)}}</td>
+                                <td colspan="2">{{$key+1}}. {{encode($curso->nombre)}}</td>
                                 <td>{{$curso->ciclo}}</td>
-                                <td>{{utf8_encode($curso->escuelita) }}</td>
+                                <td>{{encode($curso->escuelita) }}</td>
                                 <td>{{$curso->numerocreditos}}</td>
                                 <td>{{$curso->horasteoria}}</td>
                                 <td>{{$curso->horaspractica}}</td>

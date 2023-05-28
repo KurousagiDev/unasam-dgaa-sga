@@ -14,7 +14,7 @@
                                             <span class="pull-right dropdown-toggle">
                                                 <i class="dropdown-caret"></i>
                                             </span>
-                                <p class="mnp-name">{{utf8_encode(ucwords(strtolower(user()->NombreCompleto)))}}</p>
+                                <p class="mnp-name">{{encode(ucwords(strtolower(user()->NombreCompleto)))}}</p>
                                 <span class="mnp-desc">{{user()->Email}}</span>
                             </a>
                         </div>

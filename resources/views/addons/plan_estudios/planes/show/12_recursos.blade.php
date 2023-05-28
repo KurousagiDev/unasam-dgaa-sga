@@ -23,8 +23,8 @@
             <tbody>
             @foreach($plan->personaldirectivo as $personal)
                 <tr>
-                    <td>{{utf8_encode($personal->cargo)}}</td>
-                    <td>{{utf8_encode($personal->nombre_completo)}}</td>
+                    <td>{{encode($personal->cargo)}}</td>
+                    <td>{{encode($personal->nombre_completo)}}</td>
                     <td>{{$personal->ultimo_grado}}</td>
                     <td>{{$personal->condicion_cargo}}</td>
                     <td>F.I.: {{$personal->fecha_inicio}}<br>
@@ -105,7 +105,7 @@
     <div class="col-xs-12 mar-top pad-lft-3">
         @foreach($plan->tipo_ambiente as $key=>$ambiente)
             <div class="col-xs-12">
-                <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
+                <p><b>12.2.{{$key+1}}. {{encode($ambiente->descripcion)}}</b></p><br>
             </div>
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed">
@@ -123,14 +123,14 @@
                             <td>
                                 <ul>
                                     @foreach($infra->mobiliario as $mobi)
-                                        <li>{{utf8_encode($mobi->descripcion)}}</li>
+                                        <li>{{encode($mobi->descripcion)}}</li>
                                     @endforeach
                                 </ul>
                             </td>
                             <td>
                                 <ul>
                                     @foreach($infra->equipamiento as $equi)
-                                        <li>{{utf8_encode($equi->descripcion)}}</li>
+                                        <li>{{encode($equi->descripcion)}}</li>
                                     @endforeach
                                 </ul>
                             </td>
@@ -155,7 +155,7 @@
                     @foreach($plan->recursosdidacticos as $recurso)
                         <tr align="center">
                             <td>{{$recurso->cantidad}}</td>
-                            <td>{{utf8_encode($recurso->descripcion)}}</td>
+                            <td>{{encode($recurso->descripcion)}}</td>
                         </tr>
                     @endforeach
                     </tbody>

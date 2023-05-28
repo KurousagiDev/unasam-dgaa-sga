@@ -142,7 +142,7 @@
                         <div class="col-md-12 text-center">
                             <table class="table table-condensed table-bordered" style="font-size: 11px">
                                 <thead>
-                                <tr class="bg-gray-dark">
+                                <tr>
                                     <th class="text-center">CONDICIÓN</th>
                                     <th class="text-center">CANTIDAD</th>
                                     <th class="text-center">%</th>
@@ -207,7 +207,7 @@
                                 <div class="col-md-12 text-center">
                                     <table class="table table-condensed table-bordered" style="font-size: 11px">
                                         <thead>
-                                        <tr class="bg-gray-dark">
+                                        <tr>
                                             <th class="text-center">CONDICIÓN</th>
                                             <th class="text-center">CANTIDAD</th>
                                             <th class="text-center">%</th>

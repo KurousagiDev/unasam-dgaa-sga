@@ -64,7 +64,7 @@ class ActasController extends Controller
     public function show($departamento_academico, $trabajador, Request $request)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento_academico);
-        $semestre = '2017-2';
+        $semestre = $this->inicializarSemestre($request);
         $docente = Trabajador::select('NombreCompleto','Trabajador')->where('Trabajador', $trabajador)->first();
 
         $docente->cursos = $docente->cursoprogramado($semestre)

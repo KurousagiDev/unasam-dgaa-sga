@@ -17,7 +17,7 @@
                     <div class="col-md-12">
                         <table class="table table-bordered table-hover table-condensed" id="docentes_table"
                                style="width: 100%">
-                            <thead class="bg-gray-dark">
+                            <thead>
                             <tr>
                                 <th>N°</th>
                                 <th>Código</th>
@@ -34,8 +34,8 @@
                                 <tr>
                                     <td>{{$key+1}}</td>
                                     <td>{{$curso->curricula." ".$curso->curso}}</td>
-                                    <td style="white-space: nowrap">{{utf8_encode($curso->nombre)}}</td>
-                                    <td style="white-space: nowrap">{{utf8_encode($curso->descripcion)}}</td>
+                                    <td style="white-space: nowrap">{{encode($curso->nombre)}}</td>
+                                    <td style="white-space: nowrap">{{encode($curso->descripcion)}}</td>
                                     <td class="text-center">{{$curso->seccion}}</td>
                                     <td class="text-center">{{$curso->numerocreditos}}</td>
                                     <td class="text-center">{{$curso->matriculados}}</td>
@@ -65,7 +65,7 @@
                     <div class="col-md-12">
                         <table class="table table-bordered table-hover table-condensed" id="docentes_table"
                                style="width: 100%">
-                            <thead class="bg-gray-dark">
+                            <thead>
                             <tr>
                                 <th>N°</th>
                                 <th>Código</th>
@@ -83,8 +83,8 @@
                                 <tr>
                                     <td>{{$key+1}}</td>
                                     <td>{{$curso->curricula." ".$curso->curso}}</td>
-                                    <td style="white-space: nowrap">{{utf8_encode($curso->nombre)}}</td>
-                                    <td style="white-space: nowrap">{{utf8_encode($curso->descripcion)}}</td>
+                                    <td style="white-space: nowrap">{{encode($curso->nombre)}}</td>
+                                    <td style="white-space: nowrap">{{encode($curso->descripcion)}}</td>
                                     <td class="text-center">{{$curso->seccion}}</td>
                                     <td class="text-center">{{$curso->grupo}}</td>
                                     <td class="text-center">{{$curso->numerocreditos}}</td>

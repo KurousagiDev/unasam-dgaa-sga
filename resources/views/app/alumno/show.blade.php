@@ -43,6 +43,7 @@
                     {{ $alumno->correo_institucional == '' ? 'Desconocida' : $alumno->correo_institucional }} </li>
                 <li class="mb-2"><i class="psi-telephone-2 fs-5 me-3"></i> {{ $alumno->Telefono == '' ? 'Desconocida' : $alumno->Telefono }} </li>
                 <li class="mb-2"><i class="psi-telephone fs-5 me-3"></i> {{ $alumno->Celular == '' ? 'Desconocida' : $alumno->Celular }} </li>
+                <li class="mb-2"><i class="psi-id-card fs-5 me-3"></i> {{ $alumno->Dni == '' ? 'Desconocida' : $alumno->Dni }} </li>
             </ul>
 
 
@@ -242,7 +243,7 @@
                                 @if ($validacion)
                                     <div class="col-12">
                                         <div class="alert alert-success">
-                                            Su matrícula fue validada por <span class="fw-bold">{{ utf8_encode($validacion->validador->NombreCompleto) }}</span>
+                                            Su matrícula fue validada por <span class="fw-bold">{{ ($validacion->validador->NombreCompleto) }}</span>
                                             en fecha y hora
                                             <span class="fw-bold">{{ Carbon::parse($validacion->fecha_validacion)->format('d/m/Y h:i A') }}</span>, con
                                             <span class="fw-bold">{{ $validacion->cursos }}</span> curso(s) registrados.

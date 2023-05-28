@@ -24,6 +24,7 @@ class Configuracion extends Model
         'permitir_adelantar_cursos' => 'boolean',
         'puede_matricular' => 'boolean',
         'evaluacion_academica' => 'boolean',
+        'retiro_materias' => 'boolean',
     ];
 
     /**

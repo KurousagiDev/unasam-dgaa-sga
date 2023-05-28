@@ -15,8 +15,8 @@ class ConsolidadoController extends Controller
         $cursos = DB::connection('sqlsrv')->select("exec asistencia.trabajador_curso '$trab_id'");
         $cursos = collect($cursos);
         $cursos->map(function($curso){
-            $curso->Escuela = utf8_encode($curso->Escuela);
-            $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->Escuela = encode($curso->Escuela);
+            $curso->Nombre = encode($curso->Nombre);
             return $curso;
         });
         return $cursos;
@@ -43,7 +43,7 @@ class ConsolidadoController extends Controller
         }
         $student = collect($student);
         $student->map(function ($b) {
-            return $b->est = utf8_encode($b->est);
+            return $b->est = encode($b->est);
         });
     	return response()->json($student);
     }
@@ -59,11 +59,11 @@ class ConsolidadoController extends Controller
         }
         $datos = collect($datos);
         $datos->map(function($dato){
-            $dato->Docente = utf8_encode($dato->Docente);
-            $dato->Escuela = utf8_encode($dato->Escuela);
-            $dato->Facultad = utf8_encode($dato->Facultad);
-            $dato->Depacad = utf8_encode($dato->Depacad);
-            $dato->curso = utf8_encode($dato->curso);
+            $dato->Docente = encode($dato->Docente);
+            $dato->Escuela = encode($dato->Escuela);
+            $dato->Facultad = encode($dato->Facultad);
+            $dato->Depacad = encode($dato->Depacad);
+            $dato->curso = encode($dato->curso);
             return $dato;
         });
 

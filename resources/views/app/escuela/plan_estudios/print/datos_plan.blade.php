@@ -36,9 +36,9 @@
             <tbody>
             @foreach($plan->controldocumentos as $control)
                 <tr>
-                    <td class="text-center">{{utf8_encode($control->accion)}}</td>
-                    <td class="text-center">{{utf8_encode($control->cargo)}}</td>
-                    <td class="text-center">{{utf8_encode($control->nombre)}}</td>
+                    <td class="text-center">{{encode($control->accion)}}</td>
+                    <td class="text-center">{{encode($control->cargo)}}</td>
+                    <td class="text-center">{{encode($control->nombre)}}</td>
                     <td class="text-center">{{$control->fecha}}</td>
                     <td></td>
                 </tr>
@@ -57,10 +57,10 @@
             @foreach($plan->controlcambios as $cambio)
                 <tr>
                     <td class="text-center">{{$cambio->version}}</td>
-                    <td class="text-center">{{utf8_encode($cambio->aprobo)}}</td>
+                    <td class="text-center">{{encode($cambio->aprobo)}}</td>
                     <td class="text-center">{{$cambio->fecha_aprobacion}}</td>
-                    <td class="text-center">{{utf8_encode($cambio->descripcion)}}</td>
-                    <td class="text-center">{{utf8_encode($cambio->instrumento)}}</td>
+                    <td class="text-center">{{encode($cambio->descripcion)}}</td>
+                    <td class="text-center">{{encode($cambio->instrumento)}}</td>
                 </tr>
             @endforeach
             </tbody>
@@ -100,9 +100,9 @@
             <tbody>
             @foreach($plan->comisionactualizacion as $comision)
                 <tr>
-                    <td class="text-center">{{utf8_encode($comision->cargo)}}</td>
-                    <td class="text-center">{{utf8_encode($comision->nombre)}}</td>
-                    <td class="text-center">{{utf8_encode($comision->vinculacion)}}</td>
+                    <td class="text-center">{{encode($comision->cargo)}}</td>
+                    <td class="text-center">{{encode($comision->nombre)}}</td>
+                    <td class="text-center">{{encode($comision->vinculacion)}}</td>
                     <td></td>
                 </tr>
             @endforeach

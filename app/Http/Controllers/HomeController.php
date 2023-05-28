@@ -57,13 +57,9 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            
-            
-            /*
-            if (FeRetornoClases::where('encuestado_id', user()->getId())->where('encuestado_type', get_class(user()))->get()->isEmpty()) {
-                return redirect('/evaluaciones/fe_retorno_clases/create');
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 38)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
             }
-*/
             return redirect(route('alumno.show', user()->getId()));
         }
 
@@ -73,8 +69,12 @@ class HomeController extends Controller
                     return redirect(route('trabajador.docente.create', user()->Trabajador));
                 }
             }
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 38)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
             /*
-            if (AutoevaluacionCampus::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                                           <iframe src="https://unmsm.online/redcap/surveys/?s=AF8LTTHDRH8JYMCN" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+ if (AutoevaluacionCampus::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.autoevaluacion_campus.create'));
             }
             if (Progreso::where('evaluacion_id', 3)->where('usuario_type', get_class(user()))

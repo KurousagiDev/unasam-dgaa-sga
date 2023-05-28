@@ -27,13 +27,13 @@
             </tr>
             <tr>
                 <th>Docente</th>
-                <td colspan="6">{{utf8_encode($trabajador->NombreCompleto)}}</td>
+                <td colspan="6">{{encode($trabajador->NombreCompleto)}}</td>
             </tr>
             <tr>
                 <th>Asignatura</th>
-                <td colspan="4" width="60%">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
+                <td colspan="4" width="60%">{{encode($curso->datoscurso->Nombre)}}</td>
                 <th>Créditos</th>
-                <td>{{utf8_encode($curso->datoscurso->NumeroCreditos)}}</td>
+                <td>{{encode($curso->datoscurso->NumeroCreditos)}}</td>
             </tr>
             <tr>
                 <th>Escuela</th>
@@ -106,7 +106,7 @@
 
                         @endif
                         <td class="text-center">{{Carbon::parse($clase->fecha_fin)->diffInHours(Carbon::parse($clase->fecha_inicio))}}</td>
-                        <td class="text-center">{{utf8_encode($clase->tema)}} </td>
+                        <td class="text-center">{{encode($clase->tema)}} </td>
                         <td class="text-center"
                             width="10%">{{Carbon::parse($clase->fecha_inicio)->format('d/m/Y')}}{{starts_with($clase->estado,'SUS')?'(S)':(starts_with($clase->estado,'REP')?'(R)':'')}}</td>
                         <td></td>

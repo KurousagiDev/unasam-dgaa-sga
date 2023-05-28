@@ -16,7 +16,6 @@ use DB;
 use PDF;
 use Illuminate\Http\Request;
 
-use Faker\Provider\Uuid;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -28,7 +27,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['store', 'destroy', 'update']]);
+        $this->middleware('matricula_habilitada', ['only' => ['store', 'update']]);
     }
 
     /**
@@ -50,7 +49,10 @@ class MatriculaController extends Controller
         $resumen_academico = $alumno->getCondicionAcademica($semestre);
         $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
         $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
-        return view('app.alumno.matricula.index', compact('alumno', 'semestre', 'estado_alumno', 'proceso', 'horario', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo'));
+
+        $validacion = $alumno->matriculas()->where('semestre', $semestre)->first();
+
+        return view('app.alumno.matricula.index', compact('alumno', 'semestre', 'estado_alumno', 'proceso', 'horario', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo', 'validacion'));
     }
 
     /**
@@ -114,7 +116,6 @@ class MatriculaController extends Controller
      */
     public function show(Alumno $alumno, $semestre, Request $request)
     {
-
         $this->authorizeForUser(user(), 'verFichaMatricula', [$alumno, $semestre]);
 
         $semestre = Semestre::findOrFail($semestre);
@@ -124,8 +125,6 @@ class MatriculaController extends Controller
         $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->first();
         $validacion = $alumno->matriculas()->where('semestre', $semestre->Semestre)->first();
 
-        return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
-
         if (!$validacion) {
             return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
         }
@@ -134,35 +133,8 @@ class MatriculaController extends Controller
         if ($constancia_generada) {
             return redirect('/constancias/verificar/' . $validacion->uuid);
         }
+        return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
 
-        $tipo = 'matricula/' . $semestre->Semestre;
-
-        $numero = Constancia::where('tipo', $tipo)->get()->count();
-
-        $constancia = Constancia::create([
-            'uuid' => Uuid::uuid(),
-            'codigo' => 'C' . $semestre->Semestre . '-MATRICULA-' . Carbon::now()->timestamp . '-' . $alumno->id,
-            'numero' => $numero + 1,
-            'tipo' => $tipo,
-            'receptor_id' => $alumno->getId(),
-            'receptor_type' => get_class($alumno),
-            'emisor_id' => user()->getId(),
-            'emisor_type' => get_class(user())
-        ]);
-
-
-        $validacion->uuid = $constancia->uuid;
-        $validacion->save();
-
-        $alumno->rendimientosSinCurricula($semestre->Semestre)->update([
-            'modificable' => false
-        ]);
-
-
-        $pdf = PDF::loadView('app.alumno.matricula.show',  compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))
-            ->save(storage_path('app/public/constancias/' . $tipo . '/' . $constancia->codigo . '.pdf'));
-
-        return redirect('/constancias/verificar/' . $constancia->uuid);
 
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
@@ -190,31 +162,16 @@ class MatriculaController extends Controller
      */
     public function edit(Alumno $alumno, $semestre)
     {
-        /*if (!user()->administrador()) {
-            //  abort(403, 'El proceso de matrícula no ha comenzado');
-        }
+        $this->authorizeForUser(user(), 'puede_realizar_retiro_materias', [$alumno->escuela, $semestre]);
 
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_cursos_matriculados ?,?,?', [
-            $alumno->getId(), $alumno->Escuela, $semestre
-        ]));
+        $semestre = Semestre::findOrFail($semestre);
 
-        $cursos->map(function ($curso) use ($alumno) {
-            $curso->usuario = utf8_encode($curso->usuario);
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->veces = $alumno->rendimientosSinCurricula()
-                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
-                ->where('Semestre', '!=', '2017-0')
-                ->where('Semestre', '!=', '2018-0')
-                ->where('Semestre', '!=', '2019-0')
-                ->where('Semestre', '!=', '2020-0')
-                ->where('Semestre', '!=', '2021-0')
-                ->where('Semestre', '!=', '2022-0')
-                ->where('Semestre', '!=', '20221R')
-                ->count();
-            return $curso;
-        });
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre->Semestre]);
+        $cursos = collect($this->convierteConsultaAObjeto($cursos));
+
         $retiros = $alumno->retiros_materia()->get();
-        return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre', 'retiros'));*/
+        
+        return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre', 'retiros'));
     }
 
     /**
@@ -244,11 +201,20 @@ class MatriculaController extends Controller
         $dato_rendimiento = $this->convierteConsultaAObjeto($dato_rendimiento)->first();
 
         if (!$dato_rendimiento) {
+
+            $rendimiento_audit = $rendimiento->toArray();
+            $rendimiento_audit['razon_eliminacion'] = decode('Eliminado manualmente, no se encontró matrícula o sección');
+            $rendimiento_audit['usuario'] = user()->getId();
+            $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
+            RendimientoEliminado::create($rendimiento_audit);
+
+            $rendimiento->delete();
+
             return response([
-                'message' => "No se puede eliminar, ya está eliminado o no se encuentra la matrícula",
+                'message' => "Eliminado. Mínimo: {$dato_rendimiento->alumnos_requeridos}, Matriculados: {$dato_rendimiento->matriculados}",
                 'minimo' => $dato_rendimiento->alumnos_requeridos,
                 'matriculados' => $dato_rendimiento->matriculados
-            ], 403);
+            ], 200);
         }
 
         if (!user()->administrador()) {
@@ -263,7 +229,7 @@ class MatriculaController extends Controller
         $this->authorizeForUser(user(), 'eliminar', $rendimiento);
 
         $rendimiento_audit = $rendimiento->toArray();
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado manualmente ');
+        $rendimiento_audit['razon_eliminacion'] = decode('Eliminado manualmente ');
         $rendimiento_audit['usuario'] = user()->getId();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
         RendimientoEliminado::create($rendimiento_audit);

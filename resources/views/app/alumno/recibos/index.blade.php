@@ -75,7 +75,7 @@
                                         <tr>
                                             <th>N°</th>
                                             <th class="text-center">Código</th>
-                                            <th>Motivo</th>
+                                            <th>Fecha</th>
                                             <th class="text-center">Monto</th>
                                             <th class="text-center">Recibo</th>
                                             <th class="text-center">Estado</th>

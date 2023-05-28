@@ -2,10 +2,10 @@
 
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">Retiro de materia - {{$semestre}}</h1>
+    <h1 class="page-header text-overflow">Retiro de materia - {{$semestre->Semestre}}</h1>
     <p class="text-light">{{$alumno->NombreCompleto}}</p>
 @endsection
-@section('pagetitle','Retiro de materia - ' . $semestre)
+@section('pagetitle','Retiro de materia - ' . $semestre->Semestre)
 
 {{--Contenido--}}
 @section('content')
@@ -16,7 +16,7 @@
                     <div class="panel-heading">
                         <h3 class="panel-title">
                             Retiro de materia
-                            <small>{{$semestre}}</small>
+                            <small>{{$semestre->Semestre}}</small>
                             <input type="hidden" id="cursos" value="{{$cursos}}">
                         </h3>
                     </div>
@@ -43,16 +43,16 @@
                                     </thead>
                                     <tbody>
                                     <tr v-for="curso in cursos">
-                                        <td>@{{ curso.curso }}</td>
+                                        <td>@{{ curso.codigo }}</td>
                                         <td>@{{ curso.curricula }}</td>
                                         <td>@{{ curso.nombre }}</td>
-                                        <td>@{{ curso.ciclo }}</td>
+                                        <td>@{{ curso.ciclo.romano }}</td>
                                         <td>@{{ curso.veces }}</td>
                                         <td>@{{ curso.seccion }}</td>
                                         <td>@{{ curso.grupo }}</td>
-                                        <td>@{{ curso.fecha_matricula }}</td>
+                                        <td>@{{ curso.fecha_creacion }}</td>
                                         @if(user()->administrador())
-                                            <td>@{{ curso.usuario }}</td>
+                                            <td>@{{ curso.usuario_creacion }}</td>
                                         @endif
 
                                         <td>
@@ -136,7 +136,7 @@
                             confirmButtonText: 'Sí, retirar',
                             showLoaderOnConfirm: true
                         }, function () {
-                            self.$http.delete('/api/alumno/{{$alumno->getId()}}/matricula/' + curso.rendimiento).then(function (response) {
+                            self.$http.delete('/api/alumno/{{$alumno->getId()}}/matricula/' + curso.rendimiento_id).then(function (response) {
                                 this.cursos.$remove(curso);
                                 swal('Completado', response.data.msg, 'success');
                             }).catch(function (response) {

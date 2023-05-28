@@ -49,12 +49,12 @@
             </div>
             <hr>
             <h3>Lista de cursos programados en el semestre: </h3>
-
+            @if(user()->administrador())
             <div class="row">
                 <div class="col-md-12 table-responsive">
                     <table class="table table-bordered table-condensed" id="table_actas" style="font-size: 11px">
                         <thead>
-                        <tr class="bg-gray-dark">
+                        <tr>
                             <th>Codigo</th>
                             <th>Escuela</th>
                             <th>Curricula</th>
@@ -108,6 +108,62 @@
                     </table>
                 </div>
             </div>
+            @else
+            
+            <div class="row">
+                <div class="col-md-12 table-responsive">
+                    <table class="table table-bordered table-condensed" id="table_actas" style="font-size: 11px">
+                        <thead>
+                        <tr>
+                            <th>Escuela</th>
+                            <th>Curricula</th>
+                            <th>Curso</th>
+                            <th>Ciclo</th>
+                            <th>Mat</th>
+                            <th>Tipo</th>
+                            <th>Nombre</th>
+                            <th>Dep.</th>
+                            <th>Docente</th>
+                            <th>Acta transferida</th>
+                            <th>Validado</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr v-for="curso in cursos">
+                            <td>@{{curso.nombre_escuela}}</td>
+                            <td>@{{curso.curricula}}</td>
+                            <td>@{{curso.curso}}</td>
+                            <td>@{{curso.ciclo}}</td>
+                            <td>@{{curso.Matriculado}}</td>
+                            <td>@{{curso.tipo}}</td>
+                            <td v-if="curso.acta">
+                                <a class="btn-link" :href="'/res/actas/'+curso.acta.codigo+'.pdf'" target="_blank">@{{curso.nombre}}</a>
+                            </td>  
+                            <td v-if="!curso.acta">
+                                @{{curso.nombre}}
+                            </td>
+                            <td>
+                                @{{ curso.departamento_academico }}
+                            </td>
+                            <td>
+                                @{{curso.docente}}
+                            </td>
+                            <td>
+                                <span class="label label-success" v-if="curso.acta">Transferido</span>
+                                <span class="label label-danger" v-else>No transferido</span>
+                            </td>
+                            <td>
+                                <div v-if="curso.acta">
+                                    <span class="label label-success" v-if="curso.acta.aprobado">Validado</span>
+                                    <span class="label label-danger" v-else>No validado</span>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            @endif
 
         </div>
     </div>

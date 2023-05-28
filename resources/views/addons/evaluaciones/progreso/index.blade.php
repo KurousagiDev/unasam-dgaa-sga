@@ -15,7 +15,7 @@
             <div class="col-md-4">
                 <div class="panel">
                     <div class="panel-body text-center bg-{{$progreso->evaluacion->motivo?$progreso->evaluacion->motivo:'info'}}">
-                        <h4 class="mar-n">{{utf8_encode($progreso->evaluacion->titulo)}}</h4>
+                        <h4 class="mar-n">{{encode($progreso->evaluacion->titulo)}}</h4>
                         <p class="text-sm"></p>
                         <ul class="list-unstyled text-center pad-top mar-no row">
                             <li class="col-xs-6">
@@ -50,7 +50,7 @@
             <div class="col-md-4">
                 <div class="panel">
                     <div class="panel-body text-center bg-{{$progreso->evaluacion->motivo?$progreso->evaluacion->motivo:'info'}}">
-                        <h4 class="mar-n">{{utf8_encode($progreso->evaluacion->titulo)}}</h4>
+                        <h4 class="mar-n">{{encode($progreso->evaluacion->titulo)}}</h4>
                         <p class="text-sm"></p>
                         <ul class="list-unstyled text-center pad-top mar-no row">
                             <li class="col-xs-6">

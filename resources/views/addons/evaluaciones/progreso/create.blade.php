@@ -11,12 +11,12 @@
 
                 <div class="panel-body">
                     <h3 class="text-center">
-                        {{utf8_encode($evaluacion->titulo)}}
+                        {{encode($evaluacion->titulo)}}
                     </h3>
                     <hr>
                     <div class="row">
                        <div class="col-md-12">
-                           {!! utf8_encode($evaluacion->descripcion) !!}
+                           {!! encode($evaluacion->descripcion) !!}
                        </div>
                     </div>
                     <hr>

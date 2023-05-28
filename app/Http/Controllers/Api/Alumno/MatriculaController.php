@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-     //   $this->middleware('matricula_habilitada', ['only' => ['edit', 'store']]);
+        //   $this->middleware('matricula_habilitada', ['only' => ['edit', 'store']]);
     }
 
     /**
@@ -79,7 +79,7 @@ class MatriculaController extends Controller
         ];
 
         $justificacion = $alumno->justificaciones_matricula_especial()->select('id', DB::raw('CAST(justificacion AS VARCHAR(1000)) AS justificacion'))->first();
-        $justificacion = $justificacion ? utf8_encode($justificacion->justificacion) : '';
+        $justificacion = $justificacion ? encode($justificacion->justificacion) : '';
 
 
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno', 'curricula', 'justificacion');
@@ -104,6 +104,10 @@ class MatriculaController extends Controller
         }
 
         $semestre = $this->inicializarSemestre($request);
+
+        $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
+
+
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
         if (!$estado_alumno->puede_matricularse) {
             return response(['message' => 'Alumno Desactivado'], 403);
@@ -151,7 +155,7 @@ class MatriculaController extends Controller
                 $alumno->errores_matricula()->create([
                     'semestre' => $semestre,
                     'tipo' => 'Otro',
-                    'detalle' => $request->get('curso') .'-'. utf8_decode($valida_matricula->mensaje)
+                    'detalle' => $request->get('curso') . '-' . decode($valida_matricula->mensaje)
                 ]);
                 return response([
                     'message' => $valida_matricula->mensaje
@@ -169,7 +173,7 @@ class MatriculaController extends Controller
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Horario',
-                'detalle' => $request->get('curso') .'-'. utf8_decode($error)
+                'detalle' => $request->get('curso') . '-' . decode($error)
             ]);
             return response([
                 'message' => $error,
@@ -187,7 +191,7 @@ class MatriculaController extends Controller
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Cupos',
-                'detalle' => $request->get('curso') .'-'. utf8_decode('No se puede matricular a este curso, su capacidad esta completa')
+                'detalle' => $request->get('curso') . '-' . decode('No se puede matricular a este curso, su capacidad esta completa')
             ]);
             return response([
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
@@ -293,33 +297,14 @@ class MatriculaController extends Controller
      */
     public function destroy(Alumno $alumno, $id)
     {
-        if (user()->esConsultas()) {
-            return response([
-                'message' => 'No se puede modificar'
-            ], 403);
-        }
-
-        if (!user()->administrador()) {
-              return response([
-                'message' => 'La matrícula no está en las fechas permitidas'
-            ], 403);
-        }
-
-        if (guard() === 'alumno') {
-            abort(403);
-        }
+        
         $rendimiento = Rendimiento::findOrFail($id);
-        if ($alumno->pago == 1) {
-            /*  return response([
-                  'message' => 'No se puede modificar, ya está validado'
-              ], 401);
-            */
-        }
+        $this->authorizeForUser(user(), 'puede_realizar_retiro_materias', [$alumno->escuela, $rendimiento->Semestre]);
 
 
         $rendimiento_audit = $rendimiento->toArray();
         //  unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 4ta semana');
+        $rendimiento_audit['razon_eliminacion'] = decode('Retiro de materias 4ta semana');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
@@ -342,97 +327,29 @@ class MatriculaController extends Controller
             }
         }
 
-        $curso = $rendimiento->curso;
-        $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
-        $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)
-            ->where('semestre', $rendimiento->Semestre)
-            ->where('ciclo_minimo', '<=', $ciclo)->where('ciclo_maximo', '>=', $ciclo)
-            ->first();
 
-        $minimo = $minimo ? $minimo->alumnos_requeridos : 10;
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $rendimiento->Semestre]);
+        $cursos = collect($this->convierteConsultaAObjeto($cursos));
 
-        $matriculados = Rendimiento::join('CursoProgramado', function ($join) {
-            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
-            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
-            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
-            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
-            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
-        })->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->where('Rendimiento.Escuela', $alumno->Escuela)->where('Rendimiento.TipoAprobado', 'M')
-            ->where('Rendimiento.Curso', $rendimiento->Curso)->where('Rendimiento.Curricula', $rendimiento->Curricula)
-            ->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
+        $curso = $cursos->whereLoose('codigo', $rendimiento->Curso)->first();
 
-        if (!user()->administrador()) {
-            if ($matriculados - 1 < (int)$minimo) {
-                return response([
-                    'msg' => 'No se puede eliminar, el curso bajaría del número mínimo de alumnos.',
-                    'minimo' => $minimo,
-                    'matriculados' => $matriculados
-                ], 401);
-            }
-            //if (user()->getId() != 69)
+        // TODO: Validar si es por 3ra vez y solo pasar si esta habilitado en 10ma semana
 
-        }
+        $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
-        if (user()->administrador()) {
-            $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
+        $alumno->retiros_materia()->create([
+            'retirador_id' => user()->getId(),
+            'retirador_type' => get_class(user()),
+            'semestre' => $rendimiento_audit->Semestre,
+            'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
+            'motivo' => 'Retiro de materias, 4ta semana.'
+        ]);
 
-            $rendimiento->delete();
-
-            $alumno->retiros_materia()->create([
-                'retirador_id' => user()->getId(),
-                'retirador_type' => get_class(user()),
-                'semestre' => $rendimiento_audit->Semestre,
-                'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-                'motivo' => 'Retiro de materias, 10ma semana.'
-            ]);
-
-            return response([
-                'msg' => 'Eliminado.',
-                'minimo' => $minimo,
-                'matriculados' => $matriculados
-            ], 200);
-        }
-
-
-        $curso->veces = $alumno->rendimientosSinCurricula()
-            ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
-            ->where('Semestre', '!=', '2017-0')
-            ->where('Semestre', '!=', '2018-0')
-            ->where('Semestre', '!=', '2019-0')
-            ->where('Semestre', '!=', '2020-0')
-            ->where('Semestre', '!=', '2021-0')
-            ->where('Semestre', '!=', '2022-0')
-            ->count();
-
-
-        if ($curso->veces >= 3) {
-
-            $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
-            $rendimiento->delete();
-
-            $alumno->retiros_materia()->create([
-                'retirador_id' => user()->getId(),
-                'retirador_type' => get_class(user()),
-                'semestre' => $rendimiento_audit->Semestre,
-                'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-                'motivo' => 'Retiro de materias, 10ma semana.'
-            ]);
-
-            return response([
-                'msg' => 'Eliminado.',
-                'minimo' => $minimo,
-                'matriculados' => $matriculados
-            ], 200);
-        }
+        $rendimiento->delete();
 
         return response([
-            // 'msg' => 'No se puede eliminar, no está en riesgo académico.',
-            'msg' => 'No se puede eliminar.',
-            'minimo' => $minimo,
-            'matriculados' => $matriculados
-        ], 401);
+            'msg' => 'Eliminado.'
+        ], 200);
     }
 
     private function checkIfMatriculaHabilitada($alumno)
@@ -515,7 +432,7 @@ class MatriculaController extends Controller
         ]);
 
         array_map(function ($cruce) {
-            return $cruce->Nombre = utf8_encode($cruce->Nombre);
+            return $cruce->Nombre = encode($cruce->Nombre);
         }, $cruces);
         $cruces = json_decode(json_encode($cruces), true);
         return $cruces;
@@ -552,7 +469,7 @@ class MatriculaController extends Controller
             $promedios->creditos_posibles
         ]))->first();
 
-        $valida_matricula->mensaje = utf8_encode($valida_matricula->mensaje);
+        $valida_matricula->mensaje = encode($valida_matricula->mensaje);
         $valida_matricula->estado = $valida_matricula->estado == 1 ? true : false;
         return $valida_matricula;
     }
@@ -567,7 +484,7 @@ class MatriculaController extends Controller
         $alumno->justificaciones_matricula_especial()->delete();
         $alumno->justificaciones_matricula_especial()->create([
             'semestre' => $semestre,
-            'justificacion' => utf8_decode($request->get('justificacion'))
+            'justificacion' => decode($request->get('justificacion'))
         ]);
 
         return response([

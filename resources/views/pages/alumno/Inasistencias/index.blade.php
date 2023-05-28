@@ -1,10 +1,10 @@
 @extends('layout.principal')
 
 @section('title')
-    <h1 class="page-header text-overflow">Reportes: {{utf8_encode($alumno->NombreCompleto)}}
+    <h1 class="page-header text-overflow">Reportes: {{encode($alumno->NombreCompleto)}}
         <small>{{$alumno->getId()}}</small>
     </h1>
-    <h1 class="page-header text-overflow">Escuela: {{utf8_encode($alumno->escuela->nombre)}} </h1>
+    <h1 class="page-header text-overflow">Escuela: {{encode($alumno->escuela->nombre)}} </h1>
 @endsection
 @section('content')
     <div class="panel panel-bordered-primary">

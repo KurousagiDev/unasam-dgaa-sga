@@ -31,6 +31,6 @@ class Foto extends Model
 
     public function getMensajeAttribute($value)
     {
-        return utf8_encode($value);
+        return encode($value);
     }
 }
