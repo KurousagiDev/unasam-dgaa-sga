@@ -9,6 +9,7 @@ use App\CursoProgramado;
 use App\Escuela;
 use App\Formula;
 use App\Nota;
+use App\NotaAudit;
 use App;
 use App\Rendimiento;
 use App\Trabajador;
@@ -295,7 +296,7 @@ class NotaController extends Controller
 
         $vars = Formula::where('curso_programado_id', $curso)->get();
 
-        $ids = $this->updateNotas($request, $vars);
+        $ids = $this->updateNotas($request, $vars, $curso);
 
         $this->updateFechaModificacionFormulas($ids);
     }
@@ -396,9 +397,12 @@ class NotaController extends Controller
      * @param $vars
      * @return array
      */
-    public function updateNotas($request, $vars)
+    public function updateNotas($request, $vars, $curso)
     {
         $ids = [];
+       // dd($curso);
+       NotaAudit::where('curso_programado_id', $curso)->delete();
+        $notas_audit = collect();
         foreach ($request->get('notas') as $variables) {
             foreach ($variables['variables'] as $variable) {
                 if ($variable['tipo'] == 1) {
@@ -418,6 +422,18 @@ class NotaController extends Controller
                             'modificable' => 1
                         ]);
                     }
+
+                    $notas_audit->push([
+                        'alumno_id' =>  $variables['alumno'],
+                        'formula_id' => $variable['id'],
+                        'variable' => $variable['variable'],
+                        'tipo' => $variable['tipo'] == 1 ? 'General' : 'Detalle',
+                        'usuario_id' => user()->getId(),
+                        'curso_programado_id' => $curso,
+                        'valor' => $variable['valor'],
+                        'created_at' => Carbon::now()
+                    ]);
+
                 }
 
                 foreach ($variable['detalles'] as $nota) {
@@ -438,9 +454,25 @@ class NotaController extends Controller
                             ]);
                         }
                     }
+                    $notas_audit->push([
+                        'alumno_id' =>  $variables['alumno'],
+                        'formula_id' => $nota['id'],
+                        'variable' => $nota['variable'],
+                        'tipo' => $nota['tipo'] == 1 ? 'General' : 'Detalle',
+                        'usuario_id' => user()->getId(),
+                        'curso_programado_id' => $curso,
+                        'valor' => $nota['valor'],
+                        'created_at' => Carbon::now()
+                    ]);
                 }
+
+               
+
             }
         }
+
+        NotaAudit::insert($notas_audit->toArray());
+
         return $ids;
     }
 

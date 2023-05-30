@@ -11,7 +11,7 @@ class Clase extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'tema', 'fechaini', 'fechafin', 'estado'
+        'tema', 'fechaini', 'fechafin', 'estado', 'regularizado'
     ];
 
     public function alumnos()
