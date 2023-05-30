@@ -91,7 +91,7 @@ class AlumnoPolicy
         if (is_null($semestre)) {
             $semestre = config('settings.semestre');
         }
-        if($usuario->esConsultas()){
+        if ($usuario->esConsultas()) {
             return false;
         }
         $permitido = $semestre === config('settings.semestre');
@@ -120,15 +120,33 @@ class AlumnoPolicy
         // abort(403, encode($estado?$estado->detalle_estado->descripcion:'Sin estado'));
     }
 
-    
 
-    public function prematricular($usuario, Alumno $alumno)
+
+    public function prematricular($usuario, Alumno $alumno, $semestre = null)
     {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        // TODO - Eliminar y verificar que solo sean directores y coordinadores
+        if ($usuario->esConsultas()) {
+            return false;
+        }
+
+        $permitido = $semestre === config('settings.semestre');
+        //Estado
+        $estado = $alumno->estado()->where('semestre', $semestre)->first();
+        $permitido = $permitido &&  (!!$estado && $estado->puede_matricularse);
+
+
         if (guard() == 'admin') {
             return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && config('settings.prematricula');
         }
 
-        return $usuario->id == $alumno->id && config('settings.prematricula');
+        if (guard() == 'alumno') {
+            return $usuario->id == $alumno->id && config('settings.prematricula') && $permitido;
+        }
+        return false;
     }
 
     public function validarMatricula($usuario, Alumno $alumno, $semestre = null)

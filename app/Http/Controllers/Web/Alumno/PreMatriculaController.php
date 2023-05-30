@@ -26,7 +26,7 @@ class PreMatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('prematricula', ['only' => ['create', 'store', 'destroy', 'update']]);
+       // $this->middleware('prematricula', ['only' => ['create', 'store', 'destroy', 'update']]);
     }
 
     /**
@@ -49,11 +49,29 @@ class PreMatriculaController extends Controller
      * @param MatriculaRequest $request
      * @return \Illuminate\Http\Response
      */
-    public function create(Alumno $alumno, MatriculaRequest $request)
+
+    public function create(Alumno $alumno, Request $request){
+        $semestre = $this->inicializarSemestre($request);
+        $this->authorizeForUser(user(), 'prematricular', [$alumno, $semestre]);
+
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        $resumen_academico = $alumno->getCondicionAcademica($semestre);
+
+        $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
+        $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
+
+        return view(
+            'app.alumno.prematricula.create',
+            compact('semestre', 'alumno', 'estado_alumno', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo')
+        );
+    }
+
+    public function create2(Alumno $alumno, MatriculaRequest $request)
     {
 
         $semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        $this->authorizeForUser(user(), 'prematricular', [$alumno, $semestre]);
 
         if (!$estado_alumno->puede_matricularse) {
             $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
@@ -77,22 +95,7 @@ class PreMatriculaController extends Controller
             $alumno->getId(), $semestre
         ]);
 
-
-        /*
-        if ($estado_alumno->tipo_matricula == 'condicionado') {
-            $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
-            return view('app.alumno.prematricula.create_reconsideracion',
-                compact('cursos','estado_alumno', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
-        }
-
-        if ($alumno->matricula_especial) {
-            return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
-            return view('app.nivelacion.alumnos.matricula.create_alt',
-                compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
-        }
-        */
-
-        return view('app.alumno.prematricula.create',
+        return view('app.alumno.prematricula.create_old',
             compact('semestre', 'alumno', 'rendimientos_eliminados', 'estado_alumno'));
     }
 
@@ -113,66 +116,7 @@ class PreMatriculaController extends Controller
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
 
-        if (guard() == 'alumno') {
-
-        }
-        /*
-         * TODO
-         * Generalizar para todos los ciclos de nivelación
-         */
-        if (!user()->administrador()) {
-            abort(403, 'No se puede imprimir una ficha para la prematrícula');
-        }
-
-        $semestre = Semestre::findOrFail($semestre);
-        $cursos = $alumno->rendimientosSinCurricula($semestre->Semestre)->get();
-
-        $cursos->map(function ($curso) use ($alumno, $semestre) {
-            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
-                ->where('Semestre', '!=', '2017-0')
-                ->where('Semestre', '!=', '2018-0')
-                ->where('Semestre', '!=', '2019-0')
-                ->where('Semestre', '!=', '2020-0')
-                ->count();
-        });
-
-        $matricula = Matricula::where('alumno', $alumno->getId())->where('semestre', $semestre->Semestre)->first();
-        if (!$matricula) {
-            $matricula = new Matricula;
-            $matricula->fecha_creacion = $cursos->first() ? Carbon::parse($cursos->sortBy('FechaRegistro')->first()->FechaRegistro) : '1900-00-00';
-            $matricula->usuario_creacion = $cursos->first() ? $cursos->sortBy('FechaRegistro')->first()->UsuarioRegistro : 'No encontrado';
-            $matricula->usuario_modificacion = '';
-            $matricula->codigo = '-----';
-        }
-
-        $alumno->costo_matricula = 30;
-
-        if ($alumno->tipo_matricula == 'extemporanea') {
-            $alumno->costo_matricula = 45;
-        }
-        if ($alumno->tipo_matricula == 'ingresante') {
-            $alumno->costo_matricula = 40;
-        }
-
-
-
-        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
-
-        if (!user()->administrador()) {
-            if ($estado_alumno && !$estado_alumno->puede_matricularse) {
-                $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
-                $razon = $razon ? $razon->descripcion : '';
-                return view('errors.401', compact('alumno', 'razon'));
-            }
-        }
-
-        if ($alumno->reconsiderado) {
-            return PDF::loadView('app.alumno.prematricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
-        }
-        return PDF::loadView('app.alumno.prematricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
-        // return view('pages.alumno.prematricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
-    }
+     }
 
     /**
      * Show the form for editing the specified resource.
@@ -184,20 +128,6 @@ class PreMatriculaController extends Controller
      */
     public function edit(Alumno $alumno, $semestre)
     {
-        if (!user()->administrador()) {
-            //  abort(403, 'El proceso de matrícula no ha comenzado');
-        }
-
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_cursos_matriculados ?,?,?', [
-            $alumno->getId(), $alumno->Escuela, $semestre
-        ]));;
-
-        $cursos->map(function ($curso) {
-            $curso->nombre = encode($curso->nombre);
-            return $curso;
-        });
-
-        return view('app.alumno.prematricula.edit', compact('cursos', 'alumno', 'semestre'));
 
     }
 
@@ -222,72 +152,8 @@ class PreMatriculaController extends Controller
      */
     public function destroy(Alumno $alumno, $id)
     {
-        if (user()->esConsultas()) {
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
-        }
-        $rendimiento = Rendimiento::findOrFail($id);
-
-        if (!user()->administrador()) {
-            if (!$rendimiento->modificable) {
-                return response([
-                    'msg' => 'No se puede modificar'
-                ], 401);
-            }
-            //    abort(403);
-        }
-
-        /*   if (!user()->administrador()) {
-               if (!$rendimiento->modificable) {
-                   return response([
-                       'msg' => 'No se puede modificar'
-                   ], 401);
-               }
-               abort(403);
-           }
-   */
-
-        $rendimiento_audit = $rendimiento->toArray();
-        unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = decode('Eliminado normalmente');
-        $rendimiento_audit['usuario'] = user()->getName();
-        $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
-
-        RendimientoEliminado::create($rendimiento_audit);
-        if($rendimiento->Semestre != config('settings.semestre')){
-            abort(403);
-        }
-        $rendimiento->delete();
+       
     }
 
-    private function checkIfMatriculaHabilitada($alumno)
-    {
-    }
 
-    /**
-     * @param Alumno $alumno
-     * @param $semestre
-     * @return array
-     */
-    private function getPromedioAnterior(Alumno $alumno, $semestre)
-    {
-        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
-
-
-        $creditos_posibles = $promedios->creditosaprobados > 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
-
-        if ($alumno->forzar_regular == 1) {
-            $creditos_posibles = $creditos_posibles > 24 ? $creditos_posibles : 24;
-        }
-        if ($alumno->forzar_regular == 2) {
-            $creditos_posibles = 25;
-        }
-        if ($alumno->forzar_regular == 3) {
-            $creditos_posibles = 29;
-            return array($promedios, $creditos_posibles);
-        }
-
-        return array($promedios, $creditos_posibles);
-    }
 }

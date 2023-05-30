@@ -79,11 +79,12 @@ class MatriculaController extends Controller
 
         $semestre = $this->inicializarSemestre($request);
         $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
+        
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
         $resumen_academico = $alumno->getCondicionAcademica($semestre);
         $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
         $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
-
+        
         return view(
             'app.alumno.matricula.create',
             compact('semestre', 'alumno', 'estado_alumno', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo')

@@ -40,7 +40,7 @@
                         <p>
                             A continuación se muestran los cursos a los que puede matricularse. Recuerde que según el
                             <a href="/res/cronogramas/directiva_{{ $semestre }}.pdf" target="_blank">
-                                PROTOCOLO DE LA GESTIÓN ACADÉMICA OPERATIVA PARA EL DESARROLLO DEL SEMESTRE ACADEMICO 2022-2
+                                PROTOCOLO DE LA GESTIÓN ACADÉMICA OPERATIVA PARA EL DESARROLLO DEL SEMESTRE ACADEMICO {{$semestre}}
                             </a>
                             debe priorizar aquellos cursos que ha desaprobado antes y los de menor ciclo. No se permiten matrículas con cruces de horario por ningún
                             motivo, ni matrículas sobre la capacidad declarada de los grupos y secciones programadas, en caso el SGA detecte estas inconsistencias,

@@ -108,7 +108,7 @@
                     </div>
                 @endif
             </div>
-            @if ($cursos->count() > 0)
+            @if ($cursos->count() > 0 && !config('settings.prematricula'))
             <div class="row">
                 <div class="col-12">
                     <div class="card mb-3">

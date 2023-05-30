@@ -145,7 +145,7 @@ class MatriculaController extends Controller
 
         if ($alumno->rendimientosSinCurricula($semestre)->get()->count() >= config('settings.numero_maximo_cursos') && !$sin_restricciones_capacidad) {
             return response([
-                'message' => 'No puede matricularse a más de dos cursos'
+                'message' => 'No puede matricularse a más de ' . $alumno->rendimientosSinCurricula($semestre)->get()->count() . ' cursos'
             ], 403);
         }
 

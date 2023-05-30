@@ -32,8 +32,8 @@
     </td>
     <td v-if="curso.llevable || curso.matriculado">
         <button v-if="curso.matriculado == 1 || curso.matriculado {{ user()->administrador() ? '' : '&& curso.llevable' }}"
-                @click.prevent="quitarMatricula(curso)" :disabled="loading"
-                @if (!user()->administrador()) :disabled="!curso.modificable" @endif
+                @click.prevent="quitarMatricula(curso)"
+                @if (!user()->administrador()) :disabled="!curso.modificable || loading" @else :disabled="loading" @endif
                 class="btn btn-danger">
             <i class="psi-eraser-2"></i> Quitar
         </button>

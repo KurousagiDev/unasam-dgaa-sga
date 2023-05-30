@@ -67,8 +67,9 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
     Route::get('alumno/{alumno}/matricula/eliminadas', 'Web\Alumno\MatriculaController@verEliminadas')->name('alumno.matricula.eliminadas');
     Route::get('alumno/{alumno}/matricula/crear', 'Web\Alumno\MatriculaController@create2');
     Route::resource('alumno.matricula', 'Web\Alumno\MatriculaController');
-    Route::resource('alumno.prematricula', 'Web\Alumno\PreMatriculaController');
 
+    Route::get('alumno/{alumno}/prematricula/crear', 'Web\Alumno\PreMatriculaController@create2');
+    Route::resource('alumno.prematricula', 'Web\Alumno\PreMatriculaController')/*->only(['create', 'store'])*/;
     Route::resource('alumno.compromiso', 'Web\Alumno\CompromisoController');
 
 
@@ -112,7 +113,7 @@ Route::group(['prefix' => 'nivelacion', 'middleware' => ['web', 'auth:admin,alum
 
 Route::group(['prefix' => 'certificaciones', 'middleware' => ['administrador']], function () {
     // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
-     Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
+    Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
     Route::resource('solicitud.boletas', 'Certificados\Solicitud\BoletaController');
 });
 
