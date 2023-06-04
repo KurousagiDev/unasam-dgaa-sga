@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\CargaLectiva;
+use App\CargaLectivaEliminada;
 use App\Curso;
 use App\CursoProgramado;
+use App\CursoProgramadoEliminado;
 use App\CursoProgramadoGrupo;
+use App\CursoProgramadoGrupoEliminado;
 use App\DepartamentoAcademico;
 use App\Rendimiento;
 use App\Trabajador;
@@ -332,8 +335,52 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($departamento, $id, Request $request)
+    public function destroy($carga, Request $request)
     {
+        if ($request->get('tipo') == 'T') {
+
+            $carga = CursoProgramado::findOrFail($carga);
+
+            $horarios = CargaLectiva::where('Curso', $carga->Curso)->where('Escuela', $carga->Escuela)->where('Curricula', $carga->Curricula)
+                ->where('Seccion', $carga->Seccion)->where('Semestre', $carga->Semestre);
+
+            foreach ($horarios->get() as $horario) {
+                CargaLectivaEliminada::persist($horario);
+            }
+            $horarios->delete();
+
+            $grupos = CursoProgramadoGrupo::where('Semestre', $carga->Semestre)->where('Curso', $carga->Curso)
+                ->where('Escuela', $carga->Escuela)->where('Curricula', $carga->Curricula)
+                ->where('Seccion', $carga->Seccion);
+
+            foreach ($grupos->get() as $grupo) {
+                CursoProgramadoGrupoEliminado::persist($grupo);
+            }
+            $grupos->delete();
+
+            CursoProgramadoEliminado::persist($carga);
+            $carga->delete();
+            return response([
+                'msg' => 'La seccion fue eliminada.'
+            ], 200);
+        }
+        if ($request->get('tipo') == 'P') {
+            $carga = CursoProgramadoGrupo::findOrFail($carga);
+
+            $horarios = CargaLectiva::where('Curso', $carga->Curso)->where('Escuela', $carga->Escuela)->where('Curricula', $carga->Curricula)
+                ->where('Seccion', $carga->Seccion)->where('Grupo', $carga->Grupo)->where('Semestre', $carga->Semestre);
+
+            foreach ($horarios->get() as $horario) {
+                CargaLectivaEliminada::persist($horario);
+            }
+            $horarios->delete();
+
+            CursoProgramadoGrupoEliminado::persist($carga);
+            $carga->delete();
+            return response([
+                'msg' => 'El grupo fue eliminado.'
+            ], 200);
+        }
     }
 
 
@@ -353,12 +400,14 @@ class CargaController extends Controller
         return compact('integrados', 'carga');
     }
 
-    public function listarEscuelas ($carga, Request $request)
+    public function listarEscuelas($carga, Request $request)
     {
         $carga = CursoProgramado::findorFail($carga);
-        $para_integrar = DB::connection('sqlsrv')->select("exec spIT_CAMostrarCursosProgramadosGeneralNuevo_especial ?,?,?,?", [$carga->Sede, $request->get('escuela'),
+        $para_integrar = DB::connection('sqlsrv')->select("exec spIT_CAMostrarCursosProgramadosGeneralNuevo_especial ?,?,?,?", [
+            $carga->Sede, $request->get('escuela'),
             $carga->Escuela . $carga->Curricula . $carga->Curso,
-            $carga->Semestre]);
+            $carga->Semestre
+        ]);
         array_map(function ($curso) {
             $curso->nombre = encode($curso->nombre);
             $curso->nombredocente = encode($curso->nombredocente);
@@ -367,21 +416,27 @@ class CargaController extends Controller
         return compact('para_integrar');
     }
 
-    public function guardarIntegracion($carga, Request $request){
+    public function guardarIntegracion($carga, Request $request)
+    {
         $carga = CursoProgramado::findorFail($carga);
         $curso = (object)$request->get('curso');
-        $respuesta = DB::connection('sqlsrv')->selectOne("exec spIT_CAIntegrarCursosNuevisimo ?,?,?,?,?,?,?,?,?,?,?",
-            array($carga->Sede, $carga->Escuela,
+        $respuesta = DB::connection('sqlsrv')->selectOne(
+            "exec spIT_CAIntegrarCursosNuevisimo ?,?,?,?,?,?,?,?,?,?,?",
+            array(
+                $carga->Sede, $carga->Escuela,
                 $carga->Curricula, $carga->Curso,
                 $carga->Semestre, $carga->Seccion,
-                $curso->escuela, $curso->curricula, $curso->curso, $carga->Semestre, $curso->seccion));
+                $curso->escuela, $curso->curricula, $curso->curso, $carga->Semestre, $curso->seccion
+            )
+        );
 
-        $mensaje = $respuesta->mensaje; 
+        $mensaje = $respuesta->mensaje;
 
         return compact('mensaje');
-    }    
-    
-    public function eliminarIntegracion($integracion, Request $request){
+    }
+
+    public function eliminarIntegracion($integracion, Request $request)
+    {
         DB::connection('sqlsrv')->statement("EXEC spIT_CACursoIntegradoEliminarNuevo ?", array($integracion));
     }
 }

@@ -12,7 +12,7 @@ class CargaLectivaEliminada extends Model
     protected $fillable = [
         'Sede', 'Escuela', 'Curricula', 'Curso', 'Semestre', 'Seccion', 'Grupo', 'TipoHora',
         'Ambiente', 'Horario', 'Tipito', 'Ingreso', 'Trabajador', 'modificable', 'created_at', 'updated_at', 'autogenerado',
-        'programador_id', 'programador_type', 'eliminador_id', 'eliminador_type'
+        'programador_id', 'programador_type', 'eliminador_id', 'eliminador_type', 'ip'
     ];
 
     public $timestamps = false;
@@ -37,7 +37,7 @@ class CargaLectivaEliminada extends Model
             'Ingreso' => $carga->Ingreso, 'Trabajador' => $carga->Trabajador, 'modificable' => $carga->modificable,
             'created_at' => $carga->created_at, 'autogenerado' => $carga->autogenerado,
             'programador_id' => $carga->programador_id, 'programador_type' => $carga->programador_type,
-            'eliminador_id' => user()->id, 'eliminador_type' => get_class(user())
+            'eliminador_id' => user()->id, 'eliminador_type' => get_class(user()), 'ip' => $carga->ip
         ]);
     }
 }

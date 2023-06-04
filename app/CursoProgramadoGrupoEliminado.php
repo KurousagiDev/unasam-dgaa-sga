@@ -23,7 +23,7 @@ class CursoProgramadoGrupoEliminado extends Model
 
     protected $fillable = [
         'Sede','Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'CursoProgramadoGrupo',
-        'Grupo' ,'Sede', 'modificable', 'programador_id', 'eliminador_id', 'eliminador_type', 'FechaRegistro'
+        'Grupo' ,'Sede', 'modificable', 'programador_id', 'eliminador_id', 'eliminador_type', 'FechaRegistro', 'ip'
     ];
 
     public function datoscurso()
@@ -158,7 +158,7 @@ class CursoProgramadoGrupoEliminado extends Model
             'Curso' => $carga->Curso, 'Seccion' => $carga->Seccion, 'Grupo' => $carga->Grupo, 'Semestre' => $carga->Semestre,
             'Trabajador' => $carga->Trabajador, 'modificable' => $carga->modificable,
             'programador_id' => $carga->programador_id, 'CursoProgramadoGrupo' => $carga->CursoProgramadoGrupo, 'FechaRegistro' => $carga->FechaRegistro,
-            'eliminador_id' => user()->id, 'eliminador_type' => get_class(user()),
+            'eliminador_id' => user()->id, 'eliminador_type' => get_class(user()), 'ip' => $carga->ip
         ]);
     }
 }

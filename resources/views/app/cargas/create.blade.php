@@ -216,9 +216,10 @@
                         swal('Error', response.data.mensaje, 'error');
                     });
                 },
-                eliminarSeccion: function(seccion) {
+                eliminarSeccion: function() {
+                    console.log(this.seccion_modificar);
                     $("#modal_modificar_seccion").niftyOverlay('show');
-                    this.$http.delete('/api/departamento/{{ $departamento->id }}/carga/' + seccion.CursoProgramado, {
+                    this.$http.delete('/api/departamento/cargas/' + this.seccion_modificar.curso_programado_id, {
                         tipo: 'T'
                     }).then(function(response) {
                         this.secciones_modificar.$remove(this.seccion_modificar);
@@ -304,9 +305,9 @@
                         swal('Error', response.data.mensaje, 'error');
                     });
                 },
-                eliminarGrupo: function(grupo) {
+                eliminarGrupo: function() {
                     $("#modal_modificar_grupo").niftyOverlay('show');
-                    this.$http.delete('/api/departamento/{{ $departamento->id }}/carga/' + grupo.CursoProgramadoGrupo, {
+                    this.$http.delete('/api/departamento/cargas/' + this.grupo_modificar.curso_programado_grupo_id, {
                         tipo: 'P'
                     }).then(function(response) {
                         this.grupos_modificar.$remove(this.grupo_modificar);

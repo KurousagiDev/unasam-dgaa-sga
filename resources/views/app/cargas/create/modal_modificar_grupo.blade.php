@@ -53,7 +53,7 @@
                 <div class="row">
                     <div class="col-md-3 text-left">
                         <button type="button" class="btn btn-danger btn-labeled fa fa-remove"
-                                v-on:click="eliminarGrupo(grupo)">
+                                v-on:click="eliminarGrupo()">
                             Eliminar
                         </button>
                     </div>
@@ -62,7 +62,7 @@
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
 
                         <button type="button" class="btn btn-primary btn-labeled fa fa-save"
-                                v-on:click="actualizarGrupo(grupo)">Guardar grupo
+                                v-on:click="actualizarGrupo()">Guardar grupo
                         </button>
                     </div>
                 </div>
