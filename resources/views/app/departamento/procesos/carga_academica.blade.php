@@ -30,8 +30,10 @@
                     <p class="text-muted"></p>
                     <p class="text-sm">Ir al módulo de programación de carga para asignar e imprimir la carga a los
                         docentes.</p>
-                    <a href="{{ route('departamento.carga.create', $departamento->id) }}" class="btn btn-primary mar-ver">Ir
-                        ahora</a>
+                    <a href="{{ route('departamento.carga.create', $departamento->id) }}" class="btn btn-primary mar-ver">Ir ahora</a>
+                    @if (user()->administrador())
+                        <a href="{{ route('departamento.cargas.create', $departamento->id) }}" class="btn btn-primary mar-ver">Ir ahora (Nuevo módulo)</a>
+                    @endif
                 </div>
             </div>
         </div>

@@ -28,8 +28,8 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
 
     //Nueva carga a partir de 2023-1 - Migrado de Dev-Carga
-    Route::get('departamento/cargas/{departamento}/crear', 'Web\CargaController@create');
-    //Antigua carga
+    Route::get('departamento/cargas/{departamento}/crear', 'Web\CargaController@create')->name('departamento.cargas.create');
+    //TODO - Antigua carga, obsolencia planeada
     Route::resource('departamento.carga', 'Web\Departamento\CargaController');
     Route::resource('departamento.integracion', 'Web\Departamento\IntegracionController');
 

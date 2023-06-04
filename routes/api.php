@@ -29,8 +29,8 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::patch('departamento/cargas/{carga}', 'Api\CargaController@update'); 
 
     Route::resource('departamento.carga', 'Api\Departamento\CargaController'); // TODO - Obsolencia del modulo
+    Route::resource('departamento.integrados', 'Api\Departamento\Carga\IntegrarController');// TODO - Obsolencia del modulo
     
-    Route::resource('departamento.integrados', 'Api\Departamento\Carga\IntegrarController');
     Route::resource('departamento.integracion', 'Api\Departamento\IntegracionController');
     /** Fin departamentos */
 
