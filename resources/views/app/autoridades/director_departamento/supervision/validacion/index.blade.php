@@ -74,7 +74,7 @@
                                             </button>
                                         </td>
                                         <td>
-                                            <a :href="'/departamento/{{$departamento_academico->id}}/actas/' + docente.Trabajador"
+                                            <a :href="'/departamento/{{$departamento_academico->id}}/actas/' + docente.Trabajador + '?semestre={{$semestre}}'"
                                                target="_blank"
                                                v-if="docente.resumen.actas == docente.resumen.total"
                                                class="btn btn-hover-primary btn-default btn-xs btn-bordered-primary btn-round btn-labeled fa fa-print">

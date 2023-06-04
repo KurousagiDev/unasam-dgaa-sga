@@ -7,7 +7,7 @@
                     <small class="text-muted">@{{ curso.escuela.abreviatura }}</small>
                 </h5>
             </td>
-            <td class="text-bold row" style="padding: 15px 10px;" {!! $clases->curso_filas !!}>
+            <td class="text-bold row" style="padding: 5px 5px;" {!! $clases->curso_filas !!}>
                 <div class="col-xs-12 pad-no">
                     @{{ curso.nombre }}
                 </div>
@@ -62,7 +62,7 @@
                 </div>
             </td>
             <td {!! $clases->seccion_filas !!} class="text-center">
-                <button class="btn btn-default btn-hover-primary btn-circle btn-sm"
+                <button class="btn btn-default btn-hover-primary btn-circle btn-xs"
                         data-original-title="Integrar" data-toggle="tooltip"
                         v-on:click="integrarSeccion(seccion, curso, true)"
                         v-if="seccion.tipo != 'H'">

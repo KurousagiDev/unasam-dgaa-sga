@@ -34,7 +34,7 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_cursos_index', 'url' => route('departamento.reportes.cursos', [user()->departamentos->first()]),'icon' => 'ti-list', 'text' => 'Matriculados por curso', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'cursos_adaptacion_no_presencial_index', 'url' => route('departamento.analisis_no_presencial', [user()->departamentos->first()]),'icon' => 'ti-file', 'text' => '2. Alcances de la adaptación', 'is_title' => true])
 
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_actas_index', 'url' => route('departamento.actas.index', user()->departamentos()->first()),
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_actas_index', 'url' => route('departamento.actas.index', [user()->departamentos()->first(), 'semestre' => '2022-2']),
 'icon' => 'ti-check', 'text' => 'Constancia de validación de actas', 'is_title' => true])
 
 {{--@include('layout.sidebar._sidebar_item', ['id' => 'departamento_alternativas_index', 'url' => route('departamento.report.alternativas_mismodocente', user()->departamentos->first()),
