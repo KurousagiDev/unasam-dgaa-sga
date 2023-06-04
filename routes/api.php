@@ -11,13 +11,28 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
     Route::resource('modulo', 'Api\Maestros\ModuloController');
 
+    /* Departamentos **/
     Route::resource('departamento.cumplimiento', 'Api\Departamento\Supervision\CumplimientoController');
     Route::get('departamento/{departamento}/cumplimiento2', 'Api\Departamento\Supervision\CumplimientoController@index2')->name('api.departamento.cumplimiento.index2');
     Route::resource('departamento.actas', 'Api\Departamento\Supervision\ActasController');
     Route::resource('departamento.requerimiento_materia', 'Api\Departamento\RequerimientoMateriaController');
-    Route::resource('departamento.carga', 'Api\Departamento\CargaController');
+
+
+    Route::get('departamento/cargas/integrar/{carga}', 'Api\CargaController@integrar'); 
+    Route::post('departamento/cargas/integrar/{carga}', 'Api\CargaController@guardarIntegracion'); 
+    Route::get('departamento/cargas/integrar/{carga}/escuelas', 'Api\CargaController@listarEscuelas'); 
+    Route::delete('departamento/cargas/integrar/{integrado}', 'Api\CargaController@eliminarIntegracion'); 
+
+    Route::get('departamento/cargas/{departamento}/crear', 'Api\CargaController@create'); 
+    Route::post('departamento/cargas/{departamento}', 'Api\CargaController@store'); 
+    Route::get('departamento/cargas/{carga}/editar', 'Api\CargaController@edit'); 
+    Route::patch('departamento/cargas/{carga}', 'Api\CargaController@update'); 
+
+    Route::resource('departamento.carga', 'Api\Departamento\CargaController'); // TODO - Obsolencia del modulo
+    
     Route::resource('departamento.integrados', 'Api\Departamento\Carga\IntegrarController');
     Route::resource('departamento.integracion', 'Api\Departamento\IntegracionController');
+    /** Fin departamentos */
 
     Route::resource('riesgo_academico', 'Api\Escuela\RiesgoAcademicoController');
 

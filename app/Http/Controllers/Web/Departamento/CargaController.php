@@ -16,7 +16,7 @@ use App\Traits\AsignaVariables;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
-
+// TODO - Queda desfasado desde 2023-1. Terminar de migrar a Web\CargaController
 class CargaController extends Controller
 {
     use AsignaVariables;

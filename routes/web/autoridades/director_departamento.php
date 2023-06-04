@@ -25,6 +25,11 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('departamentos/carga/cambios', 'Web\Departamento\CargaController@prepararCambioCarga')->name('departamentos.carga.cambios.index');
     Route::patch('departamentos/carga/cambios', 'Web\Departamento\CargaController@ejecutarCambioCarga')->name('departamentos.carga.cambios.update');
 
+
+
+    //Nueva carga a partir de 2023-1 - Migrado de Dev-Carga
+    Route::get('departamento/cargas/{departamento}/crear', 'Web\CargaController@create');
+    //Antigua carga
     Route::resource('departamento.carga', 'Web\Departamento\CargaController');
     Route::resource('departamento.integracion', 'Web\Departamento\IntegracionController');
 

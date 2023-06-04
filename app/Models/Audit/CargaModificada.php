@@ -13,6 +13,6 @@ class CargaModificada extends Model
         'curso_programado_id', 'curso_programado_type',
         'docente', 'seccion', 'grupo', 'tipo', 'docente_acta',
         'docente_nuevo', 'seccion_nuevo', 'grupo_nuevo', 'tipo_nuevo', 'docente_acta_nuevo',
-        'modificador_type', 'modificador_id'
+        'modificador_type', 'modificador_id', 'ip'
     ];
 }

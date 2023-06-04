@@ -34,7 +34,8 @@ class CursoProgramado extends Model
         'Nombredocente'
     ];
     protected $fillable = [
-        'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id'
+        'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente',
+        'tipo', 'Capacidad', 'modificable', 'programador_id', 'ip'
     ];
 
     public function datoscurso()
@@ -126,10 +127,23 @@ class CursoProgramado extends Model
 
     public function scopeProgramados($query, $semestre = null)
     {
-        $new_query = $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
-            'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre',
-            'Curso.HorasTeoria as horas_teoria', 'Curso.HorasPractica as horas_practica', 'CursoProgramado.TrabajadorTeoria',
-            'CursoProgramado.CursoProgramado', 'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo', 'CursoProgramado.Matriculado', 'CursoProgramado.tipo')
+        $new_query = $query->select(
+            'Curso.Nombre as nombre',
+            'Curso.Curso as curso',
+            'Curso.Escuela as escuela',
+            'Curso.DepartamentoAcademico',
+            'Curso.Curricula as curricula',
+            'CursoProgramado.Seccion as seccion',
+            'CursoProgramado.Semestre as semestre',
+            'Curso.HorasTeoria as horas_teoria',
+            'Curso.HorasPractica as horas_practica',
+            'CursoProgramado.TrabajadorTeoria',
+            'CursoProgramado.CursoProgramado',
+            'Escuela.Descripcion as nombre_escuela',
+            'Curso.Ciclo as ciclo',
+            'CursoProgramado.Matriculado',
+            'CursoProgramado.tipo'
+        )
             ->join('Curso', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
@@ -145,10 +159,17 @@ class CursoProgramado extends Model
 
     public function scopeProgramadosUnicos($query, $semestre = null)
     {
-        $new_query = $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela',
-            'Curso.DepartamentoAcademico', 'CursoProgramado.Seccion as seccion',
-            'Curso.HorasTeoria as horas_teoria', 'Curso.HorasPractica as horas_practica',
-            'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo')
+        $new_query = $query->select(
+            'Curso.Nombre as nombre',
+            'Curso.Curso as curso',
+            'Curso.Escuela as escuela',
+            'Curso.DepartamentoAcademico',
+            'CursoProgramado.Seccion as seccion',
+            'Curso.HorasTeoria as horas_teoria',
+            'Curso.HorasPractica as horas_practica',
+            'Escuela.Descripcion as nombre_escuela',
+            'Curso.Ciclo as ciclo'
+        )
             ->join('Curso', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
@@ -243,7 +264,5 @@ class CursoProgramado extends Model
         })->where('Rendimiento.Semestre', '=', $semestre)
             ->where('CursoProgramado.CursoProgramado', '=', $this->CursoProgramado);
         return ($new_query);
-
     }
-
 }
