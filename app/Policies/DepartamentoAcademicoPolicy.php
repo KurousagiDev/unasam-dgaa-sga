@@ -50,13 +50,29 @@ class DepartamentoAcademicoPolicy
         return false;
     }
 
-    public function before($user, $ability, $guard = null)
+    public function registrar_carga($usuario, DepartamentoAcademico $departamento, $semestre = null)
     {
-        if (is_null($guard)) {
-            $guard = guard();
+        if (is_null($semestre)) {
+            $semestre = semestre_adelanto();
         }
-        if ($guard === 'admin') {
-            if ($user->administrador_general()) {
+        if ($usuario->esConsultas()) {
+            return false;
+        }
+
+        $permitido = $semestre === semestre_adelanto();
+      
+        if (guard() === 'admin') {
+            return $usuario->departamentos->contains('id', $departamento->id) && $permitido && $usuario->puede_llenar_carga;
+        }
+
+        return false;
+    }
+
+
+    public function before($user, $ability)
+    {
+        if (guard() === 'admin') {
+            if ($user->administrador()) {
                 return true;
             }
         }

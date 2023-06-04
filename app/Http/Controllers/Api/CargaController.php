@@ -111,6 +111,10 @@ class CargaController extends Controller
     public function store($departamento, Request $request)
     {
 
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+
+        $this->authorizeForUser(user(), 'registrar_carga', [$departamento]);
+
         $tipo = $this->asignarVariable('tipo', 'T', $request);
         $curso = Curso::where('id', $request->get('curso_id'))->firstOrFail();
         list($semestre, $sede) = $this->recolectarParametros($request);
@@ -188,6 +192,8 @@ class CargaController extends Controller
 
         if ($tipo === 'T') {
             $carga = CursoProgramado::findOrFail($carga);
+            $this->authorizeForUser(user(), 'registrar_carga', [$carga->datoscurso->departamento, $carga->Semestre]);
+
             $secciones = [1, 2, 3, 4, 5, 6, 7, 8, 9];
             return response([
                 'seccion' => $carga,
@@ -196,6 +202,8 @@ class CargaController extends Controller
         }
         if ($tipo === 'P') {
             $carga = CursoProgramadoGrupo::findOrFail($carga);
+            $this->authorizeForUser(user(), 'registrar_carga', [$carga->datoscurso->departamento, $carga->Semestre]);
+
             $grupos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
             return response([
                 'grupo' => $carga,
@@ -222,6 +230,7 @@ class CargaController extends Controller
 
         if ($tipo === 'T') {
             $carga = CursoProgramado::findOrFail($carga);
+            $this->authorizeForUser(user(), 'registrar_carga', [$carga->datoscurso->departamento, $carga->Semestre]);
 
             $datos_originales = [
                 'trabajador' => $carga->Trabajador,
@@ -276,6 +285,7 @@ class CargaController extends Controller
         }
         if ($tipo === 'P') {
             $carga = CursoProgramadoGrupo::findOrFail($carga);
+            $this->authorizeForUser(user(), 'registrar_carga', [$carga->datoscurso->departamento, $carga->Semestre]);
 
             $datos_originales = [
                 'trabajador' => $carga->Trabajador,
@@ -340,6 +350,7 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'T') {
 
             $carga = CursoProgramado::findOrFail($carga);
+            $this->authorizeForUser(user(), 'registrar_carga', [$carga->datoscurso->departamento, $carga->Semestre]);
 
             $horarios = CargaLectiva::where('Curso', $carga->Curso)->where('Escuela', $carga->Escuela)->where('Curricula', $carga->Curricula)
                 ->where('Seccion', $carga->Seccion)->where('Semestre', $carga->Semestre);
@@ -366,6 +377,7 @@ class CargaController extends Controller
         }
         if ($request->get('tipo') == 'P') {
             $carga = CursoProgramadoGrupo::findOrFail($carga);
+            $this->authorizeForUser(user(), 'registrar_carga', [$carga->datoscurso->departamento, $carga->Semestre]);
 
             $horarios = CargaLectiva::where('Curso', $carga->Curso)->where('Escuela', $carga->Escuela)->where('Curricula', $carga->Curricula)
                 ->where('Seccion', $carga->Seccion)->where('Grupo', $carga->Grupo)->where('Semestre', $carga->Semestre);
