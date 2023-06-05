@@ -13,6 +13,7 @@
                 </div>
                 <div class="col-xs-6 pad-no text-thin"> @{{ curso.curricula }} - @{{ curso.codigo }}</div>
                 <div class="col-xs-6 pad-no text-right">
+                    <div class="badge badge-info" v-if="curso.tiene_prioridad"> Prioritario </div>
                     <div class="badge badge-default"> @{{ curso.ciclo_romano }} </div>
                 </div>
             </td>
@@ -44,21 +45,18 @@
                        @click.prevent="modificarSeccion(seccion, curso)">
                         (@{{ seccion.seccion }}) @{{ seccion.nombre_docente ? seccion.nombre_docente : ' -- Sin docente -- ' }}
                     </a>
+
+                    <span style="float: right" class="text-thin">@{{ seccion.alumnos }}</span>
                 </div>
-                <div v-if="!!seccion.curso_programado_id " class="col-xs-6 pad-no text-thin" style="margin-top: 5px">
-                    <div class="label label-default" style="font-size: 10px !important" 
-                    data-original-title="Curso integrado (Hijo)" data-toggle="tooltip" v-if="seccion.tipo == 'H'">Hijo</div>
+                <div v-if="!!seccion.curso_programado_id && seccion.tipo != 'N'" class="col-xs-6 pad-no text-thin" style="margin-top: 5px">
+                    <div class="label label-default" style="font-size: 10px !important"
+                         data-original-title="Curso integrado (Hijo)" data-toggle="tooltip" v-if="seccion.tipo == 'H'">Hijo</div>
                     <template v-if="seccion.tipo == 'P'">
-                        <div class="label label-pink" style="font-size: 10px !important" 
-                        data-original-title="Curso integrado (Madre)" data-toggle="tooltip" v-if="es_madre()">Madre</div>
-                        <div class="label label-info" style="font-size: 10px !important" 
-                        data-original-title="Curso integrado (Padre)" data-toggle="tooltip" v-else>Padre</div>
+                        <div class="label label-pink" style="font-size: 10px !important"
+                             data-original-title="Curso integrado (Madre)" data-toggle="tooltip" v-if="es_madre()">Madre</div>
+                        <div class="label label-info" style="font-size: 10px !important"
+                             data-original-title="Curso integrado (Padre)" data-toggle="tooltip" v-else>Padre</div>
                     </template>
-                </div>
-                <div v-if="!!seccion.curso_programado_id" class="col-xs-6 pad-no text-right" style="margin-top: 5px">
-                    <div class="text-thin mar-no pad-no">
-                        <kbd>@{{ seccion.alumnos }}</kbd>
-                    </div>
                 </div>
             </td>
             <td {!! $clases->seccion_filas !!} class="text-center">
@@ -69,12 +67,13 @@
                     <i class="psi-arrow-fork" style="font-size: 13px"></i>
                 </button>
             </td>
-            <td>
-                <a href="#" class="btn-link" v-if="!!grupo.curso_programado_grupo_id"
-                   @click="modificarGrupo(grupo, seccion, curso)">
-                    (@{{ grupo.grupo }}) @{{ grupo.nombre_docente ? grupo.nombre_docente : ' -- Sin docente -- ' }} </a>
-                <a href="#" class="btn-link" v-else>
-                </a>
+            <td class="row">
+                <div class="col-xs-12 pad-no"  v-if="!!grupo.curso_programado_grupo_id">
+                    <a href="#" class="btn-link"
+                       @click="modificarGrupo(grupo, seccion, curso)">
+                        (@{{ grupo.grupo }}) @{{ grupo.nombre_docente ? grupo.nombre_docente : ' -- Sin docente -- ' }} </a>
+                    <span style="float: right" class="text-thin">@{{ grupo.alumnos }}</span>
+                </div>
             </td>
             <td class="text-center" {!! $clases->seccion_filas !!}>
                 <button class="btn btn-hover-primary btn-default btn-xs btn-icon add-tooltip"

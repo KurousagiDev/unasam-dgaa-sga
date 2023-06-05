@@ -12,7 +12,7 @@ class Rendimiento extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'Alumno', 'Curso', 'Escuela', 'Curricula', 'Seccion', 'Grupo', 'UsuarioRegistro', 'Semestre', 'TipoAprobado', 'Vez', 'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones', 'modificable', 'adicional'
+        'Alumno', 'Curso', 'Escuela', 'Curricula', 'Seccion', 'Grupo', 'UsuarioRegistro', 'Semestre', 'TipoAprobado', 'Vez', 'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones', 'modificable', 'adicional', 'ip'
     ];
 
     protected $casts = [

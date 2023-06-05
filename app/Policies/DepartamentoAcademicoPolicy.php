@@ -55,9 +55,6 @@ class DepartamentoAcademicoPolicy
         if (is_null($semestre)) {
             $semestre = semestre_adelanto();
         }
-        if ($usuario->esConsultas()) {
-            return false;
-        }
 
         $permitido = $semestre === semestre_adelanto();
       

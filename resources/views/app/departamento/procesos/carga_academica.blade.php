@@ -22,21 +22,23 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="panel">
-                <div class="panel-body text-center">
-                    <div class="pad-ver mar-top text-main"><i class="pli-notepad icon-4x"></i></div>
-                    <p class="text-lg text-semibold mar-no text-main">Asignar carga académica</p>
-                    <p class="text-muted"></p>
-                    <p class="text-sm">Ir al módulo de programación de carga para asignar e imprimir la carga a los
-                        docentes.</p>
-                    <a href="{{ route('departamento.carga.create', $departamento->id) }}" class="btn btn-primary mar-ver">Ir ahora</a>
-                    @if (user()->administrador())
-                        <a href="{{ route('departamento.cargas.create', $departamento->id) }}" class="btn btn-primary mar-ver">Ir ahora (Nuevo módulo)</a>
-                    @endif
+        @if (user()->can('registrar_carga', user()->departamentos->first()))
+            <div class="col-md-4">
+                <div class="panel">
+                    <div class="panel-body text-center">
+                        <div class="pad-ver mar-top text-main"><i class="pli-notepad icon-4x"></i></div>
+                        <p class="text-lg text-semibold mar-no text-main">Asignar carga académica</p>
+                        <p class="text-muted"></p>
+                        <p class="text-sm">Ir al módulo de programación de carga para asignar e imprimir la carga a los
+                            docentes.</p>
+                        <a href="{{ route('departamento.cargas.create', $departamento->id) }}" class="btn btn-primary mar-ver">Ir ahora</a>
+                        @if (user()->administrador())
+                            <a href="{{ route('departamento.cargas.create', $departamento->id) }}" class="btn btn-primary mar-ver">Ir ahora (Nuevo módulo)</a>
+                        @endif
+                    </div>
                 </div>
             </div>
-        </div>
+        @endif
         <div class="col-md-4">
             <div class="panel">
                 <div class="panel-body text-center">
