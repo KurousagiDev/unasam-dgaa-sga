@@ -25,20 +25,26 @@ class RequerimientoMateriaController extends Controller
     public function index(Escuela $escuela, Request $request)
     {
         if (!user()->administrador()) {
-         //   abort(403, 'No está dentro de las fechas');
+            //   abort(403, 'No está dentro de las fechas');
         }
 
         $semestre = $this->inicializarSemestre($request);
         $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
         $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
 
+
+        $curricula = $escuela->curriculas()->orderBy('Vigente', 'desc')->firstOrFail();
+        $curricula = $this->asignarVariable('curricula', $curricula->Curricula, $request);
+        $curriculas = $escuela->curriculas()->orderBy('Vigente', 'desc')->orderBy('Curricula')->get();
+
+
         if ($request->has('pdf')) {
 
-            $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_requerimiento_materias_index ?,?', [
-                $escuela->escuela_id, $semestre
+            $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_requerimiento_materias_index ?,?,?', [
+                $escuela->escuela_id, $curricula, $semestre
             ]));
             $cursos = $this->convierteConsultaAObjeto($cursos);
-/*
+            /*
             $cursos->map(function ($curso) {
                 $curso->curso = encode($curso->curso);
                 $curso->departamento = encode($curso->departamento);
@@ -46,13 +52,15 @@ class RequerimientoMateriaController extends Controller
                 return $curso;
             });
 */
-            return PDF::loadView('app.escuela.requerimiento.index_print',
-                compact('escuela', 'semestre', 'cursos'))->setOrientation('landscape')
+            return PDF::loadView(
+                'app.escuela.requerimiento.index_print',
+                compact('escuela', 'semestre', 'cursos')
+            )->setOrientation('landscape')
                 ->stream('Requerimientos de materias - ' . $escuela->nombre . ' - ' . $semestre . '.pdf');
         }
 
 
-        return view('app.escuela.requerimiento.index', compact('escuela', 'semestre', 'escuelas', 'semestres'));
+        return view('app.escuela.requerimiento.index', compact('escuela', 'semestre', 'escuelas', 'semestres', 'curriculas', 'curricula'));
     }
 
     /**
@@ -98,9 +106,9 @@ class RequerimientoMateriaController extends Controller
 
         $alumnos->map(function ($alumno) use ($request, $escuela, $semestre) {
             $alumno->veces = Rendimiento::where('Alumno', $alumno->Alumno)->where('Escuela', $escuela->escuela_id)
-                    ->where('Curso', $request->get('curso'))->where('Semestre', '>=', '2015-1')
-                    ->where('Semestre', '!=', '2017-0')->where('Promedio', '<', '11')
-                    ->where('Semestre', '<', $semestre)->count() + 1;
+                ->where('Curso', $request->get('curso'))->where('Semestre', '>=', '2015-1')
+                ->where('Semestre', '!=', '2017-0')->where('Promedio', '<', '11')
+                ->where('Semestre', '<', $semestre)->count() + 1;
             return $alumno;
         });
         $curso = Curso::where('Escuela', $escuela->escuela_id)->where('Curricula', $request->get('curricula'))

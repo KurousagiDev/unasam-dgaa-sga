@@ -1,11 +1,11 @@
 @extends('layout.principal')
-@section('pagetitle', 'Solicitud y clasificación de cursos - ' . $escuela->nombre . ' - Currícula ' . $curricula->Curricula)
+@section('pagetitle', 'Solicitud y clasificación de cursos - ' . $escuela->nombre . ' - Currícula ' . $curricula)
 @section('title')
     <h1 class="page-header text-overflow">Solicitud y clasificación de cursos</h1>
 @endsection
 @section('breadcrumb')
     <li>{{ $escuela->nombre }}</li>
-    <li class="active">{{ $curricula->Curricula }}</li>
+    <li class="active">{{ $curricula }}</li>
 @endsection
 @section('content')
     <div class="row" id="app">
@@ -60,6 +60,14 @@
                         <a :href="'/escuela/' + escuela_id + '/virtuales?curricula=' + curricula_id"
                            class="btn btn-default">Seleccionar
                         </a>
+                    </div>
+                    <div class="col-md-2">
+                        <h5>&nbsp;</h5>
+                        <div class="checkbox">
+                            <input id="habilitar_solicitudes" class="magic-checkbox" type="checkbox"
+                                   v-model="habilitar_solicitudes">
+                            <label for="habilitar_solicitudes">Habilitar solicitudes</label>
+                        </div>
                     </div>
                 </div>
                 <hr>
@@ -140,11 +148,11 @@
                                         <span v-else>@{{ curso.prediccion_matriculados }}</span>
                                     </td>
                                     <td>
-                                        <button :disabled="curso.loading || validado" v-if="curso.solicitado" class="btn btn-xs btn-success"
+                                        <button :disabled="!habilitar_solicitudes && (curso.loading || validado)" v-if="curso.solicitado" class="btn btn-xs btn-success"
                                                 @click="eliminarSolicitud(curso)">
                                             <i class=" fa fa-check"></i> Ofertado
                                         </button>
-                                        <button :disabled="curso.loading || validado" v-else class="btn btn-xs btn-bordered-danger bord-no"
+                                        <button :disabled="!habilitar_solicitudes && (curso.loading || validado)" v-else class="btn btn-xs btn-bordered-danger bord-no"
                                                 @click="solicitarCurso(curso)">
                                             <i class=" fa fa-edit"></i> No ofertado
                                         </button>
@@ -166,10 +174,11 @@
             el: "#app",
             data: {
                 escuela_id: '{{ $escuela->id }}',
-                curricula_id: '{{ $curricula->Curricula }}',
+                curricula_id: '{{ $curricula }}',
                 cursos: [],
                 ruta_api: '',
                 semestre_actual: '',
+                habilitar_solicitudes: false,
                 loading: false,
                 validado: false
             },

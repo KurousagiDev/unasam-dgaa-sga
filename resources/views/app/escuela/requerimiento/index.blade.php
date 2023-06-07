@@ -27,7 +27,7 @@
                     <input type="hidden" id="semestre_actual" value="{{ $semestre }}">
                     <div class="row">
                         <div class="col-md-4">
-                            <label class="text-light text-bold">Escuela</label>
+                            <label class="text-bold">Escuela</label>
                             <select class="form-control" name="escuela_id" id="escuela_id" v-model="escuela_id">
                                 @foreach ($escuelas as $e)
                                     <option value="{{ $e->escuela_id }}">{{ $e->nombre }}</option>
@@ -44,8 +44,17 @@
                             </select>
                         </div>
                         <div class="col-md-2">
+                            <label class="text-bold">Currícula</label>
+                            <select class="form-control" name="curricula" id="curricula"
+                                    v-model="curricula_id">
+                                @foreach ($curriculas as $c)
+                                    <option value="{{ $c->Curricula }}">{{ $c->Curricula }}{{ $c->Vigente ? ' - Vigente' : '' }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-2">
                             <label>&nbsp;</label><br>
-                            <a :href="'/escuela/'+escuela_id+'/requerimientos?semestre='+semestre_id"
+                            <a :href="'/escuela/' + escuela_id + '/requerimientos?semestre=' + semestre_id + '&curricula=' + curricula_id"
                                class="btn btn-default">Seleccionar
                             </a>
                         </div>
@@ -101,7 +110,7 @@
                                         <td>@{{ curso.codigo }}</td>
                                         <td>@{{ curso.curricula }}</td>
                                         <td>
-                                            <a :href="ruta_web+'/{{ $semestre }}?curso='+curso.codigo+'&curricula='+curso.curricula">
+                                            <a :href="ruta_web + '/{{ $semestre }}?curso=' + curso.codigo + '&curricula=' + curso.curricula">
                                                 @{{ curso.curso }}
                                             </a>
                                         </td>
@@ -124,13 +133,13 @@
                                             </button>
                                         </td>
                                         <!--td class="text-center"
-                                            v-if="!curso.critico || (curso.critico && criticosDictables)">
-                                            <span class="label label-danger" v-if="curso.critico">Crítico</span>
-                                        </td>
-                                        <td v-if="curso.critico && !criticosDictables" colspan="2">
-                                            <div class="label label-default">Debe programar los cursos no críticos primero
-                                            </div>
-                                        </td-->
+                                                v-if="!curso.critico || (curso.critico && criticosDictables)">
+                                                <span class="label label-danger" v-if="curso.critico">Crítico</span>
+                                            </td>
+                                            <td v-if="curso.critico && !criticosDictables" colspan="2">
+                                                <div class="label label-default">Debe programar los cursos no críticos primero
+                                                </div>
+                                            </td-->
                                         <td class="text-center">
                                             <span class="label label-danger" v-if="curso.critico">Crítico</span>
                                         </td>
@@ -180,6 +189,7 @@
                 semestre_actual: '',
                 escuela_id: '{{ $escuela->escuela_id }}',
                 semestre_id: '{{ $semestre }}',
+                curricula_id: '{{ $curricula }}',
                 dictable: true,
                 porcentaje_minimo_dictable: -1
             },
@@ -197,7 +207,8 @@
                     $("#panel_cursos").niftyOverlay('show');
 
                     this.$http.get(this.ruta_api, {
-                        semestre: this.semestre_actual
+                        semestre: this.semestre_actual,
+                        curricula: this.curricula_id
                     }).then(function(response) {
                         this.cursos = response.data.cursos;
                         $("#panel_cursos").niftyOverlay('hide');

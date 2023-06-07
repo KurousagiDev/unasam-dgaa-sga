@@ -20,6 +20,7 @@ class CursosVirtualesController extends Controller
     {
         $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
         $curricula = $escuela->curriculas()->orderBy('Vigente', 'desc')->firstOrFail();
+        $curricula = $this->asignarVariable('curricula', $curricula->Curricula, $request);
         $curriculas = $escuela->curriculas()->orderBy('Vigente', 'desc')->orderBy('Curricula')->get();
 
         $this->authorizeForUser(user(), 'ver_cursos_virtuales', $escuela);

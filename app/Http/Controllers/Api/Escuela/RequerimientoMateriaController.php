@@ -26,8 +26,11 @@ class RequerimientoMateriaController extends Controller
     {
         $semestre = $this->inicializarSemestre($request);
 
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_requerimiento_materias_index ?,?', [
-            $escuela->escuela_id, $semestre
+        $curricula = $escuela->curriculas()->orderBy('Vigente', 'desc')->firstOrFail();
+        $curricula = $this->asignarVariable('curricula', $curricula->Curricula, $request);
+
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_requerimiento_materias_index ?,?,?', [
+            $escuela->escuela_id, $curricula, $semestre
         ]));
         $cursos = $this->convierteConsultaAObjeto($cursos);
         // dd($cursos);
