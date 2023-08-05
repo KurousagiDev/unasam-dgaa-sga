@@ -1,7 +1,7 @@
 @extends('auth.layout')
 @section('form')
     <form role="form" class="form-layout" action="/login" method="POST">
-        {{csrf_field()}}
+        {{ csrf_field() }}
         <div class="text-center m-a-0">
             <img src="/images/logoapp.png" alt="">
             <h4 class="text-uppercase">Bienvenido al <br>Sistema de Gestión Académica <br>UNASAM</h4>
@@ -11,13 +11,13 @@
         <div class="form-inputs p-b">
             <label class="text-uppercase">Perfil</label>
             <select name="tipoUsuario" id="tipoUsuario" class="form-control input-lg" style="width: 100% !important">
-                <option value="1" {{old('tipoUsuario')==1?'selected':''}}>Alumno</option>
-                <option value="2" {{old('tipoUsuario')==2?'selected':''}}>Docente</option>
-                <option value="3" {{old('tipoUsuario')==3?'selected':''}}>Autoridad</option>
+                <option value="1" {{ old('tipoUsuario') == 1 ? 'selected' : '' }}>Alumno</option>
+                <option value="2" {{ old('tipoUsuario') == 2 ? 'selected' : '' }}>Docente</option>
+                <option value="3" {{ old('tipoUsuario') == 3 ? 'selected' : '' }}>Autoridad</option>
             </select>
             <hr>
             <label class="text-uppercase">Usuario</label>
-            <input type="text" class="form-control input-lg" name="usuario" value="{{old('usuario')}}"
+            <input type="text" class="form-control input-lg" name="usuario" value="{{ old('usuario') }}"
                    placeholder="Usuario" required>
             <label class="text-uppercase">Password</label>
             <input type="password" class="form-control input-lg" placeholder="Password" name="password" required>
@@ -29,13 +29,11 @@
         </div>
         <div class="list-group">
             <a class="list-group-item list-item-sm" href="/reportes">Reportes de licenciamiento</a>
-            <a class="list-group-item list-item-sm" href="/normativa">Normatividad vigente</a>
-            <a class="list-group-item list-item-sm" href="/manuales">Manuales de uso</a>
+            <a class="list-group-item list-item-sm active" href="/normativa">Normatividad vigente</a>
+            <a class="list-group-item list-item-sm active" href="/manuales">Manuales de uso</a>
             <a class="list-group-item list-item-sm" href="/indicadores/encuestas_academicas">Supervisión académica permanente</a>
             <a class="list-group-item list-item-sm active" href="http://campus.unasam.edu.pe">Sistema virtual de aprendizaje</a>
-            <a class="list-group-item list-item-sm" href="http://104.196.164.66">
-                SIGA UNASAM 2016 - Solo para reportes históricos
-            </a>
+            <a class="list-group-item list-item-sm" href="https://linktr.ee/ogeunasam"> Contacto OGE </a>
         </div>
         <p class="text-center">
             <small><em><a href="#">Oficina General de Estudios - Vicerrectorado Académico</a></em></small>
@@ -46,7 +44,7 @@
     @if (count($errors) > 0)
         <script>
             @foreach ($errors->all() as $error)
-            swal('Error', '{{$error}}', 'error');
+                swal('Error', '{{ $error }}', 'error');
             @endforeach
         </script>
     @endif

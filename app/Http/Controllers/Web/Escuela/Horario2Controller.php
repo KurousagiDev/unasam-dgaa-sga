@@ -39,6 +39,11 @@ class Horario2Controller extends Controller
         ]);
 
         if (guard() == 'alumno') {
+
+
+            abort(403, 'El proceso de ingreso de horarios aun no ha terminado');
+
+
             if ($escuela->horario()) {
                 if (!$escuela->horario()->validado) {
                     abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');

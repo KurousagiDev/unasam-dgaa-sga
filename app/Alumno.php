@@ -310,7 +310,7 @@ class Alumno extends Authenticatable
             $costo_matricula = 45;
         }
         if ($this->tipo_matricula == 'ingresante') {
-            $costo_matricula = 40;
+            $costo_matricula = 60;
         }
         if ($this->Semestre == '2020-1') {
             $costo_matricula = 0;

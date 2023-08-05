@@ -17,24 +17,24 @@ class CertificadosController extends Controller
 
     public function getAll()
     {
-        $certificados = Certificado::where('tipo','pregrado_2023')->latest()->get();
+        $certificados = Certificado::where('tipo', 'pregrado_2023')->latest()->get();
         return view('certificaciones.alumnos.all', compact('certificados'));
     }
 
-    
+
     public function getAnios()
     {
-        $anios = Certificado::where('nivel','pregrado')->select('anio')->distinct('anio')->orderBy('anio')->get()->pluck('anio');
+        $anios = Certificado::where('nivel', 'pregrado')->select('anio')->distinct('anio')->orderBy('anio')->get()->pluck('anio');
         $anio = config('settings.anio');
         return compact('anios', 'anio');
     }
     public function getCertificados(Request $request)
     {
-        $certificados = Certificado::where('nivel','pregrado')->where('anio', $request->get('anio'))
-        ->with(['alumno' => function($q){
-            $q->select('id','alumno','NombreCompleto');
-        }])->latest()->get();
-        $certificados = $this->ConvierteModelosAObjeto($certificados);
+        $certificados = Certificado::select('certificados.certificados.*', 'Alumno.NombreCompleto as nombre_completo', 'Alumno.Alumno as codigo')
+            ->join('Alumno', 'Alumno.id', '=', 'certificados.certificados.alumno_id')
+            ->where('nivel', 'pregrado')->where('anio', $request->get('anio'))
+            ->latest()->get();
+        //$certificados = $this->ConvierteModelosAObjeto($certificados);
         return compact('certificados');
     }
 
@@ -90,7 +90,7 @@ class CertificadosController extends Controller
         $numero = $request->get('numero');
 
         $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
-        $cursos_all = $this->convierteConsultaAObjeto($cursos_all)->sortBy('ciclete')->values();
+        $cursos_all = $this->convierteConsultaAObjeto($cursos_all)->values();
 
         $cursos_all->map(function ($c, $i) {
             if ($i < 39) {
@@ -113,12 +113,12 @@ class CertificadosController extends Controller
         $certificado->save();
 
         $view = 'print';
-        if($request->has('con_horas')){
+        if ($request->has('con_horas')) {
             $view = 'print_horas';
         }
-       // return view('certificaciones.alumnos.'.$view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'));
+        // return view('certificaciones.alumnos.'.$view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'));
 
-        $pdf = PDF::loadView('certificaciones.alumnos.'.$view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
+        $pdf = PDF::loadView('certificaciones.alumnos.' . $view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
             ->setOption('margin-bottom', '5')->setPaper('A4');
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
 
@@ -139,7 +139,7 @@ class CertificadosController extends Controller
     public function verificar($uuid)
     {
         $certificado = Certificado::where('uuid', $uuid)->firstOrFail();
-        $archivo = public_path('res/certificados/'. $certificado->uuid .'.pdf');
+        $archivo = public_path('res/certificados/' . $certificado->uuid . '.pdf');
         return response()->file($archivo);
     }
 }

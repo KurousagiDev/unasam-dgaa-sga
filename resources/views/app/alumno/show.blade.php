@@ -30,7 +30,8 @@
 @endsection
 {{-- Contenido --}}
 @section('content')
-    {{-- @include('app.alumno._show._pronabec') --}}
+
+
     <div class="d-md-flex gap-4">
         <!-- Sidebar -->
         <div class="w-md-250px flex-shrink-0 mb-3">
@@ -64,12 +65,22 @@
 
         <!-- Content -->
         <div class="flex-fill">
-            <div class="row">
+            <div class="row g-3">
 
                 @if (session('status'))
                     <div class="col-12">
                         <div class="alert alert-{{ session('alert') }} mt-3" role="alert">
                             {{ session('status') }}
+                        </div>
+                    </div>
+                @endif
+                @if ($alumno->pronabec)
+                    <div class="col-12 col-sm-10 col-md-8">
+                        <div class="card">
+                            <a href="https://www.pronabec.gob.pe/beca-continuidad">
+                                <img src="/images/bg/bg_pronabec_2023.png" style="width: 100%" alt="">
+                            </a>
+                            
                         </div>
                     </div>
                 @endif
@@ -109,159 +120,160 @@
                 @endif
             </div>
             @if ($cursos->count() > 0 && !config('settings.prematricula'))
-            <div class="row">
-                <div class="col-12">
-                    <div class="card mb-3">
-                        <div class="card-body">
-                            @if (!$validacion)
-                                <h2 class="text-center text-danger">Su matrícula aún NO ha sido validada</h2>
-                            @else
-                                <h2 class="text-center text-success">Su matrícula ya ha sido validada, todo está en orden.</h2>
-                            @endif
-
-                            @if (!$validacion)
-                                <h5>
-                                    Recuerde que el proceso de validación de matrícula es obligatorio y debe ser realizado en las fechas establecidas según el
-                                    cronograma.
-                                </h5>
-                                @if (user()->can('puede_registrar_recibos', $alumno))
-                                    <div class="row">
-                                        <div class="col-12 col-sm-6">
-                                            <p>
-                                                De haber pagado en la tesorería de la UNASAM, debe seleccionar sus recibos de pago en el botón
-                                                <span class="fw-bold">"Seleccionar recibos de pago en tesorería"</span>
-                                            </p>
-                                            <div class="d-flex flex-wrap justify-content-center">
-                                                <a href="{{ route('alumno.recibos.create', [$alumno]) }}"
-                                                   class="btn btn-sm btn-outline-info " type="submit"> Seleccionar recibos de pago en tesorería
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 col-sm-6">
-                                            <p>
-                                                De haber pagado por otros medios debe subir una imagen escaneada de su váucher o recibo de pago en la opción
-                                                <strong>"Registrar recibos externos"</strong>
-                                            </p>
-                                            <div class="d-flex flex-wrap justify-content-center">
-                                                <a href="{{ route('alumno.voucher.create', [$alumno, $semestre]) }}"
-                                                   class="btn btn-sm btn-outline-info " type="submit"> Registrar recibos externos
-                                                </a>
-                                            </div>
-
-                                        </div>
-                                    </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                @if (!$validacion)
+                                    <h2 class="text-center text-danger">Su matrícula aún NO ha sido validada</h2>
+                                @else
+                                    <h2 class="text-center text-success">Su matrícula ya ha sido validada, todo está en orden.</h2>
                                 @endif
-                            @else
-                                <h5>
-                                    El proceso de validación de matrícula ha sido completado satisfactoriamente, puede ver sus recibos de pago o su ficha de
-                                    matrícula en los siguientes enlaces:
-                                </h5>
-                                <p>
-                                    Recuerde imprimir su ficha de matrícula y conservar una copia en un lugar seguro.
-                                </p>
-                                <div class="row">
-                                    <div class="col-12 col-sm-6">
-                                        <div class="d-flex flex-wrap justify-content-center">
-                                            <a href="{{ route('alumno.matricula.show', [$alumno, $semestre]) }}"
-                                               class="btn btn-sm btn-outline-primary " type="submit"> Ver ficha de matrícula
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-sm-6">
-                                        <div class="d-flex flex-wrap justify-content-center">
-                                            <a href="{{ route('alumno.recibos.index', [$alumno, 'semestre' => $semestre]) }}"
-                                               class="btn btn-sm btn-outline-primary " type="submit"> Ver recibos registrados
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            <hr>
-                            <div class="row g-3">
 
                                 @if (!$validacion)
-                                    @if (!$fecha_final_validacion)
-                                        <div class="col-12">
-                                            <div class="alert alert-danger mb-0">
-                                                <h2 class="alert-heading">
-                                                    <span class="fw-lighter">No se tiene establecida una fecha final para la validación de matrícula.</span>
-                                                </h2>
+                                    <h5>
+                                        Recuerde que el proceso de validación de matrícula es obligatorio y debe ser realizado en las fechas establecidas según el
+                                        cronograma.
+                                    </h5>
+                                    @if (user()->can('puede_registrar_recibos', $alumno))
+                                        <div class="row">
+                                            <div class="col-12 col-sm-6">
+                                                <p>
+                                                    De haber pagado en la tesorería de la UNASAM, debe seleccionar sus recibos de pago en el botón
+                                                    <span class="fw-bold">"Seleccionar recibos de pago en tesorería"</span>
+                                                </p>
+                                                <div class="d-flex flex-wrap justify-content-center">
+                                                    <a href="{{ route('alumno.recibos.create', [$alumno]) }}"
+                                                       class="btn btn-sm btn-outline-info " type="submit"> Seleccionar recibos de pago en tesorería
+                                                    </a>
+                                                </div>
                                             </div>
-                                        </div>
-                                    @else
-                                        <div class="col-12">
-                                            <div class="alert alert-danger mb-0">
-                                                <h2 class="alert-heading">
-                                                    <span class="fw-lighter">El proceso de validación cierra </span>
-                                                    <span class="fw-bold">{{ Carbon::parse($fecha_final_validacion)->diffForHumans() }}</span>, <span class="fw-lighter">el
-                                                        día</span>
-                                                    <span class="fw-bold">{{ Carbon::parse($fecha_final_validacion)->format('d/m/Y') }}</span>
-                                                </h2>
-                                            </div>
-                                        </div>
-                                    @endif
-                                @endif
-                                @if ($cursos->count() > 0)
-                                    @if (($vouchers->count() > 0 && !$validacion) || !$fecha_final_validacion)
-                                        <div class="col-12">
-                                            <div class="alert alert-info pb-0">
-                                                Usted está matriculado en <span class="fw-bold">{{ $cursos->count() }}</span> cursos y debe pagar un total de
-                                                <span
-                                                      class="fw-bold lead">S/{{ number_format($cursos->sum('costo_creditos') + $alumno->costo_matricula, 2) }}</span>.
-                                                <br>
-                                                Se ha registrado pagos por un monto de <span
-                                                      class="fw-bold lead">S/{{ number_format($vouchers->sum('monto'), 2) }}</span>.<br>
-                                                De los cuales:
-                                                <ul>
-                                                    @if ($vouchers->where('externo', false)->count() > 0)
-                                                        <li>
-                                                            <span class="fw-bold">
-                                                                S/{{ number_format($vouchers->where('externo', false)->sum('monto'), 2) }}</span>
-                                                            fueron por medios externos
-                                                        </li>
-                                                    @endif
-                                                    @if ($vouchers->where('externo', true)->count() > 0)
-                                                        <li>
-                                                            <span class="fw-bold">
-                                                                S/{{ number_format($vouchers->where('externo', true)->sum('monto'), 2) }}</span>
-                                                            fueron en tesorería
-                                                        </li>
-                                                    @endif
-                                                </ul>
+                                            <div class="col-12 col-sm-6">
+                                                <p>
+                                                    De haber pagado por otros medios debe subir una imagen escaneada de su váucher o recibo de pago en la opción
+                                                    <strong>"Registrar recibos externos"</strong>
+                                                </p>
+                                                <div class="d-flex flex-wrap justify-content-center">
+                                                    <a href="{{ route('alumno.voucher.create', [$alumno, $semestre]) }}"
+                                                       class="btn btn-sm btn-outline-info " type="submit"> Registrar recibos externos
+                                                    </a>
+                                                </div>
+
                                             </div>
                                         </div>
                                     @endif
                                 @else
-                                    <div class="col-12">
-                                        <div class="alert alert-info">
-                                            No se encuentra matriculado este semestre
+                                    <h5>
+                                        El proceso de validación de matrícula ha sido completado satisfactoriamente, puede ver sus recibos de pago o su ficha de
+                                        matrícula en los siguientes enlaces:
+                                    </h5>
+                                    <p>
+                                        Recuerde imprimir su ficha de matrícula y conservar una copia en un lugar seguro.
+                                    </p>
+                                    <div class="row">
+                                        <div class="col-12 col-sm-6">
+                                            <div class="d-flex flex-wrap justify-content-center">
+                                                <a href="{{ route('alumno.matricula.show', [$alumno, $semestre]) }}"
+                                                   class="btn btn-sm btn-outline-primary " type="submit"> Ver ficha de matrícula
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6">
+                                            <div class="d-flex flex-wrap justify-content-center">
+                                                <a href="{{ route('alumno.recibos.index', [$alumno, 'semestre' => $semestre]) }}"
+                                                   class="btn btn-sm btn-outline-primary " type="submit"> Ver recibos registrados
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
                                 @endif
 
-                                @if ($validacion)
-                                    <div class="col-12">
-                                        <div class="alert alert-success">
-                                            Su matrícula fue validada por <span class="fw-bold">{{ ($validacion->validador->NombreCompleto) }}</span>
-                                            en fecha y hora
-                                            <span class="fw-bold">{{ Carbon::parse($validacion->fecha_validacion)->format('d/m/Y h:i A') }}</span>, con
-                                            <span class="fw-bold">{{ $validacion->cursos }}</span> curso(s) registrados.
-                                            @if (user()->administrador())
-                                                <br>
-                                                Actualmente se tienen registrados pagos por
-                                                S/{{ number_format($cursos->sum('costo_creditos') + $alumno->costo_matricula, 2) }}
-                                                y se calcula un costo total de S/{{ number_format($vouchers->sum('monto'), 2) }} por los cursos matriculados.
-                                            @endif
+                                <hr>
+                                <div class="row g-3">
+
+                                    @if (!$validacion)
+                                        @if (!$fecha_final_validacion)
+                                            <div class="col-12">
+                                                <div class="alert alert-danger mb-0">
+                                                    <h2 class="alert-heading">
+                                                        <span class="fw-lighter">No se tiene establecida una fecha final para la validación de matrícula.</span>
+                                                    </h2>
+                                                </div>
+                                            </div>
+                                        @else
+                                            <div class="col-12">
+                                                <div class="alert alert-danger mb-0">
+                                                    <h2 class="alert-heading">
+                                                        <span class="fw-lighter">El proceso de validación cierra </span>
+                                                        <span class="fw-bold">{{ Carbon::parse($fecha_final_validacion)->diffForHumans() }}</span>, <span
+                                                              class="fw-lighter">el
+                                                            día</span>
+                                                        <span class="fw-bold">{{ Carbon::parse($fecha_final_validacion)->format('d/m/Y') }}</span>
+                                                    </h2>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    @endif
+                                    @if ($cursos->count() > 0)
+                                        @if (($vouchers->count() > 0 && !$validacion) || !$fecha_final_validacion)
+                                            <div class="col-12">
+                                                <div class="alert alert-info pb-0">
+                                                    Usted está matriculado en <span class="fw-bold">{{ $cursos->count() }}</span> cursos y debe pagar un total de
+                                                    <span
+                                                          class="fw-bold lead">S/{{ number_format($cursos->sum('costo_creditos') + $alumno->costo_matricula, 2) }}</span>.
+                                                    <br>
+                                                    Se ha registrado pagos por un monto de <span
+                                                          class="fw-bold lead">S/{{ number_format($vouchers->sum('monto'), 2) }}</span>.<br>
+                                                    De los cuales:
+                                                    <ul>
+                                                        @if ($vouchers->where('externo', false)->count() > 0)
+                                                            <li>
+                                                                <span class="fw-bold">
+                                                                    S/{{ number_format($vouchers->where('externo', false)->sum('monto'), 2) }}</span>
+                                                                fueron por medios externos
+                                                            </li>
+                                                        @endif
+                                                        @if ($vouchers->where('externo', true)->count() > 0)
+                                                            <li>
+                                                                <span class="fw-bold">
+                                                                    S/{{ number_format($vouchers->where('externo', true)->sum('monto'), 2) }}</span>
+                                                                fueron en tesorería
+                                                            </li>
+                                                        @endif
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    @else
+                                        <div class="col-12">
+                                            <div class="alert alert-info">
+                                                No se encuentra matriculado este semestre
+                                            </div>
                                         </div>
-                                    </div>
-                                @endif
+                                    @endif
+
+                                    @if ($validacion)
+                                        <div class="col-12">
+                                            <div class="alert alert-success">
+                                                Su matrícula fue validada por <span class="fw-bold">{{ $validacion->validador->NombreCompleto }}</span>
+                                                en fecha y hora
+                                                <span class="fw-bold">{{ Carbon::parse($validacion->fecha_validacion)->format('d/m/Y h:i A') }}</span>, con
+                                                <span class="fw-bold">{{ $validacion->cursos }}</span> curso(s) registrados.
+                                                @if (user()->administrador())
+                                                    <br>
+                                                    Actualmente se tienen registrados pagos por
+                                                    S/{{ number_format($cursos->sum('costo_creditos') + $alumno->costo_matricula, 2) }}
+                                                    y se calcula un costo total de S/{{ number_format($vouchers->sum('monto'), 2) }} por los cursos matriculados.
+                                                @endif
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
-                        </div>
 
+                        </div>
                     </div>
                 </div>
-            </div>
             @endif
 
         </div>

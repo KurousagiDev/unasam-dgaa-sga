@@ -83,14 +83,13 @@ class FichaAlumnoController extends Controller
             'vivienda' => $this->puntajeVivienda($ficha),
         ];
 
-
         $semestreAnterior = DB::connection('sqlsrv')->select("SELECT DISTINCT TOP 1 Semestre
 FROM Rendimiento WHERE Semestre < ?  AND Semestre NOT LIKE ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",
             [config('settings')->semestre, '%-0', $alumno->getId(), $alumno->Curricula, $alumno->Escuela]);
 
-        $semestreAnterior = isset($semestreAnterior[0]->Semestre) ? $semestreAnterior[0]->Semestre : config('settings')->semestre;
-
-        $creditosMatriculados = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
+            $semestreAnterior = isset($semestreAnterior[0]->Semestre) ? $semestreAnterior[0]->Semestre : config('settings')->semestre;
+            
+            $creditosMatriculados = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
 FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
 WHERE R.Semestre = ? AND R.Alumno = ?
 AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [config('settings')->semestre, $alumno->getId(), $alumno->Escuela, $alumno->Curricula, 0]);

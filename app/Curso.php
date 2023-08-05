@@ -71,6 +71,10 @@ class Curso extends Model
     {
         return $this->belongsTo(Escuela::class, 'Escuela');
     }
+    public function curricula()
+    {
+        return $this->belongsTo(Curricula::class, 'Curricula');
+    }
 
     /**
      * Retorna el departamento del curso

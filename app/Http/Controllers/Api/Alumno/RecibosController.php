@@ -34,10 +34,8 @@ class RecibosController extends Controller
             ->where('personas.numero_documento', $alumno->Dni)->whereIn('recibos.precio_id', $criterios->toArray())
             ->whereNotIn('recibos.codigo', $alumno->vouchers()->where('semestre', '!=', $semestre)->pluck('numero'))
             ->get();
-
         $recibos->map(function ($r) use ($vouchers) {
             $v = $vouchers->where('numero', $r->codigo)->first();
-
             $r->asignado = !!$v;
             $r->eliminable = $v ? !$v->matricula_id : true;
             $r->voucher_id = $v ? $v->id : null;

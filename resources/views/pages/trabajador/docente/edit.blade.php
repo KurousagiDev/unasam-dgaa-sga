@@ -11,7 +11,7 @@
 
 {{--Content--}}
 @section('content')
-    <div class="panel panel-bordered-primary panel-primary" id="edit">
+    <div class="panel panel-bordered-primary" id="edit">
         <div class="panel-heading">
             <h3 class="panel-title">
                 Ficha del docente

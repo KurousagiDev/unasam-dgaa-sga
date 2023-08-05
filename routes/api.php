@@ -178,6 +178,10 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
 });
 
 Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    
+    Route::get('plan/emergencia', 'Api\PlanEstudios\PlanesController@emergencia')->name('plan_estudios.plan.emergencia');
+    Route::post('plan/emergencia', 'Api\PlanEstudios\PlanesController@guardarEmergencia')->name('plan_estudios.plan.emergencia.store');
+
     /**Finales*/
     Route::get('plan/{plan}/datos_generales', 'Api\PlanEstudios\PlanesController@obtenerDatosGenerales')->name('plan_estudios.plan.datos_generales');
     Route::post('plan/{plan}/datos_generales', 'Api\PlanEstudios\PlanesController@guardarDatosGenerales')->name('plan_estudios.plan.datos_generales.store');

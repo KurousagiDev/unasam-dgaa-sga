@@ -23,7 +23,7 @@ class TrabajadorDocenteController extends Controller
      */
     public function index(Trabajador $trabajador)
     {
-        $docentes = Docente::where('trabajador', $trabajador->Trabajador)->get();
+        $docentes = Docente::where('trabajador', $trabajador->Trabajador)->orderBy('semestre','DESC')->get();
         return view('pages.trabajador.docente.index')->withFichas($docentes)->withTrabajador($trabajador);
     }
 

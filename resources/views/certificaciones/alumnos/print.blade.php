@@ -49,7 +49,7 @@
                     @foreach($cursos->primera_mitad as $curso)
                         <tr>
                             <td class="text-center">{{$curso->curso}}</td>
-                            <td>{{$curso->nombre}}</td>
+                            <td  style="width: 500px !important">{{$curso->nombre}} <small class="text-muted" style="font-size: 7px; white-space: normal  !important">{{$curso->descripcion}}</small></td>
                             <td class="text-center">{{$curso->ciclo}}</td>
                             <td class="text-center">{{$curso->numerocreditos}}</td>
                             <td>{{$curso->promedio}} ({{$curso->valor}})</td>
@@ -61,9 +61,9 @@
                 </table>
             </div>
         </div>
-        <div class="row" style="/*background-color: #0b5e79;*/ height: 900px !important; overflow: hidden">
+        <div class="row" style="/*background-color: #0b5e79;*/height: 900px !important; overflow: hidden">
             <div class="col-xs-12">
-                <table class="table table-bordered table-condensed" style="font-size: 11px;">
+                <table class="table table-bordered table-condensed" style="font-size: 11px; width: 100%">
                     <thead>
                     <tr>
                         <th class="text-center">CÓDIGO</th>
@@ -79,7 +79,7 @@
                     @foreach($cursos->segunda_mitad as $curso)
                         <tr>
                             <td class="text-center">{{$curso->curso}}</td>
-                            <td>{{$curso->nombre}}</td>
+                            <td  style="width: 500px !important">{{$curso->nombre}} <small class="text-muted" style="font-size: 7px; white-space: normal  !important">{{$curso->descripcion}}</small></td>
                             <td class="text-center">{{$curso->ciclo}}</td>
                             <td class="text-center">{{$curso->numerocreditos}}</td>
                             <td>{{$curso->promedio}} ({{$curso->valor}})</td>

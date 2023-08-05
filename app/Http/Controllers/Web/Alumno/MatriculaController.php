@@ -20,6 +20,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Models\Sga\Constancia;
+use Illuminate\Support\Facades\Storage;
 
 class MatriculaController extends Controller
 {
@@ -79,12 +80,12 @@ class MatriculaController extends Controller
 
         $semestre = $this->inicializarSemestre($request);
         $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
-        
+
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
         $resumen_academico = $alumno->getCondicionAcademica($semestre);
         $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
         $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
-        
+
         return view(
             'app.alumno.matricula.create',
             compact('semestre', 'alumno', 'estado_alumno', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo')
@@ -132,7 +133,14 @@ class MatriculaController extends Controller
 
         $constancia_generada = !is_null($alumno->matriculas()->where('semestre', $semestre->Semestre)->first()->uuid);
         if ($constancia_generada) {
-            return redirect('/constancias/verificar/' . $validacion->uuid);
+            $constancia = Constancia::where('uuid', $validacion->uuid)->firstOrFail();
+            $archivo = storage_path('app/public/constancias/' . $constancia->tipo . '/' . $constancia->codigo . '.pdf');
+            return response()->file($archivo);
+            if (Storage::exists($archivo))
+                return response()->file($archivo);
+                else
+            return 'Necesita revalidar esta ficha de matrícula';
+            //  return redirect('/constancias/verificar/' . $validacion->uuid);
         }
         return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
 
@@ -171,7 +179,7 @@ class MatriculaController extends Controller
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
 
         $retiros = $alumno->retiros_materia()->get();
-        
+
         return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre', 'retiros'));
     }
 

@@ -25,7 +25,7 @@
                             </div>
                         </div>
                         <p class="pad-btm bord-bt text-sm">Código: {{$curso->curso}},
-                            Tipo: {{$curso->curso_programado_type?'Teoría':'Práctica'}}<br> Seccion: {{$curso->seccion}}
+                            Tipo: {{$curso->curso_programado_type=='App\CursoProgramado'?'Teoría':'Práctica'}}<br> {{--Seccion: {{$curso->seccion}}--}}
                         </p>
                         <div class="text-center pad-to">
                             <div class="row">

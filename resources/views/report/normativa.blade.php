@@ -13,7 +13,7 @@
                                 VER CRONOGRAMA ADECUADO</a>
                         </div>
                         <div class="col-md-6">
-                            <h4 class="text-thin">Directiva {{ $semestre }}</h4>
+                            <h4 class="text-thin">Protocolo de gestión académica {{ $semestre }}</h4>
                             <a href="/res/cronogramas/directiva_{{ $semestre }}.pdf"
                                target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
@@ -22,20 +22,19 @@
                     </div>
                     <div class="row mar-top pad-top">
                         <div class="col-md-6">
-                            <h4 class="text-thin">Reglamento de programación y control de las actividades
-                                académicas</h4>
+                            <h4 class="text-thin">Reglamento de Gestión Académica de Pregrado</h4>
 
                             <div class="btn-group dropdown">
-                                <a href="/manual/reglamento_programacion.pdf" target="_blank"
+                                <a href="/manual/reglamento_gestion_pregrado.pdf" target="_blank"
                                    class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                     VER REGLAMENTO</a>
-                                <button class="btn btn-bordered-primary btn-hover-primary  bord-no dropdown-toggle dropdown-toggle-icon"
+                                <!--button class="btn btn-bordered-primary btn-hover-primary  bord-no dropdown-toggle dropdown-toggle-icon"
                                         data-toggle="dropdown" type="button">
                                     <i class="dropdown-caret"></i>Modificatorias
-                                </button>
-                                <ul class="dropdown-menu">
+                                </!--button>
+                                <ul-- class="dropdown-menu">
                                     <li><a href="/res/resoluciones/RCU-263-481.pdf">RCU 263, 304 y 484</a></li>
-                                </ul>
+                                </ul-->
                             </div>
                         </div>
                         <div class="col-md-6">

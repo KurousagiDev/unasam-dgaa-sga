@@ -25,8 +25,8 @@
                 </template>
                 <template v-slot:body="props">
                     <q-tr :props="props">
-                        <q-td key="codigo" :props="props"> @{{ props.row.alumno.alumno }} </q-td>
-                        <q-td key="alumno" :props="props"> @{{ props.row.alumno.NombreCompleto }} </q-td>
+                        <q-td key="codigo" :props="props"> @{{ props.row.codigo }} </q-td>
+                        <q-td key="alumno" :props="props"> @{{ props.row.nombre_completo }} </q-td>
                         <q-td key="numero" :props="props"> @{{ pad(props.row.numero, 4) }} </q-td>
                         <q-td key="acciones" :props="props">
                             <q-btn @click="deleteItem(props)" label="Eliminar" icon="close" color="red" flat></q-btn>
@@ -55,13 +55,13 @@
                 columns: [{
                         name: 'codigo',
                         label: 'Código',
-                        field: row => row.alumno.alumno,
+                        field: row => row.codigo,
                         align: 'center'
                     },
                     {
                         name: 'alumno',
                         label: 'Alumno',
-                        field: row => row.alumno.NombreCompleto,
+                        field: row => row.nombre_completo,
                         align: 'left'
                     },
                     {

@@ -165,7 +165,7 @@
                                     <label class="col-lg-2 control-label"><b>Resumen</b></label>
                                     <div class="col-lg-6">
                                         <textarea class="form-control z-depth-1" v-model="silabo.resumen" cols="20"
-                                                  rows="5" :disabled="modificable"></textarea>
+                                                  rows="5" ></textarea>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -623,11 +623,11 @@
                     libros: [],
                     paginas: []
                 },
-                // unidades_eliminadas: [],
-                // semanas_eliminadas: [],
+                 unidades_eliminadas: [],
+                 semanas_eliminadas: [],
                 cursoprogramadoCopíar: '',
                 c: 0,
-                modificable: true
+                modificable: {{$curricula->Vigente?'false':'true'}}
             },
             ready: function () {
                 this.obtenerSilabo();
@@ -645,8 +645,8 @@
                             }
                             $("#app").niftyOverlay('hide');
                             this.notify('success', 'Se cargaron los datos correctamente', '');
-                            //this.unidades_eliminadas=[];
-                            //this.semanas_eliminadas=[];
+                            this.unidades_eliminadas=[];
+                            this.semanas_eliminadas=[];
                         }).catch(function (response) {
                         this.notify('danger', 'No se cargó el silabo', '');
                         $("#app").niftyOverlay('hide');
@@ -719,8 +719,8 @@
                     $("#app").niftyOverlay('show');
                     this.$http.patch(ruta, {
                         silabo: this.silabo,
-                        //unidades_eliminadas: this.unidades_eliminadas,
-                        //semanas_eliminadas: this.semanas_eliminadas,
+                        unidades_eliminadas: this.unidades_eliminadas,
+                        semanas_eliminadas: this.semanas_eliminadas,
                     }).then(function (response) {
                         $("#app").niftyOverlay('hide');
                         this.notify('success', 'Silabo editado', '');
@@ -767,11 +767,12 @@
                 },
                 eliminarUnidad: function (unidad) {
                     this.silabo.unidades.$remove(unidad);
-                    //this.unidades_eliminadas.push(unidad);
+                    unidad['nombre'] = '';
+                    this.unidades_eliminadas.push(unidad);
                 },
                 eliminarSemanas: function (unidad, semana) {
                     unidad.semanas.$remove(semana);
-                    //this.semanas_eliminadas.push(semana);
+                    this.semanas_eliminadas.push(semana);
                 }
             }
         })

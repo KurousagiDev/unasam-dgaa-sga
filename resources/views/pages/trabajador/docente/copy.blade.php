@@ -11,7 +11,7 @@
 
 {{--Content--}}
 @section('content')
-    <div class="panel panel-bordered-primary panel-primary" id="copy">
+    <div class="panel panel-bordered-primary" id="copy">
         <div class="panel-heading">
             <h3 class="panel-title">
                 Ficha del docente
@@ -39,5 +39,5 @@
 @endsection
 @section('js')
     <script src="{{asset('js//plugins/bootstrap-datepicker.js')}}"></script>
-    <script src="{{elixir('js/docente.js')}}"></script>
+    <script src="{{asset('js/docente.js')}}"></script>
 @endsection

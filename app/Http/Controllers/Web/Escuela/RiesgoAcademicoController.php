@@ -21,7 +21,7 @@ class RiesgoAcademicoController extends Controller
     {
         $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
         $semestres = Semestre::select('Semestre')->orderBy('Semestre', 'Desc')->get();
-        $veces = [2, 3, 4, 5, 6];
+        $veces = [2, 3, 4];
 
         return view('app.autoridades.director_escuela.riesgo_academico.index', compact('escuelas', 'semestres', 'veces'));
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Curricula;
 use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
@@ -267,16 +268,21 @@ class TrabajadorSilaboCompetenciasController extends Controller
     {
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
         $cursoprogramado->resumen = $cursoprogramado->datoscurso->resumen;
-        if ($cursoprogramado->datoscurso->unidadescompetencias->competencia_type == 'App\Models\Sga\CompetenciaGenerica') {
-            $cursoprogramado->tipocompetencia = '1';
-            $competencia = CompetenciaGenerica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
-            $cursoprogramado->competencia = $competencia->descripcion;
-        } else {
-            $cursoprogramado->tipocompetencia = '2';
-            $competencia = CompetenciaEspecifica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
-            $cursoprogramado->competencia = $competencia->descripcion;
+        $tiene_unidades = false;
+        if ($cursoprogramado->datoscurso->unidadescompetencias) {
+            $tiene_unidades = true;
+            if ($cursoprogramado->datoscurso->unidadescompetencias->competencia_type == 'App\Models\Sga\CompetenciaGenerica') {
+                $cursoprogramado->tipocompetencia = '1';
+                $competencia = CompetenciaGenerica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
+                $cursoprogramado->competencia = $competencia->descripcion;
+            } else {
+                $cursoprogramado->tipocompetencia = '2';
+                $competencia = CompetenciaEspecifica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
+                $cursoprogramado->competencia = $competencia->descripcion;
+            }
         }
-        $cursoprogramado->unidadcompetencia = $cursoprogramado->datoscurso->unidadescompetencias->descripcion;
+
+        $cursoprogramado->unidadcompetencia = $cursoprogramado->datoscurso->unidadescompetencias?$cursoprogramado->datoscurso->unidadescompetencias->descripcion:'';
 
         $cursoprogramado2 = $this->convierteModeloAObjeto($cursoprogramado->toArray());
 
@@ -318,8 +324,17 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $cursoprogramado2['investigacion'] = '';
         $cursoprogramado2['responsabilidad'] = '';
 
-        return view('app.trabajador.silabo_competencias.index', compact('cursoprogramado', 'cursoprogramado2', 'trabajador', 'duracion',
-            'tipocompetencia'));
+        $curricula = Curricula::where('Escuela', $cursoprogramado->Escuela)->where('Curricula', $cursoprogramado->Curricula)->first();
+
+        return view('app.trabajador.silabo_competencias.index', compact(
+            'cursoprogramado',
+            'cursoprogramado2',
+            'trabajador',
+            'duracion',
+            'tipocompetencia',
+            'curricula',
+            'tiene_unidades'
+        ));
     }
 
     /**
@@ -351,10 +366,10 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $unidades = $request->get('silabo')['unidades'];
         $libros = $request->get('silabo')['libros'];
         $paginas = $request->get('silabo')['paginas'];
-        // $unidades_eliminadas = $request->get('unidades_eliminadas');
-        // $semanas_eliminadas = $request->get('semanas_eliminadas');
+         $unidades_eliminadas = $request->get('unidades_eliminadas');
+         $semanas_eliminadas = $request->get('semanas_eliminadas');
 
-        /* foreach ($unidades_eliminadas as $eliminada){
+         foreach ($unidades_eliminadas as $eliminada){
             $unidad=Unidad::findOrFail($eliminada['id']);
             $unidad->semanas()->delete();
             $unidad->delete();
@@ -363,7 +378,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
             $semana=UnidadSemana::findOrFail($eliminada->id);
             $semana->delete();
         }
-        */
+        
         $sumilla = Sumilla::findOrFail($request->get('silabo')['sumilla_id']);
 
         $sumilla->update([
@@ -419,7 +434,11 @@ class TrabajadorSilaboCompetenciasController extends Controller
                         'recurso' => $semana['recurso'],
                         'actividad' => $semana['actividad']
                     ]);
+                }
 
+                if (!$unidad['nombre']){
+                    $uni->semanas()->delete();
+                    $uni->delete();
                 }
             } else {
 
@@ -484,7 +503,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function destroy(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
         $silabo = \App\Models\Sga\Silabo::where('CursoProgramado', $cursoprogramado)->first();
-        $formula=Formula::where('curso_programado_id', $cursoprogramado)->delete();
+        $formula = Formula::where('curso_programado_id', $cursoprogramado)->delete();
 
 
         $sumilla_id = $silabo->sumilla->id;
@@ -511,9 +530,15 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $duracion = Duracion::where('Semestre', $cursoprogramado->Semestre)->first();
         $tipocompetencia = TipoCompetencia::all();
 
+        $curricula = Curricula::where('Escuela', $cursoprogramado->Escuela)->where('Curricula', $cursoprogramado->Curricula)->first();
 
-        return view('app.trabajador.silabo_competencias.edit', compact('cursoprogramado', 'trabajador', 'duracion',
-            'tipocompetencia'));
+        return view('app.trabajador.silabo_competencias.edit', compact(
+            'cursoprogramado',
+            'trabajador',
+            'duracion',
+            'tipocompetencia',
+            'curricula'
+        ));
     }
 
     public function mandarSilabo(Trabajador $trabajador, $cursoprogramado, Request $request)
@@ -585,13 +610,13 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
     public function recomendacion(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
-        RecomendacionSilabo::where('CursoProgramado',$cursoprogramado)->delete();
+        RecomendacionSilabo::where('CursoProgramado', $cursoprogramado)->delete();
         RecomendacionSilabo::create([
-            'problema' => decode($request->get('problema')),//Se debe de sacar la decodificación cuando se usa en el local para que sirva, en la nube se guardará con decodoficación
+            'problema' => decode($request->get('problema')), //Se debe de sacar la decodificación cuando se usa en el local para que sirva, en la nube se guardará con decodoficación
             'solucion' => decode($request->get('solucion')),
             'CursoProgramado' => $cursoprogramado,
-            'usuario_id'=>user()->getId(),
-            'usuario_type'=>get_class(user())
+            'usuario_id' => user()->getId(),
+            'usuario_type' => get_class(user())
         ]);
     }
 }

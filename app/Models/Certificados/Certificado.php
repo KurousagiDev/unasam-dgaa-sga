@@ -33,7 +33,9 @@ class Certificado extends Model
     public function alumno()
     {
         return $this->belongsTo(\App\Alumno::class, 'alumno_id', 'id');
-    }  public function alumnopg()
+    }  
+    
+    public function alumnopg()
     {
         return $this->belongsTo(Alumno::class, 'alumno_id', 'id');
     }

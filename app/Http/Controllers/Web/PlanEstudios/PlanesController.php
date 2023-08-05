@@ -23,6 +23,11 @@ class PlanesController extends Controller
         //  $this->middleware('can:manage,escuela');
     }
 
+    public function emergencia()
+    {
+        return view('addons.plan_estudios.planes.emergencia');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -31,8 +36,8 @@ class PlanesController extends Controller
     public function index()
     {
         $planes = PlanEstudio::select('id', 'escuela_id', 'curricula', 'codigo', 'denominacion')->whereIn('escuela_id', user()->escuelas()->pluck('escuelas.id')->toArray())
-            ->with('escuela')->where('editable', true)->get();
-        $planes = $planes->sortBy('escuela.nombre')->values();
+            ->with('escuela')->where('editable', true)->orderBy('id')->get();
+        $planes = $planes->sortBy('escuela.nombre')->sortByDesc('id')->values();
         return view('addons.plan_estudios.planes.index', compact('planes'));
     }
 
@@ -118,7 +123,7 @@ class PlanesController extends Controller
         }
         if ($request->has('download')) {
             return PDF::loadview('addons.plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
-            ->setPaper('A4')->download('Plan 2020 - ' . $plan->escuela->nombre . '.pdf');
+                ->setPaper('A4')->download('Plan 2020 - ' . $plan->escuela->nombre . '.pdf');
         }
         return PDF::loadview('addons.plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
             ->setPaper('A4')->stream('Plan 2020 - ' . $plan->escuela->nombre . '.pdf');

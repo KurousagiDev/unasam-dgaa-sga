@@ -19,6 +19,10 @@ class PlanCapacidad extends Model
         'nombre', 'curso_id'
     ];
 
+    protected $casts = [
+        'curso_id' => 'int'
+    ];
+
     protected $appends = [
         'eliminar', 'nuevo', 'seleccionado'
     ];

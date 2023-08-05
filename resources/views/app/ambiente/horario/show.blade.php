@@ -72,7 +72,6 @@
                             <td width="14.28%" class="text-center"
                                 style="background: {{substr($hora->sabado,0,7)}}">{{encode(substr($hora->sabado,7)) }}</td>
                         </tr>
-
                     @endforeach
                 @endif
             </table>

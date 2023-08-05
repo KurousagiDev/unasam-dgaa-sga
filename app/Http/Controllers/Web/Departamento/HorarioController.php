@@ -26,11 +26,19 @@ class HorarioController extends Controller
     public function index($departamento)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
-        $escuelas = Escuela::all();
+
+        $escuelas = Escuela::get();
+
+        $escuelas->map(function ($q) {
+            return $q->curriculas_activas;
+        });
+
         $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
         $ambientes = Ambiente::all();
         $docentes = $departamento->trabajadores;
-        return view('app.departamento.horario.index', compact('escuelas', 'departamento', 'semestres', 'ambientes', 'docentes'));
+        $escuela_id = $escuelas->first()->id;
+        $curricula_id = $escuelas->first()->curriculas_activas->count() > 0 ? $escuelas->first()->curriculas_activas->first()->Curricula : '0';
+        return view('app.departamento.horario.index', compact('escuelas', 'departamento', 'semestres', 'ambientes', 'docentes', 'escuela_id', 'curricula_id'));
     }
 
     /**
@@ -71,8 +79,10 @@ class HorarioController extends Controller
                 ->select('EXEC kw_departamento_docentes_con_carga ?,?,?,?', [$sede, $departamento->id, $semestre, $filtro]));
 
             $docentes->map(function ($docente) use ($semestre, $filtro) {
-                $cargas = collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?,?', array('01', $docente->departamento_academico,
-                    $semestre, 'C', $docente->codigo, 'NO', $filtro)))->groupBy('codigo_agrupacion');
+                $cargas = collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?,?', array(
+                    '01', $docente->departamento_academico,
+                    $semestre, 'C', $docente->codigo, 'NO', $filtro
+                )))->groupBy('codigo_agrupacion');
                 $cabecera = collect(DB::connection('sqlsrv')->select("kw_departamento_horario_cabecera ?,?", array($docente->codigo, $semestre)));
 
                 $cargas_codificadas = collect();
@@ -112,10 +122,10 @@ class HorarioController extends Controller
         });
 
         if ($request->has('pdf')) {
-            return PDF::loadView('app.departamento.horario.print', compact('docentes', 'departamento', 'semestre','filtro'))
+            return PDF::loadView('app.departamento.horario.print', compact('docentes', 'departamento', 'semestre', 'filtro'))
                 ->stream('Carga académica - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
         }
-        return view('app.departamento.horario.show', compact('docentes', 'departamento', 'semestre','filtro'));
+        return view('app.departamento.horario.show', compact('docentes', 'departamento', 'semestre', 'filtro'));
     }
 
     /**

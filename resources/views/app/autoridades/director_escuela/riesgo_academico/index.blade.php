@@ -59,8 +59,8 @@
                                         name="tipo"
                                         v-model="tipo">
                                     <option value="A">Veces desaprobadas</option>
-                                    <option value="B">Veces matriculadas</option>
-                                    <option value="C">Veces desaprobadas con matricula en el semestre</option>
+                                    <!--option value="B">Veces matriculadas</!--option>
+                                    <option-- value="C">Veces desaprobadas con matricula en el semestre</option-->
                                 </select>
                             </div>
                         </div>
@@ -108,7 +108,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="row" v-if="alumnos.length > 0">
-                        <div class="col-md-12">
+                        <div class="col-md-12 table-responsive">
                             <table class="table table-condensed table-hover" id="tabla_alumnos" style="font-size: 11px">
                                 <thead>
                                 <tr>
@@ -187,8 +187,8 @@
                 alumnos: [],
                 escuelas: ['all'],
                 veces: [3],
-                tipo: 'B',
-                semestre: '2018-1'
+                tipo: 'A',
+                semestre: "{{config('settings.semestre')}}"
             },
             ready: function () {
                 $('#btn_seleccionar').niftyOverlay({
@@ -224,7 +224,7 @@
                                 //  rowId: this.primary_key,
                                 //  columns: this.headers,
                                 //   data: this.rows,
-                                pageLength: 25,
+                                pageLength: 15,
                                 language: {
                                     "sProcessing": "Procesando...",
                                     "sLengthMenu": "Mostrar _MENU_ registros",

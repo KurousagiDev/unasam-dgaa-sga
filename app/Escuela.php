@@ -20,11 +20,12 @@ class Escuela extends Model
 
     protected $casts = [
         'id' => 'string',
+        'escuela_id' => 'string',
         'facultad_id' => 'string'
     ];
 
     protected $visible = [
-        'id', 'nombre', 'facultad', 'escuela_id', 'curriculas', 'abreviatura'
+        'id', 'nombre', 'facultad', 'escuela_id', 'curriculas', 'curriculas_activas', 'abreviatura'
     ];
 
     public function alumnos()
@@ -134,6 +135,10 @@ class Escuela extends Model
     public function curriculas()
     {
         return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id');
+    }
+    public function curriculas_activas()
+    {
+        return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id')->where('Activo', 1)->orderBy('Curricula', 'Desc');
     }
 
     public function curricula_vigente()

@@ -196,13 +196,13 @@
                                     {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()}}
                                 </td>
                                 <td class="text-center" style="vertical-align: middle;">
-                                    {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count())/($total_clases)*100,2)}}%
+                                    {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count())/($total_clases==0?1:$total_clases)*100,2)}}%
                                 </td>
                                 <td class="text-center" style="vertical-align: middle;">
                                     {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count()}}
                                 </td>
                                 <td class="text-center" style="vertical-align: middle;">
-                                    {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count())/($total_clases)*100,2)}}%
+                                    {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count())/($total_clases==0?1:$total_clases)*100,2)}}%
                                 </td>
                             </tr>
                         @endforeach

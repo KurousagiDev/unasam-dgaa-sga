@@ -52,11 +52,19 @@ class HorarioController extends Controller
      */
     public function show(Ambiente $ambiente, $semestre)
     {
-
         $sede = '01';
         return PDF::loadView('app.ambiente.horario.show', compact('ambiente', 'semestre', 'sede'))
             ->setOrientation('landscape')
             ->stream('Horario ambiente - ' . $ambiente->Ambiente . '.pdf');
+    }
+
+    public function show2($semestre)
+    {
+        $ambientes = Ambiente::where('Ambiente','LIKE','B2%')->orWhere('Ambiente','LIKE','B3%')->orWhere('Ambiente','LIKE','B4%')->orderBy('Ambiente')->get();
+        $sede = '01';
+        return PDF::loadView('app.ambiente.horario.show2', compact('ambientes', 'semestre', 'sede'))
+            ->setOrientation('landscape')
+            ->stream('Horario laboratorios - ' .  $semestre . '.pdf');
     }
 
     /**

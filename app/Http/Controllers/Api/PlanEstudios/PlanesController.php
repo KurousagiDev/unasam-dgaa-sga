@@ -20,6 +20,9 @@ use Illuminate\Http\Request;
 use DB;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Models\Sga\AreaDesempenio;
+use App\Models\Sga\CompetenciaGenerica;
+use App\Models\Sga\UnidadCompetencia;
 use ReflectionClass;
 
 class PlanesController extends Controller
@@ -29,6 +32,90 @@ class PlanesController extends Controller
     /**
      * DATOS GENERALES
      */
+
+
+    public function emergencia()
+    {
+        $cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_cursos_capacidades_editables_u');
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+        $capacidades = PlanCapacidad::whereIn('curso_id', $cursos->pluck('id')->toArray())->get();
+
+        $cursos->map(function ($c) use ($capacidades) {
+            $c->tiene_competencia = !!$c->c->id;
+            $c->capacidades = $capacidades->where('curso_id', $c->id);
+            return $c;
+        });
+
+        return compact('cursos');
+    }
+    public function guardarEmergencia(Request $request)
+    {
+        $cursos = $request->all();
+        foreach ($cursos as $curso) {
+            $es_general = $curso['uc']['competencia_type_id'] == 1;
+           
+            if (!$curso['tiene_competencia'] && !!$curso['c']['descripcion']) {
+                if ($es_general) {
+                    $competencia = CompetenciaGenerica::create([
+                        'descripcion' => $curso['c']['descripcion'],
+                        'modelo_educativo_id' => 4,
+                    ]);
+                } else {
+                    $area = AreaDesempenio::create([
+                        'descripcion' => 'Area especifica X',
+                        'plan_estudios_id' => $curso['plan']['id']
+                    ]);
+                    $competencia = CompetenciaEspecifica::create([
+                        'descripcion' => $curso['c']['descripcion'],
+                        'area_desempenio_id' => $area->id,
+                    ]);
+                }
+
+                $unidad = UnidadCompetencia::create([
+                    'descripcion' => $curso['uc']['descripcion'],
+                    'competencia_id' => $competencia->id,
+                    'competencia_type' => $curso['uc']['competencia_type_id'] == 1 ? 'App\Models\Sga\CompetenciaGenerica' : 'App\Models\Sga\CompetenciaEspecifica',
+                    'codigo' => $curso['uc']['codigo'],
+                ]);
+
+                $curso_n = Curso::where('id', $curso['id'])->first();
+                $curso_n->unidad_competencia_id = $unidad->id;
+                $curso_n->save();
+
+                foreach ($curso['capacidades'] as $capacidad) {
+                    PlanCapacidad::create($capacidad);
+                }
+            }
+            
+            if ($curso['tiene_competencia'] && !!$curso['c']['descripcion']) {
+                if ($es_general) {
+                    $competencia = CompetenciaGenerica::find($curso['c']['id']);
+                    $competencia->update([
+                        'descripcion' => $curso['c']['descripcion']
+                    ]);
+                } else {
+                    $competencia = CompetenciaEspecifica::find($curso['c']['id']);
+                    $competencia->update([
+                        'descripcion' => $curso['c']['descripcion']
+                    ]);
+                }
+
+                $unidad = UnidadCompetencia::find($curso['uc']['id']);
+                $unidad->update([
+                    'descripcion' => $curso['uc']['descripcion'],
+                    'codigo' => $curso['uc']['codigo'],
+                ]);
+
+                $curso_n = Curso::where('id', $curso['id'])->first();
+                $curso_n->capacidades()->delete();
+
+                foreach ($curso['capacidades'] as $capacidad) {
+                    PlanCapacidad::create($capacidad);
+                }
+            }
+        }
+    }
 
     /**
      * Obtiene datos generales
@@ -51,13 +138,13 @@ class PlanesController extends Controller
             'control_cambios' => $this->convierteModelosAObjeto($plan->controlcambios),
             'comision_actualizacion' => $this->convierteModelosAObjeto($plan->comisionactualizacion),
             /**
-             * 'bases_legales' => $this->convierteModelosAObjeto($plan->baseslegales),
-             * 'mision' => $this->convierteModeloAObjeto(collect($plan->mision)),
-             * 'vision' => $this->convierteModeloAObjeto(collect($plan->vision)),
-             * 'justificacion' => $plan->justificacion,
-             * 'fundamentacion_carrera' => $plan->fundamentacion_carrera,
-             * 'objetivos_educacionales' => $this->convierteModelosAObjeto($plan->objetivos)
-             * **/
+         * 'bases_legales' => $this->convierteModelosAObjeto($plan->baseslegales),
+         * 'mision' => $this->convierteModeloAObjeto(collect($plan->mision)),
+         * 'vision' => $this->convierteModeloAObjeto(collect($plan->vision)),
+         * 'justificacion' => $plan->justificacion,
+         * 'fundamentacion_carrera' => $plan->fundamentacion_carrera,
+         * 'objetivos_educacionales' => $this->convierteModelosAObjeto($plan->objetivos)
+         * **/
         ];
         return compact('plan');
     }
@@ -251,7 +338,6 @@ class PlanesController extends Controller
         $plan->update($request->only(['fundamentacion_carrera', 'requisitos_ingreso']));
         $this->guardarDetallesRelacionados($plan, $request->all(), 'competenciasacademicas', 'competencias_academicas', ['descripcion']);
         $this->guardarDetallesRelacionados($plan, $request->all(), 'objetivos', 'objetivos_educacionales', ['descripcion']);
-
     }
     /**
      * Perfil de egreso
@@ -459,10 +545,10 @@ class PlanesController extends Controller
         $equivalencias = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_equivalencias_listar_equivalencias ?,?,?', [$plan->escuela_id, $plan->curricula, $curricula_equivalente]);
         $equivalencias = $this->convierteConsultaAObjeto($equivalencias);
 
-        return compact('plan', 'curricula_equivalente','cursos','cursos_equivalentes','equivalencias');
+        return compact('plan', 'curricula_equivalente', 'cursos', 'cursos_equivalentes', 'equivalencias');
     }
 
-    public function guardarEquivalencia ($plan, Request $request)
+    public function guardarEquivalencia($plan, Request $request)
     {
         $plan = PlanEstudio::findOrFail($plan);
 
@@ -482,7 +568,7 @@ class PlanesController extends Controller
 
         return compact('equivalencias');
     }
-    public function eliminarEquivalencia ($plan, Request $request)
+    public function eliminarEquivalencia($plan, Request $request)
     {
         $plan = PlanEstudio::findOrFail($plan);
 
@@ -501,7 +587,6 @@ class PlanesController extends Controller
         ])->delete();
 
         return compact('equivalencias');
-
     }
     /**
      * AREAS DE FORMACION GENERAL
@@ -675,7 +760,6 @@ class PlanesController extends Controller
         $this->authorizeForUser(user(), 'update', $plan);
 
         $this->guardarDetallesRelacionados($plan, $request->all(), 'perfildocente', 'perfil_docente', ['descripcion']);
-
     }
     /**
      * IMPLEMENTACION CURRICULO
@@ -690,8 +774,13 @@ class PlanesController extends Controller
      */
     public function obtenerImplementacionCurriculo($plan)
     {
-        $plan = PlanEstudio::with('certificacionprogresiva', 'lineasinvestigacion',
-            'vinculaciones.proyectos.actividades_rsu', 'vinculaciones.proyectos.actividades_investigacion', 'vinculaciones.proyectos.asignaturas_integradas')->findOrFail($plan);
+        $plan = PlanEstudio::with(
+            'certificacionprogresiva',
+            'lineasinvestigacion',
+            'vinculaciones.proyectos.actividades_rsu',
+            'vinculaciones.proyectos.actividades_investigacion',
+            'vinculaciones.proyectos.asignaturas_integradas'
+        )->findOrFail($plan);
 
         $this->authorizeForUser(user(), 'edit', $plan);
 
@@ -958,8 +1047,7 @@ class PlanesController extends Controller
         $this->authorizeForUser(user(), 'update', $plan);
         $plan->valoraciones()->delete();
 
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'valoraciones', 'valoraciones', ['calificacion','observaciones','variable_id']);
-
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'valoraciones', 'valoraciones', ['calificacion', 'observaciones', 'variable_id']);
     }
 
 
@@ -1001,7 +1089,7 @@ class PlanesController extends Controller
 
         $plan->update($request->only(['requisitos_ingreso']));
         $this->guardarDetallesRelacionados($plan, $request->all(), 'competenciasacademicas', 'competencias_academicas', ['descripcion']);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'diagnosticocarrera', 'diagnosticos_carrera', ['titulo','fortalezas','debilidades','oportunidades','amenazas','tipo_foda','info_complementaria']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'diagnosticocarrera', 'diagnosticos_carrera', ['titulo', 'fortalezas', 'debilidades', 'oportunidades', 'amenazas', 'tipo_foda', 'info_complementaria']);
 
         $areas = $request->get('areas_desempenio');
 
@@ -1257,7 +1345,6 @@ class PlanesController extends Controller
                     }
                 }
             }
-
         }
     }
 
@@ -1306,7 +1393,6 @@ class PlanesController extends Controller
                         $coherencias['E-' . $curso->id . '-' . $competencia_especifica->id] = $dato;
                     }
                 }
-
             }
         }
         return array($competencias_genericas, $areas, $competencias_especificas, $cursos, $coherencias);
@@ -1334,4 +1420,3 @@ class PlanesController extends Controller
         return array($grupos, $valoraciones);
     }
 }
-

@@ -40,10 +40,10 @@ class RiesgoAcademicoController extends Controller
         if (in_array('all', $escuelas)) {
             $escuelas = Escuela::select('escuela_id')->pluck('escuela_id')->toArray();
         }
-        $escuelas = implode($escuelas, ',');
+        $escuelas = implode(',', $escuelas);
 
-        $veces = $request->has('veces') ? $request->get('veces') : [2,3,4];
-        $veces = implode($veces, ',');
+        $veces = $request->has('veces') ? $request->get('veces') : [2, 3, 4];
+        $veces = implode(',', $veces);
 
 
         $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_riesgo_academico ?,?,?,?,?', ['2015-1', $semestre, $escuelas, $veces, $tipo]));

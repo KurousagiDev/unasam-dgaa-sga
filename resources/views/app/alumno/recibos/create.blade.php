@@ -200,7 +200,8 @@
                                                             <input type="hidden" name="semestre" value="{{ $semestre->Semestre }}">
                                                             <button type="submit" class="btn btn-primary">Seleccionar</button>
                                                         </form>
-                                                    @else
+                                                    @endif
+                                                    @if (!$recibo->anulado && $recibo->asignado)
                                                         <form action="/alumno/{{ $alumno->codigo }}/recibos/{{ $recibo->voucher_id }}" method="POST"
                                                               onSubmit="if(!confirm('¿Quitar la selección del recibo?')){return false;}">
                                                             {{ csrf_field() }}
