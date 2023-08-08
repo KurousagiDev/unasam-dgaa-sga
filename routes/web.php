@@ -262,7 +262,13 @@ Route::get('constancias/verificar/{constancia}', 'AlumnoController@constanciaVer
 Route::get('contancia_meritos/{orden}', 'AlumnoController@constanciaVerificaPronabecAntiguo');
 
 
+/** OAuth */
 
+
+Route::get('auth/login', 'Auth\AuthController@authLogin');
+Route::get('auth/callback', 'Auth\AuthController@authCallback');
+
+/** END OAuth */
  /**
   * Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'calidad']], function () {
  Route::resource('proceso', 'Web\Calidad\ProcesosController');
