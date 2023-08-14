@@ -159,6 +159,15 @@
                 <span class="nav-label ms-1">Supervisiones</span>
             </a>
             <ul class="mininav-content nav collapse">
+
+                {{--Formato S04--}}
+                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.index', user()->departamentos()->first()), 'text' => 'Resumen S04'])
+                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_s04_create', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()), 'text' => 'Supervisión S04'])
+                
+                {{--Formato S05--}}
+                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_s5_create', 'url' => route('supervision.departamento.s05.create', user()->departamentos()->first()), 'text' => 'Supervisión S05'])
+                     
+             
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'supervision_asistencia_index', 'url' => route('supervision.asistencia.index'), 'text' => 'Supervisión docente'])
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s06.index'), 'text' => 'Formatos S06'])
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s07.index'), 'text' => 'Formatos S07'])

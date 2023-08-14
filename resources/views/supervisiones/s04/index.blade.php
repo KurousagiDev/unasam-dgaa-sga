@@ -53,19 +53,16 @@
                                     <th>Docente</th>
                                     <th>Semana</th>
                                     <th>Fecha</th>
-                                    <th>Modalidad</th>
                                     <th>Ambiente</th>
                                     <th>Tipo</th>
                                     <th>Matri</th>
                                     <th>Asis</th>
                                     <th>Tema <br>correcto</th>
-                                    <th>Docente <br>Ubicado</th>
-                                    <th>Tiene <br>Licencia</th>
-                                    <th>Horario <br>Modificado</th>
+                                    <th>Docente <br>Presente</th>
                                     <th>Docente <br>Suplantado</th>
                                     <th>Otra <br>Ocurrencia</th>
-                                    <th>Clase <br>Recuperada</th>
-                                    <th>Clase <br>Suspendida</th>
+                                    <!--th>Clase <br>Recuperada</!--th>
+                                    <th-->Clase <br>Suspendida</th-->
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -74,19 +71,16 @@
                                         <td>{{$supervision->docente}}</td>
                                         <td>{{$supervision->semana}}</td>
                                         <td>{{$supervision->fecha}}</td>
-                                        <td>{{$supervision->modalidad}}</td>
                                         <td>{{$supervision->ambiente_id}}</td>
                                         <td>{{$supervision->tipo_clases_programadas}}</td>
                                         <td>{{$supervision->matriculados}}</td>
                                         <td>{{$supervision->asistentes}}</td>
                                         <td>{{$supervision->tema_correcto?'Sí':'No'}}</td>
                                         <td>{{$supervision->docente_ubicado?'Sí':'No'}}</td>
-                                        <td>{{$supervision->tiene_licencia?'Sí':'No'}}</td>
-                                        <td>{{$supervision->horario_modificado?'Sí':'No'}}</td>
                                         <td>{{$supervision->docente_suplantado?'Sí':'No'}}</td>
                                         <td>{{$supervision->otra_ocurrencia?'Sí':'No'}}</td>
-                                        <td>{{$supervision->clases_suspendidas?'Sí':'No'}}</td>
-                                        <td>{{$supervision->clases_recuperadas?'Sí':'No'}}</td>
+                                        <!--td>{{$supervision->clases_suspendidas?'Sí':'No'}}</!--td>
+                                        <td-->{{$supervision->clases_recuperadas?'Sí':'No'}}</td-->
                                     </tr>
                                 @endforeach
                                 </tbody>

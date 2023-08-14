@@ -1,8 +1,8 @@
 @extends('layout.principal')
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">Formato de supervisión de docentes</h1>
-    <p class="text-light">Cumplimiento de asistencia a clases {{$semestre}}</p>
+    <h1 class="page-header text-overflow">S04: Registro del monitoreo al docente</h1>
+    <p class="text-light">Avance académico y asistencia a clases. {{$semestre}}</p>
 @endsection
 {{--Contenido--}}
 @section('content')
@@ -72,7 +72,7 @@
 @section('containerclass','aside-bright  aside-in')
 @section('aside')
     <p class="pad-hor mar-top text-semibold text-main">
-        <span class="pull-right badge badge-warning">{{user()->departamentos()->count()}}</span>Escuelas
+        <span class="pull-right badge badge-warning">{{user()->departamentos()->count()}}</span>Departamentos
     </p>
     <!--Family-->
     <div class="list-group bg-trans">
