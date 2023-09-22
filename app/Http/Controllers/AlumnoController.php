@@ -335,7 +335,6 @@ class AlumnoController extends Controller
             return $curso;
         });
 
-
         return view('pages.alumno.Inasistencias.index', compact('alumno', 'cursos', 'num_semana', 'inasistencias'));
     }
 

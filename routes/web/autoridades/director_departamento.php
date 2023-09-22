@@ -37,14 +37,20 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      * Supervisión de cumplimiento de ingreso de recursos al SGA
      */
     Route::get('departamento/{departamento}/procesos/cumplimiento', 'Web\Departamento\ProcesosController@cumplimiento')->name('departamento.procesos.cumplimiento');
+    Route::get('departamento/cumplimiento_notas', 'Web\Departamento\Supervision\CumplimientoController@indexNotasTodo')->name('departamento.cumplimiento.indexNotasTodo');
+    Route::get('departamento/{departamento}/cumplimiento_notas', 'Web\Departamento\Supervision\CumplimientoController@indexNotas')->name('departamento.cumplimiento.indexNotas');
     Route::get('departamento/{departamento}/cumplimiento2', 'Web\Departamento\Supervision\CumplimientoController@index2')->name('departamento.cumplimiento.index2');
     Route::get('departamento/{departamento}/cumplimiento2/{semestre}', 'Web\Departamento\Supervision\CumplimientoController@show2')->name('departamento.cumplimiento.show2');
     Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');
 
     /**
-     * Validación de fórmulas
+     * Sílabos
      */
-    Route::resource('departamento.formula', 'Web\Departamento\ValidacionFormulasController');
+    Route::get('departamento/{departamento}/silabos', 'Web\Departamento\SilabosController@index')->name('departamento.silabos.index');
+   /**
+     * Validación de fórmulas - TODO: No sirve más, antiguo, reemplazado por Sílabos
+     */
+    //Route::resource('departamento.formula', 'Web\Departamento\ValidacionFormulasController');
 
     /**
      * Reportes

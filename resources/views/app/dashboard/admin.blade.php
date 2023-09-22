@@ -135,7 +135,7 @@
                     </a>
                     {{--Revision--}}
                     <a target="_blank"
-                       href="{{route('departamento.formula.index', user()->departamentos->first()->id)}}"
+                       href="{{route('departamento.silabos.index', user()->departamentos->first()->id)}}"
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
@@ -143,8 +143,8 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <h5 class="mar-no">Validación de formulas</h5>
-                            <small class="text-muted">Comparación entre fórmulas ingresadas y sílabos</small>
+                            <p class="mar-no">Ver sílabos</p>
+                            <small class="text-muted">Ver y descargar sílabos docentes</small>
                         </div>
                     </a>
                     {{--Alternativas

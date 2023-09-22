@@ -72,6 +72,7 @@
                         <h4>Programación de clases</h4>
                     </div>
                 </div>
+                @if($clases->count() > 0)
                 <div class="row">
                     <div class="col-md-8">
                         <table class="table table-bordered table-condensed" style="font-size: 11px">
@@ -122,7 +123,11 @@
                         </table>
                     </div>
                 </div>
-
+                @else
+                <div class="alert alert-danger">
+                    Las clases no fueron programadas, es posible que esta carga se haya asignado fuera de fecha.
+                </div>
+                @endif
             </div>
         </div>
     </div>

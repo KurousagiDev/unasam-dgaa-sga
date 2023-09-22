@@ -14,6 +14,7 @@ class Clase extends Model
         'tema', 'fechaini', 'fechafin', 'estado', 'regularizado'
     ];
 
+    
     public function alumnos()
     {
         return $this->belongsToMany(\App\Alumno::class, 'asistencia.asistencias', 'clase_id', 'alumno')
@@ -29,6 +30,4 @@ class Clase extends Model
     {
         return $this->belongsTo(Cronograma::class);
     }
-
-
 }

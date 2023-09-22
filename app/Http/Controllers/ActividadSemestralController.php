@@ -64,7 +64,15 @@ class ActividadSemestralController extends Controller
 
         if (request()->has('ajax')) {
             //dd(ActividadSemestral::where('trabajador_id', $trabajador->getId())->get());
-            return ActividadSemestral::where('semestre', $semestre)->where('trabajador_id', $trabajador->getId())->first();
+            $actividad = ActividadSemestral::where('semestre', $semestre)->where('trabajador_id', $trabajador->getId())->first();
+            $actividad_json = json_decode($actividad->contenido);
+            if(!isset($actividad_json->actividad->grupos_interes)){
+                $actividad_json->actividad->grupos_interes = [];
+                $actividad_json->actividad->horas->horas_grupos_interes = 0;
+                $actividad_json->actividad->grupo_interes = '';
+            }
+            $actividad->contenido = json_encode($actividad_json);
+            return $actividad;
         }
         return view('pages.trabajador.actividad_semestral.create', compact('trabajador', 'cursos', 'actividades', 'cargas', 'semestre'));
     }

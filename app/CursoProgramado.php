@@ -54,6 +54,10 @@ class CursoProgramado extends Model
     {
         return $this->hasMany(Formula::class, 'curso_programado_id', 'CursoProgramado');
     }
+    public function formulas_ingresables()
+    {
+        return $this->hasMany(Formula::class, 'curso_programado_id', 'CursoProgramado')->where('tipo', 1);
+    }
 
     public function acta()
     {

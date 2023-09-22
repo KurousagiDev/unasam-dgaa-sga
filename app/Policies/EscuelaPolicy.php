@@ -75,7 +75,7 @@ class EscuelaPolicy
         }
 
         if (guard() === 'admin') {
-            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.retiro_matricula');
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.retiro_materias');
         }
 
         return false;

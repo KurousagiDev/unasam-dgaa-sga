@@ -18,6 +18,7 @@ use App\Models\Tutoria\Tutorado;
 use App\Traits\AsignaVariables;
 use Carbon\Carbon;
 use DB;
+use Evaluacion\Models\ActualizacionPerfil;
 use Fenos\Notifynder\Notifable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Tesoreria\Models\Recibo;
@@ -205,6 +206,10 @@ class Alumno extends Authenticatable
         $this->primaryKey = $key;
     }
 
+    public function actualizaciones_perfil()
+    {
+        return $this->hasMany(ActualizacionPerfil::class, 'usuario_id', 'alumno');
+    }
     public function designaciones_tutorado()
     {
         return $this->hasMany(Tutorado::class, 'alumno_id', 'id');

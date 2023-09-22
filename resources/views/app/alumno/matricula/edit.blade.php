@@ -93,7 +93,7 @@
                             <tbody>
                             @foreach($retiros as $retiro)
                                 <tr>
-                                    <td>{{$retiro->rendimiento->curso->Nombre}}</td>
+                                    <td>{{$retiro->rendimiento?$retiro->rendimiento->curso->Nombre:'Id de Rendimiento NO existe en la table Rendimiento'}}</td>
                                     <td>{{$retiro->semestre}}</td>
                                     <td>{{$retiro->motivo}}</td>
                                     <td>{{$retiro->retirador_id}}</td>

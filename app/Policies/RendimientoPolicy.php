@@ -33,6 +33,11 @@ class RendimientoPolicy
         return false;
     }
 
+    public function retirar_en_riesgo($usuario, Rendimiento $rendimiento)
+    {
+        return $rendimiento->Vez >= 3;
+    }
+
     public function before($user, $ability)
     {
         if ($user->administrador()) {

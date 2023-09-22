@@ -304,29 +304,38 @@ class MatriculaController extends Controller
         $rendimiento = Rendimiento::findOrFail($id);
         $this->authorizeForUser(user(), 'puede_realizar_retiro_materias', [$alumno->escuela, $rendimiento->Semestre]);
 
+        $en_riesgo_academico = config('settings.retiro_materias_riesgo');
 
         $rendimiento_audit = $rendimiento->toArray();
-        //  unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = decode('Retiro de materias 4ta semana');
+        $rendimiento_audit['razon_eliminacion'] = 'Retiro de materias ' . ($en_riesgo_academico ? '10ma' : '4ta') . ' semana';
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
-        if (!user()->administrador()) {
-            $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
-            if ($materias_eliminadas > 0) {
+        if ($en_riesgo_academico) {
+            if (user()->cannot('retirar_en_riesgo', $rendimiento)) {
                 return response([
-                    'msg' => 'Solo se puede retirar de una materia'
+                    'msg' => 'Solo puede seleccionar cursos en riesgo académico'
                 ], 401);
             }
-        }
+        } else {
 
-        if (!user()->administrador_general()) {
-            $materias_eliminadas = $alumno->retiros_materia()->with('rendimiento')->get();
-            $materias = $materias_eliminadas->whereLoose('rendimiento.Curso', $rendimiento->Curso)->count();
-            if ($materias > 0) {
-                return response([
-                    'msg' => 'Solo se puede retirar una vez de cada materia'
-                ], 401);
+            if (!user()->administrador()) {
+                $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
+                if ($materias_eliminadas > 0) {
+                    return response([
+                        'msg' => 'Solo se puede retirar de una materia'
+                    ], 403);
+                }
+            }
+
+            if (!user()->administrador_general()) {
+                $materias_eliminadas = $alumno->retiros_materia()->with('rendimiento')->get();
+                $materias = $materias_eliminadas->whereLoose('rendimiento.Curso', $rendimiento->Curso)->count();
+                if ($materias > 0) {
+                    return response([
+                        'msg' => 'Solo se puede retirar una vez de cada materia'
+                    ], 403);
+                }
             }
         }
 
@@ -336,7 +345,6 @@ class MatriculaController extends Controller
 
         $curso = $cursos->whereLoose('codigo', $rendimiento->Curso)->first();
 
-        // TODO: Validar si es por 3ra vez y solo pasar si esta habilitado en 10ma semana
 
         $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
@@ -345,7 +353,7 @@ class MatriculaController extends Controller
             'retirador_type' => get_class(user()),
             'semestre' => $rendimiento_audit->Semestre,
             'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-            'motivo' => 'Retiro de materias, 4ta semana.'
+            'motivo' => 'Retiro de materias ' . ($en_riesgo_academico ? '10ma' : '4ta') . ' semana'
         ]);
 
         $rendimiento->delete();

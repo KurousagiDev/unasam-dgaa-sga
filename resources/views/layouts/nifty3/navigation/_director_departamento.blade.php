@@ -15,8 +15,8 @@
         'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
         'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
 {{--Validación de fórmulas--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_formula_index', 'url' => route('departamento.formula.index', user()->departamentos->first()),
-'icon' => 'ti-pencil-alt', 'text' => 'Validación de fórmulas', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_formula_index', 'url' => route('departamento.silabos.index', user()->departamentos->first()),
+'icon' => 'ti-pencil-alt', 'text' => 'Ver sílabos', 'is_title' => true])
 {{--Control de avance académico
 @include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s06index', 'url' => route('supervision.s06.index'),
 'text' => 'Control de avance académico', 'icon' => 'ti-agenda', 'is_title' => true])

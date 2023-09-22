@@ -94,7 +94,8 @@
                             <div class="col-12 col-sm-6">
                                 <div class="form-group">
                                     <label for="ubigeo" class="form-label">Ubigeo</label>
-                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo" value="{{ trim($alumno->Ubigeo) }}" minlength="6" maxlength="6" required>
+                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo" value="{{ trim($alumno->Ubigeo) }}"
+                                           minlength="6" maxlength="6" required>
                                 </div>
                             </div>
                             <div class="col-12 text-center">
@@ -109,7 +110,8 @@
                         <div class="col-12">
                             <h5 class="card-title">Imagénes de su DNI</h5>
                             <p>Puede subir hasta dos (2) imágenes de su DNI. Deben incluir la cara frontal y trasera de su documento.</p>
-                            <form id="dni-dropzone" action="{{ route('alumno.dni.store', $alumno) }}" class="dropzone bg-light text-center rounded p-5 dz-clickable">
+                            <form id="dni-dropzone" action="{{ route('alumno.dni.store', $alumno) }}"
+                                  class="dropzone bg-light text-center rounded p-5 dz-clickable">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
 
                                 <div class="dz-message m-0">
@@ -120,7 +122,7 @@
                                     <p class="text-muted mb-0">o haga click para seleccionarlo manualmente</p>
                                 </div>
                             </form>
-                          
+
                         </div>
                         <div class="col-12 text-center">
                             <form action="{{ route('alumno.dni.destroy', [$alumno, '1']) }}" method="POST" id="delete_fotos"
@@ -175,6 +177,48 @@
                     </div>
                 </div>
             @endif
+            @if (user()->administrador())
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <div class="row">
+                        
+                            <h4>Dnis</h4>
+                            @foreach ($alumno->dnis as $dni)
+                                <a href="/res/dnis/{{ $dni->slug }}" data-caption="Recibos"
+                                   data-toggle="lightbox">
+                                    <div>
+                                        @if (ends_with($dni->slug, 'pdf'))
+                                            <iframe src="/res/dnis/{{ $dni->slug }}" width="100%" height="300"></iframe>
+                                        @else
+                                            <img src="/res/dnis/{{ $dni->slug }}" width="100%" height="300">
+                                        @endif
+                                    </div>
+                                    Ampliar
+                                </a>
+                            @endforeach
+
+                        </div>
+                        <div class="row">
+                            <h4>Otras imagenes</h4>
+                            @foreach ($alumno->actualizaciones_perfil as $actualizacion)
+                                <a href="/res/dnis_actualizados/{{ $actualizacion->imagen_dni }}" data-caption="Recibos"
+                                   data-toggle="lightbox">
+                                    <div>
+                                        @if (ends_with($actualizacion->imagen_dni, 'pdf'))
+                                            <iframe src="/res/dnis_actualizados/{{ $actualizacion->imagen_dni }}"
+                                                    width="100%" height="300"></iframe>
+                                        @else
+                                            <img src="/res/dnis_actualizados/{{ $actualizacion->imagen_dni }}"
+                                                 width="100%" height="300">
+                                        @endif
+                                    </div>
+                                    Ampliar
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            @endif
             @include('layouts.nifty3.common.form_errors')
         </div>
     </div>
@@ -183,7 +227,10 @@
 @section('css')
     <link href="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone.css" rel="stylesheet" type="text/css" />
 @endsection
+
 @section('js')
+    <script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.2/dist/index.bundle.min.js"></script>
+
     <script src="https://unpkg.com/dropzone@6.0.0-beta.1/dist/dropzone-min.js"></script>
     <script>
         document.getElementById("content_header").classList.add('class', 'rounded-0');

@@ -55,7 +55,7 @@ class S04Controller extends Controller
     public function create($departamento, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $cursos = DB::connection('sqlsrv')->select("exec supervisiones.kw_encuentra_clases_ahora ?,?", [$semestre, $departamento]);
+        $cursos = DB::connection('sqlsrv')->select("exec supervisiones.kw_departamento_encuentra_clases_ahora_dev ?,?", [$semestre, $departamento]);
         $cursos = collect($cursos);
         $cursos = $this->convierteConsultaAObjeto($cursos);
         $cursos->map(function ($curso) {

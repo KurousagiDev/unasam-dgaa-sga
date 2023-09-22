@@ -139,7 +139,7 @@
                                     <div class="row" v-if="carga.competencias.valido">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Socialización</h5>
-                                            <a :href="'/trabajador/{{ $trabajador->Trabajador }}/silabo_competencias/'+carga.curso_programado_id"
+                                            <a :href="'/trabajador/{{ $trabajador->Trabajador }}/silabo_competencias/' + carga.curso_programado_id"
                                                class="btn btn-default btn-labeled">
                                                 <i class="btn-label pli-people-on-cloud"></i>
                                                 Socializar sílabo
@@ -149,21 +149,32 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Control</h5>
-                                            <div class="btn-group" v-if="!carga.competencias.valido">
-                                                <a :href="'/trabajador/{{ $trabajador->Trabajador }}/silabo_competencias/' + carga.curso_programado_id + '/mostrarSilabo'"
+                                            @if (guard() != 'autoridad' && user()->id != 53)
+                                                <div class="btn-group" v-if="!carga.competencias.valido">
+                                                    <a :href="'/trabajador/{{ $trabajador->Trabajador }}/silabo_competencias/' + carga.curso_programado_id +
+                                                        '/mostrarSilabo'"
+                                                       class="btn btn-default btn-labeled">
+                                                        <i class="btn-label pli-pen-5"></i>
+                                                        Modificar
+                                                    </a>
+                                                    <button type="button" @click="eliminarSilabo(carga.curso_programado_id)"
+                                                            class="btn btn-default btn-bordered-danger btn-hover-danger btn-labeled">
+                                                        <i class="btn-label pli-trash"></i>
+                                                        Eliminar
+                                                    </button>
+                                                </div>
+                                                <div class="alert alert-info" v-if="carga.competencias.valido">
+                                                    No puede modificar un sílabo validado
+                                                </div>
+                                            @else
+                                                <a :href="'/trabajador/{{ $trabajador->Trabajador }}/silabo_competencias/' + carga.curso_programado_id +
+                                                    '/mostrarSilabo'"
                                                    class="btn btn-default btn-labeled">
                                                     <i class="btn-label pli-pen-5"></i>
-                                                    Modificar
+                                                    Modificación especial (Calidad)
                                                 </a>
-                                                <button type="button" @click="eliminarSilabo(carga.curso_programado_id)"
-                                                        class="btn btn-default btn-bordered-danger btn-hover-danger btn-labeled">
-                                                    <i class="btn-label pli-trash"></i>
-                                                    Eliminar
-                                                </button>
-                                            </div>
-                                            <div class="alert alert-info" v-if="carga.competencias.valido">
-                                                No puede modificar un sílabo validado
-                                            </div>
+                                            @endif
+
                                         </div>
                                     </div>
                                 </div>
@@ -315,42 +326,42 @@
                     </div>
 
                     <!--div class="row">
-                            <div class="col-md-12">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <h5>Recomendación</h5><h6>(opcional)</h6>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <h5 class="text-thin">¿Tuvo inconvenientes con la sumilla del curso?</h5>
-                                            <textarea v-model="carga.recomendacion.problema" id="" cols="35" rows="10"></textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <h5 class="text-thin">Puede registrar algunas posibles soluciones</h5>
-                                            <textarea v-model="carga.recomendacion.solucion" id="" cols="35" rows="10"></textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <button type="button" @click="guardarRecomendacion"
-                                                class="btn btn-info">
-                                            Registrar recomendación
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div-->
+                                            <div class="col-md-12">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <h5>Recomendación</h5><h6>(opcional)</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <h5 class="text-thin">¿Tuvo inconvenientes con la sumilla del curso?</h5>
+                                                            <textarea v-model="carga.recomendacion.problema" id="" cols="35" rows="10"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <h5 class="text-thin">Puede registrar algunas posibles soluciones</h5>
+                                                            <textarea v-model="carga.recomendacion.solucion" id="" cols="35" rows="10"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <button type="button" @click="guardarRecomendacion"
+                                                                class="btn btn-info">
+                                                            Registrar recomendación
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div-->
                 </div>
                 <div class="panel-body" v-else>
                     <div class="row">
@@ -429,7 +440,7 @@
                             myDropzone.on("error", function(file) {
                                 myDropzone.removeAllFiles();
                                 swal('Error', 'No se pudo subir, asegurese que sea un archivo pdf y el peso sea menor a 1.5Mb',
-                                'error');
+                                    'error');
                             });
                         })
                     }
@@ -476,7 +487,7 @@
                         });
                     });
                 },
-                copiarSilabo: function(){
+                copiarSilabo: function() {
                     var self = this;
                     swal({
                         title: "Copiar silabo",
@@ -488,7 +499,7 @@
                         confirmButtonText: 'Sí, copiar',
                         showLoaderOnConfirm: true
                     }, function() {
-                        self.$http.get('/api/trabajador/{{ $trabajador->Trabajador }}/silabo/' +  self.alternativa + '/copiar', {
+                        self.$http.get('/api/trabajador/{{ $trabajador->Trabajador }}/silabo/' + self.alternativa + '/copiar', {
                             curso_programado_id: self.carga.curso_programado_id
                         }).then(function(response) {
                             swal('Correcto', response.data.msg || 'Silabo copiado', 'success');

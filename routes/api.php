@@ -14,6 +14,8 @@ Route::group(['middleware' => ['auth:admin']], function () {
     /* Departamentos **/
     Route::resource('departamento.cumplimiento', 'Api\Departamento\Supervision\CumplimientoController');
     Route::get('departamento/{departamento}/cumplimiento2', 'Api\Departamento\Supervision\CumplimientoController@index2')->name('api.departamento.cumplimiento.index2');
+    Route::get('departamento/cumplimiento_notas', 'Api\Departamento\Supervision\CumplimientoController@indexNotasTodo')->name('api.departamento.cumplimiento.notas_todo');
+    Route::get('departamento/{departamento}/cumplimiento_notas', 'Api\Departamento\Supervision\CumplimientoController@indexNotas')->name('api.departamento.cumplimiento.notas');
     Route::resource('departamento.actas', 'Api\Departamento\Supervision\ActasController');
     Route::resource('departamento.requerimiento_materia', 'Api\Departamento\RequerimientoMateriaController');
 

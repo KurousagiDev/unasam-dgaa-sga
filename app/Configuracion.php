@@ -25,6 +25,7 @@ class Configuracion extends Model
         'puede_matricular' => 'boolean',
         'evaluacion_academica' => 'boolean',
         'retiro_materias' => 'boolean',
+        'retiro_materias_riesgo' => 'boolean',
     ];
 
     /**
