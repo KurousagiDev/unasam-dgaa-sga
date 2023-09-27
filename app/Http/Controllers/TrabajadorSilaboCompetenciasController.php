@@ -25,6 +25,7 @@ use App\Http\Requests\TrabajadorRequest as Request;
 use PDF;
 
 use App\Http\Requests;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
@@ -181,7 +182,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 ]);
             }
         }
-
+/*
         foreach ($unidades as $unidad) {
             Formula::create([
                 'curso_programado_id' => $request->get('cursoprogramado'),
@@ -191,7 +192,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 'tipo' => 1,
                 'variable_id' => 0
             ]);
-        }
+        }*/
         foreach ($libros as $libro) {
             Bibliografia::create([
                 'silabo_id' => $silabo->id,

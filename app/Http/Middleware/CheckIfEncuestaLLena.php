@@ -50,6 +50,10 @@ class CheckIfEncuestaLlena
         if (guard() == 'alumno') {
             if (/*user()->encuestable && */Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 41)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
+            }    
+            
+            if (user()->Escuela == '25' && Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 42)->get()->isEmpty()) {
+                return redirect(route('encuesta2.index'));
             }
         }
         return $next($request);
