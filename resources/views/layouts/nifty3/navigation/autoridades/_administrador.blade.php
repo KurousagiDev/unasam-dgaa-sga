@@ -49,6 +49,13 @@
 </div>
 
 <div class="mainnav__categoriy py-3">
+    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Integración</h6>
+    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
+        @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'integracion_index', 'url' => route('integracion.index'), 'icon' => 'pli-pie-chart','text' => 'Sistemas integrados'])
+    </ul>
+</div>
+
+<div class="mainnav__categoriy py-3">
     <h6 class="mainnav__caption mt-0 px-3 fw-bold">Universidad</h6>
     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'alumno_index', 'url' => '/indicadores', 'icon' => 'pli-bar-chart','text' => 'Búsqueda'])

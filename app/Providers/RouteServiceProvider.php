@@ -45,6 +45,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapCalidadRoutes($router);
         $this->mapTesoreriaRoutes($router);
         $this->mapEvaluacionesRoutes($router);
+        $this->mapIntegracionRoutes($router);
 
         //
     }
@@ -96,6 +97,27 @@ class RouteServiceProvider extends ServiceProvider
         });
     }
 
+    /** 	Apis para integración y comunicación de los sistemas de información académicos  */
+
+    protected function mapIntegracionRoutes(Router $router)
+    {
+        $router->group([
+            'namespace' => 'Integracion\Http\Controllers',
+            'middleware' => 'web',
+            'prefix' => 'integracion',
+            'as' => 'integracion.',
+        ], function ($router) {
+            require base_path('addons/integracion/routes/web.php');
+        });
+        $router->group([
+            'namespace' => 'Integracion\Http\Controllers',
+            'middleware' => 'api_all',
+            'prefix' => 'integracion',
+            'as' => 'integracion.',
+        ], function ($router) {
+            require base_path('addons/integracion/routes/api.php');
+        });
+    }
     /**
      * Define the "api" routes for the application.
      *

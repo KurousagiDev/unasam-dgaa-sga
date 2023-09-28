@@ -15,6 +15,7 @@
 
 Route::group(['middleware' => ['web']], function () {
     Route::get('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@showLoginForm']);
+    Route::get('login2', ['as' => 'auth.login2', 'uses' => 'Auth\AuthController@showLoginForm2']);
     Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@login']);
     Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\AuthController@logout']);
 });

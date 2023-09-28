@@ -42,7 +42,6 @@ class EscuelaPolicy
 
     public function validarMatriculas($usuario, Escuela $escuela)
     {
-        guard();
         if (guard() === 'admin') {
             return $usuario->escuelas->contains('id', $escuela->id) && config('settings.validacion_matricula');
         }

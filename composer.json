@@ -41,6 +41,7 @@
             "Calidad\\": "calidad/",
             "Tesoreria\\": "addons/tesoreria/",
             "Evaluacion\\": "addons/evaluaciones/",
+            "Integracion\\": "addons/integracion/",
             "Helpers\\": "helpers/"
         },
         "files": [

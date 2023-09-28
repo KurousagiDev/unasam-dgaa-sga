@@ -37,6 +37,10 @@ class AuthController extends Controller
     {
         return response(view('auth.login'))->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
     }
+    public function showLoginForm2()
+    {
+        return response(view('auth.login2'))->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
+    }
 
     /**
      *

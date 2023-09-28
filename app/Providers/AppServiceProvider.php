@@ -7,6 +7,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,6 +23,8 @@ class AppServiceProvider extends ServiceProvider
         Carbon::setLocale(config('app.locale_carbon'));
         setlocale(LC_TIME, config('app.locale_carbon'));
 
+        View::addNamespace('integracion', realpath(base_path('addons/integracion/resources/views')));
+        /*
         if (!Collection::hasMacro('paginate')) {
 
             Collection::macro('paginate',
@@ -33,7 +36,7 @@ class AppServiceProvider extends ServiceProvider
                         'query' =>request()->all()
                     ]));
                 });
-        }
+        }*/
 
     }
 

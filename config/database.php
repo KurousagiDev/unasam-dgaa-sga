@@ -139,6 +139,61 @@ return [
             'prefix' => '',
         ],
 
+        
+        /* Integracion V1 **/
+        'admision' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_INTEGRACION', 'localhost'),
+            'database' => env('DB_DATABASE_INTEGRACION_ADMISION', 'forge'),
+            'username' => env('DB_USERNAME_INTEGRACION', 'forge'),
+            'password' => env('DB_PASSWORD_INTEGRACION', ''),
+            'port' => env('DB_PORT_INTEGRACION', '3306'),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+            'engine' => null
+        ],
+        'egresados' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_INTEGRACION', 'localhost'),
+            'database' => env('DB_DATABASE_INTEGRACION_EGRESADOS', 'forge'),
+            'username' => env('DB_USERNAME_INTEGRACION', 'forge'),
+            'password' => env('DB_PASSWORD_INTEGRACION', ''),
+            'port' => env('DB_PORT_INTEGRACION', '3306'),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+            'engine' => null
+        ],
+        'comedor' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_INTEGRACION', 'localhost'),
+            'database' => env('DB_DATABASE_INTEGRACION_COMEDOR', 'forge'),
+            'username' => env('DB_USERNAME_INTEGRACION', 'forge'),
+            'password' => env('DB_PASSWORD_INTEGRACION', ''),
+            'port' => env('DB_PORT_INTEGRACION', '3306'),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+            'engine' => null
+        ],
+        'dbu' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_INTEGRACION', 'localhost'),
+            'database' => env('DB_DATABASE_INTEGRACION_DBU', 'forge'),
+            'username' => env('DB_USERNAME_INTEGRACION', 'forge'),
+            'password' => env('DB_PASSWORD_INTEGRACION', ''),
+            'port' => env('DB_PORT_INTEGRACION', '3306'),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+            'engine' => null
+        ],
+
     ],
 
     /*

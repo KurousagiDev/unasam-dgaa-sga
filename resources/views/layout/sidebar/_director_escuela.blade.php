@@ -12,6 +12,11 @@
 {{-- PROCESOS --}}
 @include('layout.sidebar._director_escuela._procesos')
 
+<li class="list-divider"></li>
+<li class="list-header">Integración</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => '/integracion/escuelas', 'icon' => 'fa fa-pie-chart','text' => 'Sistemas integrados', 'is_title' => true])
+
+
 {{-- REPORTES --}}
 @include('layout.sidebar._director_escuela._reportes')
 

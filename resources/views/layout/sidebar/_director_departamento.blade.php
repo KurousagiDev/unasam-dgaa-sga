@@ -26,6 +26,11 @@
 
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.departamento.cursos.index',  user()->departamentos->first()), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true])
 
+<li class="list-divider"></li>
+<li class="list-header">Integración</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => '/integracion/departamentos', 'icon' => 'fa fa-pie-chart','text' => 'Sistemas integrados', 'is_title' => true])
+
+
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
