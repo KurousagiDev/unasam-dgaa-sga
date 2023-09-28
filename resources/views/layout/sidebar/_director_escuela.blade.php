@@ -67,6 +67,7 @@
     'text' => 'Convalidaciones internas',
     'is_title' => true,
 ])
+{{--
 <li class="list-divider"></li>
 <li class="list-header">Supervisiones</li>
 @include('layout.sidebar._sidebar_item', [
@@ -75,3 +76,4 @@
     'text' => 'Formatos S07',
     'is_title' => false,
 ])
+--}}

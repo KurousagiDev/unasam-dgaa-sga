@@ -46,13 +46,6 @@
             'icon' => 'pli-check',
             'text' => 'Cumplimiento SGA',
         ])
-        {{-- Validación de fórmulas --}}
-        @include('layouts.nifty3.navigation._sidebar_item', [
-            'id' => 'departamento_formula_index',
-            'url' => route('departamento.formula.index', user()->departamentos->first()),
-            'icon' => 'pli-pencil',
-            'text' => 'Validación de fórmulas',
-        ])
         {{-- Revisión de sumillas --}}
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'plan_estudios_plan_index',
