@@ -24,7 +24,7 @@
             <!--a ui-sref="user.forgot">¿Olvidó su contraseña?</a-->
         </div>
         <button class="btn btn-info btn-block btn-lg m-b bg-teal" type="submit">Entrar</button>
-        <button class="btn btn-info btn-block btn-lg m-b bg-blue" type="submit">Ingresar con SIA</button>
+        <button disabled class="btn btn-primary btn-block btn-lg m-b" type="submit">Ingresar con SIA</button>
         <div class="divider">
             <span>O quizá está buscando</span>
         </div>
