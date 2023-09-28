@@ -75,10 +75,10 @@
                     </div>
                 @endif
                 @if ($alumno->pronabec)
-                    <div class="col-12 col-sm-10 col-md-8">
+                    <div class="col-12 col-sm-10 col-md-8 offset-md-2 offset-sm-1">
                         <div class="card">
-                            <a href="https://www.pronabec.gob.pe/beca-continuidad">
-                                <img src="/images/bg/bg_pronabec_2023.png" style="width: 100%" alt="">
+                            <a href="https://bit.ly/postula_pronabec" target="_blank">
+                                <img src="/images/bg/bg_pronabec_2023_1.jpeg" style="width: 100%" alt="">
                             </a>
                             
                         </div>
@@ -349,7 +349,7 @@
                     </a>
 
 
-                    <a href="{{ route('alumno.reporteInasistencias', [$alumno, $semestre]) }}"
+                    <a href="{{ route('alumno.reporteInasistencias', [$alumno, 'semestre' => $semestre]) }}"
                        class="list-group-item list-group-item-action d-flex align-items-start mb-3">
                         <div class="flex-shrink-0">
                             <div class="img-sm bg-warning ratio ratio-1x1 text-white rounded-circle m-1 p-4">

@@ -20,9 +20,9 @@
                 <div class="panel-body">
                     <div class="row">
                         <input type="hidden" id="ruta_store"
-                               value="{{ route('supervision.departamento.s05.store', $departamento) }}">
+                               value="{{ route('supervision.escuela.s05.store', $escuela) }}">
                         <input type="hidden" id="ruta_create"
-                               value="{{ route('supervision.departamento.s05.create', $departamento->id) }}">
+                               value="{{ route('supervision.escuela.s05.create', $escuela->id) }}">
                         <div class="col-xs-12">
                             <h5>{{ $curso->escuela->nombre }}</h5>
                         </div>

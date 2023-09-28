@@ -24,6 +24,9 @@ class Formula extends Model
     protected $dates = [
         'modificable_hasta'
     ];
+    protected $appends = [
+        'es_en_el_futuro'
+    ];
 
     protected $casts = [
         'modificado' => 'boolean',
@@ -44,6 +47,13 @@ class Formula extends Model
         });
     }
 
+
+    public function getEsEnElFuturoAttribute()
+    {
+        return Carbon::createFromFormat('d/m/Y', $this->fecha_programada)->isFuture();
+    }
+
+
     public function cursoprogramado()
     {
         return $this->belongsTo(\App\CursoProgramado::class, 'curso_programado_id', 'CursoProgramado');
@@ -52,6 +62,10 @@ class Formula extends Model
     public function notas()
     {
         return $this->hasMany(\App\Nota::class);
+    }
+    public function notas_ingresadas()
+    {
+        return $this->hasMany(\App\Nota::class)->where('valor', '!=', '21');
     }
 
     public function notaAlumno()

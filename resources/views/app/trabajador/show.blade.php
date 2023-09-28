@@ -89,7 +89,7 @@
             <div class="col-md-4">
                 @include('app.trabajador/_show/reportes', ['trabajador' => $trabajador])
             </div>
-            @if(user()->getId() == $trabajador->Trabajador || user()->administrador())
+            @if(user()->getId() == $trabajador->Trabajador || user()->administrador() || user()->id === 53)
                 <div class="col-md-4">
                     @include('app.trabajador/_show/procesos', ['trabajador' => $trabajador])
                 </div>

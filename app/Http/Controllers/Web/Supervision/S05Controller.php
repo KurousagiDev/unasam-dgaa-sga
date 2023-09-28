@@ -8,7 +8,7 @@ use App\Models\Asistencia\Clases;
 use App\Models\Supervision\S05;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
-use App\Http\Requests\DepartamentoRequest as Request;
+use App\Http\Requests\EscuelaRequest as Request;
 use Carbon\Carbon;
 use PDF;
 use DB;
@@ -29,7 +29,7 @@ class S05Controller extends Controller
      * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function index($departamento, Request $request)
+    public function index($escuela, Request $request)
     {
         /*   $departamento = DepartamentoAcademico::findOrFail($departamento);
            $semestre = $this->inicializarSemestre($request);
@@ -39,12 +39,12 @@ class S05Controller extends Controller
            dd($docentes);
            return view('supervisiones.S05.index', compact('docentes'));
         */
-        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $escuela = Escuela::findOrFail($escuela);
         $semestre = $this->inicializarSemestre($request);
-        $supervisiones = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_S05_index ?,?', [$departamento->id, $semestre]);
+        $supervisiones = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_S05_index ?,?', [$escuela->id, $semestre]);
         $supervisiones = $this->convierteConsultaAObjeto($supervisiones);
         list($departamentos, $semestres) = $this->inicializarSelectorDepartamentos();
-        return view('supervisiones.S05.index', compact('supervisiones', 'semestre', 'departamentos', 'semestres', 'departamento'));
+        return view('supervisiones.S05.index', compact('supervisiones', 'semestre', 'escuelas', 'semestres', 'escuela'));
     }
 
     /**
@@ -52,10 +52,10 @@ class S05Controller extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create($departamento, Request $request)
+    public function create($escuela, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $cursos = DB::connection('sqlsrv')->select("exec supervisiones.kw_encuentra_clases_ahora ?,?", [$semestre, $departamento]);
+        $cursos = DB::connection('sqlsrv')->select("exec supervisiones.kw_escuela_encuentra_clases_ahora_dev ?,?", [$semestre, $escuela]);
         $cursos = collect($cursos);
         $cursos = $this->convierteConsultaAObjeto($cursos);
         $cursos->map(function ($curso) {
@@ -64,7 +64,7 @@ class S05Controller extends Controller
             //$curso->supervisado = false;
             return $curso;
         });
-        return view('supervisiones.s05.create', compact('cursos', 'semestre', 'departamento'));
+        return view('supervisiones.s05.create', compact('cursos', 'semestre', 'escuela'));
     }
 
     /**
@@ -116,10 +116,10 @@ class S05Controller extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($departamento, $clase, Request $request)
+    public function edit($escuela, $clase, Request $request)
     {
         $sede = $this->inicializarSede($request);
-        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $escuela = Escuela::findOrFail($escuela);
         $clase = Clases::findOrFail($clase);
         $curso = $clase->sesion->curso_programado->datoscurso;
         $semestre = $this->inicializarSemestre($request);
@@ -133,7 +133,7 @@ class S05Controller extends Controller
         // dd($docentes);
         //  $docentes = Trabajador::select('NombreCompleto as nombres', 'Trabajador as id')->whereIn('Trabajador', $docentes->all())->get();
 
-        return view('supervisiones.s05.edit', compact('docente', 'departamento', 'curso', 'clase', 'preguntas'));
+        return view('supervisiones.s05.edit', compact('docente', 'escuela', 'curso', 'clase', 'preguntas'));
     }
 
     /**

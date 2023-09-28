@@ -262,7 +262,7 @@ class ReportesController extends Controller
                 }
                 if ($contador == 1) {
                     $semestre_index = $curso->semestre;
-                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . encode($curso->nombreescuela) . "</td></tr>";
+                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . encode($curso->escuelita) . "</td></tr>";
                 }
                 if ($contador >= 2 and $semestre_index != $curso->semestre) {
                     $semestre_index = $curso->semestre;
@@ -274,7 +274,7 @@ class ReportesController extends Controller
                                         <b>Promedio Aprob: " . ($totalCreditosSemestre == 0 ? 0 : round($totalSemestre / $totalCreditosSemestre, 2)) . "</b>
                                     </td>";
                     $table .= "</tr>";
-                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . encode($curso->nombreescuela) . "</td></tr>";
+                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . encode($curso->escuelita) . "</td></tr>";
 
                     $totalSemestre = $curso->numerocreditos * $curso->promedio;
                     $totalCreditosSemestre = $curso->numerocreditos;

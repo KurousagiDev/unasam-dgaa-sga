@@ -47,7 +47,7 @@ class S02Controller extends Controller
             $seccion_igual = $cronograma->curso_programado->Seccion == $curso->Seccion;
             return $curso_igual && $seccion_igual;
         });
-
+        
         $clases = collect();
         foreach ($cronogramas as $cronograma) {
             foreach ($cronograma->clases as $clase) {
@@ -60,10 +60,11 @@ class S02Controller extends Controller
         }
         $clases = $clases->sortBy('numero_semana');
         $clases = $clases->groupBy('numero_semana');
-
+        
         $clases->transform(function ($clase) {
             return $clase->sortBy('sesion_id');
         });
+        //dd($clases);
 
         if ($request->has('pdf')) {
             return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))

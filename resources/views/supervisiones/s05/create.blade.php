@@ -55,7 +55,7 @@
                         <div class="panel-footer">
                             <div class="row">
                                 <div class="col-md-12 text-center">
-                                    <a href="{{route('supervision.departamento.s05.edit', [$departamento, $curso->id])}}"
+                                    <a href="{{route('supervision.escuela.s05.edit', [$escuela, $curso->id])}}"
                                        class="btn btn-default btn-labeled">
                                         <i class="btn-label pli-calendar-4"></i>Registrar supervisión</a>
                                 </div>
@@ -72,12 +72,12 @@
 @section('containerclass','aside-bright  aside-in')
 @section('aside')
     <p class="pad-hor mar-top text-semibold text-main">
-        <span class="pull-right badge badge-warning">{{user()->departamentos()->count()}}</span>Departamentos
+        <span class="pull-right badge badge-warning">{{user()->escuelas()->count()}}</span>Escuelas
     </p>
     <!--Family-->
     <div class="list-group bg-trans">
-        @foreach(user()->departamentos as $esc)
-            <a href="{{route('supervision.departamento.s05.create', $esc)}}" class="list-group-item">
+        @foreach(user()->escuelas as $esc)
+            <a href="{{route('supervision.escuela.s05.create', $esc)}}" class="list-group-item">
                 <div class="media-left pos-rel">
                     <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$esc->nombre}}">
                 </div>

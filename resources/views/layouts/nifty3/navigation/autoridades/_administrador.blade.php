@@ -172,7 +172,7 @@
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_s04_create', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()), 'text' => 'Supervisión S04'])
                 
                 {{--Formato S05--}}
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_s5_create', 'url' => route('supervision.departamento.s05.create', user()->departamentos()->first()), 'text' => 'Supervisión S05'])
+                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_s5_create', 'url' => route('supervision.escuela.s05.create', user()->escuelas()->first()), 'text' => 'Supervisión S05'])
                      
              
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'supervision_asistencia_index', 'url' => route('supervision.asistencia.index'), 'text' => 'Supervisión docente'])

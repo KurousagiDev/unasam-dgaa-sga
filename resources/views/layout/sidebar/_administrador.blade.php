@@ -155,6 +155,7 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
          'text' => 'Carga y horarios docentes', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_carga_academica_index', 'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()), 'icon'=>'ti-ruler-pencil', 'text' => 'Distribución de carga académica', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', [ 'id' => 'departamento_procesos_cumplimiento_index2', 'url' => route( 'departamento.cumplimiento.indexNotas', user()->departamentos()->first()), 'icon' => 'ti-check-box', 'text' => 'Ingreso de notas a tiempo', 'is_title' => true, ])
 
     </ul>
 </li>
@@ -233,7 +234,7 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_create', 'url' => route('supervision.departamento.s04.create', user()->departamentos->first()), 'text' => 'Supervisión S04', 'is_title' => true])
 
         {{--Formato S05--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s05_create', 'url' => route('supervision.departamento.s05.create', user()->departamentos->first()), 'text' => 'Supervisión S05', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s05_create', 'url' => route('supervision.escuela.s05.create', user()->escuelas->first()), 'text' => 'Supervisión S05', 'is_title' => true])
 
         @include('layout.sidebar._sidebar_item', ['id' => 'supervision_asistencia_index', 'url' => route('supervision.asistencia.index'), 'text' => 'Supervisión docente', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s06.index'), 'text' => 'Formatos S06', 'is_title' => false])

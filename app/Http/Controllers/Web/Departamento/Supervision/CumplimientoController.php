@@ -32,7 +32,33 @@ class CumplimientoController extends Controller
 
         return view('app.departamento.cumplimiento.index',
             compact('semestre', 'departamento_academico', 'departamentos', 'semestres'));
+    } 
+
+
+    public function indexNotasTodo(DepartamentoRequest $request)
+    {
+
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
+
+        return view('app.departamento.cumplimiento.indexNotasTodo',
+            compact('semestre', 'semestres'));
     }
+
+    
+    public function indexNotas($departamento_academico, DepartamentoRequest $request)
+    {
+
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $departamentos = user()->departamentos()->orderBy('nombre')->get();
+        $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
+        $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
+
+        return view('app.departamento.cumplimiento.indexNotas',
+            compact('semestre', 'departamento_academico', 'departamentos', 'semestres'));
+    }
+
+
     public function index2($departamento_academico, DepartamentoRequest $request)
     {
 

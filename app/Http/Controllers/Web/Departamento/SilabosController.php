@@ -15,7 +15,7 @@ use App\Semestre;
 use App\Silabo;
 use App\Trabajador;
 
-class ValidacionFormulasController extends Controller
+class SilabosController extends Controller
 {
     use AsignaVariables;
 
@@ -32,34 +32,12 @@ class ValidacionFormulasController extends Controller
         $cargas = DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_silabo_index ?,?', [$semestre, $departamento->id]);
         $cargas = $this->convierteConsultaAObjeto($cargas);
 
-        $cargas->map(function ($carga) {
-            $carga->silabo = Silabo::where([
-                'escuela_id' => $carga->escuela->id,
-                'curricula' => $carga->curso->curricula,
-                'curso' => trim($carga->curso->codigo),
-                'seccion' => $carga->seccion,
-                'semestre' => $carga->semestre
-            ])->first();
-            $carga->formula = Formula::where('curso_programado_id', $carga->id)->where('variable_id', '0')->get();
-            $revision = RevisionFormula::where('curso_programado_id', $carga->id)->orderBy('id', 'Desc')->first();
-            $carga->revisado = $revision ? $revision->revisado : false;
-            $carga->completado = $revision ? $revision->completado : false;
-            return $carga;
-        });
-        $cargas = $cargas->groupBy('docente_codigo');
-
-        $docentes = collect();
-
-        foreach ($cargas as $carga) {
-            $docentes->push((array)$carga->first()->docente + ['cursos' => $carga]);
-        }
-
-
+        
         $departamentos = user()->departamentos()->orderBy('nombre')->get();
         $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
-        // dd($docentes);
-        return view('app.departamento.revision_formula.index', compact('departamentos', 'departamento', 'docentes', 'semestre', 'semestres'));
-        //  return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
+        
+
+        return view('app.departamento.silabos.index', compact('departamentos', 'departamento', 'cargas', 'semestre', 'semestres'));
     }
 
 

@@ -265,6 +265,25 @@
                         {{$actividad_semestre->horas->horas_elaboracion_digital}}
                     </td>
                 </tr>
+              
+                <tr>
+                    <td colspan="4"><b>14.Actividades con grupos de interés</b>
+                    </td>
+                    <td colspan="4">
+                        @if(isset($actividad_semestre->grupos_interes))
+                        @foreach($actividad_semestre->grupos_interes as $grupo)
+                            -  {{$grupo}} <br>
+                        @endforeach
+                        @endif
+                    </td>
+                    <td class="text-center mar-no pad-no">
+                        @if(isset($actividad_semestre->horas->horas_grupos_interes))
+                        {{$actividad_semestre->horas->horas_grupos_interes}}
+                        @else
+                        0
+                        @endif
+                    </td>
+                </tr>
                 </tbody>
                 <tr>
                     <th colspan="8" class="text-right">TOTAL DE HORAS SEMANALES (Mínimo 40)</th>

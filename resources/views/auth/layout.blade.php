@@ -13,7 +13,7 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_retiro_materia_2023-1.png);
+                     style="background-image:url(/images/bg/bg_evaluaciones_psicopedagogicas_2023.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
 

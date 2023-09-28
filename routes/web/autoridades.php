@@ -31,7 +31,7 @@ require 'autoridades/director_escuela.php';
 Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'auth:admin']], function () {
     Route::resource('s07', 'Web\Supervision\S07Controller');
     Route::resource('departamento.s04', 'Web\Supervision\S04Controller');
-    Route::resource('departamento.s05', 'Web\Supervision\S05Controller');
+    Route::resource('escuela.s05', 'Web\Supervision\S05Controller');
 });
 
 

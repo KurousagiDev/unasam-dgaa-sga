@@ -75,55 +75,84 @@
     @include('layout.sidebar._sidebar_item', ['id' => 'departamento_sva_show', 'url' => route('escuela.sva.seleccion',[user()->escuelas()->first(),config('settings.semestre')]),
         'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => true])
 @endif
-<li class="list-divider"></li>
 
+@if(user()->id === 178)
+    <li class="list-divider"></li>
+    <li class="list-header">Procesos</li>
+    {{-- Supervisión de cumplimiento de ingreso de recursos al SGA --}}
+    @include('layout.sidebar._sidebar_item', [ 'id' => 'departamento_procesos_cumplimiento_index', 'url' => route( 'departamento.cumplimiento.index', user()->departamentos()->first()), 'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true, ])
+    @include('layout.sidebar._sidebar_item', [ 'id' => 'departamento_procesos_cumplimiento_index2', 'url' => route( 'departamento.cumplimiento.indexNotas', user()->departamentos()->first()), 'icon' => 'ti-check-box', 'text' => 'Ingreso de notas a tiempo', 'is_title' => true, ])
 
-<li>
-    <a href="#">
-        <i class="ti-bookmark-alt"></i>
-        <span class="menu-title">Facultades</span>
-        <i class="arrow"></i>
-    </a>
-    <ul class="collapse">
-        {{--Facultades--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'facultad_index', 'url' => route('facultad.index'), 'text' => 'Índice', 'is_title' => false])
-    </ul>
-</li>
-<li>
-    <a href="#">
-        <i class="fa fa-building-o"></i>
-        <span class="menu-title">Departamentos</span>
-        <i class="arrow"></i>
-    </a>
-    <ul class="collapse">
-        {{--Carga--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
-        'text' => 'Carga y horarios docentes', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => '/actas/create',
-        'text' => 'Preactas', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
-        'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
-        'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
-    </ul>
-</li>
-<li>
-    <a href="#">
-        <i class="ti-bookmark-alt"></i>
-        <span class="menu-title">Ver planes</span>
-        <i class="arrow"></i>
-    </a>
-    <ul class="collapse">
-        {{--planes de estudios actualizados--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'plan_calidad', 'url' => route('plan_calidad'), 'text' => 'planes de estudio', 'is_title' => false])
-    </ul>
-</li>
+@endif
+
 
 <li class="list-divider"></li>
 <li class="list-header">Supervisiones</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'supervision_asistencia_index', 'url' => route('supervision.asistencia.index'),
-    'text' => 'Supervisión docente', 'is_title' => true, 'icon' => 'pli-folder-with-document'])
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
-'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
+    @if(user()->id === 178)
+        @include('layout.sidebar._sidebar_item', [
+            'id' => 'departamento_s04_index',
+            'url' => route('supervision.departamento.s04.index', user()->departamentos->first()),
+            'text' => 'Resumen S04',
+            'is_title' => true,
+        ])
+        @include('layout.sidebar._sidebar_item', [
+        'id' => 'departamento_s04_create',
+        'url' => route('supervision.departamento.s04.create', user()->departamentos->first()),
+        'text' => 'Supervisión S04',
+        'is_title' => true,
+        ])
+    @else
+
+        @include('layout.sidebar._sidebar_item', ['id' => 'supervision_asistencia_index', 'url' => route('supervision.asistencia.index'),
+            'text' => 'Supervisión docente', 'is_title' => true, 'icon' => 'pli-folder-with-document'])
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
+        'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
+       
+    @endif
+
+
+    <li class="list-divider"></li>
+
+    <li>
+        <a href="#">
+            <i class="ti-bookmark-alt"></i>
+            <span class="menu-title">Facultades</span>
+            <i class="arrow"></i>
+        </a>
+        <ul class="collapse">
+            {{--Facultades--}}
+            @include('layout.sidebar._sidebar_item', ['id' => 'facultad_index', 'url' => route('facultad.index'), 'text' => 'Índice', 'is_title' => false])
+        </ul>
+    </li>
+    <li>
+        <a href="#">
+            <i class="fa fa-building-o"></i>
+            <span class="menu-title">Departamentos</span>
+            <i class="arrow"></i>
+        </a>
+        <ul class="collapse">
+            {{--Carga--}}
+            @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
+            'text' => 'Carga y horarios docentes', 'is_title' => true])
+            @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => '/actas/create',
+            'text' => 'Preactas', 'is_title' => true])
+            @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
+            'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
+            'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
+        </ul>
+    </li>
+    <li>
+        <a href="#">
+            <i class="ti-bookmark-alt"></i>
+            <span class="menu-title">Ver planes</span>
+            <i class="arrow"></i>
+        </a>
+        <ul class="collapse">
+            {{--planes de estudios actualizados--}}
+            @include('layout.sidebar._sidebar_item', ['id' => 'plan_calidad', 'url' => route('plan_calidad'), 'text' => 'planes de estudio', 'is_title' => false])
+        </ul>
+    </li>
+    
 
 <li class="list-divider"></li>
 <li class="list-header">Otros</li>

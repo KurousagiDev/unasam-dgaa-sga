@@ -11,7 +11,11 @@ use App\Traits\AsignaVariables;
 use App\Http\Requests\EscuelaRequest as Request;
 use Carbon\Carbon;
 use DB;
+use PDF;
 use App\Http\Controllers\Controller;
+use App\Models\Sga\Duracion;
+
+use Chumper\Zipper\Facades\Zipper;
 
 class ValidacionSilaboController extends Controller
 {
@@ -31,8 +35,10 @@ class ValidacionSilaboController extends Controller
         $silabos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_silabo_validacion_index ?,?', [$semestre, $escuela->escuela_id]);
         $silabos = $this->convierteConsultaAObjeto($silabos);
 
-        return view('app.escuela.silabo.validacion.index',
-            compact('escuela', 'escuelas', 'semestre', 'semestres', 'silabos'));
+        return view(
+            'app.escuela.silabo.validacion.index',
+            compact('escuela', 'escuelas', 'semestre', 'semestres', 'silabos')
+        );
     }
 
     /**
@@ -40,9 +46,43 @@ class ValidacionSilaboController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Escuela $escuela, Request $request)
     {
-        //
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas();
+        $semestre = $this->inicializarSemestre($request);
+        $silabos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_silabo_validacion_index ?,?', [$semestre, $escuela->escuela_id]);
+        $silabos = $this->convierteConsultaAObjeto($silabos);
+        set_time_limit(-1);
+        $nombre_directorio = 'res/silabos_competencias/' . $semestre . '/' . str_slug($silabos->first()?$silabos->first()->escuela->nombre:'-');
+        foreach ($silabos as $silabo) {
+
+            $cursoprogramado = CursoProgramado::findOrFail($silabo->CursoProgramado);
+            //Igualar escuela, curricula, y curso para sacar datos del curso sale del cursoprogramado
+            $trabajador = $cursoprogramado->trabajadorteoria;
+            $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
+            $formulas = Formula::where('curso_programado_id', $cursoprogramado->CursoProgramado)->where('variable_id', 0)->get();
+            $formulas->map(function ($formula) {
+                $formula->detalle = Formula::where('variable_id', $formula->id)->where('tipo', 1)->get();
+                return $formula;
+            });
+
+            
+            $nombre_silabo = str_slug($silabo->docente->nombre_completo . ' - ' . $silabo->curso->nombre . ' - ' .  $silabo->seccion) . '.pdf';
+            PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'))
+                ->setOption('enable-javascript', true)
+                ->setOption('javascript-delay', 1500)
+                ->setPaper('A4')
+                ->setOption('no-stop-slow-scripts', true)
+                ->save($nombre_directorio . '/' .  $nombre_silabo, true);
+        }
+
+        $files = glob($nombre_directorio);
+        // $path = public_path() . "/res/fotos/new/fotos.zip";
+        //  $headers = [ 'Content-Type' => 'application/octet-stream' ];
+        Zipper::make($nombre_directorio . '.zip')->add($files)->close();
+
+        return redirect($nombre_directorio . '.zip');
+
     }
 
     /**
@@ -76,8 +116,10 @@ class ValidacionSilaboController extends Controller
         });
         $notificaciones = $silabo->curso_programado->notificaciones_incumplimiento()
             ->where('motivo_notificacion', 'silabo_competencias')->get();
-        return view('app.escuela.silabo.validacion.show',
-            compact('escuela', 'silabo', 'formulas', 'notificaciones'));
+        return view(
+            'app.escuela.silabo.validacion.show',
+            compact('escuela', 'silabo', 'formulas', 'notificaciones')
+        );
     }
 
     /**
@@ -103,8 +145,10 @@ class ValidacionSilaboController extends Controller
         });
         $notificaciones = $silabo->curso_programado->notificaciones_incumplimiento()->where('motivo_notificacion', 'silabo_competencias')->get();
 
-        return view('app.escuela.silabo.validacion.edit',
-            compact('escuela', 'silabo', 'formulas', 'notificaciones'));
+        return view(
+            'app.escuela.silabo.validacion.edit',
+            compact('escuela', 'silabo', 'formulas', 'notificaciones')
+        );
     }
 
     /**
@@ -148,9 +192,10 @@ class ValidacionSilaboController extends Controller
     {
         //
     }
-    public function ver_recomendacion(Escuela $escuela, Request $request){
-        $recomendacion=RecomendacionSilabo::where('CursoProgramado',$request->get('cursoprogramado'))->first();
-        $cursoprogramado=CursoProgramado::where('CursoProgramado',$request->get('cursoprogramado'))->first();
-        return view('app.escuela.silabo.recomendacion',compact('recomendacion','escuela','cursoprogramado'));
+    public function ver_recomendacion(Escuela $escuela, Request $request)
+    {
+        $recomendacion = RecomendacionSilabo::where('CursoProgramado', $request->get('cursoprogramado'))->first();
+        $cursoprogramado = CursoProgramado::where('CursoProgramado', $request->get('cursoprogramado'))->first();
+        return view('app.escuela.silabo.recomendacion', compact('recomendacion', 'escuela', 'cursoprogramado'));
     }
 }
