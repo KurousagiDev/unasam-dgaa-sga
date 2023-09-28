@@ -23,11 +23,9 @@ class SvaController extends Controller
 
     public function show($escuela, $semestre, Request $request)
     {
-        $sva = DB::connection('pgsql')->table('sga.kv_view_uso_sva_curso')
-            ->where('escuela_id', $escuela)
-            ->where('semestre_id', $semestre)
-            ->get();
-        $sva = $this->convierteConsultaAObjetoSinUTF($sva);
+        $sva = DB::connection('sqlsrv')->select("EXEC sva.kv_obtener_uso_cda_escuela ?,?",[$escuela, $semestre]);
+        $sva = $this->convierteConsultaAObjeto($sva);
+
         $semestres = Semestre::all();
         $escuelas = user()->escuelas;
         $escuela = user()->escuelas()->findOrFail($escuela);
@@ -50,15 +48,15 @@ class SvaController extends Controller
         if ($request->has('pdf')) {
             return PDF::loadView('app.escuela.sva.print', compact('sva', 'semestres', 'escuela', 'tcursos', 'tcursosnousan', 'tcursosusan'))->stream();
         }
-        return view('app.escuela.sva.show', compact('sva', 'escuelas', 'semestres', 'tdocentes', 'tcursos', 'tcursosnousan', 'tcursosusan', 'resumen_estadistico', 'titulos'));
+        return view('app.escuela.sva.show', compact('sva', 'escuelas', 'semestres', 'tcursos', 'tcursosnousan', 'tcursosusan', 'resumen_estadistico', 'titulos'));
 
     }
 
     public function index($semestre, Request $request)
     {
-        $sva = DB::connection('pgsql')->table('sga.kv_view_uso_sva_curso_general')
-            ->where('semestre_id', $semestre)->get();
-        $sva = $this->convierteConsultaAObjetoSinUTF($sva);
+        $sva = DB::connection('sqlsrv')->select("EXEC sva.kv_obtener_uso_cda_escuela_general ?",[$semestre]);
+        $sva = $this->convierteConsultaAObjeto($sva);
+
         $semestres = Semestre::all();
         $tcursos = $sva->sum('num_cursos');
         $tcursosusan = $sva->sum('usan_sva');

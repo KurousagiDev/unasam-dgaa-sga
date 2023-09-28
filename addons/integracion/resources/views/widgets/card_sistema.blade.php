@@ -2,7 +2,7 @@
     <div class="card-body">
         <div class="row">
             <div class="col-12">
-                <h3 class="card-title">{{ $titulo }}</h3>
+                <h3 class="card-title">{{ $titulo }} @if(isset($dev) && $dev) <br><small class="text-muted">Modo demostración. Datos aleatorios.</small> @endif</h3>
             </div>
             <div class="col-12 text-center">
                 <div class="h1 my-4">

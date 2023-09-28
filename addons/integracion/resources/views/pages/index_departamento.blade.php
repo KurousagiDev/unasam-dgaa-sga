@@ -51,7 +51,7 @@
                 <h2 class=" pb-2">Sistemas conectados mediante APIs</h2>
                 <div class="col-12 col-md-4 d-flex align-items-stretch">
                     @include('integracion::widgets.card_sistema', ['titulo' => 'Campus Virtual de Aprendizaje', 'icon' => 'psi-digital-drawing', 'descripcion' => 'El Campus Virtual de Aprendizaje está conectado al SGA para la migración semestral de datos al inicio de cada semestre. Ahora también está conectado para la
-                    obtención de datos estadísticos de uso y cumplimiento. Este es un ejemplo de una conexión bilateral entre los sistemas.', 'url' => route('integracion.campus.departamento.index'), 'link' => 'http://campus.unasam.edu.pe', 'color' => 'success']) 
+                    obtención de datos estadísticos de uso y cumplimiento. Este es un ejemplo de una conexión bilateral entre los sistemas.', 'url' => route('integracion.campus.departamento.index'), 'link' => 'http://campus.unasam.edu.pe', 'color' => 'success', 'dev' => true]) 
                 </div>
             </div>
         </div>

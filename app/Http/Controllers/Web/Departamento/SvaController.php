@@ -18,8 +18,8 @@ class SvaController extends Controller
 
     public function show($departamento,$semestre, Request $request)
     {
-        $sva = DB::connection('pgsql')->select("SELECT * FROM sga.kv_obtener_uso_cda(?,?)",[$departamento,$semestre]);
-        $sva = $this->convierteConsultaAObjetoSinUTF($sva);
+        $sva = DB::connection('sqlsrv')->select("EXEC sva.kv_obtener_uso_cda ?,?",[$departamento,$semestre]);
+        $sva = $this->convierteConsultaAObjeto($sva);
         $departamentos = user()->departamentos;
         $departamento = user()->departamentos()->findOrFail($departamento);
         $tdocentes = $sva->count();
@@ -46,14 +46,15 @@ class SvaController extends Controller
         return view('app.departamento.sva.show', compact('sva', 'semestres', 'departamentos', 'tdocentesusan', 'tdocentesnousan', 'tdocentes','resumen_estadistico','titulos'));
     }
 
+
     public function index($semestre,Request $request)
     {
-        $sva = DB::connection('pgsql')->select("SELECT * FROM sga.kv_obtener_uso_cda_general(?)",[$semestre]);
-        $sva = $this->convierteConsultaAObjetoSinUTF($sva);
+        $sva = DB::connection('sqlsrv')->select("EXEC sva.kv_obtener_uso_cda_general ?",[$semestre]);
+        $sva = $this->convierteConsultaAObjeto($sva);
         $departamentos=$sva->groupBy('Departamento');
         $tdocentes=$sva->count();
-        $tdocentesusan=$sva->whereLoose('usa','Sí')->count();
-        $tdocentesnousan=$sva->whereLoose('usa','No')->count();
+        $tdocentesusan=$sva->where('usa','Sí')->count();
+        $tdocentesnousan=$sva->where('usa','No')->count();
         $semestres=Semestre::all();
         $resumen_estadistico=collect([
             ['value' => $tdocentesusan, 'name' => 'Usan el SVA'],

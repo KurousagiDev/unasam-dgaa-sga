@@ -34,7 +34,7 @@
                             <form class="row">
                                 <div class="col-12">
                                     <div class="form-floating mb-3">
-                                        <select class="form-select" id="floatingSelect" name="escuela_id" onchange="this.closest('form').submit()">
+                                        <select class="form-select" id="floatingSelect" name="departamento_id" onchange="this.closest('form').submit()">
                                             @foreach (user()->departamentos as $departamento)
                                                 <option value="{{ $departamento->id }}" {{ $departamento->id == $departamento_id ? 'selected' : '' }}>{{ $departamento->nombre }}</option>
                                             @endforeach
