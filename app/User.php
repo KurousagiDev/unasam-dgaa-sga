@@ -2,7 +2,7 @@
 
 namespace App;
 
-use App\Models\Audit\Horario;
+use App\Models\Audit\Horario as HorarioAudit;
 use App\Models\Calidad\Proceso;
 use Evaluacion\Models\Progreso;
 use App\Models\Sga\ObservacionSumilla;
@@ -430,7 +430,7 @@ class User extends Authenticatable
      */
     public function auditoria_horarios()
     {
-        return $this->morphMany(Horario::class, 'usuario');
+        return $this->morphMany(HorarioAudit::class, 'usuario');
     }
 
 

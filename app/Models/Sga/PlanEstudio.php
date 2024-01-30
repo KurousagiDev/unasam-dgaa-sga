@@ -27,7 +27,8 @@ class PlanEstudio extends Model
     ];
 
     protected $casts = [
-        'editable' => 'boolean'
+        'editable' => 'boolean',
+        'grupo_id' => 'integer',
     ];
 
     public function areasdesempenio()

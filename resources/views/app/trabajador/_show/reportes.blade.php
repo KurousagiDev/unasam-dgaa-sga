@@ -72,7 +72,7 @@
         @if($trabajador->actividad_semestral()->count() > 0)
             {{--40 horas--}}
             <a target="_blank"
-               href="{{route('trabajador.actividad_semestral.show', [$trabajador->Trabajador, 'actividad_semestral' => $trabajador->actividad_semestral()->first()->id])}}"
+               :href="'/trabajador/{{$trabajador->Trabajador}}/actividad_semestral/{{$trabajador->actividad_semestral()->first()->id}}?semestre='+semestre"
                class="list-group-item">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">

@@ -1,6 +1,16 @@
 @extends('layouts.addons.plan_estudios.app')
 @section('title')
-    <h1 class="page-header text-overflow">Plan de estudios</h1>
+<div class="row">
+    <div class="col-xs-10">
+        <h1 class="page-header text-overflow">Plan de estudios</h1>
+    </div>
+    <div class="col-xs-2">
+         <ui-button buttonType="a" style="width: 100%; height: 4rem; font-size: 1.2rem" size="small"
+                   href="{{ route('plan_estudios.plan.edit', [$plan]) }}"
+                   type="primary" color="default" raised>Atrás
+        </ui-button>
+    </div>
+</div>
 @endsection
 @section('breadcrumb')
     <li>

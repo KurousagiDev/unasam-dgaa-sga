@@ -2,7 +2,7 @@
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>
-            CERTIFICADO DE ESTUDIOS N° C2023 - {{sprintf('%04d',$numero)}}
+            CERTIFICADO DE ESTUDIOS N° C2024 - {{ sprintf('%04d', $numero) }}
         </q-toolbar-title>
     </div>
     <q-space></q-space>
@@ -11,7 +11,12 @@
     <q-card>
         <q-card-actions align="end">
             <q-input outlined name="numero" v-model="numero"></q-input>
-            <q-btn type="a" :href="'/certificaciones/alumnos/{{$alumno->alumno}}/certificado/imprimir?numero='+numero" label="Emitir certificado" color="primary" flat icon="print"></q-btn>
+            <q-btn type="a" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?numero=' + numero + '&con_equivalencias=' + con_equivalencias" label="Emitir certificado"
+                   color="primary" flat icon="print"></q-btn>
+            <q-space></q-space>
+            <q-btn type="a" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?con_horas=1&numero=' + numero + '&con_equivalencias=' + con_equivalencias"
+                   label="Emitir certificado con horas" color="primary" flat icon="print"></q-btn>
+            <q-checkbox v-model="con_equivalencias" label="Con equivalencias" color="primary" class="q-ma-sm"></q-checkbox>
         </q-card-actions>
         <q-separator></q-separator>
         <q-card-section>
@@ -26,28 +31,28 @@
                 <div class="q-table__middle scroll">
                     <table class="q-table">
                         <thead>
-                        <tr>
-                            <th class="text-center">CÓDIGO</th>
-                            <th>NOMBRE</th>
-                            <th class="text-center">CIC</th>
-                            <th class="text-center">CRE.</th>
-                            <th>NOTA</th>
-                            <th class="text-center">SEMESTRE</th>
-                            <th>OBSERVACIONES</th>
-                        </tr>
+                            <tr>
+                                <th class="text-center">CÓDIGO</th>
+                                <th>NOMBRE</th>
+                                <th class="text-center">CIC</th>
+                                <th class="text-center">CRE.</th>
+                                <th>NOTA</th>
+                                <th class="text-center">SEMESTRE</th>
+                                <th>OBSERVACIONES</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        @foreach($cursos->sortBy('ciclete') as $curso)
-                            <tr>
-                                <td class="text-center">{{$curso->curso}}</td>
-                                <td>{{$curso->nombre}}</td>
-                                <td class="text-center">{{$curso->ciclo}}</td>
-                                <td class="text-center">{{$curso->numerocreditos}}</td>
-                                <td>{{$curso->promedio}} ({{$curso->valor}})</td>
-                                <td class="text-center">{{$curso->semestre}}</td>
-                                <td>{{$curso->observacion}}</td>
-                            </tr>
-                        @endforeach
+                            @foreach ($cursos->sortBy('ciclete') as $curso)
+                                <tr>
+                                    <td class="text-center">{{ $curso->curso }}</td>
+                                    <td>{{ $curso->nombre }}</td>
+                                    <td class="text-center">{{ $curso->ciclo }}</td>
+                                    <td class="text-center">{{ $curso->numerocreditos }}</td>
+                                    <td>{{ $curso->promedio }} ({{ $curso->valor }})</td>
+                                    <td class="text-center">{{ $curso->semestre }}</td>
+                                    <td>{{ $curso->observacion }}</td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -60,7 +65,7 @@
                     <p><b>TOTAL DE CRÉDITOS APROBADOS:</b></p>
                 </div>
                 <div class="col-1">
-                    <p><b>{{$cursos->sum('numerocreditos')}}</b></p>
+                    <p><b>{{ $cursos->sum('numerocreditos') }}</b></p>
                 </div>
             </div>
             <div class="row">
@@ -68,7 +73,7 @@
                     <p><b>PROMEDIO PONDERADO DE CURSOS APROBADOS:</b></p>
                 </div>
                 <div class="col-1">
-                    <p><b>{{sprintf('%.2f',$cursos->sum('valor_con_peso')/$cursos->sum('numerocreditos'))}}</b></p>
+                    <p><b>{{ sprintf('%.2f', $cursos->sum('valor_con_peso') / $cursos->sum('numerocreditos')) }}</b></p>
                 </div>
             </div>
         </q-card-section>
@@ -79,11 +84,11 @@
         new Vue({
             el: '#app',
             data: {
+                con_equivalencias: false,
                 activo: true,
-                numero: '{{$numero}}'
+                numero: '{{ $numero }}'
             },
-            mounted: function(){
-            }
+            mounted: function() {}
         });
     </script>
 @endsection

@@ -37,6 +37,8 @@
                 @include('layouts.tutoria.menubar.docentes')
             @endif
             @if (guard()=='admin')
+                    <q-item-label header>Actas</q-item-label>
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Impresión de actas','icon' => 'list', 'route' => '/escuelas/actas'])
                     <q-item-label header>Pregrado</q-item-label>
                     @include('layouts.tutoria.menubar._list_item', ['title' => 'Certificados emitidos','icon' => 'list', 'route' => '/certificaciones'])
                     @include('layouts.tutoria.menubar._list_item', ['title' => 'Emisión de certificados','icon' => 'mdi-karate', 'route' => '/certificaciones/alumnos'])

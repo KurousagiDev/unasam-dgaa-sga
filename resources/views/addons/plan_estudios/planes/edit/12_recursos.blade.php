@@ -4,7 +4,7 @@
 @endsection
 @section('breadcrumb')
     <li>
-        <a href="{{route('plan_estudios.plan.edit', ['plan'=>$plan->id])}}">{{$plan->escuela->abreviatura}}</a>
+        <a href="{{ route('plan_estudios.plan.edit', ['plan' => $plan->id]) }}">{{ $plan->escuela->abreviatura }}</a>
     </li>
     <li class="active">Perfil docente</li>
 @endsection
@@ -26,48 +26,48 @@
                 <div class="panel-body">
                     <table class="table table-small table-condensed">
                         <thead>
-                        <tr>
-                            <th class="text-center" width="30%">Cargo</th>
-                            <th class="text-center" width="35%">Nombres y apellidos</th>
-                            <th class="text-center">Último grado</th>
-                            <th class="text-center">Condición en el cargo</th>
-                            <th class="text-center">Período de vigencia</th>
-                            <th></th>
-                        </tr>
+                            <tr>
+                                <th class="text-center" width="30%">Cargo</th>
+                                <th class="text-center" width="35%">Nombres y apellidos</th>
+                                <th class="text-center">Último grado</th>
+                                <th class="text-center">Condición en el cargo</th>
+                                <th class="text-center">Período de vigencia</th>
+                                <th></th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="(personal, index) in plan.personal_directivo">
-                            <td>
-                                <ui-select has-search search-placeholder="Buscar" :options="cargos"
-                                           v-model="personal.cargo" required></ui-select>
-                            </td>
-                            <td>
-                                <!--ui-select has-search search-placeholder="Buscar" :options="docentes"
-                                           v-model="personal.nombre_completo" required></ui-select-->
-                                <select class="form-control table-control" v-model="personal.nombre_completo">
-                                    <option :value="docente.label" v-for="docente in docentes.todos">@{{ docente.label }}</option>
-                                </select>
-                            </td>
-                            <td>
-                                <ui-select has-search search-placeholder="Buscar" :options="grados"
-                                           v-model="personal.ultimo_grado" required></ui-select>
-                            </td>
-                            <td>
-                                <ui-select has-search search-placeholder="Buscar" :options="condiciones"
-                                           v-model="personal.condicion_cargo" required></ui-select>
-                            </td>
-                            <td>
-                                F.I.: <input type="date" v-model="personal.fecha_inicio"
-                                             class="form-control" required>
-                                F.T.: <input type="date" v-model="personal.fecha_termino"
-                                             class="form-control" required>
-                            </td>
-                            <td class="text-center text-middle">
-                                <ui-icon-button color="red" type="secondary" icon="remove"
-                                                @click="quitar(plan.personal_directivo, index)">
-                                </ui-icon-button>
-                            </td>
-                        </tr>
+                            <tr v-for="(personal, index) in plan.personal_directivo">
+                                <td>
+                                    <ui-select has-search search-placeholder="Buscar" :options="cargos"
+                                               v-model="personal.cargo" required></ui-select>
+                                </td>
+                                <td>
+                                    <!--ui-select has-search search-placeholder="Buscar" :options="docentes"
+                                               v-model="personal.nombre_completo" required></ui-select-->
+                                    <select class="form-control table-control" v-model="personal.nombre_completo">
+                                        <option :value="docente.label" v-for="docente in docentes.todos">@{{ docente.label }}</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <ui-select has-search search-placeholder="Buscar" :options="grados"
+                                               v-model="personal.ultimo_grado" required></ui-select>
+                                </td>
+                                <td>
+                                    <ui-select has-search search-placeholder="Buscar" :options="condiciones"
+                                               v-model="personal.condicion_cargo" required></ui-select>
+                                </td>
+                                <td>
+                                    F.I.: <input type="date" v-model="personal.fecha_inicio"
+                                           class="form-control" required>
+                                    F.T.: <input type="date" v-model="personal.fecha_termino"
+                                           class="form-control" required>
+                                </td>
+                                <td class="text-center text-middle">
+                                    <ui-icon-button color="red" type="secondary" icon="remove"
+                                                    @click="quitar(plan.personal_directivo, index)">
+                                    </ui-icon-button>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -88,39 +88,39 @@
                 <div class="panel-body">
                     <table class="table table-small table-condensed">
                         <thead>
-                        <tr>
-                            <th class="text-center" width="35%">Nombres y apellidos</th>
-                            <th class="text-center">Grado académico</th>
-                            <th class="text-center">Título profesional</th>
-                            <th class="text-center">Especialidad</th>
-                            <th></th>
-                        </tr>
+                            <tr>
+                                <th class="text-center" width="35%">Nombres y apellidos</th>
+                                <th class="text-center">Grado académico</th>
+                                <th class="text-center">Título profesional</th>
+                                <th class="text-center">Especialidad</th>
+                                <th></th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="(nombrado, index) in plan.nombrados">
-                            <td>
-                                <!--ui-select has-search search-placeholder="Buscar" :options="docentes"
-                                           v-model="nombrado.docente" required></ui-select-->
-                                <select class="form-control table-control" v-model="nombrado.Trabajador">
-                                    <option :value="docente.value" v-for="docente in docentes.nombrados">@{{ docente.label }}</option>
-                                </select>
-                            </td>
-                            <td>
+                            <tr v-for="(nombrado, index) in plan.nombrados">
+                                <td>
+                                    <!--ui-select has-search search-placeholder="Buscar" :options="docentes"
+                                               v-model="nombrado.docente" required></ui-select-->
+                                    <select class="form-control table-control" v-model="nombrado.Trabajador">
+                                        <option :value="docente.value" v-for="docente in docentes.nombrados">@{{ docente.label }}</option>
+                                    </select>
+                                </td>
+                                <td>
 
-                            </td>
-                            <td class="pad-no">
-                                <input type="text" class="form-control table-control" v-model="nombrado.titulo">
-                            </td>
-                            <td class="pad-no">
-                                <input type="text" class="form-control table-control" v-model="nombrado.especialidad">
-                            </td>
-                            <td class="text-center text-middle">
-                                <ui-button color="red" type="secondary" icon="remove"
-                                                @click="quitar(plan.nombrados, index)">
-                                    Eliminar
-                                </ui-button>
-                            </td>
-                        </tr>
+                                </td>
+                                <td class="pad-no">
+                                    <input type="text" class="form-control table-control" v-model="nombrado.titulo">
+                                </td>
+                                <td class="pad-no">
+                                    <input type="text" class="form-control table-control" v-model="nombrado.especialidad">
+                                </td>
+                                <td class="text-center text-middle">
+                                    <ui-button color="red" type="secondary" icon="remove"
+                                               @click="quitar(plan.nombrados, index)">
+                                        Eliminar
+                                    </ui-button>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -135,38 +135,38 @@
                 <div class="panel-body">
                     <table class="table table-small table-condensed">
                         <thead>
-                        <tr>
-                            <th class="text-center" width="35%">Nombres y apellidos</th>
-                            <th class="text-center">Grado académico</th>
-                            <th class="text-center">Título profesional</th>
-                            <th class="text-center">Especialidad</th>
-                            <th></th>
-                        </tr>
+                            <tr>
+                                <th class="text-center" width="35%">Nombres y apellidos</th>
+                                <th class="text-center">Grado académico</th>
+                                <th class="text-center">Título profesional</th>
+                                <th class="text-center">Especialidad</th>
+                                <th></th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="(contratado, index) in plan.contratados">
-                            <td>
-                                <!--ui-select has-search search-placeholder="Buscar" :options="docentes"
-                                           v-model="nombrado.docente" required></ui-select-->
-                                <select class="form-control table-control" v-model="contratado.Trabajador">
-                                    <option :value="docente.value" v-for="docente in docentes.contratados">@{{ docente.label }}</option>
-                                </select>
-                            </td>
-                            <td>
-                            </td>
-                            <td class="pad-no">
-                                <input type="text" class="form-control table-control" v-model="contratado.titulo">
-                            </td>
-                            <td class="pad-no">
-                                <input type="text" class="form-control table-control" v-model="contratado.especialidad">
-                            </td>
-                            <td class="text-center text-middle">
-                                <ui-button color="red" type="secondary" icon="remove"
-                                                @click="quitar(plan.contratados, index)">
-                                    Eliminar
-                                </ui-button>
-                            </td>
-                        </tr>
+                            <tr v-for="(contratado, index) in plan.contratados">
+                                <td>
+                                    <!--ui-select has-search search-placeholder="Buscar" :options="docentes"
+                                               v-model="nombrado.docente" required></ui-select-->
+                                    <select class="form-control table-control" v-model="contratado.Trabajador">
+                                        <option :value="docente.value" v-for="docente in docentes.contratados">@{{ docente.label }}</option>
+                                    </select>
+                                </td>
+                                <td>
+                                </td>
+                                <td class="pad-no">
+                                    <input type="text" class="form-control table-control" v-model="contratado.titulo">
+                                </td>
+                                <td class="pad-no">
+                                    <input type="text" class="form-control table-control" v-model="contratado.especialidad">
+                                </td>
+                                <td class="text-center text-middle">
+                                    <ui-button color="red" type="secondary" icon="remove"
+                                               @click="quitar(plan.contratados, index)">
+                                        Eliminar
+                                    </ui-button>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -189,65 +189,65 @@
                         <div class="col-md-12">
                             <table class="table table-small table-condensed">
                                 <thead>
-                                <tr>
-                                    <th width="15%" class="text-center">Nombre</th>
-                                    <th width="10%" class="text-center">Cantidad</th>
-                                    <th width="10%" class="text-center">Capacidad</th>
-                                    <th width="10%" class="text-center">+</th>
-                                    <th class="text-center">
-                                        Mobiliario
-                                    </th>
-                                    <th class="text-center">Equipamiento</th>
-                                    <th></th>
-                                </tr>
+                                    <tr>
+                                        <th width="15%" class="text-center">Nombre</th>
+                                        <th width="10%" class="text-center">Cantidad</th>
+                                        <th width="10%" class="text-center">Capacidad</th>
+                                        <th width="10%" class="text-center">+</th>
+                                        <th class="text-center">
+                                            Mobiliario
+                                        </th>
+                                        <th class="text-center">Equipamiento</th>
+                                        <th></th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="(infraestructura, index) in tipo.infraestructura">
-                                    <td class="text-center">
-                                        <input type="text" class="form-control" v-model="infraestructura.nombre">
-                                    </td>
-                                    <td class="text-center">
-                                        <input type="number" class="form-control" v-model.number="infraestructura.cantidad">
-                                    </td>
-                                    <td class="text-center">
-                                        <input type="number" class="form-control" v-model.number="infraestructura.capacidad">
-                                    </td>
-                                    <td>
-                                        <ui-button color="primary" type="secondary" icon="add" size="small"
-                                                        @click="agregar(infraestructura.mobiliario, {descripcion: ''})">
-                                            Mobiliario
-                                        </ui-button>
-                                        <ui-button color="primary" type="secondary" icon="add" size="small"
-                                                   @click="agregar(infraestructura.equipamiento, {descripcion: ''})">
-                                            Equipamiento
-                                        </ui-button>
-                                    </td>
-                                    <td class="">
+                                    <tr v-for="(infraestructura, index) in tipo.infraestructura">
+                                        <td class="text-center">
+                                            <input type="text" class="form-control" v-model="infraestructura.nombre">
+                                        </td>
+                                        <td class="text-center">
+                                            <input type="number" class="form-control" v-model.number="infraestructura.cantidad">
+                                        </td>
+                                        <td class="text-center">
+                                            <input type="number" class="form-control" v-model.number="infraestructura.capacidad">
+                                        </td>
+                                        <td>
+                                            <ui-button color="primary" type="secondary" icon="add" size="small"
+                                                       @click="agregar(infraestructura.mobiliario, {descripcion: ''})">
+                                                Mobiliario
+                                            </ui-button>
+                                            <ui-button color="primary" type="secondary" icon="add" size="small"
+                                                       @click="agregar(infraestructura.equipamiento, {descripcion: ''})">
+                                                Equipamiento
+                                            </ui-button>
+                                        </td>
+                                        <td class="">
 
-                                        <div class="input-group" v-for="(mob, index) in infraestructura.mobiliario" style="margin-bottom: 2px">
-                                            <input type="text" class="form-control input-sm" v-model="mob.descripcion">
-                                            <span class="input-group-btn">
-					                            <button class="btn btn-flat-danger btn-sm" type="button"
-                                                        @click="quitar(infraestructura.mobiliario, index)"><i class="fa fa-close"></i></button>
-					                        </span>
-                                        </div>
-                                    </td>
-                                    <td class="">
-                                        <div class="input-group" v-for="(eq, index) in infraestructura.equipamiento" style="margin-bottom: 2px">
-                                            <input type="text" class="form-control input-sm" v-model="eq.descripcion">
-                                            <span class="input-group-btn">
-					                            <button class="btn btn-flat-danger btn-sm" type="button"
-                                                        @click="quitar(infraestructura.equipamiento, index)"><i class="fa fa-close"></i></button>
-					                        </span>
-                                        </div>
-                                    </td>
-                                    <td class="text-center text-middle">
-                                        <ui-button color="red" type="secondary" icon="remove"
-                                                        @click="quitar(tipo.infraestructura, index)">
-                                            Eliminar
-                                        </ui-button>
-                                    </td>
-                                </tr>
+                                            <div class="input-group" v-for="(mob, index) in infraestructura.mobiliario" style="margin-bottom: 2px">
+                                                <input type="text" class="form-control input-sm" v-model="mob.descripcion">
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-flat-danger btn-sm" type="button"
+                                                            @click="quitar(infraestructura.mobiliario, index)"><i class="fa fa-close"></i></button>
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td class="">
+                                            <div class="input-group" v-for="(eq, index) in infraestructura.equipamiento" style="margin-bottom: 2px">
+                                                <input type="text" class="form-control input-sm" v-model="eq.descripcion">
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-flat-danger btn-sm" type="button"
+                                                            @click="quitar(infraestructura.equipamiento, index)"><i class="fa fa-close"></i></button>
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td class="text-center text-middle">
+                                            <ui-button color="red" type="secondary" icon="remove"
+                                                       @click="quitar(tipo.infraestructura, index)">
+                                                Eliminar
+                                            </ui-button>
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -269,27 +269,27 @@
                         <div class="col-md-12">
                             <table class="table table-small table-condensed">
                                 <thead>
-                                <tr>
-                                    <th width="25%" class="text-center">Cantidad</th>
-                                    <th class="text-center">Descripción</th>
-                                    <th></th>
-                                </tr>
+                                    <tr>
+                                        <th width="25%" class="text-center">Cantidad</th>
+                                        <th class="text-center">Descripción</th>
+                                        <th></th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="(recurso, index) in plan.recursos_didacticos">
-                                    <td class="text-center">
-                                        <input type="number" class="form-control" v-model="recurso.cantidad">
-                                    </td>
-                                    <td class="text-center">
-                                        <input type="text" class="form-control" v-model="recurso.descripcion">
-                                    </td>
-                                    <td class="text-center text-middle">
-                                        <ui-button color="red" type="secondary" icon="remove"
-                                                   @click="quitar(plan.recursos_didacticos, index)">
-                                            Eliminar
-                                        </ui-button>
-                                    </td>
-                                </tr>
+                                    <tr v-for="(recurso, index) in plan.recursos_didacticos">
+                                        <td class="text-center">
+                                            <input type="number" class="form-control" v-model="recurso.cantidad">
+                                        </td>
+                                        <td class="text-center">
+                                            <input type="text" class="form-control" v-model="recurso.descripcion">
+                                        </td>
+                                        <td class="text-center text-middle">
+                                            <ui-button color="red" type="secondary" icon="remove"
+                                                       @click="quitar(plan.recursos_didacticos, index)">
+                                                Eliminar
+                                            </ui-button>
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -300,11 +300,16 @@
         </div>
     </div>
 @endsection
-@section('containerclass','aside-in aside-bright')
+@section('containerclass', 'aside-in aside-bright')
 @section('aside')
     <div class="pad-all text-center">
         <ui-button style="width: 100%; height: 4rem; font-size: 1.2rem;" size="large" :loading="loading" color="primary"
                    @click="guardar">Guardar
+        </ui-button>
+    </div>
+    <div class="pad-all text-center">
+        <ui-button buttonType="a" style="width: 100%; height: 4rem; font-size: 1.2rem" size="small" href="{{ route('plan_estudios.plan.edit', [$plan]) }}"
+                   type="secondary" color="red" raised>Atrás
         </ui-button>
     </div>
     <hr>
@@ -350,14 +355,14 @@
                 loading: false,
                 filtro: ''
             },
-            mounted: function () {
+            mounted: function() {
                 $("#panel").niftyOverlay();
                 this.obtenerDatos();
             },
             methods: {
-                obtenerDatos: function () {
+                obtenerDatos: function() {
                     $("#panel").niftyOverlay('show');
-                    this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/recursos').then(function (response) {
+                    this.$http.get('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/recursos').then(function(response) {
                         this.plan = response.data.plan;
                         this.cargos = response.data.cargos;
                         this.docentes = response.data.docentes;
@@ -367,30 +372,38 @@
                         $("#panel").niftyOverlay('hide');
                     });
                 },
-                agregar: function (arreglo, item) {
+                agregar: function(arreglo, item) {
                     let i = item || {};
                     arreglo.push(i);
                 },
-                quitar: function (arreglo, index) {
+                quitar: function(arreglo, index) {
                     arreglo.splice(index, 1);
                 },
-                guardar: function () {
+                guardar: function() {
                     this.loading = true;
                     $("#panel").niftyOverlay('show');
-                    this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/recursos', this.plan).then(function (response) {
+                    this.$http.post('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/recursos', this.plan).then(function(response) {
                         this.loading = false;
                         $("#panel").niftyOverlay('hide');
                         this.obtenerDatos();
                         $.niftyNoty({
-                            type: 'success', container: "floating", title: 'Completado',
-                            message: 'Datos guardados', closeBtn: true, timer: 500
+                            type: 'success',
+                            container: "floating",
+                            title: 'Completado',
+                            message: 'Datos guardados',
+                            closeBtn: true,
+                            timer: 500
                         });
-                    }).catch(function (response) {
+                    }).catch(function(response) {
                         this.loading = false;
                         $("#panel").niftyOverlay('hide');
                         $.niftyNoty({
-                            type: 'danger', container: "floating", title: 'Error',
-                            message: 'No guardado', closeBtn: true, timer: 500
+                            type: 'danger',
+                            container: "floating",
+                            title: 'Error',
+                            message: 'No guardado',
+                            closeBtn: true,
+                            timer: 500
                         });
                     });
                 }

@@ -12,10 +12,10 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item active"
-                     style="background-image:url(/images/bg/bg_evaluaciones_psicopedagogicas_2023.png);
+                <a href="https://api.whatsapp.com/send/?phone=51978352927" target="_blank" class="item active"
+                     style="background-image:url(/images/bg/bg_cierre_2023-1.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
+                </a>
 
                 <!--div class="item"
                      style="background-image:url(/images/bg/bg_post_oge.png);

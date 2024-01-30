@@ -84,8 +84,9 @@
                                         <div class="form-floating mb-3">
                                             <select class="form-select" id="semestres" aria-label="Semestre" name="semestre"
                                                     onchange="document.getElementById('form_semestre').submit();">
+                                                    <option value="{{$semestre->Semestre}}" selected>Semestre actual</option>
                                                 @foreach ($alumno->semestres_estudiados as $s)
-                                                    <option value="{{ $s->id }}" {{ $s->id === $semestre->Semestre ? 'selected' : '' }}>
+                                                    <option value="{{ $s->id }}">
                                                         {{ $s->nombre }}
                                                     </option>
                                                 @endforeach

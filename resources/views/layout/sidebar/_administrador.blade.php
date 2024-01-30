@@ -157,6 +157,15 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_carga_academica_index', 'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()), 'icon'=>'ti-ruler-pencil', 'text' => 'Distribución de carga académica', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', [ 'id' => 'departamento_procesos_cumplimiento_index2', 'url' => route( 'departamento.cumplimiento.indexNotas', user()->departamentos()->first()), 'icon' => 'ti-check-box', 'text' => 'Ingreso de notas a tiempo', 'is_title' => true, ])
 
+        @include('layout.sidebar._sidebar_item', [
+            'id' => 'departamento_actas_index',
+            'url' => route('departamento.actas.index', [
+                user()->departamentos()->first()
+            ]),
+            'icon' => 'ti-check',
+            'text' => 'Constancia de validación de actas',
+            'is_title' => true,
+        ])
     </ul>
 </li>
 <li>

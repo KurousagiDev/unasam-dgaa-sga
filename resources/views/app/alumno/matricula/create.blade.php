@@ -40,7 +40,7 @@
                         <p>
                             A continuación se muestran los cursos a los que puede matricularse. Recuerde que según el
                             <a href="/res/cronogramas/directiva_{{ $semestre }}.pdf" target="_blank">
-                                PROTOCOLO DE LA GESTIÓN ACADÉMICA OPERATIVA PARA EL DESARROLLO DEL SEMESTRE ACADEMICO {{$semestre}}
+                                PROTOCOLO DE LA GESTIÓN ACADÉMICA OPERATIVA PARA EL DESARROLLO DEL SEMESTRE ACADEMICO {{ $semestre }}
                             </a>
                             debe priorizar aquellos cursos que ha desaprobado antes y los de menor ciclo. No se permiten matrículas con cruces de horario por ningún
                             motivo, ni matrículas sobre la capacidad declarada de los grupos y secciones programadas, en caso el SGA detecte estas inconsistencias,
@@ -93,8 +93,8 @@
                                         <i class="pli-profile d-block fs-3 mb-2"></i> Modificar estado
                                     </a>
                                     @if (user()->can('ver_matriculas_eliminadas', $alumno))
-                                        <a class="btn btn-outline-light text-nowrap" href="{{route('alumno.matricula.eliminadas', $alumno)}}"
-                                                data-bs-toggle="tooltip" data-bs-original-title="Ver matrículas eliminadas" target="_blank">
+                                        <a class="btn btn-outline-light text-nowrap" href="{{ route('alumno.matricula.eliminadas', $alumno) }}"
+                                           data-bs-toggle="tooltip" data-bs-original-title="Ver matrículas eliminadas" target="_blank">
                                             <i class="pli-close d-block fs-3 mb-2"></i> Ver eliminadas
                                         </a>
                                     @endif
@@ -109,6 +109,8 @@
                             <div class="flex-grow-1 text-xxl-end">
                                 <h3 class="fw-bold"><span class="fw-lighter"> Matriculado en </span>@{{ creditosMatriculados }} <span
                                           class="fw-lighter">crédito(s)</span></h3>
+                                <h5><span class="fw-bold">@{{ horasMatriculadas }}</span> 
+                                    <span class="fw-lighter"> horas</span></h5>
                             </div>
                         </div>
                         <div class="col-12 table-responsive" v-show="!cargando">
@@ -203,11 +205,11 @@
                     });
                 },
                 agregaMatricula(curso) {
-                    @if(!user()->administrador())
-                    if (this.creditosMatriculados + parseInt(curso.curso.numero_creditos) > this.promedios.creditos_posibles) {
-                        Swal.fire('Error', 'No puede matricularse a mas de ' + this.promedios.creditos_posibles + ' créditos', 'error');
-                        return;
-                    }
+                    @if (!user()->administrador())
+                        if (this.creditosMatriculados + parseInt(curso.curso.numero_creditos) > this.promedios.creditos_posibles) {
+                            Swal.fire('Error', 'No puede matricularse a mas de ' + this.promedios.creditos_posibles + ' créditos', 'error');
+                            return;
+                        }
                     @endif
 
                     this.loading = true;
@@ -282,6 +284,14 @@
                         return 0;
                     });
                 },
+                horasMatriculadas() {
+                    return _.sumBy(this.cursos, function(curso) {
+                        if (curso.matriculado == 1) {
+                            return parseInt(curso.curso.horas_teoria) + parseInt(curso.curso.horas_practica);
+                        }
+                        return 0;
+                    });
+                },
                 ciclo_maximo_romano() {
                     // return this.romanize(this.ciclo_maximo);
                 }
@@ -309,11 +319,11 @@
                         </button>
 
                         <!--button class="nav-link" data-bs-toggle="tab" data-bs-target="#nav-settings" type="button" role="tab"
-                                                                                            aria-controls="nav-settings"
-                                                                                            aria-selected="false">
-                                                                                        <i class="d-block pli-professor fs-3 mb-2"></i>
-                                                                                        <span>Validación</span>
-                                                                                    </!--button-->
+                                                                                                aria-controls="nav-settings"
+                                                                                                aria-selected="false">
+                                                                                            <i class="d-block pli-professor fs-3 mb-2"></i>
+                                                                                            <span>Validación</span>
+                                                                                        </!--button-->
                     </div>
                 </nav>
             </div>

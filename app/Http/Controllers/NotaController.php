@@ -235,7 +235,7 @@ class NotaController extends Controller
         $curso = CursoProgramado::find($cursoProgramado);
 
         if (guard() == 'docente') {
-            //abort(403, 'Proceso de validación finalizada');
+            abort(403, 'Proceso de ingreso de notas finalizado');
             if ($curso->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }

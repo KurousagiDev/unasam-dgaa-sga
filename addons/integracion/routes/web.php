@@ -18,6 +18,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', 'ApiController@index')->name('index');
+Route::get('/monitoreo', 'ApiController@monitoreo')->name('index');
 Route::get('escuelas', 'ApiController@indexEscuelas')->name('index.escuela');
 Route::get('departamentos', 'ApiController@indexDepartamento')->name('index.departamento');
 
@@ -35,6 +36,7 @@ Route::group(['prefix' => 'api', 'as' => 'api.', /*'middleware' => ['web', 'auth
 
 Route::group(['prefix' => 'admision', 'as' => 'admision.', 'middleware' => ['web', 'auth:admin']], function () {
    Route::get('/', 'AdmisionController@index')->name('index');
+   Route::get('/monitoreo', 'AdmisionController@monitoreo')->name('monitoreo');
    Route::get('postulantes', 'AdmisionController@postulantes')->name('postulantes');
    Route::get('postulantes/{postulante}', 'AdmisionController@postulante')->name('postulante');
    Route::get('ingresantes', 'AdmisionController@ingresantes')->name('ingresantes');
@@ -55,6 +57,7 @@ Route::group(['prefix' => 'admision', 'as' => 'admision.', 'middleware' => ['web
 
 Route::group(['prefix' => 'egresados', 'as' => 'egresados.', 'middleware' => ['web', 'auth:admin']], function () {
    Route::get('/', 'EgresadosController@index')->name('index');
+   Route::get('/monitoreo', 'EgresadosController@monitoreo')->name('monitoreo');
    Route::get('bachilleres', 'EgresadosController@bachilleres')->name('bachilleres');
    Route::get('estudiantes', 'EgresadosController@estudiantes')->name('estudiantes');
    Route::get('estudiantes/{estudiante}', 'EgresadosController@estudiante')->name('estudiante');
@@ -77,6 +80,14 @@ Route::group(['prefix' => 'comedor', 'as' => 'comedor.', 'middleware' => ['web',
 });
 
 /**
+ * Comedor.
+ */
+Route::group(['prefix' => 'fichas', 'as' => 'fichas.', 'middleware' => ['web', 'auth:admin']], function () {
+   Route::get('/', 'FichasController@index')->name('index');
+   Route::get('estudiantes', 'FichasController@estudiantes')->name('estudiantes');
+});
+
+/**
  * Campus.
  */
 Route::group(['prefix' => 'campus', 'as' => 'campus.', 'middleware' => ['web', 'auth:admin']], function () {
@@ -91,6 +102,7 @@ Route::group(['prefix' => 'campus', 'as' => 'campus.', 'middleware' => ['web', '
  */
 Route::group(['prefix' => 'tesoreria', 'as' => 'tesoreria.', 'middleware' => ['web', 'auth:admin']], function () {
    Route::get('/', 'TesoreriaController@index')->name('index');
+   Route::get('/monitoreo', 'TesoreriaController@monitoreo')->name('monitoreo');
 
    Route::get('escuelas', 'TesoreriaController@indexEscuela')->name('escuela.index');
 });

@@ -4,7 +4,7 @@
 @endsection
 @section('breadcrumb')
     <li>
-        <a href="{{route('plan_estudios.plan.edit', ['plan'=>$plan->id])}}">{{$plan->escuela->abreviatura}}</a>
+        <a href="{{ route('plan_estudios.plan.edit', ['plan' => $plan->id]) }}">{{ $plan->escuela->abreviatura }}</a>
     </li>
     <li class="active">Perfil docente</li>
 @endsection
@@ -36,100 +36,102 @@
                 <div class="panel-body">
                     <table class="table table-small table-bordered table-condensed">
                         <thead>
-                        <tr>
-                            <th width="15%">Programa</th>
-                            <th width="15%">Proyecto</th>
-                            <th>Actividades de RSU</th>
-                            <th>Actividades de investigación formativa</th>
-                            <th>Asignaturas integradas</th>
-                        </tr>
+                            <tr>
+                                <th width="15%">Programa</th>
+                                <th width="15%">Proyecto</th>
+                                <th>Actividades de RSU</th>
+                                <th>Actividades de investigación formativa</th>
+                                <th>Asignaturas integradas</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <template v-for="(vinculacion, index) in plan.vinculaciones">
-                            <tr v-for="(proyecto, index2) in vinculacion.proyectos" v-if="vinculacion.proyectos.length > 0">
-                                <td v-if="index2 == 0" :rowspan="vinculacion.proyectos.length">
-                                    <input type="text" class="form-control square" v-model="vinculacion.programa">
-                                    <ui-button color="primary" class="mar-top" icon="add"
-                                               @click="agregar(vinculacion.proyectos, {nombre: '', actividades_rsu: [], actividades_investigacion: [], asignaturas_integradas: []})">Agregar proyecto
-                                    </ui-button>
-                                    <hr>
-                                    <ui-button color="red" type="secondary" icon="remove" size="small"
-                                               @click="quitar(plan.vinculaciones, index)">
-                                        Eliminar
-                                    </ui-button>
-                                </td>
-                                <td>
-                                    <input type="text" class="form-control square" v-model="proyecto.nombre">
-                                    <hr>
-                                    <ui-button color="primary" type="secondary" icon="add" size="small"
-                                               @click="agregar(proyecto.actividades_rsu, {descripcion: ''})">
-                                        Actividad RSU
-                                    </ui-button>
-                                    <br>
-                                    <ui-button color="primary" type="secondary" icon="add" size="small"
-                                               @click="agregar(proyecto.actividades_investigacion, {descripcion: ''})">
-                                        Actividad investigación
-                                    </ui-button>
-                                    <br>
-                                    <ui-button color="primary" type="secondary" icon="add" size="small"
-                                               @click="agregar(proyecto.asignaturas_integradas, {descripcion: ''})">
-                                        Asignatura integrada
-                                    </ui-button>
-                                    <hr>
-                                    <ui-button color="red" type="secondary" icon="remove" size="small"
-                                               @click="quitar(vinculacion.proyectos, index2)">
-                                        Eliminar proyecto
-                                    </ui-button>
-                                </td>
-                                <td>
-                                    <div class="input-group" v-for="(rsu, index) in proyecto.actividades_rsu" style="margin-bottom: 2px">
-                                        <input type="text" class="form-control input-sm" v-model="rsu.descripcion">
-                                        <span class="input-group-btn">
-					                            <button class="btn btn-flat-danger btn-sm" type="button"
+                            <template v-for="(vinculacion, index) in plan.vinculaciones">
+                                <tr v-for="(proyecto, index2) in vinculacion.proyectos" v-if="vinculacion.proyectos.length > 0">
+                                    <td v-if="index2 == 0" :rowspan="vinculacion.proyectos.length">
+                                        <input type="text" class="form-control square" v-model="vinculacion.programa">
+                                        <ui-button color="primary" class="mar-top" icon="add"
+                                                   @click="agregar(vinculacion.proyectos, {nombre: '', actividades_rsu: [], actividades_investigacion: [], asignaturas_integradas: []})">Agregar
+                                            proyecto
+                                        </ui-button>
+                                        <hr>
+                                        <ui-button color="red" type="secondary" icon="remove" size="small"
+                                                   @click="quitar(plan.vinculaciones, index)">
+                                            Eliminar
+                                        </ui-button>
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control square" v-model="proyecto.nombre">
+                                        <hr>
+                                        <ui-button color="primary" type="secondary" icon="add" size="small"
+                                                   @click="agregar(proyecto.actividades_rsu, {descripcion: ''})">
+                                            Actividad RSU
+                                        </ui-button>
+                                        <br>
+                                        <ui-button color="primary" type="secondary" icon="add" size="small"
+                                                   @click="agregar(proyecto.actividades_investigacion, {descripcion: ''})">
+                                            Actividad investigación
+                                        </ui-button>
+                                        <br>
+                                        <ui-button color="primary" type="secondary" icon="add" size="small"
+                                                   @click="agregar(proyecto.asignaturas_integradas, {descripcion: ''})">
+                                            Asignatura integrada
+                                        </ui-button>
+                                        <hr>
+                                        <ui-button color="red" type="secondary" icon="remove" size="small"
+                                                   @click="quitar(vinculacion.proyectos, index2)">
+                                            Eliminar proyecto
+                                        </ui-button>
+                                    </td>
+                                    <td>
+                                        <div class="input-group" v-for="(rsu, index) in proyecto.actividades_rsu" style="margin-bottom: 2px">
+                                            <input type="text" class="form-control input-sm" v-model="rsu.descripcion">
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-flat-danger btn-sm" type="button"
                                                         @click="quitar(proyecto.actividades_rsu, index)"><i class="fa fa-close"></i>
                                                 </button>
-                                        </span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="input-group" v-for="(investigacion, index) in proyecto.actividades_investigacion" style="margin-bottom: 2px">
-                                        <input type="text" class="form-control input-sm" v-model="investigacion.descripcion">
-                                        <span class="input-group-btn">
-					                            <button class="btn btn-flat-danger btn-sm" type="button"
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group" v-for="(investigacion, index) in proyecto.actividades_investigacion" style="margin-bottom: 2px">
+                                            <input type="text" class="form-control input-sm" v-model="investigacion.descripcion">
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-flat-danger btn-sm" type="button"
                                                         @click="quitar(proyecto.actividades_investigacion, index)"><i class="fa fa-close"></i>
                                                 </button>
-                                        </span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="input-group" v-for="(asignatura, index) in proyecto.asignaturas_integradas" style="margin-bottom: 2px">
-                                        <input type="text" class="form-control input-sm" v-model="asignatura.descripcion">
-                                        <span class="input-group-btn">
-					                            <button class="btn btn-flat-danger btn-sm" type="button"
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group" v-for="(asignatura, index) in proyecto.asignaturas_integradas" style="margin-bottom: 2px">
+                                            <input type="text" class="form-control input-sm" v-model="asignatura.descripcion">
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-flat-danger btn-sm" type="button"
                                                         @click="quitar(proyecto.asignaturas_integradas, index)"><i class="fa fa-close"></i>
                                                 </button>
-                                        </span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr v-if="vinculacion.proyectos.length == 0">
-                                <td>
-                                    <input type="text" class="form-control square" v-model="vinculacion.programa">
-                                    <ui-button color="primary" class="mar-top" icon="add"
-                                               @click="agregar(vinculacion.proyectos, {nombre: '', actividades_rsu: [], actividades_investigacion: [], asignaturas_integradas: []})">Agregar proyecto
-                                    </ui-button>
-                                    <hr>
-                                    <ui-button color="red" type="secondary" icon="remove" size="small"
-                                               @click="quitar(plan.vinculaciones, index)">
-                                        Eliminar
-                                    </ui-button>
-                                </td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                        </template>
+                                            </span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr v-if="vinculacion.proyectos.length == 0">
+                                    <td>
+                                        <input type="text" class="form-control square" v-model="vinculacion.programa">
+                                        <ui-button color="primary" class="mar-top" icon="add"
+                                                   @click="agregar(vinculacion.proyectos, {nombre: '', actividades_rsu: [], actividades_investigacion: [], asignaturas_integradas: []})">Agregar
+                                            proyecto
+                                        </ui-button>
+                                        <hr>
+                                        <ui-button color="red" type="secondary" icon="remove" size="small"
+                                                   @click="quitar(plan.vinculaciones, index)">
+                                            Eliminar
+                                        </ui-button>
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </template>
 
                         </tbody>
                     </table>
@@ -148,33 +150,33 @@
                 <div class="panel-body">
                     <table class="table table-small table-condensed">
                         <thead>
-                        <tr>
-                            <th>Área OCDE</th>
-                            <th>Línea de investigación</th>
-                            <th>Sublíneas de investigación</th>
-                            <th>Eliminar</th>
-                        </tr>
+                            <tr>
+                                <th>Área OCDE</th>
+                                <th>Línea de investigación</th>
+                                <th>Sublíneas de investigación</th>
+                                <th>Eliminar</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="(linea, index) in plan.lineas_investigacion">
-                            <td class="pad-no text-middle">
-                                <input class="form-control table-control" type="text" v-model="linea.linea" required>
-                            </td>
-                            <td class="pad-no">
-                                <textarea class="form-control table-control" rows="5" v-model="linea.definicion"
-                                          required></textarea>
-                            </td>
-                            <td class="pad-no">
-                                <textarea class="form-control table-control" rows="5" v-model="linea.objetivos"
-                                          required></textarea>
-                            </td>
-                            <td class="text-center text-middle">
-                                <ui-button color="red" type="secondary" icon="remove"
-                                           @click="quitar(plan.lineas_investigacion, index)">
-                                    Eliminar
-                                </ui-button>
-                            </td>
-                        </tr>
+                            <tr v-for="(linea, index) in plan.lineas_investigacion">
+                                <td class="pad-no text-middle">
+                                    <input class="form-control table-control" type="text" v-model="linea.linea" required>
+                                </td>
+                                <td class="pad-no">
+                                    <textarea class="form-control table-control" rows="5" v-model="linea.definicion"
+                                              required></textarea>
+                                </td>
+                                <td class="pad-no">
+                                    <textarea class="form-control table-control" rows="5" v-model="linea.objetivos"
+                                              required></textarea>
+                                </td>
+                                <td class="text-center text-middle">
+                                    <ui-button color="red" type="secondary" icon="remove"
+                                               @click="quitar(plan.lineas_investigacion, index)">
+                                        Eliminar
+                                    </ui-button>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -202,37 +204,37 @@
                 <div class="panel-body">
                     <table class="table table-condensed">
                         <thead>
-                        <tr>
-                            <th width="2%">N°</th>
-                            <th width="30%">Requisitos mínimos</th>
-                            <th>Denominación de la certificación</th>
-                            <th>Período de evaluación</th>
-                            <th>Unidad académica responsable</th>
-                            <th>Eliminar</th>
-                        </tr>
+                            <tr>
+                                <th width="2%">N°</th>
+                                <th width="30%">Requisitos mínimos</th>
+                                <th>Denominación de la certificación</th>
+                                <th>Período de evaluación</th>
+                                <th>Unidad académica responsable</th>
+                                <th>Eliminar</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="(certificacion, index) in plan.certificaciones">
-                            <td>@{{ index+1 }}</td>
-                            <td class="pad-no">
-                                <textarea v-model="certificacion.requisitos" class="form-control table-control" rows="5"></textarea>
-                            </td>
-                            <td class="pad-no">
-                                <textarea v-model="certificacion.denominacioncertificado" class="form-control table-control" rows="5"></textarea>
-                            </td>
-                            <td class="pad-no">
-                                <textarea v-model="certificacion.periodoevaluacion" class="form-control table-control" rows="5"></textarea>
-                            </td>
-                            <td class="pad-no">
-                                <textarea v-model="certificacion.unidadresponsable" class="form-control table-control" rows="5"></textarea>
-                            </td>
-                            <td>
-                                <ui-button color="red" type="secondary" icon="remove"
-                                           @click="quitar(plan.certificaciones, index)">
-                                    Eliminar
-                                </ui-button>
-                            </td>
-                        </tr>
+                            <tr v-for="(certificacion, index) in plan.certificaciones">
+                                <td>@{{ index + 1 }}</td>
+                                <td class="pad-no">
+                                    <textarea v-model="certificacion.requisitos" class="form-control table-control" rows="5"></textarea>
+                                </td>
+                                <td class="pad-no">
+                                    <textarea v-model="certificacion.denominacioncertificado" class="form-control table-control" rows="5"></textarea>
+                                </td>
+                                <td class="pad-no">
+                                    <textarea v-model="certificacion.periodoevaluacion" class="form-control table-control" rows="5"></textarea>
+                                </td>
+                                <td class="pad-no">
+                                    <textarea v-model="certificacion.unidadresponsable" class="form-control table-control" rows="5"></textarea>
+                                </td>
+                                <td>
+                                    <ui-button color="red" type="secondary" icon="remove"
+                                               @click="quitar(plan.certificaciones, index)">
+                                        Eliminar
+                                    </ui-button>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -240,11 +242,16 @@
         </div>
     </div>
 @endsection
-@section('containerclass','aside-in aside-bright')
+@section('containerclass', 'aside-in aside-bright')
 @section('aside')
     <div class="pad-all text-center">
         <ui-button style="width: 100%; height: 4rem; font-size: 1.2rem;" size="large" :loading="loading" color="primary"
                    @click="guardar">Guardar
+        </ui-button>
+    </div>
+    <div class="pad-all text-center">
+        <ui-button buttonType="a" style="width: 100%; height: 4rem; font-size: 1.2rem" size="small" href="{{ route('plan_estudios.plan.edit', [$plan]) }}"
+                   type="secondary" color="red" raised>Atrás
         </ui-button>
     </div>
     <hr>
@@ -288,42 +295,51 @@
                 loading: false,
                 filtro: ''
             },
-            mounted: function () {
+            mounted: function() {
                 $("#panel").niftyOverlay();
                 this.obtenerDatos();
             },
             methods: {
-                obtenerDatos: function () {
+                obtenerDatos: function() {
                     $("#panel").niftyOverlay('show');
-                    this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/implementacion_curriculo').then(function (response) {
+                    this.$http.get('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/implementacion_curriculo').then(function(response) {
                         this.plan = response.data.plan;
                         $("#panel").niftyOverlay('hide');
                     });
                 },
-                agregar: function (arreglo, item) {
+                agregar: function(arreglo, item) {
                     let i = item || {};
                     arreglo.push(i);
                 },
-                quitar: function (arreglo, index) {
+                quitar: function(arreglo, index) {
                     arreglo.splice(index, 1);
                 },
-                guardar: function () {
+                guardar: function() {
                     this.loading = true;
                     $("#panel").niftyOverlay('show');
-                    this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/implementacion_curriculo', this.plan).then(function (response) {
+                    this.$http.post('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/implementacion_curriculo', this.plan).then(function(
+                    response) {
                         this.loading = false;
                         $("#panel").niftyOverlay('hide');
                         this.obtenerDatos();
                         $.niftyNoty({
-                            type: 'success', container: "floating", title: 'Completado',
-                            message: 'Datos guardados', closeBtn: true, timer: 500
+                            type: 'success',
+                            container: "floating",
+                            title: 'Completado',
+                            message: 'Datos guardados',
+                            closeBtn: true,
+                            timer: 500
                         });
-                    }).catch(function (response) {
+                    }).catch(function(response) {
                         this.loading = false;
                         $("#panel").niftyOverlay('hide');
                         $.niftyNoty({
-                            type: 'danger', container: "floating", title: 'Error',
-                            message: 'No guardado', closeBtn: true, timer: 500
+                            type: 'danger',
+                            container: "floating",
+                            title: 'Error',
+                            message: 'No guardado',
+                            closeBtn: true,
+                            timer: 500
                         });
                     });
                 }

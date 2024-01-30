@@ -160,15 +160,15 @@
     </p>
     <!--Family-->
     <div class="list-group bg-trans">
-        @foreach ($escuelas->sortBy('nombre') as $escuela)
-            <a href="{{ route('escuela.requerimientos.index', [$escuela, 'semestre' => $semestre]) }}"
+        @foreach ($escuelas->sortBy('nombre') as $e)
+            <a href="{{ route('escuela.requerimientos.index', [$e, 'semestre' => $semestre]) }}"
                class="list-group-item">
                 <div class="media-left pos-rel">
-                    <img class="img-circle img-xs" src="{{ asset('images/square.png') }}" alt="{{ $escuela->nombre }}">
+                    <img class="img-circle img-xs" src="{{ asset('images/square.png') }}" alt="{{ $e->nombre }}">
                 </div>
                 <div class="media-body">
-                    <p class="mar-no">{{ $escuela->nombre }}</p>
-                    <small class="text-muted">{{ $escuela->facultad->nombre }}</small>
+                    <p class="mar-no">{{ $e->nombre }}</p>
+                    <small class="text-muted">{{ $e->facultad->nombre }}</small>
                 </div>
             </a>
         @endforeach

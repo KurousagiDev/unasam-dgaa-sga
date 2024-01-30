@@ -59,7 +59,7 @@ class DepartamentoPolicy
         return false;
     }
 
-    public function before($user, $ability)
+    public function before($user)
     {
         if ($user->administrador_general()) {
             // return true;

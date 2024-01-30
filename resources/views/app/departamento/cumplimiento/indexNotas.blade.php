@@ -2,7 +2,7 @@
 
 {{-- Titulo --}}
 @section('title')
-    <h1 class="page-header text-overflow">Supervisión del cumplimiento de ingreso de recursos al SGA</h1>
+    <h1 class="page-header text-overflow">Supervisión del cumplimiento de ingreso de notas al SGA</h1>
     <p class="text-light">@{{ departamento.nombre }}</p>
 @endsection
 
@@ -45,7 +45,7 @@
                         <div class="col-md-4 text-right pull-right">
                             <label>&nbsp;</label><br>
                             <a class="btn btn-labeled btn-primary fa fa-print "
-                               :href="'/departamento/' + departamento_id + '/cumplimiento/' + semestre_id">Imprimir</a>
+                               :href="'/departamento/' + departamento_id + '/cumplimiento_notas/' + semestre_id">Imprimir</a>
                             <button class="btn btn-default" id="btn_cumplimiento_docente"
                                     data-target="#panel_cumplimiento_docente" @click="fetchDocentes()"
                                     data-toggle="panel-overlay">

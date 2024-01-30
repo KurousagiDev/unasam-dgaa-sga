@@ -85,7 +85,7 @@ class MatriculaController extends Controller
         $resumen_academico = $alumno->getCondicionAcademica($semestre);
         $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
         $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
-
+        
         return view(
             'app.alumno.matricula.create',
             compact('semestre', 'alumno', 'estado_alumno', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo')
@@ -126,7 +126,7 @@ class MatriculaController extends Controller
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
         $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->first();
         $validacion = $alumno->matriculas()->where('semestre', $semestre->Semestre)->first();
-
+      
         if (!$validacion) {
             return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
         }
@@ -227,6 +227,10 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
+            if(config('settings.matriculas_eliminables_sin_restriccion')){
+                $dato_rendimiento->eliminable = true;
+            }
+
             if (!$dato_rendimiento->eliminable) {
                 return response([
                     'message' => "No se puede eliminar, el curso bajaria del número mínimo de alumnos. Mínimo: {$dato_rendimiento->alumnos_requeridos}, Matriculados: {$dato_rendimiento->matriculados}",

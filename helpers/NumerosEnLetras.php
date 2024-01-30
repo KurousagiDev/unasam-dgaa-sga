@@ -3,8 +3,8 @@ namespace Helpers;
 class NumerosEnLetras
 {
     private static $UNIDADES = [
-        '',
-        'un ',
+        'cero',
+        'uno ',
         'dos ',
         'tres ',
         'cuatro ',
@@ -50,6 +50,10 @@ class NumerosEnLetras
 
     public static function convertir($number, $currency = '', $format = false, $decimals = '')
     {
+
+	if($number == 0){
+		return 'CERO';
+	}
 
         $base_number = $number;
 

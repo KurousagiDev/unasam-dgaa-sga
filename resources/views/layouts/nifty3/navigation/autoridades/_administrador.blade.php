@@ -181,6 +181,18 @@
             </ul>
         </li>
     </ul>
+    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
+        <li  class="nav-item has-sub">
+            <a href="#" class="mininav-toggle nav-link collapsed"><i class="pli-spell-check-abc fs-5 me-2"></i>
+                <span class="nav-label ms-1">Otros</span>
+            </a>
+            <ul class="mininav-content nav collapse">
+                {{--Formato S04--}}
+                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'Cursos pronabec', 'url' => route('supervision.departamento.s04.index', user()->departamentos()->first()), 'text' => 'Resumen S04'])
+            </ul>
+        </li>
+    </ul>
+    
 </div>
 
 <div class="mainnav__categoriy py-3">

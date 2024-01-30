@@ -44,7 +44,7 @@
                                         <tr>
                                             <th class="text-center"></th>
                                             @foreach ($datos->first() as $key => $dato)
-                                                <th>{{ $key }}</th>
+                                                <th>{{ ucfirst($key) }}</th>
                                             @endforeach
                                         </tr>
                                     </thead>

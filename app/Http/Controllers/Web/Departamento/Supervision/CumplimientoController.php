@@ -30,12 +30,18 @@ class CumplimientoController extends Controller
         $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
         $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
 
+        if($request->has('export')){
+            
+        return view('app.departamento.cumplimiento.indexExport',
+        compact('semestre', 'departamento_academico', 'departamentos', 'semestres'));
+        }
+
         return view('app.departamento.cumplimiento.index',
             compact('semestre', 'departamento_academico', 'departamentos', 'semestres'));
     } 
 
 
-    public function indexNotasTodo(DepartamentoRequest $request)
+    public function indexNotasTodo(Request $request)
     {
 
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
@@ -109,6 +115,22 @@ class CumplimientoController extends Controller
         //return view('app.autoridades.director_departamento.supervision.cumplimiento.print', compact('docentes', 'semestre', 'departamento_academico', 'departamentos'));
 
         return PDF::loadView('app.departamento.cumplimiento.print',
+            compact('semestre', 'departamento_academico', 'departamentos', 'docentes'))
+            ->stream('Supervisión del cumplimiento de ingreso de recursos al SGA - ' . $semestre . ' - ' . $departamento_academico->nombre . '.pdf');
+
+    }   
+    
+    public function showNotas($departamento_academico, $semestre, Request $request)
+    {
+//        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $departamentos = user()->departamentos;
+        $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
+        $cumplimiento = new \App\Http\Controllers\Api\Departamento\Supervision\CumplimientoController;
+        $docentes = $cumplimiento->indexNotas($departamento_academico->id, $request);
+        $docentes = $docentes['docentes'];
+        //return view('app.autoridades.director_departamento.supervision.cumplimiento.print', compact('docentes', 'semestre', 'departamento_academico', 'departamentos'));
+
+        return PDF::loadView('app.departamento.cumplimiento.printNotas',
             compact('semestre', 'departamento_academico', 'departamentos', 'docentes'))
             ->stream('Supervisión del cumplimiento de ingreso de recursos al SGA - ' . $semestre . ' - ' . $departamento_academico->nombre . '.pdf');
 

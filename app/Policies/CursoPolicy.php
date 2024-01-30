@@ -45,7 +45,7 @@ class CursoPolicy
         return false;
     }
 
-    public function before($user, $ability, $guard = null)
+    public function before($user, $guard = null)
     {
         if (is_null($guard)) {
             $guard = guard();

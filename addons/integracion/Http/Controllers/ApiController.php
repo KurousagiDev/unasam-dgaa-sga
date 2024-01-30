@@ -17,6 +17,9 @@ class ApiController extends Controller
     public function index(Request $request)
     {
         return view('integracion::pages.index');
+    }    public function monitoreo(Request $request)
+    {
+        return view('integracion::pages.monitoreo');
     }
     public function indexEscuelas(Request $request)
     {

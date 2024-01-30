@@ -66,7 +66,7 @@ class DepartamentoAcademicoPolicy
     }
 
 
-    public function before($user, $ability)
+    public function before($user)
     {
         if (guard() === 'admin') {
             if ($user->administrador()) {

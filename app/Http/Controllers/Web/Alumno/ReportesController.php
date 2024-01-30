@@ -37,7 +37,7 @@ class ReportesController extends Controller
     public function rci_antiguo(Alumno $alumno, Request $request)
     {
         $this->authorizeForUser(user(), 'ver_reportes_generales', $alumno);
-
+        
         $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
@@ -389,7 +389,7 @@ class ReportesController extends Controller
     private function boletaDeNotasDetalle($sede, $escuela, $semestre, $alumno)
     {
         if (user()->esConsultas()) {
-            abort(403);
+          //  abort(403);
         }
         $cursos = DB::connection('sqlsrv')->select("spIT_CAFichaMatriculaImpresion ?,?,?,?,?", array($sede, $escuela, $semestre, 'I', $alumno));
         $dni = '';

@@ -33,7 +33,8 @@ class Handler extends ExceptionHandler
      */
     public function report(Exception $e)
     {
-        parent::report($e);
+       // dd($e);
+       return parent::report($e);
     }
 
     /**
@@ -45,18 +46,18 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $e)
     {
-/*
-                if ($request->wantsJson() || $request->ajax()){
-                    return response([
-                        'success' => false,
-                        'message' => $e->getMessage()
-                    ],404);
-                }
+        /*
+        if ($request->wantsJson() || $request->ajax()) {
+            return response([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 404);
+        }
 
 */
-      //  if (config('app')['debug']) {
-            return parent::render($request, $e);
-      //  }
+        //  if (config('app')['debug']) {
+        return parent::render($request, $e);
+        //  }
 
     }
 }

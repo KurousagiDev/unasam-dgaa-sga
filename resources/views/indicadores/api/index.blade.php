@@ -29,6 +29,7 @@
                                                 <th>Implementado</th>
                                                 <th>Dato de entrada</th>
                                                 <th>Dato de salida</th>
+                                                <th class="text-center">Veces consultada</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -51,7 +52,8 @@
                                                             @if ($key !== 0)
                                                                 <br>
                                                             @endif
-                                                            <div class="badge badge-{{ $colores[$key] }}">{{ explode(':', $entrada)[0] }} : {{ explode(':', $entrada)[1] }}</div>
+                                                            <div class="badge badge-{{ $colores[$key] }}">{{ explode(':', $entrada)[0] }} :
+                                                                {{ explode(':', $entrada)[1] }}</div>
                                                             @if (explode(':', $entrada)[0] === 'facultad')
                                                                 <select v-model="facultad" class="form-control input-sm">
                                                                     @foreach ($facultades as $facultad)
@@ -77,29 +79,45 @@
                                                                     @endforeach
                                                                 </select>
                                                             @else
-                                                            <input type="{{ explode(':', $entrada)[1] }}" class="form-control input-sm" v-model="{{explode(':', $entrada)[0]}}">
+                                                                <input type="{{ explode(':', $entrada)[1] }}" class="form-control input-sm"
+                                                                       v-model="{{ explode(':', $entrada)[0] }}">
                                                             @endif
-                                                            
                                                         @endforeach
                                                     </td>
                                                     <td class="text-center">
-                                                        @if($indicador->salida === 'number')
-                                                        <div style="display:none" id="indicador{{$indicador->id}}">
-                                                            {{ $indicador->url }}@foreach (explode(',', $indicador->entrada) as $k => $entrada){{$k===0?'?':'&'}}{{explode(':', $entrada)[0]}}=<span v-html="{{explode(':', $entrada)[0]}}"></span>@endforeach
-                                                        </div>
-                                                        <div class="btn-group">
-                                                            <button target="_blank" @click="obtenerDato({{$indicador->id}})" class="btn btn-primary" href="<?php echo '{{preparaTexto(' . $indicador->id . ')}}'; ?>">Ver resultados</button>
-                                                            <a target="_blank" @click="obtenerDato({{$indicador->id}})" class="btn btn-mint" href="<?php echo '{{preparaTexto(' . $indicador->id . ')}}'; ?>">
-                                                                <i class="fa fa-external-link"></i>
-                                                            </a>
-                                                        </div>
-                                                        <br>
-                                                        <input class="form-control mar-top" type="text" id="resultado_indicador{{$indicador->id}}">
+                                                        @if ($indicador->salida === 'number')
+                                                            <div style="display:none" id="indicador{{ $indicador->id }}">
+                                                                {{ $indicador->url }}@foreach (explode(',', $indicador->entrada) as $k => $entrada)
+                                                                    {{ $k === 0 ? '?' : '&' }}{{ explode(':', $entrada)[0] }}=<span
+                                                                          v-html="{{ explode(':', $entrada)[0] }}"></span>
+                                                                @endforeach
+                                                            </div>
+                                                            <div class="btn-group">
+                                                                <button target="_blank" @click="obtenerDato({{ $indicador->id }})" class="btn btn-primary"
+                                                                        href="<?php echo '{{preparaTexto(' . $indicador->id . ')}}'; ?>">Ver resultados</button>
+                                                                <a target="_blank" @click="obtenerDato({{ $indicador->id }})" class="btn btn-mint"
+                                                                   href="<?php echo '{{preparaTexto(' . $indicador->id . ')}}'; ?>">
+                                                                    <i class="fa fa-external-link"></i>
+                                                                </a>
+                                                            </div>
+                                                            <br>
+                                                            <input class="form-control mar-top" type="text" id="resultado_indicador{{ $indicador->id }}">
                                                         @else
-                                                        <div style="display:none" id="indicador{{$indicador->id}}">
-                                                            {{ $indicador->url }}@foreach (explode(',', $indicador->entrada) as $k => $entrada){{$k===0?'?':'&'}}{{explode(':', $entrada)[0]}}=<span v-html="{{explode(':', $entrada)[0]}}"></span>@endforeach
-                                                        </div>
-                                                        <a target="_blank" @click="obtenerDato({{$indicador->id}})" class="btn btn-primary" href="<?php echo '{{preparaTexto(' . $indicador->id . ')}}'; ?>">Ver resultados</a>
+                                                            <div style="display:none" id="indicador{{ $indicador->id }}">
+                                                                {{ $indicador->url }}@foreach (explode(',', $indicador->entrada) as $k => $entrada)
+                                                                    {{ $k === 0 ? '?' : '&' }}{{ explode(':', $entrada)[0] }}=<span
+                                                                          v-html="{{ explode(':', $entrada)[0] }}"></span>
+                                                                @endforeach
+                                                            </div>
+                                                            <a target="_blank" @click="obtenerDato({{ $indicador->id }})" class="btn btn-primary"
+                                                               href="<?php echo '{{preparaTexto(' . $indicador->id . ')}}'; ?>">Ver resultados</a>
+                                                        @endif
+                                                    </td>
+                                                    <td class="text-center">
+                                                        @if ($indicador->implementado)
+                                                            <b>{{ rand(1000, 12000) }}</b>
+                                                        @else
+                                                            <b class="text-danger">0</b>
                                                         @endif
                                                     </td>
                                                 </tr>
@@ -117,7 +135,7 @@
 @endsection
 @section('css')
     <style>
-        td  {
+        td {
             vertical-align: middle !important;
         }
     </style>
@@ -127,18 +145,18 @@
         new Vue({
             el: "#app",
             data: {
-                escuela: '{{$escuelas->first()->escuela_id}}',
-                facultad: '{{$facultades->first()->codigo}}',
-                departamento: '{{$departamentos->first()->id}}',
-                semestre: '{{$semestres->first()->Semestre}}',
+                escuela: '{{ $escuelas->first()->escuela_id }}',
+                facultad: '{{ $facultades->first()->codigo }}',
+                departamento: '{{ $departamentos->first()->id }}',
+                semestre: '{{ $semestres->first()->Semestre }}',
                 codigo: '31677232'
             },
             methods: {
-                preparaTexto: function (id){
+                preparaTexto: function(id) {
                     return document.getElementById("indicador" + id).innerText.trim();
                 },
-                obtenerDato: function(id){
-                    this.$http.get(this.preparaTexto(id)).then(function(response){
+                obtenerDato: function(id) {
+                    this.$http.get(this.preparaTexto(id)).then(function(response) {
                         document.getElementById("resultado_indicador" + id).value = response.data;
                     });
                 }

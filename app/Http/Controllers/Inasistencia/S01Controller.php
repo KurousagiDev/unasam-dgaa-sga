@@ -38,6 +38,7 @@ class S01Controller extends Controller
         }
         $cronogramas = $trabajador->sesiones()->orderBy('id','ASC')->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
         $cronogramas = $cronogramas->filter(function ($cronograma) use ($curso) {
+           // dd($cronograma);
             $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;
             $seccion_igual = $cronograma->curso_programado->Seccion == $curso->Seccion;
             return $curso_igual && $seccion_igual;

@@ -163,7 +163,7 @@ class EscuelaPolicy
         return false;
     }
 
-    public function before($user, $ability)
+    public function before($user)
     {
         if ($user->administrador()) {
             return true;

@@ -25,7 +25,7 @@ class DocentePolicy
         return $usuario->Dni == $docente->dni;
     }
 
-    public function before($user, $ability)
+    public function before($user)
     {
         return $user->administrador();
     }

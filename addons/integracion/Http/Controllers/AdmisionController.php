@@ -12,6 +12,10 @@ class AdmisionController extends Controller
     {
         return view('integracion::pages.admision.index');
     }
+    public function monitoreo(Request $request)
+    {
+        return view('integracion::pages.admision.monitoreo');
+    }
 
     public function postulantes(Request $request)
     {

@@ -99,8 +99,7 @@
 @include('layout.sidebar._sidebar_item', [
     'id' => 'departamento_actas_index',
     'url' => route('departamento.actas.index', [
-        user()->departamentos()->first(),
-        'semestre' => '2022-2',
+        user()->departamentos()->first()
     ]),
     'icon' => 'ti-check',
     'text' => 'Constancia de validación de actas',

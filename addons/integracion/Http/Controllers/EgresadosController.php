@@ -14,6 +14,11 @@ class EgresadosController extends Controller
     {
         return view('integracion::pages.egresados.index');
     }
+    public function monitoreo(Request $request)
+    {
+        return view('integracion::pages.egresados.monitoreo');
+    }
+
 
     public function estudiantes(Request $request)
     {

@@ -4,7 +4,7 @@
 @endsection
 @section('breadcrumb')
     <li>
-        <a href="{{route('plan_estudios.plan.edit', ['plan'=>$plan->id])}}">{{$plan->escuela->abreviatura}}</a>
+        <a href="{{ route('plan_estudios.plan.edit', ['plan' => $plan->id]) }}">{{ $plan->escuela->abreviatura }}</a>
     </li>
     <li class="active">Perfil docente</li>
 @endsection
@@ -44,11 +44,16 @@
         </div>
     </div>
 @endsection
-@section('containerclass','aside-in aside-bright')
+@section('containerclass', 'aside-in aside-bright')
 @section('aside')
     <div class="pad-all text-center">
         <ui-button style="width: 100%; height: 4rem; font-size: 1.2rem;" size="large" :loading="loading" color="primary"
                    @click="guardar">Guardar
+        </ui-button>
+    </div>
+    <div class="pad-all text-center">
+        <ui-button buttonType="a" style="width: 100%; height: 4rem; font-size: 1.2rem" size="small" href="{{ route('plan_estudios.plan.edit', [$plan]) }}"
+                   type="secondary" color="red" raised>Atrás
         </ui-button>
     </div>
     <hr>
@@ -79,42 +84,50 @@
                 loading: false,
                 filtro: ''
             },
-            mounted: function () {
+            mounted: function() {
                 $("#panel").niftyOverlay();
                 this.obtenerDatos();
             },
             methods: {
-                obtenerDatos: function () {
+                obtenerDatos: function() {
                     $("#panel").niftyOverlay('show');
-                    this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/perfil_docente').then(function (response) {
+                    this.$http.get('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/perfil_docente').then(function(response) {
                         this.plan = response.data.plan;
                         $("#panel").niftyOverlay('hide');
                     });
                 },
-                agregar: function (arreglo, item) {
+                agregar: function(arreglo, item) {
                     let i = item || {};
                     arreglo.push(i);
                 },
-                quitar: function (arreglo, index) {
+                quitar: function(arreglo, index) {
                     arreglo.splice(index, 1);
                 },
-                guardar: function () {
+                guardar: function() {
                     this.loading = true;
                     $("#panel").niftyOverlay('show');
-                    this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/perfil_docente', this.plan).then(function (response) {
+                    this.$http.post('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/perfil_docente', this.plan).then(function(response) {
                         this.loading = false;
                         $("#panel").niftyOverlay('hide');
                         this.obtenerDatos();
                         $.niftyNoty({
-                            type: 'success', container: "floating", title: 'Completado',
-                            message: 'Datos guardados', closeBtn: true, timer: 500
+                            type: 'success',
+                            container: "floating",
+                            title: 'Completado',
+                            message: 'Datos guardados',
+                            closeBtn: true,
+                            timer: 500
                         });
-                    }).catch(function (response) {
+                    }).catch(function(response) {
                         this.loading = false;
                         $("#panel").niftyOverlay('hide');
                         $.niftyNoty({
-                            type: 'danger', container: "floating", title: 'Error',
-                            message: 'No guardado', closeBtn: true, timer: 500
+                            type: 'danger',
+                            container: "floating",
+                            title: 'Error',
+                            message: 'No guardado',
+                            closeBtn: true,
+                            timer: 500
                         });
                     });
                 }

@@ -33,10 +33,15 @@ class PlanesController extends Controller
      *
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function index()
+    public function index(Request $request)
     {
-        $planes = PlanEstudio::select('id', 'escuela_id', 'curricula', 'codigo', 'denominacion')->whereIn('escuela_id', user()->escuelas()->pluck('escuelas.id')->toArray())
-            ->with('escuela')->where('editable', true)->orderBy('id')->get();
+        $grupo = $request->get('v', PlanEstudio::max('grupo_id'));
+
+        $planes = PlanEstudio::select('id', 'escuela_id', 'curricula', 'codigo', 'denominacion')
+            ->whereIn('escuela_id', user()->escuelas()->pluck('escuelas.id')->toArray())
+            ->where('grupo_id', $grupo)
+            ->with('escuela')->orderBy('id')->get();
+
         $planes = $planes->sortBy('escuela.nombre')->sortByDesc('id')->values();
         return view('addons.plan_estudios.planes.index', compact('planes'));
     }
@@ -273,6 +278,9 @@ class PlanesController extends Controller
             });
 
             $escuelas = $escuelas->sortByDesc('porcentaje');
+            if ($plan->grupo_id === 3) {
+                return view('addons.plan_estudios.planes.editv3', compact('plan', 'datos', 'escuelas'));
+            }
             return view('addons.plan_estudios.planes.edit2', compact('plan', 'datos', 'escuelas'));
         }
     }

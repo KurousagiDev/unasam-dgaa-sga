@@ -20,4 +20,7 @@
 @if(!isset($tesoreria) || $tesoreria)
 	@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tesoreria', 'url' => '/tesoreria', 'icon' => 'pli-cash-register-2', 'text' => 'Tesorería', 'is_title' => true, 'class'=> ''])
 @endif
+@if(!isset($planes) || $planes)
+	@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios', 'url' => '/plan_estudios/plan', 'icon' => 'pli-books', 'text' => 'Planes curriculares', 'is_title' => true, 'class'=> ''])
+@endif
 <li class="list-divider"></li>

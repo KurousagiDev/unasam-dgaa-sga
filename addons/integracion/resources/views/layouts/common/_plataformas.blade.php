@@ -20,7 +20,7 @@
 			@include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria', 'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría'])
 		@endif
 		@if(!isset($tesoreria) || $tesoreria)
-			@include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plataforma_tesoreria', 'url' => '/tesoreria', 'icon' => 'pli-cash-register-2', 'text' => 'Tesorería'])
+			@include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plan_estudios', 'url' => '/plan_estudios/plan', 'icon' => 'pli-books', 'text' => 'Planes curriculares'])
 		@endif
 	</ul>
 </div>

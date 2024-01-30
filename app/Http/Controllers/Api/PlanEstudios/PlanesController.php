@@ -465,7 +465,7 @@ class PlanesController extends Controller
             'NumeroCreditos' => $curso['horas_teoria'] + round($curso['horas_practica'] / 2),
             'HorasTeoria' => $curso['horas_teoria'],
             'HorasPractica' => $curso['horas_practica'],
-            'HorasLaboratorio' => $curso['horas_laboratorio']
+            'CreditosAprobados' => $curso['creditos_aprobados']
         ]);
         $c->prerequisitos()->delete();
         foreach ($curso['requisitos'] as $requisito) {
@@ -484,6 +484,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
         $curso = $plan->cursos()->where('id', $curso)->firstOrFail();
+       // dd($curso);
         if ($curso) {
             $curso->delete();
         }
@@ -510,7 +511,8 @@ class PlanesController extends Controller
                 'NumeroCreditos' => $datos['horas_teoria'] + round($datos['horas_practica'] / 2),
                 'HorasTeoria' => $datos['horas_teoria'],
                 'HorasPractica' => $datos['horas_practica'],
-                'HorasLaboratorio' => $datos['horas_laboratorio']
+                'HorasLaboratorio' => $datos['horas_laboratorio'],
+                'CreditosAprobados' => $datos['creditos_aprobados']
             ]);
             $c->prerequisitos()->delete();
             foreach ($datos['requisitos'] as $requisito) {

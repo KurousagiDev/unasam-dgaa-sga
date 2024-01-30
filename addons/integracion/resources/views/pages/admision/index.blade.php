@@ -1,15 +1,15 @@
 @extends('integracion::layouts.app')
-@section('pagetitle', 'Integración API - Admisión pregrado')
+@section('pagetitle', 'Integración API - Admisión Pregrado')
 {{-- Titulo --}}
 @section('title')
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="#">Admisión pregrado</a></li>
+            <li class="breadcrumb-item"><a href="#">Admisión Pregrado</a></li>
         </ol>
     </nav>
-    <h1 class="page-title mb-0 mt-2">Admisión pregrado</h1>
+    <h1 class="page-title mb-0 mt-2">Admisión Pregrado</h1>
     <p class="lead">
-        APIs para la integración del Sistema de admisión pregrado
+        APIs para la integración del Sistema de Admisión Pregrado
     </p>
 @endsection
 {{-- Contenido --}}
@@ -38,7 +38,7 @@
                                     esta
                                     forma una cultura de bienestar en la sociedad.</li>
                                 <li>
-                                    Fortalecer los recursos necesarios para la actualización continua de los SOFWARES necesarios para mejorar los diferentes procesos de Admisión de la UNASAM.
+                                    Fortalecer los recursos necesarios para la actualización continua de los SOFTWARES necesarios para mejorar los diferentes procesos de Admisión de la UNASAM.
                                 </li>
                             </ul>
                         </div>

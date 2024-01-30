@@ -39,6 +39,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('departamento/{departamento}/procesos/cumplimiento', 'Web\Departamento\ProcesosController@cumplimiento')->name('departamento.procesos.cumplimiento');
     Route::get('departamento/cumplimiento_notas', 'Web\Departamento\Supervision\CumplimientoController@indexNotasTodo')->name('departamento.cumplimiento.indexNotasTodo');
     Route::get('departamento/{departamento}/cumplimiento_notas', 'Web\Departamento\Supervision\CumplimientoController@indexNotas')->name('departamento.cumplimiento.indexNotas');
+    Route::get('departamento/{departamento}/cumplimiento_notas/{semestre}', 'Web\Departamento\Supervision\CumplimientoController@showNotas')->name('departamento.cumplimiento.showNotas');
     Route::get('departamento/{departamento}/cumplimiento2', 'Web\Departamento\Supervision\CumplimientoController@index2')->name('departamento.cumplimiento.index2');
     Route::get('departamento/{departamento}/cumplimiento2/{semestre}', 'Web\Departamento\Supervision\CumplimientoController@show2')->name('departamento.cumplimiento.show2');
     Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');

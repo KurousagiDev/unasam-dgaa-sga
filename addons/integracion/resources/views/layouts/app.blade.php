@@ -36,6 +36,10 @@
         th {
             vertical-align: middle;
         }
+
+        .page-title {
+            text-transform: none !important;
+        }
     </style>
     @yield('css')
     {{--

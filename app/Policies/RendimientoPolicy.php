@@ -38,7 +38,7 @@ class RendimientoPolicy
         return $rendimiento->Vez >= 3;
     }
 
-    public function before($user, $ability)
+    public function before($user)
     {
         if ($user->administrador()) {
             return true;

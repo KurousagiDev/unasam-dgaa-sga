@@ -21,6 +21,7 @@
             <td class="text-center" {!! $clases->curso_filas !!}>
                 @{{ curso.horas_practica }}@{{ curso.horas_reales == curso.horas_practica ? '' : ('(' + curso.horas_reales + ')') }}
             </td>
+            <td class="text-center" {!! $clases->curso_filas !!}>@{{ curso.creditos }}</td>
             <td {!! $clases->curso_filas !!} class="text-center">
                 <div class="text-danger" data-original-title="Sin alumnos" data-toggle="tooltip" v-if="curso.alumnos == 0">@{{ curso.alumnos }}</div>
                 <div class="text-danger" data-original-title="Sin secciones programadas" data-toggle="tooltip" v-if="curso.alumnos != 0 && curso.secciones.length == 0">@{{ curso.alumnos }}</div>

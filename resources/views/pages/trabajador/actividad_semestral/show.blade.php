@@ -89,7 +89,7 @@
                 <tr>
                     <th colspan="3">1. Carga académica
                     </th>
-                    <th colspan="6" class="text-right">AÑO Y SEMESTRE ACADÉMICO: {{config('settings')->semestre}}</th>
+                    <th colspan="6" class="text-right">AÑO Y SEMESTRE ACADÉMICO: {{$semestre}}</th>
                 </tr>
                 <tr>
                     <th colspan="2" width="35%">Materias asignadas</th>

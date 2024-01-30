@@ -231,6 +231,7 @@
                     </div>
                 @endforeach
             </div>
+            @if($cursoprogramado->silaboCompetencia->sumilla->sumilla_problemas->count() > 0)
             <div class="row">
                 <div class="col-md-12">
                     <p><b>2.4. Problemas</b></p>
@@ -241,6 +242,7 @@
                     </div>
                 @endforeach
             </div>
+            @endif
             <div class="row">
                 <p><b>III. PROGRAMACIÓN Y EVALUACIÓN</b></p>
             </div>

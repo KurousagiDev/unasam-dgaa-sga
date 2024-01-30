@@ -16,7 +16,7 @@
                     de <b>{{$escuela->facultad->nombre}}</b> que suscribe.</p>
                 <p><b>HACE CONSTAR:</b></p>
                 <p>Que, la (el) estudiante <b>{{$tutorado->alumno->NombreCompleto}}</b>, con
-                    código <b>{{$tutorado->alumno->Alumno}}</b>; ha recibido
+                    código <b>{{$tutorado->alumno->codigo}}</b>; ha recibido
                     <b>{{$tutorado->seguimientos()->count()}}</b>
                     sesiones de tutoría universtaria.</p>
                 <p>Se expide la presente a solicitud de la interesada(o).</p>

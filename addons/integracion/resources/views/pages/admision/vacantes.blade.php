@@ -42,9 +42,8 @@
                                 <thead>
                                     <tr>
                                         @foreach ($datos->first() as $key => $dato)
-                                            <th>{{ $key }}</th>
+                                            <th>{{ ucfirst($key) }}</th>
                                         @endforeach
-                                        <th class="text-center"></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -53,9 +52,6 @@
                                             @foreach ($datos->first() as $key => $d)
                                                 <td>{{ $dato->$key }}</td>
                                             @endforeach
-                                            <td class="text-center">
-                                                <a target="_blank" class="btn btn-xs btn-primary" href="{{ route('integracion.admision.postulante', $dato->id) }}">Ver</a>
-                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>

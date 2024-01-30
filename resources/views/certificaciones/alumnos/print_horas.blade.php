@@ -8,7 +8,7 @@
         </div>
         <div class="row" style="margin-top: 50px">
             <div class="col-xs-12 text-center">
-                <h3>CERTIFICADO DE ESTUDIOS N° C2023 - {{sprintf('%04d',$numero)}}</h3>
+                <h3>CERTIFICADO DE ESTUDIOS N° C2024 - {{sprintf('%04d',$numero)}}</h3>
             </div>
         </div>
         <div class="row" style="margin-top: 10px">
@@ -51,7 +51,7 @@
                     @foreach($cursos->primera_mitad as $curso)
                         <tr>
                             <td class="text-center">{{$curso->curso}}</td>
-                            <td>{{$curso->nombre}}</td>
+                            <td  style="width: 500px !important">{{$curso->nombre}} <small class="text-muted" style="font-size: 7px; white-space: normal  !important">{{$curso->descripcion}}</small></td>
                             <td class="text-center">{{$curso->ciclo}}</td>
                             <td class="text-center">{{$curso->numerocreditos}}</td>
                             <td class="text-center">{{$curso->horasteoria}}</td>
@@ -65,9 +65,9 @@
                 </table>
             </div>
         </div>
-        <div class="row" style="/*background-color: #0b5e79;*/ height: 900px !important; overflow: hidden">
+        <div class="row" style="/*background-color: #0b5e79;*/height: 900px !important; overflow: hidden">
             <div class="col-xs-12">
-                <table class="table table-bordered table-condensed" style="font-size: 11px;">
+                <table class="table table-bordered table-condensed" style="font-size: 11px; width: 100%">
                     <thead>
                     <tr>
                         <th class="text-center">CÓDIGO</th>
@@ -85,7 +85,7 @@
                     @foreach($cursos->segunda_mitad as $curso)
                         <tr>
                             <td class="text-center">{{$curso->curso}}</td>
-                            <td>{{$curso->nombre}}</td>
+                            <td  style="width: 500px !important">{{$curso->nombre}} <small class="text-muted" style="font-size: 7px; white-space: normal  !important">{{$curso->descripcion}}</small></td>
                             <td class="text-center">{{$curso->ciclo}}</td>
                             <td class="text-center">{{$curso->numerocreditos}}</td>
                             <td class="text-center">{{$curso->horasteoria}}</td>
@@ -120,22 +120,19 @@
         </div>
         <hr>
         <div class="row">
-            <div class="col-xs-5">
+            <div class="col-xs-6">
                 <p><b>TOTAL DE CRÉDITOS APROBADOS:</b></p>
             </div>
             <div class="col-xs-1">
                 <p><b>{{$cursos_all->sum('numerocreditos')}}</b></p>
             </div>
-            <div class="col-xs-3">
-                <p><b>Total de horas: </b>{{$cursos_all->sum('horasteoria') + $cursos_all->sum('horaspractica')}}</p>
-            </div>
-            <div class="col-xs-2 text-right">
+            <div class="col-xs-5 text-right">
                 {{--{{Carbon::now()->formatLocalized('%d de %B de %Y')}}--}}
                 <p>Huaraz, {{Carbon::now()->format('d/m/Y')}}</p>
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-5">
+            <div class="col-xs-6">
                 <p><b>PROMEDIO PONDERADO DE CURSOS APROBADOS:</b></p>
             </div>
             <div class="col-xs-1">
@@ -144,8 +141,8 @@
         </div>
         <div class="row" style="margin-top: 55px">
             <div class="col-xs-5 text-center" style="border-top: 1px solid">
-                Mag. Nélida Rosario Broncano Osorio
-                <br> <span class="signature-subtitle">Secretaria General</span>
+                Dr. Marco Antonio Silva Lindo
+                <br> <span class="signature-subtitle">Vicerrector Académico</span>
             </div>
             <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
                 Ms. Erick Giovanny Flores Chacón
@@ -160,17 +157,30 @@
                         class="signature-subtitle">Directora de Registro y Certificación Académica</span>
             </div>
         </div>
-        <div class="row" style="margin-top: 30px">
-            <div class="col-xs-9"  style="font-size: 10px">
+        <div class="row" style="margin-top: 30px" style="vertical-align: middle">
+            <!--div class="col-xs-9"  style="font-size: 10px">
                 <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span
                             class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
                 </div>
-            </div>
-            <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
-                Mag. Eva Delfina Zarzosa Márquez
-                <br> <span class="signature-subtitle">Secretario General</span>
             </div-->
-            <div class="col-xs-3 pad-no mar-no text-right">
+            <div class="col-xs-8 text-right" style="padding-top: 25px">
+                <div class="row mar-no pad-no">
+                    <div class="col-xs-6 mar-no pad-no text-nowrap">
+                        <div style="padding-top: 75px; font-size: 10px; vertical-align: bottom">
+                            Puede verificar la validez de este certificado en la siguiente url: </b><span
+                            class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
+                        </div>
+
+                    </div>
+                    <div class="col-xs-6 mar-no pad-no text-center">
+                        <div style="border-top: 1px solid">
+                            Mag. Nélida Rosario Broncano Osorio
+                            <br> <span class="signature-subtitle">Secretaria General de la UNASAM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-4 pad-no mar-no text-right">
                 <div style="margin-bottom: 0">{!! QrCode::errorCorrection('L')->margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
             </div>
         </div>

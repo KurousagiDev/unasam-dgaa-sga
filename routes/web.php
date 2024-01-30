@@ -174,7 +174,7 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
  * Planes de estudio
  */
 Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
-
+    
     Route::get('plan/emergencia', 'Web\PlanEstudios\PlanesController@emergencia')->name('plan_estudios.plan.emergencia');
     
     Route::resource('plan', 'Web\PlanEstudios\PlanesController');
@@ -199,11 +199,11 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/coherencia', 'Web\PlanEstudios\PlanesController@coherencia')->name('plan_estudios.plan.coherencia');
     Route::get('plan/{plan}/valoracion', 'Web\PlanEstudios\PlanesController@valoracion')->name('plan_estudios.plan.valoracion');
     /** Departamentos */
-
+    
     Route::resource('departamento.cursos', 'Web\PlanEstudios\Departamento\CursosController');
     Route::post('cursos/{curso}/observaciones_sumilla', 'Web\PlanEstudios\Departamento\CursosController@guardarObservaciones')->name('plan_estudios.cursos.observaciones_sumilla');
     Route::delete('observaciones_sumilla/{observacion}', 'Web\PlanEstudios\Departamento\CursosController@eliminarObservacion')->name('plan_estudios.observaciones_sumilla.delete');
-
+    
     /**Temporales**/
     Route::get('plan/{plan}/diagnostico', 'Web\PlanEstudios\PlanesController@diagnostico')->name('plan_estudios.plan.diagnostico');
     Route::get('plan/{plan}/areas_formacion', 'Web\PlanEstudios\PlanesController@areasFormacion')->name('plan_estudios.plan.areas_formacion');
@@ -212,9 +212,13 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/perfil_docente', 'Web\PlanEstudios\PlanesController@perfilDocente')->name('plan_estudios.plan.perfil_docente');
     //Route::get('plan/{plan}/graduacion', 'Web\PlanEstudios\PlanesController@graduacion')->name('plan_estudios.plan.graduacion');
     //Route::get('plan/{plan}/recursos', 'Web\PlanEstudios\PlanesController@recursos')->name('plan_estudios.plan.recursos');
-
-
-
+    
+    
+    
+});
+Route::group(['prefix' => 'pronabec', 'middleware' => ['web', 'auth:admin']], function () {
+    Route::get('cursos_dictados', 'Web\Pronabec\CursosDictadosController@index')->name('pronabec.cursos_dictados.index');
+    Route::get('cursos_dictados/reporte', 'Web\Pronabec\CursosDictadosController@show')->name('pronabec.cursos_dictados.show');
 });
 
 /**

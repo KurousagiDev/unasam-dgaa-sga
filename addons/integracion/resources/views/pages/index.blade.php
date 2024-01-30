@@ -63,30 +63,8 @@
                     los datos de cada estudiante sean compartidos entre este sistema y el SGA.', 'url' => route('integracion.comedor.index'), 'link' => 'https://siscom.unasam.edu.pe/auth/login']) 
                 </div>
                 <div class="col-12 col-md-4 d-flex align-items-stretch">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-12">
-                                    <h3 class="card-title">Sistema de fichas socioeconómicas</h3>
-                                </div>
-                                <div class="col-12 text-center">
-                                    <div class="h1 my-4">
-                                        <i class="psi-medicine display-2 text-head text-opacity-20"></i>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="d-block text-muted mb-3">
-                                        El Sistema de fichas socioeconómicas e historias clínicas DBU UNASAM se creó con la conexión al SGA en mente. Los datos son enviados y recibidos de forma segura
-                                        mediante token de acceso y API REST.
-                                    </div>
-                                </div>
-                                <div class="col-12 text-center">
-                                    <a class="btn btn-outline-primary" target="_blank" href="{{ route('integracion.egresados.index') }}">Ver APIs</a>
-                                    <a class="btn btn-primary" target="_blank" href="https://dbufichas.unasam.edu.pe/home">Ir al sistema</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    @include('integracion::widgets.card_sistema', ['titulo' => 'Sistema de Fichas Socioeconómicas', 'icon' => 'psi-medicine', 'descripcion' => 'El Sistema de fichas socioeconómicas e historias clínicas DBU UNASAM se creó con la conexión al SGA en mente. Los datos son enviados y recibidos de forma segura
+                    mediante token de acceso y API REST.', 'url' => route('integracion.fichas.index'), 'link' => 'https://dbufichas.unasam.edu.pe/home']) 
                 </div>
                 <div class="col-12 col-md-4 d-flex align-items-stretch">
                     @include('integracion::widgets.card_sistema', ['titulo' => 'Campus Virtual de Aprendizaje', 'icon' => 'psi-digital-drawing', 'descripcion' => 'El Campus Virtual de Aprendizaje está conectado al SGA para la migración semestral de datos al inicio de cada semestre. Ahora también está conectado para la
@@ -94,7 +72,7 @@
                 </div>
                 <div class="col-12 col-md-4 d-flex align-items-stretch">
                     @include('integracion::widgets.card_sistema', ['titulo' => 'Tesorería', 'icon' => 'psi-bank', 'descripcion' => 'El sistema de tesorería está vinculado al SGA a nivel de los estudiantes y directores de escuela. Tienen comunicación constante para la obtención de datos del
-                    historial académico de los estudiantes y la obtención de los recibos de pago de matrícula, certificados y otros', 'url' => route('integracion.tesoreria.index'), 'link' => 'https://sisrecaudacion.unasam.edu.pe', 'color' => 'warning']) 
+                    historial académico de los estudiantes y la obtención de los recibos de pago de matrícula, certificados y otros.', 'url' => route('integracion.tesoreria.index'), 'link' => 'https://sisrecaudacion.unasam.edu.pe', 'color' => 'warning']) 
                 </div>
             </div>
             <div class="row">

@@ -85,7 +85,7 @@ class VoucherPolicy
         return $usuario->getId() === $voucher->alumno_id;
     }
 
-    public function before($usuario, $ability)
+    public function before($usuario)
     {
         if ($usuario->administrador()) {
             return true;

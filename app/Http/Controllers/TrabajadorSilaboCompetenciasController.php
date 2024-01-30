@@ -376,7 +376,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
             $unidad->delete();
         }
         foreach ($semanas_eliminadas as $eliminada){
-            $semana=UnidadSemana::findOrFail($eliminada->id);
+            $semana=UnidadSemana::findOrFail($eliminada['id']);
             $semana->delete();
         }
         

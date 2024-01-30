@@ -68,7 +68,7 @@
                 </div>
                 <div class="col-12 col-md-4 d-flex align-items-stretch">
                     @include('integracion::widgets.card_sistema', ['titulo' => 'Tesorería', 'icon' => 'psi-bank', 'descripcion' => 'El sistema de tesorería está vinculado al SGA a nivel de los estudiantes y directores de escuela. Tienen comunicación constante para la obtención de datos del
-                    historial académico de los estudiantes y la obtención de los recibos de pago de matrícula, certificados y otros', 'url' => route('integracion.tesoreria.escuela.index'), 'link' => 'https://sisrecaudacion.unasam.edu.pe', 'color' => 'warning']) 
+                    historial académico de los estudiantes y la obtención de los recibos de pago de matrícula, certificados y otros.', 'url' => route('integracion.tesoreria.escuela.index'), 'link' => 'https://sisrecaudacion.unasam.edu.pe', 'color' => 'warning']) 
                 </div>
             </div>
         </div>

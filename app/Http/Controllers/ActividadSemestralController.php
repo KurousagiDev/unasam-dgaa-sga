@@ -48,7 +48,7 @@ class ActividadSemestralController extends Controller
             abort(403);
         }
         $semestre = $this->inicializarSemestre($request);
-       // $semestre = '2022-2';
+      //  $semestre = '2023-1';
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga_horas_reales ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             $semestre, 'C', $trabajador->Trabajador, 'N')));
         //  dd($cursos);
@@ -110,8 +110,10 @@ class ActividadSemestralController extends Controller
      */
     public function show(Request $request, Trabajador $trabajador, $id)
     {
-        $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->orderBy('created_at','DESC')->firstOrFail();
-        $semestre = $actividad_semestre->semestre;
+        $semestre = $this->inicializarSemestre($request);
+
+        $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->where('semestre', $semestre)->orderBy('created_at','DESC')->firstOrFail();
+        //$semestre = $actividad_semestre->semestre;
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             $semestre, 'C', $trabajador->Trabajador, 'N')));
         //dd($cursos);

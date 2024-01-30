@@ -13,10 +13,10 @@ use App\Semestre;
 use Carbon\Carbon;
 use DB;
 use App\Traits\AsignaVariables;
-use App\Http\Requests\EscuelaRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 
 class Horario2Controller extends Controller
 {
@@ -36,7 +36,7 @@ class Horario2Controller extends Controller
     public function index(Escuela $escuela, Request $request)
     {
         if (!user()->administrador()) {
-
+            
         }
         $semestre = $this->inicializarSemestreAdelantado($request);
         $sede = $this->inicializarSede($request);
@@ -45,8 +45,13 @@ class Horario2Controller extends Controller
             $sede, $escuela->escuela_id, $semestre
         ]));
 
-        if (user()->esJefeLaboratorio()) {
+        if (user()->esJefeLaboratorio() /*  || user()->getId() == 66COORCIENCIAS */ ) {
+        
             $laboratorio = $this->asignarVariable('laboratorio', user()->laboratorios()->first() ? user()->laboratorios()->first()->id : 0, $request);
+           /* if(user()->getId() == 66){
+                $laboratorio = 0;
+            }         
+*/
             $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_horario_lista_cursos_laboratorio ?,?,?,?', [
                 $sede, $escuela->escuela_id, $semestre, $laboratorio
             ]));
@@ -144,7 +149,7 @@ class Horario2Controller extends Controller
                 ->distinct('CargaLectivaZet.Horario')
                 ->get()
                 ->count();
-            if ($horas_por_dia + 1 > 5) {
+            if ($horas_por_dia + 1 > 10) {
                 $sin_errores = false;
                 $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.';
             }

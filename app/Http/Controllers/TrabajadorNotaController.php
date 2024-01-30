@@ -240,7 +240,7 @@ class TrabajadorNotaController extends Controller
     {
         $formulas = Formula::where('curso_programado_id', $cursoProgramado)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
-
+        
         $curso = CursoProgramado::find($cursoProgramado);
         if (guard() == 'docente') {
             if ($curso->TrabajadorTeoria != user()->getId()) {

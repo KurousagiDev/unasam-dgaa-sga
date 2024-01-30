@@ -39,7 +39,7 @@ class PlanPolicy
         }
         if ($guard === 'admin') {
             if($plan->id >= 30){
-                return false;
+               // return false;
             }
             return $usuario->escuelas->contains('id', $plan->escuela_id);
         }
@@ -65,14 +65,14 @@ class PlanPolicy
         }
         if ($guard === 'admin') {
             if($plan->id >= 30){
-                return false;
+               // return false;
             }
             return $usuario->escuelas->contains('id', $plan->escuela_id);
         }
         return false;
     }
 
-    public function before($user, $ability)
+    public function before($user)
     {
         if ($user->administrador_general()) {
             return true;

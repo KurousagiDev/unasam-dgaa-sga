@@ -134,11 +134,12 @@ class TrabajadorController extends Controller
             config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')))->groupBy('curso');
 
         $cursos = $this->asignarColores($cursos);
+        $semestre = $this->inicializarSemestre($request);
 
         $actividad_semestre = collect([]);
 
         if ($trabajador->actividad_semestral(config('settings')->semestre)->first()) {
-            $actividad_semestre = $trabajador->actividad_semestral(config('settings')->semestre)->first()->contenido;
+            $actividad_semestre = $trabajador->actividad_semestral($semestre)->first()->contenido;
             $actividad_semestre = collect(json_decode($actividad_semestre));
 
             $actividad_semestre = $actividad_semestre['actividad']->horas;

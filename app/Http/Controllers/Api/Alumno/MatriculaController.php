@@ -145,7 +145,16 @@ class MatriculaController extends Controller
         }
 
         $valida_matricula = $this->revisaValidadMatricula($alumno, $request, $semestre, $promedios);
-
+        if (!$valida_matricula->estado) {
+            $alumno->errores_matricula()->create([
+                'semestre' => $semestre,
+                'tipo' => 'Otro',
+                'detalle' => $request->get('curso') . '-' . decode($valida_matricula->mensaje)
+            ]);
+            return response([
+                'message' => $valida_matricula->mensaje
+            ], 403);
+        }
         if ($alumno->rendimientosSinCurricula($semestre)->get()->count() >= config('settings.numero_maximo_cursos') && !$sin_restricciones_capacidad) {
             return response([
                 'message' => 'No puede matricularse a más de ' . $alumno->rendimientosSinCurricula($semestre)->get()->count() . ' cursos'
@@ -523,9 +532,9 @@ class MatriculaController extends Controller
      */
     private function revisaValidadMatricula(Alumno $alumno, MatriculaRequest $request, $semestre, $promedios)
     {
-        $valida_matricula = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_valida_matricula ?,?,?,?,?,?", [
+        $valida_matricula = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_valida_matricula ?,?,?,?,?,?,?", [
             $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre, $alumno->getId(),
-            $promedios->creditos_posibles
+            $promedios->creditos_posibles, config('settings.horas_maximas')
         ]))->first();
 
         $valida_matricula->mensaje = encode($valida_matricula->mensaje);

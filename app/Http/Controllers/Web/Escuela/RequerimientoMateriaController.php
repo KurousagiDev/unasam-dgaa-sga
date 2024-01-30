@@ -59,7 +59,6 @@ class RequerimientoMateriaController extends Controller
                 ->stream('Requerimientos de materias - ' . $escuela->nombre . ' - ' . $semestre . '.pdf');
         }
 
-
         return view('app.escuela.requerimiento.index', compact('escuela', 'semestre', 'escuelas', 'semestres', 'curriculas', 'curricula'));
     }
 

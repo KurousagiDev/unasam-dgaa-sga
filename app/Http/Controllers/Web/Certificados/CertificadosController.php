@@ -17,7 +17,7 @@ class CertificadosController extends Controller
 
     public function getAll()
     {
-        $certificados = Certificado::where('tipo', 'pregrado_2023')->latest()->get();
+        $certificados = Certificado::where('tipo', 'pregrado_2024')->latest()->get();
         return view('certificaciones.alumnos.all', compact('certificados'));
     }
 
@@ -75,7 +75,7 @@ class CertificadosController extends Controller
 
     public function show(Alumno $alumno)
     {
-        $numero = Certificado::where('tipo', 'pregrado_2023')->max('numero') + 1;
+        $numero = Certificado::where('tipo', 'pregrado_2024')->max('numero') + 1;
 
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
@@ -89,7 +89,13 @@ class CertificadosController extends Controller
     {
         $numero = $request->get('numero');
 
-        $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
+        $procedimiento = 'kw_certificado_show';
+
+        if ($request->has('con_equivalencias') && $request->get('con_equivalencias') == 'true') {
+            $procedimiento = 'kw_certificado_show_equivalencias';
+        }
+
+        $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.' . $procedimiento . ' ?,?', [$alumno->alumno, $alumno->escuela->id]);
         $cursos_all = $this->convierteConsultaAObjeto($cursos_all)->values();
 
         $cursos_all->map(function ($c, $i) {
@@ -106,7 +112,7 @@ class CertificadosController extends Controller
         $certificado->alumno_id = $alumno->id;
         $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
         $certificado->numero = $numero;
-        $certificado->tipo = 'pregrado_2023';
+        $certificado->tipo = 'pregrado_2024';
         $certificado->nivel = 'pregrado';
         $certificado->anio = config('settings.anio');
         $certificado->cursos = $cursos->count();

@@ -137,6 +137,58 @@ class CumplimientoController extends Controller
         ];
     }
 
+    
+    public function indexExport($departamento_academico, Request $request)
+    {
+        $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $docentes = Trabajador::conCarga($semestre)->select('Trabajador.Trabajador', 'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto as nombre_completo')
+           /* ->where('DepartamentoAcademico', $departamento_academico->id)*/->distinct()
+            ->with(['cursoprogramado' => function ($q) use ($semestre) {
+                return $q->select(
+                    'Escuela.Descripcion as nombre_escuela',
+                    'Curso.Curso as codigo_curso',
+                    'Curso.Nombre as nombre_curso',
+                    'CursoProgramado.Seccion as seccion',
+                    'CursoProgramado.TrabajadorTeoria',
+                    'CursoProgramado.CursoProgramado'
+                )
+                    ->join('Curso', function ($join) {
+                        $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
+                        $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
+                        $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
+                    })
+                    ->join('Escuela', 'Escuela.Escuela', '=', 'CursoProgramado.Escuela')
+                    ->where('CursoProgramado.Semestre', $semestre);
+            }, 'cursoprogramado.formulas_ingresables' => function ($q) {
+                return $q->withCount('notas_ingresadas');
+            }])->get();
+
+        $docentes->map(function ($docente) {
+            $docente->cursoprogramado->map(function ($curso) {
+                $curso->formulas_hasta_hoy = $curso->formulas_ingresables/*->where('es_en_el_futuro', false)*/->values();
+                $curso->total_formulas = $curso->formulas_hasta_hoy->count();
+                $curso->total_formulas_con_notas = $curso->formulas_hasta_hoy->filter(function ($q) {
+                    return $q->notas_ingresadas_count > 0;
+                })->count();
+                $curso->porcentaje = round(100 * $curso->total_formulas_con_notas / max($curso->total_formulas, 1), 2);
+
+                return $curso;
+            });
+
+            $docente->total_formulas = $docente->cursoprogramado->sum('total_formulas');
+            $docente->total_formulas_con_notas = $docente->cursoprogramado->sum('total_formulas_con_notas');
+            $docente->porcentaje = round(100 * $docente->total_formulas_con_notas / max($docente->total_formulas, 1), 2);
+            return $docente;
+        });
+
+        return [
+            'docentes' => $docentes,
+            'semestre' => Semestre::findOrFail($semestre),
+            'departamento' => $departamento_academico
+        ];
+    }
+
     public function indexNotasTodo(Request $request)
     {
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
