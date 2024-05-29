@@ -248,9 +248,9 @@ class PreMatriculaController extends Controller
 
     private function revisaValidadMatricula(Alumno $alumno, MatriculaRequest $request, $semestre, $promedios)
     {
-        $valida_matricula = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_valida_matricula ?,?,?,?,?,?", [
+        $valida_matricula = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_valida_matricula ?,?,?,?,?,?,?", [
             $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre, $alumno->getId(),
-            $promedios->creditos_posibles
+            $promedios->creditos_posibles, config('settings.horas_maximas')
         ]))->first();
 
         $valida_matricula->mensaje = encode($valida_matricula->mensaje);

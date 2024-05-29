@@ -64,6 +64,10 @@ return [
             'driver' => 'local',
             'root' => public_path('res/dnis_actualizados'),
         ],
+        'vouchers' => [
+            'driver' => 'local',
+            'root' => public_path('res/vouchers'),
+        ],
         'public' => [
             'driver' => 'local',
             'root' => public_path('res'),

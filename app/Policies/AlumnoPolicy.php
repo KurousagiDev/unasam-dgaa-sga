@@ -109,7 +109,7 @@ class AlumnoPolicy
         $permitido = $permitido &&  (!!$estado && $estado->puede_matricularse);
 
         if (guard() == 'admin') {
-            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && (config('settings.matricula') || config('settings.matricula_extemporanea'));
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && $permitido && (config('settings.matricula') || config('settings.matricula_extemporanea'));
         }
         if (guard() == 'docente') {
             return false;
@@ -240,9 +240,19 @@ class AlumnoPolicy
 
         if (guard() === 'alumno') {
             $permiso = $usuario == $alumno && $puede_ver_ficha;
+
+            if ($alumno->es_ingresante){
+                $permiso = $usuario == $alumno;
+            }
         }
         if (guard() == 'admin') {
             $permiso = $usuario->escuelas->contains('id', (int)$alumno->Escuela) && $puede_ver_ficha;
+
+            
+            if ($alumno->es_ingresante){
+                $permiso = $usuario->escuelas->contains('id', (int)$alumno->Escuela);
+            }
+
         }
 
         if (!$permiso) {

@@ -149,7 +149,7 @@ class Horario2Controller extends Controller
                 ->distinct('CargaLectivaZet.Horario')
                 ->get()
                 ->count();
-            if ($horas_por_dia + 1 > 10) {
+            if ($horas_por_dia + 1 > 6) {
                 $sin_errores = false;
                 $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.';
             }
@@ -272,7 +272,7 @@ class Horario2Controller extends Controller
         $escuelas_usuario = user()->escuelas()->pluck('escuelas.escuela_id');
 
         if (user()->id == 66) {
-            $escuelas_usuario = Escuela::get()->pluck('escuela_id');
+          //  $escuelas_usuario = Escuela::get()->pluck('escuela_id');
         }
 
         $cargas_a_eliminar = json_encode(CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->get());

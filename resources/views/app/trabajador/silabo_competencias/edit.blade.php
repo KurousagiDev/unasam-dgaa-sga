@@ -636,7 +636,8 @@
             methods: {
 
                 obtenerSilabo: function () {
-                    this.$http.get('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/{{$cursoprogramado->CursoProgramado}}/mandarSilabo')
+                let tra = "{!!$trabajador->Trabajador!!}";
+                    this.$http.get('/trabajador/'+tra+'/silabo_competencias/{{$cursoprogramado->CursoProgramado}}/mandarSilabo')
                         .then(function (response) {
                             this.silabo = response.data.silabo;
                             this.silabo.tipocompetencia = response.data.silabo.tipoCompetencia;

@@ -43,6 +43,7 @@ require 'web/administradores.php';
 require 'web/reportes.php';
 
 
+
 /**
  * Trabajadores.
  */
@@ -272,11 +273,14 @@ Route::get('contancia_meritos/{orden}', 'AlumnoController@constanciaVerificaPron
 Route::get('auth/login', 'Auth\AuthController@authLogin');
 Route::get('auth/callback', 'Auth\AuthController@authCallback');
 
+
+Route::get('auth/palestra/login', 'Auth\PalestraController@login');
+//Route::post('auth/palestra/login', 'Auth\PalestraController@login');
+
 /** END OAuth */
  /**
   * Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'calidad']], function () {
- Route::resource('proceso', 'Web\Calidad\ProcesosController');
- Route::resource('proceso.indicador', 'Web\Calidad\Procesos\IndicadoresController');
- });
-
+  *  Route::resource('proceso', 'Web\Calidad\ProcesosController');
+  *  Route::resource('proceso.indicador', 'Web\Calidad\Procesos\IndicadoresController');
+  *  });
   */

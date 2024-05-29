@@ -56,6 +56,9 @@ class TrabajadorController extends Controller
      */
     public function show(Trabajador $trabajador)
     {
+        if (!config('settings.ver_cargas')) {
+            abort(403,'Suspendido temporalmente.');
+        }
         $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')))->groupBy('curso');
 

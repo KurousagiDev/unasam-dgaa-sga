@@ -95,8 +95,8 @@ class PosgradoController extends Controller
         ];
 
         return view('certificaciones.posgrado.show', compact('alumno', 'cursos', 'numero', 'resumen'));
-        return PDF::loadView('certificaciones.posgrado.show', compact('alumno', 'cursos', 'numero'))
-            ->setOption('margin-bottom', '5')->setPaper('A4')->stream();
+ /*       return PDF::loadView('certificaciones.posgrado.show', compact('alumno', 'cursos', 'numero'))
+            ->setOption('margin-bottom', '5')->setPaper('A4')->stream();*/
     }
 
     public function imprimir(Alumno $alumno, Request $request)

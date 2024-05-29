@@ -61,7 +61,9 @@
     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()),
         'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
-        @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
+        @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.index', user()->departamentos()->first()),
+       'icon' => 'ti-ruler-pencil', 'text' => 'Ver supervisiones', 'is_title' => true])
+        @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_s04_create', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
        'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
             'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
@@ -91,11 +93,5 @@
     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Programación de horarios', 'is_title' => true])
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_plancurricular_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()),'icon' => 'ti-agenda', 'text' => 'Planes curriculares', 'is_title' => true])
-    </ul>
-</div>
-<div class="mainnav__categoriy py-3">
-    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Supervisiones</h6>
-    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
-        @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s07.index'), 'text' => 'Formatos S07', 'is_title' => false])
     </ul>
 </div>

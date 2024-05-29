@@ -2,49 +2,36 @@
 
 namespace App\Http\Controllers;
 
+use DB;
+use App\Foto;
+use App\Alumno;
+use App\Silabo;
 use App\Escuela;
 use App\Formula;
-use App\Foto;
-use App\Rendimiento;
 use App\Semestre;
-use App\Silabo;
-use App\Alumno;
-use DB;
-use Illuminate\Http\Request;
-
+use Carbon\Carbon;
+use App\Rendimiento;
 use App\Http\Requests;
+
+use Illuminate\Http\Request;
+use Chumper\Zipper\Facades\Zipper;
+use Illuminate\Support\Facades\Storage;
 
 class ReporteEscuelaController extends Controller
 {
     public function desaprobados(Request $request)
     {
-        if ($request->wantsJson() || $request->ajax()) {
-            $veces = $request->has('veces') ? $request->get('veces') : 3;
-            $escuela = $request->has('escuela') ? $request->get('escuela') : '25';
-            $solo_matriculados = $request->has('matriculados') ? $request->get('matriculados') == 'true' : false;
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas();
 
-            $alumnos = $this->getAlumnosDesaprobadosVeces($escuela, $veces);
+        $semestre = $this->inicializarSemestre($request);
 
-            array_map(function ($alumno) {
-                $alumno->nombres = encode($alumno->nombres);
-                $alumno->curso = encode($alumno->curso);
-                $alumno->esta_matriculado = !Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2017-2')
-                    ->where('curso', $alumno->codigo_curso)->get()->isEmpty();
-                return $alumno;
-            }, $alumnos);
-            if ($solo_matriculados) {
-                $alumnos = collect($alumnos);
-                return response([
-                    'alumnos' => $alumnos->whereLoose('esta_matriculado', true)->flatten()
-                ], 200);
-            }
-            // dd($alumnos);
+        $escuela = $request->has('escuela') ? $request->get('escuela') : $escuelas->first()->id;
+        $escuela = Escuela::findOrFail($escuela);
 
-            return response([
-                'alumnos' => $alumnos
-            ], 200);
-        }
-        return view('pages.reportes.veces')->withEscuelas(user()->escuelas);
+        $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_reportes_alumnmos_riesgo_academico ?, ?', [$semestre, $escuela->id]);
+        $alumnos = $this->convierteConsultaAObjeto($alumnos);
+
+        return view('pages.reportes.veces', compact('escuelas', 'escuela', 'semestres', 'semestre', 'alumnos'));
     }
 
     public function alumnos_escuela(Request $request)
@@ -87,7 +74,7 @@ class ReporteEscuelaController extends Controller
 
         $revisado = $request->has('revisado') ? $request->get('revisado') : '0';
         $correcto = $request->has('correcto') ? $request->get('correcto') : '0';
-//->where('foto_correcta', $correcto)
+        //->where('foto_correcta', $correcto)
         $alumnos = Foto::where('semestre', config('settings')->semestre)
             ->where('alumno_id', 'LIKE', '%' . $criterio . '%')
             ->where('revisado', $revisado)->paginate(20);
@@ -99,6 +86,31 @@ class ReporteEscuelaController extends Controller
             return $alumno;
         });
         return view('pages.admin.fotos_general', compact('alumnos'));
+    }
+    public function recibos(Escuela $escuela, Request $request)
+    {
+        $semestre = $this->inicializarSemestre();
+        $storage = Storage::disk('vouchers');
+
+        $archivos = $storage->allFiles('new');
+        $storage->delete($archivos);
+        
+        $recibos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_vouchers_semestre_index ?,?', [$escuela->id, $semestre]);
+        foreach ($recibos as $recibo) {
+            try {
+                if ($storage->exists($recibo->archivo)) {
+                    $storage->copy($recibo->archivo, 'new/' . $recibo->archivo);
+                }
+            } catch (Exception $e) {
+            }
+        }
+        $name = $request->has('name') ? $request->get('name') : 'recibos - ' . $escuela->nombre . ' - ' . Carbon::now()->timestamp;
+
+        $files = glob('res/vouchers/new/');
+        Zipper::make('res/vouchers/alumnos/' . $name . '/new/' . $name . '.zip')->add($files)->close();
+
+        return redirect('res/vouchers/alumnos/' . $name . '/new/' . $name . '.zip');
+
     }
 
 
@@ -121,7 +133,9 @@ class ReporteEscuelaController extends Controller
     {
         $sede = '01';
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_consolidado_aarobados ?,?,?', [
-            $sede, $semestre, $escuela->escuela_id
+            $sede,
+            $semestre,
+            $escuela->escuela_id
         ]));
 
         $cursos->map(function ($curso) {

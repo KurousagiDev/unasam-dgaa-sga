@@ -33,12 +33,18 @@ class AuthController extends Controller
      *
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function showLoginForm()
+    public function showLoginForm(Request $request)
     {
+        if($request->cookie('laravel_device')){
+            return view('auth.login');
+        }
         return response(view('auth.login'))->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
     }
-    public function showLoginForm2()
+    public function showLoginForm2(Request $request)
     {
+        if($request->cookie('laravel_device')){
+            return view('auth.login2');
+        }
         return response(view('auth.login2'))->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
     }
 
@@ -87,7 +93,6 @@ class AuthController extends Controller
                 'cliente' => $request->header('User-Agent'),
                 'created_at' => Carbon::now()->toDateTimeString()
             ]);
-
 
             return redirect('/');
         }

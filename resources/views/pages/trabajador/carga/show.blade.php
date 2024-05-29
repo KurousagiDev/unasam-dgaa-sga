@@ -43,125 +43,61 @@
                 </p>
             </div>
         </div>
-        <hr>
-        <?php
-        $codigo = '';
-        $totalHT = 0;
-        $totalHP = 0;
-        $counter = 0;
-        $paso = True;
-        $docente = '------';
-        $contadorDocente = 0;
-        ?>
-        @if(!is_null($carga))
-            @foreach($carga as $row)
-                <?php
-                $contadorDocente++;
-                //para separar la carga por cada docente
-                if ($contadorDocente == 1 or ($contadorDocente >= 2 and $docente != $row->trabajador)) {
-                if ($contadorDocente != 1) {
-                ?>
-                <table class="table table-condensed table-bordered">
+        <div class="row">
+            <div class="col-xs-12">
+                
+            <table class="table table-condensed table-bordered">
+                <tbody>
                 <tr>
-                    <td colspan='8'></td>
-                    <td class='rightText bold'>{{$totalHT}}</td>
-                    <td class='rightText bold'>{{$totalHP}}</td>
+                    <th colspan="11">Carga académica <span
+                                class="text-right pull-right">AÑO Y SEMESTRE ACADEMICO: {{config('settings')->semestre}}</span>
+                    </th>
                 </tr>
                 <tr>
-                    <td colspan='5'></td>
-                    <td class="bold" colspan='3'>TOTAL</td>
-                    <td class='bold' colspan="2" style="text-align:center">{{$totalHT+$totalHP}}</td>
-
+                    <th width="3%">N°</th>
+                    <th width="5%"></th>
+                    <th>Cursos asignados</th>
+                    <th width="5%">Ciclo</th>
+                    <th>Escuela</th>
+                    <th width="4%">Cred.</th>
+                    <th width="5%">Sec.</th>
+                    <th width="4%">Grup.</th>
+                    <th width="4%">HT</th>
+                    <th width="6%">HP</th>
+                    <th width="4%">Total</th>
                 </tr>
-                </table>
-                <br>
-                <?php
-                }
-                $codigo = '';
-                $totalHT = 0;
-                $totalHP = 0;
-                $counter = 0;
-                $paso = True;
-                $docente = $row->trabajador;
-                ?>
-                <table class="table table-condensed table-bordered" >
-                    <tr>
-                        <th style='width:80px'>Cod</th>
-                        <th>Curso</th>
-                        <th>Cre</th>
-                        <th>Cic</th>
-                        <th>Escuela</th>
-                        <th>Matr</th>
-                        <th>SecT</th>
-                        <th>SecP</th>
-                        <th>HT</th>
-                        <th>HP</th>
-                    </tr>
-                    <?php
-                    }
-                    $counter++;
-                    $totalHT += $row->horasteoria;
-                    $totalHP += $row->horaspractica;
-                    if ($counter == 1) {
-                        $codigo = $row->codigo;
-                        $paso = False;
-                    }
-                    if ($counter >= 2 and $codigo != $row->codigo) {
-                        $paso = False;
-                        $codigo = $row->codigo;
-                    } else {
-                        $paso = true;
-                        if ($counter == 1)
-                            $paso = False;
-                    }
-                    ?>
-                    @if(!$paso)
+                {{-- */$x=0;/* --}}
+                @foreach($cargas as $curso)
+                    @foreach($curso->cursos as $key=>$hora)
                         <tr>
-                            <td>{{$row->curricula.' '.$row->curso}}</td>
-                            <td>{{encode($row->nombre)}}</td>
-                            <td class='rightText'>{{$row->numerocreditos}}</td>
-                            <td class='rightText'>{{$row->ciclo}}</td>
-                            <td>{{encode($row->escuelita)}}</td>
-                            @if(!is_null($row->tipito))
-                                <td class='rightText'>{{$row->matri}}</td>
+                            @if($key == 0)
+                                <td>0{{$curso->color}}</td>
+                                <td>{{$hora->curso}}</td>
+                                <td>{{encode($hora->nombre)}}</td>
+                                <td class="text-center">{{$hora->ciclo}}</td>
+                                <td>{{encode($hora->escuelita) }}</td>
+                                <td class="text-center">{{$hora->numerocreditos}}</td>
                             @else
-                                <td class='rightText'>{{$row->matriculados}}</td>
+                                <td colspan="6"></td>
                             @endif
-                            <td class='rightText'>{{$row->seccion}}</td>
-                            <td class='rightText'>{{$row->grupo}}</td>
-                            <td class='rightText'>{{$row->horasteoria}}</td>
-                            <td class='rightText'>{{$row->horaspractica}}</td>
+                            <td class="text-center">{{$hora->seccion?:'--'}}</td>
+                            <td class="text-center">{{$hora->grupo?:'--'}}</td>
+                            <td class="text-center">{{$hora->horasteoria?:'--'}}</td>
+                            <td class="text-center" style="white-space: nowrap">{{$hora->horaspractica?:'--'}} ({{$hora->horasreales?:'--'}})</td>
+                            <td class="text-center">{{$hora->horasteoria + $hora->horasreales}}</td>
                         </tr>
-                    @else
-                        <tr>
-                            <td colspan="5"></td>
-                            @if(!is_null($row->tipito))
-                                <td class='rightText'>{{$row->matri}}</td>
-                            @else
-                                <td class='rightText'>{{$row->matriculados}}</td>
-                            @endif
-                            <td class='rightText'>{{$row->seccion}}</td>
-                            <td class='rightText'>{{$row->grupo}}</td>
-                            <td class='rightText'>{{$row->horasteoria}}</td>
-                            <td class='rightText'>{{$row->horaspractica}}</td>
-                        </tr>
-                    @endif
-
                     @endforeach
-                    <tr>
-                        <td colspan='8'></td>
-                        <td class='rightText bold'>{{$totalHT}}</td>
-                        <td class='rightText bold'>{{$totalHP}}</td>
-                    </tr>
-                    <tr>
-                        <td colspan='5'></td>
-                        <td class="bold" colspan='3'>TOTAL</td>
-                        <td class='bold' colspan="2" style="text-align:center">{{$totalHT+$totalHP}}</td>
+                    {{-- */$x = $x + $curso->cursos->sum('horasteoria') + + $curso->cursos->sum('horasreales');/* --}}
+                @endforeach
 
-                    </tr>
-                </table>
-                <br>
-                @endif
+                <tr>
+                    <td colspan="10" class="text-right text-bold">Total de horas asignadas:</td>
+                    <td class="text-center">{{$x}}</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
     </div>
 @endsection
 @section('css')

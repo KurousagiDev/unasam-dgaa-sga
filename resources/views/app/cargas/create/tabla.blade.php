@@ -13,13 +13,13 @@
                 </div>
                 <div class="col-xs-6 pad-no text-thin"> @{{ curso.curricula }} - @{{ curso.codigo }}</div>
                 <div class="col-xs-6 pad-no text-right">
-                    <div class="badge badge-info" v-if="curso.tiene_prioridad"> Prioritario </div>
+                    <div class="badge badge-info" v-if="curso.tiene_prioridad"> Currícula vigente </div>
                     <div class="badge badge-default"> @{{ curso.ciclo_romano }} </div>
                 </div>
             </td>
             <td class="text-center" {!! $clases->curso_filas !!}>@{{ curso.horas_teoria }}</td>
             <td class="text-center" {!! $clases->curso_filas !!}>
-                @{{ curso.horas_practica }}@{{ curso.horas_reales == curso.horas_practica ? '' : ('(' + curso.horas_reales + ')') }}
+                @{{ curso.horas_practica }}@{{ (curso.horas_reales == curso.horas_practica || curso.horas_reales == null)? '' : ('(' + (curso.horas_reales) + ')') }}
             </td>
             <td class="text-center" {!! $clases->curso_filas !!}>@{{ curso.creditos }}</td>
             <td {!! $clases->curso_filas !!} class="text-center">
@@ -32,6 +32,9 @@
                          v-if="curso.alumnos > curso.secciones.length * 40">@{{ curso.alumnos }}</div>
                 </template>
 
+            </td>
+            <td class="text-center text-bold" {!! $clases->curso_filas !!}>
+                @{{curso.ingresantes}}
             </td>
             <td {!! $clases->curso_filas !!}>
                 <button class="btn btn-hover-primary btn-default btn-xs btn-icon add-tooltip"

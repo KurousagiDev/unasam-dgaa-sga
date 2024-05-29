@@ -10,10 +10,10 @@
                             <h4 class="text-thin">Cronograma {{ $semestre }}</h4>
                             <a href="/res/cronogramas/{{ $semestre }}.pdf" target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
-                                VER CRONOGRAMA ADECUADO</a>
+                                VER CRONOGRAMA</a>
                         </div>
                         <div class="col-md-6">
-                            <h4 class="text-thin">Protocolo de gestión académica {{ $semestre }}</h4>
+                            <h4 class="text-thin">Directiva de gestión académica en el semestre {{ $semestre }}</h4>
                             <a href="/res/cronogramas/directiva_{{ $semestre }}.pdf"
                                target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">

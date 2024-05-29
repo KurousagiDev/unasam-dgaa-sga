@@ -12,14 +12,20 @@ class NotaAudit extends Model
     protected $connection = 'sqlsrv';
     protected $table = 'sga.notas';
     protected $fillable = [
-        'alumno_id', 'valor', 'formula_id', 'curso_programado_id', 'usuario_id', 'variable', 'tipo'
+        'alumno_id', 'valor', 'formula_id', 'curso_programado_id', 'usuario_id', 'variable', 'tipo', 'batch'
     ];
 
     protected $casts = [
-        'nombre_alumno' => 'string'
+        'nombre_alumno' => 'string',
+        'created_at' => 'string',
     ];
 
     protected $dates = ['deleted_at'];
+
+    //Date format
+    protected $dateFormat = 'Y-m-d H:i:s';
+
+
     /*
     public function formula()
     {

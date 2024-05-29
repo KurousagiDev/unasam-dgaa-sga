@@ -81,8 +81,8 @@ class CertificadosController extends Controller
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
         return view('certificaciones.alumnos.show', compact('alumno', 'cursos', 'numero'));
-        return PDF::loadView('certificaciones.alumnos.show', compact('alumno', 'cursos', 'numero'))
-            ->setOption('margin-bottom', '5')->setPaper('A4')->stream();
+   /*     return PDF::loadView('certificaciones.alumnos.show', compact('alumno', 'cursos', 'numero'))
+            ->setOption('margin-bottom', '5')->setPaper('A4')->stream();*/
     }
 
     public function imprimir(Alumno $alumno, Request $request)

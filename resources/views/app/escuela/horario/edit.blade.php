@@ -58,7 +58,7 @@
                                class="btn btn-default btn-labeled" target="_blank">
                                 Horario docente
                             </a>
-                            <a :href="'/escuela/' + {{ $escuela->id }} + '/horario/{{ semestre_adelanto() }}?ciclo=' + selecciones.curso.ciclo"
+                            <a :href="'/escuela/' + {{ $escuela->id }} + '/horario/{{ semestre_adelanto() }}?curricula=' + curso.curricula + '&ciclo=' + selecciones.curso.ciclo"
                                class="btn btn-default btn-labeled" target="_blank">
                                 Horario del ciclo
                             </a>
@@ -158,7 +158,7 @@
                                                 <span class="badge badge-info">@{{ curso.ciclo }}</span>
                                             </div>
                                             <div class="media-body">
-                                                <p class="mar-no text-bold">@{{ curso.nombre }}</p>
+                                                <p class="mar-no text-bold">@{{ curso.nombre }} <small class="text-weight-medium">Cur: @{{curso.curricula}}</small>   </p>
                                             </div>
                                             <div class="media-right pos-rel">
                                                 <span class="badge badge-mint">@{{ curso.matriculados }}
@@ -283,5 +283,5 @@
 @endsection
 @section('js')
     <script src="{{ asset('js/plugins/lodash.js') }}"></script>
-    <script src="{{ asset('js/app/escuela/horario.js?901') }}"></script>
+    <script src="{{ asset('js/app/escuela/horario.js?902') }}"></script>
 @endsection

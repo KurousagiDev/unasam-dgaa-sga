@@ -125,8 +125,8 @@
         </div>
         <div class="row" style="margin-top: 55px">
             <div class="col-xs-5 text-center" style="border-top: 1px solid">
-                Dr. Marco Antonio Silva Lindo
-                <br> <span class="signature-subtitle">Vicerrector Académico</span>
+                Dr. Alberto Martín Medina Villacorta
+                <br> <span class="signature-subtitle">Director General de la Oficina General de Estudios</span>
             </div>
             <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
                 Ms. Erick Giovanny Flores Chacón

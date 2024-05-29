@@ -46,10 +46,7 @@
                     <hr>
                     <div class="row">
                         <div class="col-md-8">
-                            <h4>Cursos</h4>
-                        </div>
-                        <div class="col-md-4 text-right">
-                            <button class="btn btn-default" @click="iniciarTabla">Opciones de exportación</button>
+                            <h4>Reporte por docente</h4>
                         </div>
                     </div>
                     <div class="row">
@@ -81,6 +78,11 @@
                         </div>
                     </div>
 
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4>Reporte por curso</h4>
+                        </div>
+                    </div>
                     <div class="row">
 
                         <div class="col-md-12">
@@ -114,6 +116,11 @@
                         </div>
                     </div>
 
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4>Reporte por variable</h4>
+                        </div>
+                    </div>
                     <div class="row">
 
                         <div class="col-md-12">

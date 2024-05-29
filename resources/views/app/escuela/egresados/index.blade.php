@@ -36,12 +36,15 @@
                                             <th rowspan="2">Email</th>
                                             <th colspan="2" class="text-center">Creditos necesarios</th>
                                             <th colspan="2" class="text-center">Creditos aprobados</th>
+                                            <th colspan="2" class="text-center">Promedios</th>
                                         </tr>
                                         <tr>
                                             <th class="text-center">Obligatorios</th>
                                             <th class="text-center">Electivos</th>
                                             <th class="text-center">Obligatorios</th>
                                             <th class="text-center">Electivos</th>
+                                            <th class="text-center">Ponderado</th>
+                                            <th class="text-center">Semestre</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -54,6 +57,8 @@
                                                 <td class="text-center">{{ $egresado->electivos_aprobados }}</td>
                                                 <td class="text-center">{{ $egresado->obligatorios_necesarios }}</td>
                                                 <td class="text-center">{{ $egresado->electivos_necesarios }}</td>
+                                                <td class="text-center">{{ $egresado->promedio_ponderado }}</td>
+                                                <td class="text-center">{{ $egresado->promedio_semestre }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>

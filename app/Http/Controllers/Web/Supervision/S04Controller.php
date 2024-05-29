@@ -34,7 +34,6 @@ class S04Controller extends Controller
 
            $docentes = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_docentes_index ?,?', [$departamento->id, $semestre]);
 
-           dd($docentes);
            return view('supervisiones.s04.index', compact('docentes'));
         */
         $departamento = DepartamentoAcademico::findOrFail($departamento);
@@ -42,6 +41,7 @@ class S04Controller extends Controller
         $supervisiones = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_s04_index ?,?', [$departamento->id, $semestre]);
         $supervisiones = $this->convierteConsultaAObjeto($supervisiones);
         list($departamentos, $semestres) = $this->inicializarSelectorDepartamentos();
+        $departamentos = $departamentos->whereInLoose('id', S04::select('departamento_id')->distinct()->get()->pluck('departamento_id')->toArray());
         return view('supervisiones.s04.index', compact('supervisiones', 'semestre', 'departamentos', 'semestres','departamento'));
 
 

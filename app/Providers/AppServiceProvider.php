@@ -24,6 +24,7 @@ class AppServiceProvider extends ServiceProvider
         setlocale(LC_TIME, config('app.locale_carbon'));
 
         View::addNamespace('integracion', realpath(base_path('addons/integracion/resources/views')));
+        View::addNamespace('auditoria', realpath(base_path('addons/auditoria/resources/views')));
         /*
         if (!Collection::hasMacro('paginate')) {
 

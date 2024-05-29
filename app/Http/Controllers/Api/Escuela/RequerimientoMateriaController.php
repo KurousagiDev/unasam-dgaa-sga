@@ -67,6 +67,10 @@ class RequerimientoMateriaController extends Controller
            // $mensaje = 'El periodo de solicitudes ha terminado';
            // return response(compact('mensaje'), 403);
         }
+        if (user()->id == 97) {
+            $mensaje = 'No se pueden hacer cambios';
+            return response(compact('mensaje'), 403);
+        }
 
         $curso = Curso::where('id', $request->get('id'))->firstOrFail();
         if ($escuela->escuela_id != $curso->Escuela) {

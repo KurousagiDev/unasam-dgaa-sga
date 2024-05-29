@@ -15,7 +15,7 @@ class EgresadosController extends Controller
         return $estudiantes;
     }
     public function matriculadosTodo(Request $request)
-    {
+    {       
         $estudiantes = DB::connection('sqlsrv')->select('EXEC indicadores.usako_integracion_api_egresados_estudiantes', []);
         $estudiantes = $this->convierteConsultaAObjeto($estudiantes);
         return $estudiantes;

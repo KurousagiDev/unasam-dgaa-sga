@@ -22,5 +22,8 @@
 		@if(!isset($tesoreria) || $tesoreria)
 			@include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plan_estudios', 'url' => '/plan_estudios/plan', 'icon' => 'pli-books', 'text' => 'Planes curriculares'])
 		@endif
+		@if(!isset($palestra) || $palestra)
+			@include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plan_estudios', 'url' => '/auth/palestra/login', 'icon' => 'pli-full-view', 'text' => 'Palestra'])
+		@endif
 	</ul>
 </div>

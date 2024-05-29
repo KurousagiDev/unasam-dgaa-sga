@@ -295,6 +295,10 @@ class Trabajador extends Authenticatable
         }
         return $this->hasMany(Docente::class, 'trabajador', 'Trabajador');
     }
+    public function docentes()
+    {
+        return $this->hasMany(Docente::class, 'trabajador', 'Trabajador');
+    }
 
     /*
      * Retorna las declaraciones de actividad semestral (40 horas) de los docentes.

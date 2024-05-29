@@ -152,7 +152,7 @@ class MatriculaController extends Controller
     public function apiMontoMatricula($dni)
     {
         $semestre = $this->inicializarSemestre();
-
+        $semestre = '2024-1';
         $alumno = Alumno::where('alumnos.Dni', $dni)->firstOrFail();
 
         $total_pago = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_calcula_monto_matricula_semestre_dni ?, ?', [$dni, $semestre]);

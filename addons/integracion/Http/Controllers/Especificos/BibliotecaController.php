@@ -19,7 +19,7 @@ class BibliotecaController extends Controller
     {
         $estudiantes = DB::connection('sqlsrv')->select('EXEC indicadores.usako_integracion_api_biblioteca_matriculado ?', [$dni]);
         $estudiantes = $this->convierteConsultaAObjeto($estudiantes);
-        return count($estudiantes) > 0 ? $estudiantes[0] : null;
+        return count($estudiantes) > 0 ? json_encode($estudiantes[0]) : '';
     }
 
     public function escuela($escuela, Request $request)

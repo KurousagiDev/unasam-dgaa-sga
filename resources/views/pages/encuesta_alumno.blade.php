@@ -52,11 +52,11 @@
                         </div>
                     </div>
                     <form action="{{ route('lectura.store') }}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="46">
+                        <input type="hidden" name="anuncio_id" value="47">
                         {{ csrf_field() }}
                         <div class="row">
                             <div class="col-12">
-                                <iframe src="https://forms.office.com/pages/responsepage.aspx?id=CTvSxQGv7EqrdHpdHaAQhLwSuUM1kMpFmMwBpPmifR1UQjExOEExVFFMRDVWQzRHNFhONTc3RDA1QS4u" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <iframe src="https://forms.office.com/pages/responsepage.aspx?id=CTvSxQGv7EqrdHpdHaAQhFV0uuVhzPxKqgXXHax8EGJUMUMwTkJPM0YxSlNVSTBHVkoyS0JYUkNYOS4u" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                                 <!--iframe src="https://unmsm.online/redcap/surveys/?s=AF8LTTHDRH8JYMCN" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</!--iframe-->
                             </div>
                         </div>

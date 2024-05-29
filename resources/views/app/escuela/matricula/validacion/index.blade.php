@@ -65,6 +65,8 @@
                                     <th rowspan="2" class="text-center">Código</th>
                                     <th rowspan="2">Alumno</th>
                                     <th rowspan="2" class="text-center">Créditos</th>
+                                    <th rowspan="2" class="text-center">¿Recibió<br>tutoría?</th>
+                                    <th rowspan="2" class="text-center">Semestres<br>tutoría</th>
                                     <th colspan="3" class="text-center">Monto pagado</th>
                                     <th rowspan="2" class="text-center" width="5%">Debe pagar</th>
                                     <th rowspan="2" class="text-center">Recibos</th>
@@ -83,6 +85,11 @@
                                     <td>@{{ alumno.codigo }}</td>
                                     <td>@{{ alumno.nombre_completo }}</td>
                                     <td class="text-center">@{{ alumno.creditos }}</td>
+                                    <td class="text-center">
+                                        <span class="badge badge-success" v-if="alumno.tiene_tutoria">Sí</span>
+                                        <span class="badge badge-danger" v-else>No</span>
+                                    </td>
+                                    <td class="text-center">@{{ alumno.seguimientos }}</td>
                                     <td class="text-right">S/ @{{ alumno.monto_tesoreria }}</td>
                                     <td class="text-right">S/ @{{ alumno.monto_externo }}</td>
                                     <td class="text-right" v-if="!alumno.exonerable">

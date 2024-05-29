@@ -84,11 +84,6 @@
         @include('layouts.nifty3._navigation')
 
         @yield('sidebar')
-        {{-- @include('layouts.nifty3._sidebar') --}}
-
-
-
-
 
     </div>
     <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->

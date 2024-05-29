@@ -15,6 +15,9 @@ Route::resource('lectura', 'LecturaController');
 /**
  * Rutas accesibles exclusivamente para alumnos y administradores, 'encuesta'
  */
+Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+    Route::resource('alumno.encuesta', 'EncuestaController');
+});
 Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_datos_actualizados']], function () {
     /**
      * Perfil alumno
@@ -45,7 +48,6 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
     /** Procesos */
 
     Route::post('alumno/{alumno}/password', 'AlumnoController@updatePassword')->name('alumno.password.store');
-    Route::resource('alumno.encuesta', 'EncuestaController');
 
     Route::resource('alumno.recibos', 'Web\Alumno\RecibosController');
     Route::get('alumno/{alumno}/vouchers', 'Web\Alumno\VoucherController@index');
@@ -69,7 +71,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
     Route::resource('alumno.matricula', 'Web\Alumno\MatriculaController');
 
     Route::get('alumno/{alumno}/prematricula/crear', 'Web\Alumno\PreMatriculaController@create2');
-    Route::resource('alumno.prematricula', 'Web\Alumno\PreMatriculaController')/*->only(['create', 'store'])*/;
+    Route::resource('alumno.prematricula', 'Web\Alumno\PreMatriculaController')/*->only(['create', 'store'])*/ ;
     Route::resource('alumno.compromiso', 'Web\Alumno\CompromisoController');
 
 
@@ -98,7 +100,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('alumno/{alumno}/actualizar_datos', 'AlumnoController@actualizarDatos')->name('alumno.actualizar_datos.create');
-    Route::post('alumno/{alumno}/actualizar_datos', 'AlumnoController@guardarDatosActualizados')->name('alumno.actualizar_datos.store');;
+    Route::post('alumno/{alumno}/actualizar_datos', 'AlumnoController@guardarDatosActualizados')->name('alumno.actualizar_datos.store');
+    ;
 });
 
 Route::group(['prefix' => 'nivelacion', 'middleware' => ['web', 'auth:admin,alumno']], function () {

@@ -57,7 +57,9 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 46)->get()->isEmpty()) {
+            return redirect(route('alumno.show', user()->getId()));
+
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 47)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             if (user()->Escuela == '25' && Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 42)->get()->isEmpty()) {
@@ -101,6 +103,9 @@ class HomeController extends Controller
                     return redirect(route('auth.password.reset'));
                 }
                 return redirect(route('calidad.proceso.index'));
+            }
+            if (user()->esJefeOci()) {
+                return redirect(route('dashboard.jefe_oci', user()));
             }
             if (user()->esTesoreria()) {
                 if (!user()->password_cambiado) {

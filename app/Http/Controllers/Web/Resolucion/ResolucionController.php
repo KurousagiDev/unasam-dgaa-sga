@@ -65,7 +65,7 @@ class ResolucionController extends Controller
             Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => true, 'matricula_especial' => false, 'Observaciones' => 'Reincorporación ' . $datos['semestre']]);
 
             Estado::where('semestre', $datos['semestre'])->whereIn('alumno_id', $datos['alumno'])->update([
-                'puede_matricularse' => true,
+             //   'puede_matricularse' => true,
                 'estado_id' => config('settings.reincorporacion_estado_id') ?: 3
             ]);
         }

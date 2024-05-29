@@ -100,10 +100,10 @@
                                     <th rowspan="2">Solicitar</th>
                                 </tr>
                                 <tr>
-                                    <th class="text-center" colspan="2">2019-2</th>
-                                    <th class="text-center" colspan="2">2020-2</th>
                                     <th class="text-center" colspan="2">2021-2</th>
                                     <th class="text-center" colspan="2">2022-1</th>
+                                    <th class="text-center" colspan="2">2022-2</th>
+                                    <th class="text-center" colspan="2">2023-1</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -116,21 +116,21 @@
                                     <td>@{{ curso.numero_creditos }}</td>
                                     <td>@{{ curso.tipo }}</td>
                                     <td>@{{ curso.departamento.nombre }}</td>
-                                    <td class="text-center"><b>@{{ curso.alumnos_2019 }}</b></td>
-                                    <td class="text-center"><span v-if="curso.alumnos_2019" data-toggle="tooltip" class="add-tooltip badge badge-default"
-                                              :data-original-title="curso.alumnos_aprobados_2019 + ' aprobados de ' + curso.alumnos_2019 + ' matriculados'">@{{ curso.porcentaje_2019 }}%</span>
-                                    </td>
-                                    <td class="text-center"><b>@{{ curso.alumnos_2020 }}</b></td>
-                                    <td class="text-center"><span v-if="curso.alumnos_2020" data-toggle="tooltip" class="add-tooltip badge badge-default"
-                                              :data-original-title="curso.alumnos_aprobados_2020 + ' aprobados de ' + curso.alumnos_2020 + ' matriculados'">@{{ curso.porcentaje_2020 }}%</span>
-                                    </td>
-                                    <td class="text-center"><b>@{{ curso.alumnos_2021 }}</b></td>
-                                    <td class="text-center"><span v-if="curso.alumnos_2021" data-toggle="tooltip" class="add-tooltip badge badge-default"
-                                              :data-original-title="curso.alumnos_aprobados_2021 + ' aprobados de ' + curso.alumnos_2021 + ' matriculados'">@{{ curso.porcentaje_2021 }}%</span>
-                                    </td>
                                     <td class="text-center"><b>@{{ curso.alumnos_2021_2 }}</b></td>
                                     <td class="text-center"><span v-if="curso.alumnos_2021_2" data-toggle="tooltip" class="add-tooltip badge badge-default"
                                               :data-original-title="curso.alumnos_aprobados_2021_2 + ' aprobados de ' + curso.alumnos_2021_2 + ' matriculados'">@{{ curso.porcentaje_2021_2 }}%</span>
+                                    </td>
+                                    <td class="text-center"><b>@{{ curso.alumnos_2022_1 }}</b></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2022_1" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                              :data-original-title="curso.alumnos_aprobados_2022_1 + ' aprobados de ' + curso.alumnos_2022_1 + ' matriculados'">@{{ curso.porcentaje_2022_1 }}%</span>
+                                    </td>
+                                    <td class="text-center"><b>@{{ curso.alumnos_2022_2 }}</b></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2022_2" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                              :data-original-title="curso.alumnos_aprobados_2022_2 + ' aprobados de ' + curso.alumnos_2022_2 + ' matriculados'">@{{ curso.porcentaje_2022_2 }}%</span>
+                                    </td>
+                                    <td class="text-center"><b>@{{ curso.alumnos_2023_1 }}</b></td>
+                                    <td class="text-center"><span v-if="curso.alumnos_2023_1" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                              :data-original-title="curso.alumnos_aprobados_2023_1 + ' aprobados de ' + curso.alumnos_2023_1 + ' matriculados'">@{{ curso.porcentaje_2023_1 }}%</span>
                                     </td>
                                     <td class="text-center"><b>@{{ curso.ingresantes }}</b></td>
                                     <td class="text-center pad-no">

@@ -83,7 +83,7 @@
                                 @{{ curso.curso }}
                             </td>
                             <td>
-                                <a :href="'/escuela/'+ curso.escuela + '/encuesta/'+ curso.CursoProgramado">
+                                <a class="text-purple" :href="'/escuela/'+ curso.escuela + '/encuesta/'+ curso.CursoProgramado">
                                     @{{ curso.nombre }}
                                 </a>
                             </td>

@@ -37,8 +37,8 @@
                                 <div class="form-group">
                                     <label for="DepartamentoAcademico" class="control-label">DepartamentoAcademico</label>
                                     <select class="form-control" id="DepartamentoAcademico" name="DepartamentoAcademico" required>
-                                        @foreach ($departamentos as $departamento)
-                                            <option value="{{ $departamento->id }}">{{ $departamento->nombre }}</option>
+                                        @foreach ($departamentos as $d)
+                                            <option value="{{ $d->id }}" {{$d->id == $departamento?'selected':''}}>{{ $d->nombre }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -56,14 +56,14 @@
                                 <div class="form-group">
                                     <label for="dni" class="control-label">Dni</label>
                                     <input type="number" class="form-control" id="dni" min="00000000" max="99999999"
-                                           placeholder="Dni" name="Dni" required>
+                                           placeholder="Dni" name="Dni" required value="12345678">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="FechaNacimiento" class="control-label">Fecha de nacimiento</label>
                                     <input type="date" class="form-control" id="FechaNacimiento"
-                                           style="line-height: 1"
+                                           style="line-height: 1" value="1990-01-01"
                                            required name="FechaNacimiento">
                                 </div>
                             </div>
@@ -88,14 +88,14 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="Direccion" class="control-label">Dirección</label>
-                                    <input type="text" class="form-control" name="Direccion" required
+                                    <input type="text" class="form-control" name="Direccion" required value="-"
                                            placeholder="Dirección">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="Email" class="control-label">Email</label>
-                                    <input type="email" class="form-control" name="Email" required
+                                    <input type="email" class="form-control" name="Email" required value="ejemplo@gmailx.com"
                                            placeholder="Email">
                                 </div>
                             </div>
@@ -114,7 +114,7 @@
                                     <label for="FechaNacimiento" class="control-label">Fecha de ingreso a la
                                         UNASAM</label>
                                     <input type="date" class="form-control" id="FechaNacimiento2"
-                                           style="line-height: 1"
+                                           style="line-height: 1" value="2024-01-01"
                                            required name="FechaIngreso">
                                 </div>
                             </div>

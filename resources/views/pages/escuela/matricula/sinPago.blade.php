@@ -1,58 +1,110 @@
-@extends('layout.principal')
-@section('pagetitle', 'Matriculados sin pago - ' . $escuela->nombre)
+@extends('layouts.nifty3.app')
+@section('pagetitle', 'Lista general de matriculados - ' . $semestre . ' - ' . $escuela->nombre)
 
-{{--Cabecera--}}
+
+{{-- Titulo --}}
 @section('title')
-    <h1 class="page-header text-overflow">Matriculados sin pago - {{ $escuela->nombre}}</h1>
-@endsection
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="#">Reportes</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Matriculados</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-0 mt-2">Matriculados</h1>
+    <p class="lead">
+        Módulo de seguimiento para identificar alumnos que aún no han realizado su pago o validación.
+    </p>
 @endsection
 
-{{--Content--}}
+{{-- Content --}}
 @section('content')
-    <div class="row">
-        <div class="col-md-12" id="ficha_index">
-            <div class="panel">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Matriculados sin pago
-                        <small>{{ $escuela->nombre}}</small>
-                    </h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <h5>
-                            Según Resolución de Consejo Universitario-Rector N° 476—2017—UNASAM <br>
-                            CRONOGRAMA DE ACTIVlDADES PARA EL SEMESTREACADEMlCO 2017-|| <br>
-                            Proceso de validación de la matrícula por parte de las Direcciones de Escuela en el SGA.
-                            Cuenta con plazo hasta el viernes 08 de diciembre para realizar la validación de matrículas.
-                        </h5>
-                    </div>
+    <div class="row g-3">
+        <div class="col-12 col-md-10 offset-md-1">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Matriculados</h5>
+                    <p class="alert alert-dark">
+                        Este módulo está diseñado para proporcionar una herramienta eficiente que permita un seguimiento
+                        detallado de los alumnos que se han matriculado en un semestre pero que aún no han completado el
+                        proceso con el pago y validación de su matrícula.
+                    </p>
+                    <form class="row g-3 align-items-center" id="form_semestre">
+                        <div class="col-12 col-sm-3 col-md-3">
+                            <div class="form-floating">
+                                <select class="form-select" id="semestres" aria-label="Semestre" name="semestre"
+                                    onchange="document.getElementById('form_semestre').submit();">
+                                    @foreach ($semestres as $s)
+                                        <option value="{{ $s->Semestre }}"
+                                            {{ $s->Semestre === $semestre ? 'selected' : '' }}>
+                                            {{ $s->nombre_completo }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <label for="semestres">Semestre: </label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="escuelas" aria-label="Escuela" name="escuela"
+                                    onchange="document.getElementById('form_semestre').submit();">
+                                    @foreach ($escuelas as $e)
+                                        <option value="{{ $e->id }}" {{ $e->id === $escuela->id ? 'selected' : '' }}>
+                                            {{ $e->nombre }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <label for="semestres">Escuelas: </label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-3 col-md-3">
+                            <input type="checkbox" class="btn-check" id="btncheck1" name="validados" autocomplete="off"
+                                {{$validados?'checked':''}}
+                                value="1" onchange="document.getElementById('form_semestre').submit();">
+                            <label class="btn btn-outline-primary" for="btncheck1">Solo alumnos sin pago</label>
+                        </div>
+                    </form>
+
                     <hr>
+                    <div class="row g-3">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6 text-end">
+                            <button class="btn btn-light" onclick="exportData()">Exportar</button>
+                        </div>
+                    </div>
                     <div class="row">
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-hover table-condensed" id="table_sin_pago_alumnos"
-                                   style="font-size: 12px">
+                        <div class="col-12">
+                            <table class="table table-bordered table-hover table-sm" id="tabla_datos"
+                                style="font-size: 12px" data-page-length='10'>
                                 <thead>
-                                <tr>
-                                    <th>N°</th>
-                                    <th>Código</th>
-                                    <th>Apellidos y Nombres</th>
-                                    <th>Control</th>
-                                </tr>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Código</th>
+                                        <th>Apellidos y Nombres</th>
+                                        <th>Cursos</th>
+                                        <th>¿Registró vouchers?</th>
+                                        <th>¿Validado?</th>
+                                        <th>Validado por</th>
+                                        <th>Ficha de matrícula</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($alumnos as $key=>$alumno)
-                                    <tr>
-                                        <td>{{$key + 1}}</td>
-                                        <td>{{$alumno->Alumno}}</td>
-                                        <td>{{encode($alumno->NombreCompleto)}}</td>
-                                        <td>
-                                            <a href="{{route('alumno.matricula.create', [$alumno->Alumno])}}"
-                                               class="btn btn-xs btn-mint" target="_blank">Seleccionar</a>
-                                        </td>
-                                    </tr>
-                                @endforeach
+                                    @foreach ($alumnos as $key => $alumno)
+                                        <tr>
+                                            <td>{{ $key + 1 }}</td>
+                                            <td class="text-center">{{ $alumno->codigo }}</td>
+                                            <td>{{ $alumno->nombre_completo }}</td>
+                                            <td class="text-center">{{ $alumno->cursos }}</td>
+                                            <td class="text-center">{{ $alumno->registro_pago ? 'Sí' : 'No' }}</td>
+                                            <td class="text-center">{{ $alumno->validado ? 'Sí' : 'No' }}</td>
+                                            <td>{{ $alumno->usuario }}</td>
+                                            <td class="text-center">
+                                                <a href="{{ route('alumno.matricula.show', [$alumno->codigo, $semestre]) }}"
+                                                    class="btn btn-xs btn-outline-secondary" target="_blank">Seleccionar</a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -62,76 +114,33 @@
         </div>
     </div>
 @endsection
-@section('containerclass','aside-bright aside-in')
-@section('aside')
-    <p class="pad-hor mar-top text-semibold text-main">
-        <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
-    </p>
-    <!--Family-->
-    <div class="list-group bg-trans">
-        @foreach($escuelas as $escuela)
-            <a href="{{route('escuela.matricula.sinpago.index', $escuela)}}" class="list-group-item">
-                <div class="media-left pos-rel">
-                    <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$escuela->nombre}}">
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">{{$escuela->nombre}}</p>
-                    <small class="text-muted">{{$escuela->facultad->nombre}}</small>
-                </div>
-            </a>
-        @endforeach
-    </div>
-@endsection
-{{--Custom Imports--}}
+{{-- Custom Imports --}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/plugins/datatables.css') }}">
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/datatables.js')}}"></script>
+
+    <!-- DATATABLES -->
+    <link
+        href="https://cdn.datatables.net/v/bs5/jq-3.7.0/jszip-3.10.1/dt-1.13.6/b-2.4.1/b-colvis-2.4.1/b-html5-2.4.1/datatables.min.css"
+        rel="stylesheet">
+    <script
+        src="https://cdn.datatables.net/v/bs5/jq-3.7.0/jszip-3.10.1/dt-1.13.6/b-2.4.1/b-colvis-2.4.1/b-html5-2.4.1/datatables.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
     <script>
-        $(document).ready(function () {
-            $("#table_sin_pago_alumnos").DataTable({
+        // Function to export data
+        function exportData() {
+            new DataTable('#tabla_datos', {
                 language: {
-                    url: '//cdn.datatables.net/plug-ins/1.10.12/i18n/Spanish.json'
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json',
                 },
-                pageLength: 100,
-                dom: 'lBfrtip',
                 buttons: [
-                    {
-                        extend: 'excelHtml5',
-                        text: 'Excel',
-                        className: 'btn btn-default btn-labeled fa fa-file-excel-o pad-all'
-                    },
-                    {
-                        extend: 'print',
-                        text: 'Imprimir',
-                        className: 'btn btn-default btn-labeled fa fa-print pad-all',
-                        customize: function (win) {
-                            $(win.document.body)
-                                    .css('font-size', '8pt !important')
-                                    .prepend(
-                                            '<img src="/images/logo_fras_lg.png" style="position:absolute; top:0; left:0;" />'
-                                    );
-
-                            $(win.document.body).find('table')
-                                    .addClass('compact')
-                                    .addClass('table-condensed')
-                                    .css('font-size', '7pt');
-                        }
-                    }
-                ]
+                    'copy', 'excelHtml5', 'pdf'
+                ],
+                dom: 'lBfrtip',
             });
-        });
-
-        @if (Session::get('mensaje'))
-        $.niftyNoty({
-            type: 'danger',
-            container: "floating",
-            title: 'No se puede crear una nueva ficha',
-            message: '{{Session::get('mensaje')}}',
-            closeBtn: true,
-            timer: 3000
-        });
-        @endif
+        }
     </script>
 @endsection

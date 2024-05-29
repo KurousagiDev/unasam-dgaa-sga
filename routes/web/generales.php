@@ -60,6 +60,7 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::patch('preferencias/tema', 'Web\ConfiguracionController@updatePreferenciasTema');
 
     Route::get('dashboard/admin', 'Web\DashboardController@admin')->name('dashboard.admin');
+    Route::get('dashboard/jefe_oci', 'Web\DashboardController@jefe_oci')->name('dashboard.jefe_oci');
     Route::get('dashboard/jefatura', 'Web\DashboardController@jefatura')->name('dashboard.jefatura');
     Route::get('dashboard/coordinador', 'Web\DashboardController@coordinador')->name('dashboard.coordinador');
 

@@ -263,6 +263,11 @@ class User extends Authenticatable
         return $this->roles->contains('id', '116');
     }
 
+    public function esJefeOci()
+    {
+        return $this->id == 185;
+    }
+
 
     public function permisos()
     {

@@ -146,9 +146,7 @@
                 this.semestre = $("#semestre").val();
 
                 $("#panel_resolucion").niftyOverlay();
-                @if(!user()->administrador())
                     this.obtenerAlumnos();
-                @endif
 
             },
             methods: {

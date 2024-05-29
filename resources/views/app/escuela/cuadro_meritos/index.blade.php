@@ -79,7 +79,7 @@
                                     <select required class="form-control" id="ciclo" v-model="ciclo" name="ciclo"
                                             placeholder="Ciclo">
                                         @foreach($ciclos as $key => $ciclo)
-                                            <option value="{{trim($ciclo->Ciclo)}}">{{$ciclo->Ciclo}}
+                                            <option :value="{{trim($ciclo->id)}}">{{$ciclo->Ciclo}}
                                             </option>
                                         @endforeach
                                     </select>
@@ -122,7 +122,7 @@
                 escuela: 0,
                 semestres: [],
                 semestre: '',
-                ciclo: 'I',
+                ciclo: 1,
                 tipo_reporte: 1,
                 cursos: []
             },

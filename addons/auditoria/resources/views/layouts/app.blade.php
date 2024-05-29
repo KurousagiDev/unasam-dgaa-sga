@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+    <link rel="icon" type="images/png" href="{{ asset('images/icons/icon.png') }}">
+    <meta id="token" name="token" value="{{ csrf_token() }}">
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1">
+    <meta name="description" content="Sistema de gestión académica SGA UNASAM">
+    <meta name="author" content="Jorge Luis Carbajulca Salvador, jorgecarbajulca@gmail.com">
+    <title>@yield('pagetitle', 'SGA UNASAM')</title>
+
+    <!-- STYLESHEETS -->
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~--- -->
+
+    <!-- Fonts [ OPTIONAL ] -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet"
+          id="fontcss">
+
+    <!-- Bootstrap CSS [ REQUIRED ] -->
+    <link rel="stylesheet" href="/vendor/nifty3/css/color-schemes/{{ user()->tema_aplicado['url'] }}/bootstrap.css" id="bootstrapCss">
+
+    <!-- Nifty CSS [ REQUIRED ] -->
+    <link rel="stylesheet" href="/vendor/nifty3/css/color-schemes/{{ user()->tema_aplicado['url'] }}/nifty.min.css" id="niftyCss">
+
+    <!-- Nifty Demo Icons [ OPTIONAL ] -->
+    <link rel="stylesheet" href="/vendor/nifty3/css/icons/line-icons/premium-line-icons.min.css">
+    <link rel="stylesheet" href="/vendor/nifty3/css/icons/solid-icons/premium-solid-icons.min.css">
+    <style>
+        td,
+        th {
+            vertical-align: middle;
+        }
+
+        .page-title {
+            text-transform: none !important;
+        }
+    </style>
+    @yield('css')
+    {{--
+    @vite(['resources/js/app.js'])
+--}}
+</head>
+
+<body class="rubber">
+
+    <!-- PAGE CONTAINER -->
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+    <div id="root" class="root mn--max {{ user()->tema_aplicado['tags'] }}">
+
+        <!-- CONTENTS -->
+        <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+        <section id="content" class="content">
+            <div id="content_header" class="content__header content__boxed overlapping">
+                <div class="content__wrap">
+
+                    <!-- Breadcrumb -->
+                    @yield('breadcrumb')
+                    @yield('title')
+
+                </div>
+
+            </div>
+
+            <div class="content__boxed">
+                <div class="content__wrap">
+                    @yield('content')
+                </div>
+            </div>
+
+            @include('layouts.nifty3._footer')
+
+        </section>
+
+        <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+        <!-- END - CONTENTS -->
+
+        @include('layouts.nifty3._header')
+        @include('layouts.nifty3._navigation')
+
+        @yield('sidebar')
+
+    </div>
+    
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+    <!-- END - PAGE CONTAINER -->
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <div class="scroll-container">
+        <a href="#root" class="scroll-page rounded-circle ratio ratio-1x1" aria-label="Scroll button"></a>
+    </div>
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+    <!-- END - SCROLL TO TOP BUTTON -->
+
+    <!-- JAVASCRIPTS -->
+    <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+    <!-- Popper JS [ OPTIONAL ] -->
+    <script src="/vendor/nifty3/vendors/popperjs/popper.min.js" defer></script>
+
+    <!-- Bootstrap JS [ OPTIONAL ] -->
+    <!--script src="/vendor/nifty3/vendors/bootstrap/bootstrap.min.js" defer></!script-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- Nifty JS [ OPTIONAL ] -->
+    <script src="/vendor/nifty3/js/nifty.js" defer></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2{{ !config('app.debug') ? '' : '/dist/vue.js' }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <!-- DATATABLES -->
+    <link href="https://cdn.datatables.net/v/bs5/jq-3.7.0/jszip-3.10.1/dt-1.13.6/b-2.4.1/b-colvis-2.4.1/b-html5-2.4.1/datatables.min.css" rel="stylesheet">
+    <script src="https://cdn.datatables.net/v/bs5/jq-3.7.0/jszip-3.10.1/dt-1.13.6/b-2.4.1/b-colvis-2.4.1/b-html5-2.4.1/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+    <script>
+        window.addEventListener('load', function() {
+            const tooltipTriggerList = [...document.querySelectorAll('[data-bs-toggle="tooltip"]')];
+            const tooltipList = tooltipTriggerList.map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+
+            const forms = document.querySelectorAll(".needs-validation");
+
+            forms.forEach(form => {
+                form.addEventListener("submit", e => {
+                    if (!form.checkValidity()) {
+                        e.preventDefault()
+                        e.stopPropagation()
+                    }
+
+                    form.classList.add("was-validated")
+                }, false)
+            });
+
+        });
+    </script>
+    @if (user()->tema_aplicado['auto'])
+        <script>
+            function setTheme(theme) {
+                if (theme === 'light') {
+                    theme = '{{ user()->tema_aplicado['url_default'] }}';
+                }
+
+                document.getElementById('niftyCss').remove();
+                document.getElementById('bootstrapCss').remove();
+
+                let niftyCss = document.createElement("link");
+                niftyCss.setAttribute("href", '/vendor/nifty3/css/color-schemes/' + theme + '/nifty.css');
+                niftyCss.setAttribute("rel", "stylesheet");
+                niftyCss.setAttribute("id", "niftyCss");
+                niftyCss.setAttribute("async", true);
+
+                let bootstrapCss = document.createElement("link");
+                bootstrapCss.setAttribute("href", '/vendor/nifty3/css/color-schemes/' + theme + '/bootstrap.css');
+                bootstrapCss.setAttribute("rel", "stylesheet");
+                bootstrapCss.setAttribute("id", "bootstrapCss");
+                bootstrapCss.setAttribute("async", true);
+
+
+                let element = document.getElementById('fontcss');
+
+                element.parentNode.insertBefore(niftyCss, element.nextSibling);
+                element.parentNode.insertBefore(bootstrapCss, element.nextSibling);
+
+            }
+
+
+
+
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+                let theme = event.matches ? "dark" : "light";
+                axios.patch('/preferencias/tema', {
+                    theme: theme
+                }).then(function() {
+                    setTheme(theme);
+                });
+            });
+        </script>
+    @endif
+    @yield('js')
+    <!--Fin Scripts Layout-->
+</body>
+
+</html>

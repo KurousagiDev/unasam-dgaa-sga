@@ -47,7 +47,11 @@ class CargaController extends Controller
      */
     public function create($departamento, Request $request)
     {
+        
         $departamento = DepartamentoAcademico::findOrFail($departamento);
+
+        $this->authorizeForUser(user(), 'registrar_carga', [$departamento]);
+
         $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
 
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_carga_create ?,?', [$departamento->id, $semestre]);

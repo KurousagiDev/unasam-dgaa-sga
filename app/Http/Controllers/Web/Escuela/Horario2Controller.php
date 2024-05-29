@@ -99,7 +99,7 @@ class Horario2Controller extends Controller
 
     public function index(Escuela $escuela)
     {
-        if (!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion() && !user()->esPersonalOge()) {
+        if (!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion() && !user()->esPersonalOge() && !user()->esJefeOci()) {
             abort(403);
         }
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();

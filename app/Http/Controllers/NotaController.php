@@ -17,6 +17,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
+use Webpatser\Uuid\Uuid;
 
 class NotaController extends Controller
 {
@@ -235,7 +236,7 @@ class NotaController extends Controller
         $curso = CursoProgramado::find($cursoProgramado);
 
         if (guard() == 'docente') {
-            abort(403, 'Proceso de ingreso de notas finalizado');
+            //abort(403, 'Proceso de ingreso de notas finalizado');
             if ($curso->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -293,6 +294,14 @@ class NotaController extends Controller
      */
     public function update(Request $request, $curso)
     {
+        $cursoP = CursoProgramado::find($curso);
+
+        if ($cursoP->acta) {
+            if ($cursoP->acta->aprobado) {
+                return response(['No puede modificar esta acta'], 403);
+            }
+        }
+
 
         $vars = Formula::where('curso_programado_id', $curso)->get();
 
@@ -400,10 +409,10 @@ class NotaController extends Controller
     public function updateNotas($request, $vars, $curso)
     {
         $ids = [];
-       // dd($curso);
        NotaAudit::where('curso_programado_id', $curso)->delete();
         $notas_audit = collect();
         foreach ($request->get('notas') as $variables) {
+        $batch = rand(1, 1000);
             foreach ($variables['variables'] as $variable) {
                 if ($variable['tipo'] == 1) {
                     $nota = Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->first();
@@ -431,7 +440,9 @@ class NotaController extends Controller
                         'usuario_id' => user()->getId(),
                         'curso_programado_id' => $curso,
                         'valor' => $variable['valor'],
-                        'created_at' => Carbon::now()
+                        'created_at' => Carbon::now(),
+                        // batch = random number between 1 and 1000
+                        'batch' => $batch
                     ]);
 
                 }
@@ -462,7 +473,8 @@ class NotaController extends Controller
                         'usuario_id' => user()->getId(),
                         'curso_programado_id' => $curso,
                         'valor' => $nota['valor'],
-                        'created_at' => Carbon::now()
+                        'created_at' => Carbon::now(),
+                        'batch' => $batch
                     ]);
                 }
 

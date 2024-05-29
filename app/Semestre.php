@@ -19,12 +19,17 @@ class Semestre extends Model
     ];
 
     protected $visible = [
-        'Semestre', 'nombre', 'id'
+        'Semestre', 'nombre', 'id', 'nombre_completo'
     ];
 
     public function scopeOrdenado($query)
     {
         return $query->orderBy('Semestre', 'Desc');
+    }
+
+    public function getNombreCompletoAttribute()
+    {
+        return !$this->nombre?$this->Semestre:$this->nombre;
     }
 
     public function tipo(){

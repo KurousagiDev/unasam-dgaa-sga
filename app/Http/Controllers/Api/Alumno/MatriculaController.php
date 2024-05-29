@@ -112,11 +112,11 @@ class MatriculaController extends Controller
 
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
-        if (!$estado_alumno->puede_matricularse) {
-            return response(['message' => 'Alumno Desactivado'], 403);
-        }
+      
         if (!user()->administrador()) {
-
+            if (!$estado_alumno->puede_matricularse) {
+                return response(['message' => 'Alumno Desactivado'], 403);
+            }
             /*if($estado_alumno->estado_id != 42){
 
             }*/

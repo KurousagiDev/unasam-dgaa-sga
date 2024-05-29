@@ -26,8 +26,9 @@
 {{-- Contenido --}}
 @section('content')
     <div class="row" id="app">
-        <input type="hidden" id="ruta_actualizar_curriculas"
-               value="{{ route('api.alumno.actualizar_curricula', [$alumno, 'semestre' => $semestre]) }}">
+        <input type="hidden" id="ruta_actualizar_curriculas" value="{{ route('api.alumno.actualizar_curricula', [$alumno, 'semestre' => $semestre]) }}">
+        <input type="hidden" id="ruta_forzar_regular" value="{{ route('api.alumno.forzar_regular', [$alumno]) }}">
+        <input type="hidden" id="ruta_no_forzar_regular" value="{{ route('api.alumno.no_forzar_regular', [$alumno]) }}">
         <input type="hidden" id="ruta_obten_cursos"
                value="{{ route('api.alumno.matricula.create', [$alumno, 'semestre' => $semestre]) }}">
         <input type="hidden" id="ruta_api_matricula_store"
@@ -99,11 +100,26 @@
                                         </a>
                                     @endif
                                     <button class="btn text-nowrap" @click="convalidar" :disabled="convalidando"
-                                            :class="!convalidando ? 'btn-outline-light' : 'btn-info'"
-                                            data-bs-original-title="Actualizar currícula a la activa actualmente" data-bs-toggle="tooltip">
+                                        :class="!convalidando ? 'btn-outline-light' : 'btn-info'"
+                                        data-bs-original-title="Actualizar currícula a la activa actualmente" data-bs-toggle="tooltip">
                                         <i class="pli-arrow-squiggly d-block fs-3 mb-2"></i>
                                         Actualizar currícula
                                     </button>
+                                    @if($alumno->forzar_regular)
+                                    <button class="btn text-nowrap" @click="no_forzar_regular" :disabled="forzando"
+                                        :class="!forzando ? 'btn-outline-light' : 'btn-info'"
+                                        data-bs-original-title="No forzar regular" data-bs-toggle="tooltip">
+                                        <i class="pli-sea-dog d-block fs-3 mb-2"></i>
+                                        Dejar de forzar regularidad
+                                    </button>
+                                    @else
+                                    <button class="btn text-nowrap" @click="forzar_regular" :disabled="forzando"
+                                        :class="!forzando ? 'btn-outline-light' : 'btn-info'"
+                                        data-bs-original-title="Forzar regular" data-bs-toggle="tooltip">
+                                        <i class="pli-starfish d-block fs-3 mb-2"></i>
+                                        Forzar regularidad
+                                    </button>
+                                    @endif
                                 </div>
                             @endif
                             <div class="flex-grow-1 text-xxl-end">
@@ -162,6 +178,7 @@
                 return {
                     cargando: false,
                     convalidando: false,
+                    forzando: false,
                     loading: false,
                     cursos: [],
                     mostrar_especiales: false,
@@ -266,6 +283,47 @@
                     }) => {
                         this.cargando = false;
                         this.convalidando = false;
+                        Swal.fire('No permitido', response.data.mensaje, 'error');
+                    });
+                },
+                forzar_regular: function() {
+                    this.cargando = true;
+                    this.forzando = true;
+
+                    axios.post(document.getElementById('ruta_forzar_regular').value).then(({
+                        data
+                    }) => {
+                        this.obtenerCursos();
+                        this.cargando = false;
+                        this.forzando = false;
+                        // Reload window
+                        window.location.reload();
+                    }).catch(({
+                        response
+                    }) => {
+                        this.cargando = false;
+                        this.forzando = false;
+                        Swal.fire('No permitido', response.data.mensaje, 'error');
+                    });
+                },
+                no_forzar_regular: function() {
+                    this.cargando = true;
+                    this.forzando = true;
+
+                    axios.post(document.getElementById('ruta_no_forzar_regular').value).then(({
+                        data
+                    }) => {
+                        this.obtenerCursos();
+                        this.cargando = false;
+                        this.forzando = false;
+                        // Reload window
+                        window.location.reload();
+
+                    }).catch(({
+                        response
+                    }) => {
+                        this.cargando = false;
+                        this.forzando = false;
                         Swal.fire('No permitido', response.data.mensaje, 'error');
                     });
                 }

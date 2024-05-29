@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Web\Departamento\Supervision;
 
-use App\Acta;
-use App\CursoProgramado;
-use App\DepartamentoAcademico;
-use App\Trabajador;
-use App\Traits\AsignaVariables;
 use PDF;
+use App\Acta;
+use App\Semestre;
+use App\Trabajador;
+use App\Http\Requests;
+use App\CursoProgramado;
 use Illuminate\Http\Request;
 
-use App\Http\Requests;
+use App\DepartamentoAcademico;
+use App\Traits\AsignaVariables;
 use App\Http\Controllers\Controller;
 
 class ActasController extends Controller
@@ -27,10 +28,11 @@ class ActasController extends Controller
         $semestre = $this->inicializarSemestre($request);
         $departamentos = user()->departamentos;
 
+        $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
 
         // return $trabajadores;
 
-        return view('app.autoridades.director_departamento.supervision.validacion.index', compact('semestre', 'departamento_academico', 'departamentos'));
+        return view('app.autoridades.director_departamento.supervision.validacion.index', compact('semestre', 'departamento_academico', 'departamentos', 'semestres'));
 
     }
 

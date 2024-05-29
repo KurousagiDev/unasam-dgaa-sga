@@ -39,7 +39,7 @@
                                                 name="escuela_id">
                                             <option value="" selected>Todas las escuelas</option>
                                             <option v-for="(id, escuela) in escuelas"
-                                                    :value="id">@{{ escuela.nombre }}</option>
+                                                    :value="id">@{{ escuela }}</option>
                                         </select>
                                     </div>
                                 </div>
@@ -80,7 +80,7 @@
                                             <th rowspan="2" class="text-center">HT</th>
                                             <th rowspan="2" class="text-center">HP</th>
                                             <th rowspan="2" class="text-center">Ciclo</th>
-                                            <th colspan="7" class="text-center">Matriculados <span class="badge badge-default">(Porcentaje de desaprobados)</span></th>
+                                            <th colspan="8" class="text-center">Matriculados <span class="badge badge-default">(Porcentaje de desaprobados)</span></th>
                                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
                                                 <th rowspan="2" class="text-center">Predicción <br> de matriculados</th>
                                             @else
@@ -96,10 +96,10 @@
                                             <th rowspan="2" class="text-center">Solicitado</th>
                                         </tr>
                                         <tr>
-                                            <th class="text-center" colspan="2">2019-2</th>
                                             <th class="text-center" colspan="2">2020-2</th>
                                             <th class="text-center" colspan="2">2021-2</th>
-                                            <th class="text-center">2022-1</th>
+                                            <th class="text-center" colspan="2">2022-2</th>
+                                            <th class="text-center" colspan="2">2023-1</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -128,6 +128,9 @@
                                                       :data-original-title="curso.alumnos_desaprobados_2021 + ' desaprobados de ' + curso.alumnos_2021 + ' matriculados'">@{{ curso.porcentaje_2021 }}%</span>
                                             </td>
                                             <td class="text-center"><b>@{{ curso.alumnos_2021_2 }}</b></td>
+                                            <td class="text-center"><span v-if="curso.alumnos_2021_2" data-toggle="tooltip" class="add-tooltip badge badge-default"
+                                                      :data-original-title="curso.alumnos_desaprobados_2021_2 + ' desaprobados de ' + curso.alumnos_2021_2 + ' matriculados'">@{{ curso.porcentaje_2021_2 }}%</span>
+                                            </td>
 
                                             @if (existe_semestre_adelanto() && $semestre->Semestre === semestre_adelanto())
                                                 <td class="text-center">@{{ curso.alumnos_prediccion_count }}</td>

@@ -50,7 +50,8 @@ class Alumno extends Authenticatable
     protected $fillable = [
         'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento',
         'Curricula', 'Varon', 'Activo', 'razon_desactivado', 'matricula_especial', 'reconsiderado',
-        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo', 'ModalidadIngreso', 'correo_institucional'
+        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo', 'ModalidadIngreso', 'correo_institucional',
+        'forzar_regular'
     ];
 
     protected $dates = [
@@ -75,7 +76,7 @@ class Alumno extends Authenticatable
         'tiene_dni_valido' => 'boolean',
         'reconsiderado' => 'boolean',
         'matricula_especial' => 'boolean',
-        'solicitoCarne' => 'boolean',
+        'forzar_regular' => 'boolean',
         'solicitoCarne' => 'boolean',
         'Varon' => 'integer',
         'variable' => 'integer',
@@ -240,6 +241,17 @@ class Alumno extends Authenticatable
      * @param $nombre
      * @return string
      */
+    public function getEsIngresanteAttribute()
+    {
+        return $this->tipo_matricula == 'ingresante';
+    }
+
+    /**
+     * Formatea los nombres del estudiante
+     *
+     * @param $nombre
+     * @return string
+     */
     public function getNombreAttribute($nombre)
     {
         return encode($nombre);
@@ -314,7 +326,7 @@ class Alumno extends Authenticatable
         if ($this->tipo_matricula == 'extemporanea') {
             $costo_matricula = 45;
         }
-        if ($this->tipo_matricula == 'ingresante') {
+        if ($this->es_ingresante) {
             $costo_matricula = 60;
         }
         if ($this->Semestre == '2020-1') {

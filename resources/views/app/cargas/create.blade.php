@@ -33,6 +33,7 @@
                                         <th style="padding: 15px 10px;">HP</th>
                                         <th style="padding: 15px 10px;">Cred.</th>
                                         <th style="padding: 15px 10px;">Matri</th>
+                                        <th style="padding: 15px 10px;">Ingres.</th>
                                         <th style="padding: 15px 10px;">T</th>
                                         <th style="padding: 15px 10px;">Secciones (T)</th>
                                         <th style="padding: 15px 10px;">I</th>

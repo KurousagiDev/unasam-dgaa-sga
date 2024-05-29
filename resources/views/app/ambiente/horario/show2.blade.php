@@ -12,25 +12,21 @@
                          width="175px" height="40px" alt="Unasam">
                 </div>
                 <div class="col-xs-4">
-                    <h2 class="pad-no mar-no">Horario por ambiente</h2>
                 </div>
                 <div class="col-xs-4">
-                    <h5 class="text-center pull-right">Vicerrectorado académico <br>
+                    <div class="text-center pull-right"><b>Vicerrectorado académico</b> <br>
                         <small> Oficina General de Estudios</small>
-                    </h5>
+                    </div>
                 </div>
             </div>
             <hr>
             <div class="row">
-                <div class="col-xs-5">
-                    <h3 class="pad-no mar-no">{{ $ambiente->Ambiente }}
-                        <small>Ambiente</small>
-                    </h3>
+                <div class="col-xs-2">
                 </div>
-                <div class="col-xs-5">
-                    <h4 class="pad-no mar-no">Horarios
-                        <small>{{ $semestre }}</small>
-                    </h4>
+                <div class="col-xs-8 text-center">
+                    <h1 class="pad-no mar-no">{{ $ambiente->Ambiente }}
+                    </h1>
+                    <h2>{{ $semestre }}</h2>
                 </div>
                 <div class="col-xs-2 pull-right" style="font-size 10px">
                     <div class="text-right">

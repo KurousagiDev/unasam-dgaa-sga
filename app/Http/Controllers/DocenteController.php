@@ -25,9 +25,13 @@ class DocenteController extends Controller
     public function index(Request $request)
     {
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        $semestres = Docente::select('semestre')->distinct()->get();
+        $semestres = Docente::select('semestre')->distinct()->orderBy('semestre', 'desc')->get();
         $fichas = Docente::where('semestre', $semestre)->whereIn('departamento_academico', user()->departamentos()->pluck('id')->toArray())->get();
         $departamentos = user()->departamentos;
+
+        if($request->has('nifty')){
+            return view('pages.docente.index-nifty', compact('semestre', 'semestres', 'fichas', 'departamentos'));
+        }
         return view('pages.docente.index', compact('semestre', 'semestres', 'fichas', 'departamentos'));
     }
 

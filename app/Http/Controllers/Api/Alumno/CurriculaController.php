@@ -33,5 +33,33 @@ class CurriculaController extends Controller
         return response([
             'mensaje' => 'No se encontró currículo vigente'
         ], 403);
+    } 
+    
+    public function forzarRegular(Alumno $alumno)
+    {
+        if (!user()->administrador()) {
+            abort(403);
+        }
+        $alumno->update([
+            'forzar_regular' => true
+        ]);
+
+        return response([
+            'mensaje' => 'Completado'
+        ], 200);
+    }    
+    
+    public function noForzarRegular(Alumno $alumno)
+    {
+        if (!user()->administrador()) {
+            abort(403);
+        }
+        $alumno->update([
+            'forzar_regular' => false
+        ]);
+
+        return response([
+            'mensaje' => 'Completado'
+        ], 200);
     }
 }

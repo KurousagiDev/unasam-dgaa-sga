@@ -225,6 +225,6 @@ class ActasController extends Controller
 
         $pdf->addText($c->fecha->mes->x, $c->fecha->mes->y, $font_size, '<b>' . 'ENERO' . '</b>');
       //  $pdf->addText($c->fecha->mes->x, $c->fecha->mes->y, $font_size, '<b>' . strtoupper(Carbon::now()->formatLocalized('%B')) . '</b>');
-        $pdf->addText($c->fecha->anio->x, $c->fecha->anio->y, $font_size, '<b>' . Carbon::now()->year . '</b>');
+        $pdf->addText($c->fecha->anio->x, $c->fecha->anio->y, $font_size, '<b>' . 2024 . '</b>');
     }
 }

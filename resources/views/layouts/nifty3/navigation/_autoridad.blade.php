@@ -18,7 +18,7 @@
 @if(user()->administrador())
     @include('layouts.nifty3.navigation.autoridades._administrador')
 @endif
-@if(user()->roles->contains('codigo', 'consultas'))
+@if(user()->roles->contains('codigo', 'consultas') && !user()->esJefeOci())
     @include('layouts.nifty3.navigation.autoridades._consultas')
 @endif
 @if(user()->roles->contains('codigo', 'consultas_docentes'))
@@ -26,6 +26,10 @@
 @endif
 @if(user()->esJefeLaboratorio())
     @include('layouts.nifty3.navigation.autoridades._jefes_laboratorio')
+@endif
+
+@if (user()->esJefeOci())
+    @include('layouts.nifty3.navigation.autoridades._jefe_oci')
 @endif
 @if (user()->esPersonalBienestar())
 

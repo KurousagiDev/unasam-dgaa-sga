@@ -14,9 +14,9 @@
 
                 <!--Nav tabs-->
                 <ul class="nav nav-tabs tabs-right">
-                    <!--li class="active">
+                    <li>
                         <a data-toggle="tab" href="#demo-rgt-tab-1">Resumen</a>
-                    </li-->
+                    </li>
                     <li class="active">
                         <a data-toggle="tab" href="#demo-rgt-tab-2">Integrados <span
                                     class="badge badge-success">{{$cursos_integrados->count()}}</span></a>
@@ -130,7 +130,7 @@
                                      <tr>
                                         <th colspan="8" class="text-center border-first">Padre</th>
                                         <th colspan="5" class="text-center border-first">Hijo</th>
-                                        <th colspan="3" class="text-center border-first">Total</th>
+                                        <th colspan="4" class="text-center border-first">Total</th>
                                     </tr>
                                     <tr>
                                         <th class="border-start">Escuela</th>
@@ -150,6 +150,7 @@
                                         <th class="border-center">Pago esperado</th>
                                         <th class="border-end">Pago real</th>
 
+                                        <th class="border-start">Horas</th>
                                         <th class="border-start">Alumnos</th>
                                         <th class="border-center">Pago esperado</th>
                                         <th class="border-end">Pago real</th>
@@ -201,6 +202,10 @@
                                                     S/. {{sprintf('%.2f',$hijo->costo_dictado)}}
                                                 </td>
                                                 @if($key2==0)
+                                                    <td rowspan="{{count($curso->hijos)}}"
+                                                        class="padre text-right border-start">
+                                                        {{$curso->horas}}
+                                                    </td>
                                                     <td rowspan="{{count($curso->hijos)}}"
                                                         class="padre text-right border-start">
                                                         {{$curso->alumnos}}
@@ -275,7 +280,7 @@
 @endsection
 @section('css')
     <style>
-        .padre {
+        .padre, tr, td, th {
             vertical-align: middle !important;
         }
 

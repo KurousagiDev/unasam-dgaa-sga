@@ -24,8 +24,8 @@
                 v-if="curso.grupos.length > 0">
             <option v-for="grupo in curso.grupos"
                     :value="grupo.seccion + '-' + grupo.grupo">@{{ grupo.seccion + '-' + grupo.grupo }}
-                (@{{ grupo.alumnos_teoria + (grupo.alumnos_practica == grupo.alumnos_teoria ? '' : (' - ' + grupo.alumnos_practica)) }}
-                ) @{{ grupo.docente }}
+                (@{{ grupo.alumnos_teoria + (grupo.alumnos_practica == grupo.alumnos_teoria ? '' : (' - ' + grupo.alumnos_practica)) }})
+                @{{ grupo.docente }}
             </option>
         </select>
         <span v-else class="label label-danger">Sin grupos</span>

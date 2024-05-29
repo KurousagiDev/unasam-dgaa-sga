@@ -76,7 +76,7 @@ class CursosVirtualesController extends Controller
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
         $validado = !$escuela->validaciones_curso_semestre()->where('semestre_id', $semestre)->get()->isEmpty();
-
+        
         return compact('cursos', 'semestre', 'validado');
     }
 

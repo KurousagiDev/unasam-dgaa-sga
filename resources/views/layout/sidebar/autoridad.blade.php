@@ -21,8 +21,11 @@
 @if (user()->administrador())
     @include('layout.sidebar._administrador')
 @endif
-@if (user()->roles->contains('codigo', 'consultas'))
+@if (user()->roles->contains('codigo', 'consultas') && !user()->esJefeOci())
     @include('layout.sidebar._consultas')
+@endif
+@if (user()->esJefeOci())
+    @include('layout.sidebar._jefe_oci')
 @endif
 @if (user()->roles->contains('codigo', 'consultas_docentes'))
     @include('layout.sidebar._consultas_docentes')
@@ -55,6 +58,9 @@
         'text' => 'Búsqueda de alumnos',
         'is_title' => true,
     ])
+    {{-- Egresados --}}
+    @include('layout.sidebar._sidebar_item', ['id' => 'escuela_egresados_index', 'url' => route('escuela.egresados.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Egresados', 'is_title' => true, 'new' => false])
+
 @endif
 @if (user()->esDirectorEscuela())
     @include('layout.sidebar._director_escuela')

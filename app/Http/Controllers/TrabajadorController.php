@@ -87,9 +87,9 @@ class TrabajadorController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
-        $departamentos = user()->departamentos()->get();
-
-        return view('app.trabajador.create', compact('departamentos'));
+        $departamentos = user()->departamentos()->orderBy('nombre')->get();
+        $departamento = request()->has('departamento') ? request()->get('departamento') : $departamentos->first()->id;
+        return view('app.trabajador.create', compact('departamentos', 'departamento'));
     }
 
     /**
@@ -130,8 +130,18 @@ class TrabajadorController extends Controller
      */
     public function show(Request $request, Trabajador $trabajador)
     {
-        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
-            config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')))->groupBy('curso');
+        if (!config('settings.ver_cargas')) {
+            abort(403, 'Suspendido temporalmente.');
+        }
+        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array(
+            '01',
+            $trabajador->DepartamentoAcademico,
+            config('settings')->semestre,
+            'C',
+            $trabajador->Trabajador,
+            'N'
+        )
+        ))->groupBy('curso');
 
         $cursos = $this->asignarColores($cursos);
         $semestre = $this->inicializarSemestre($request);
@@ -156,12 +166,25 @@ class TrabajadorController extends Controller
                 ['value' => $actividad_semestre->horas_capacitacion, 'name' => 'Capacitación'],
                 ['value' => $actividad_semestre->horas_produccion, 'name' => 'Producción Intelectual'],
                 ['value' => $actividad_semestre->horas_registro_digital, 'name' => 'Registro de información digital'],
-                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']]);
+                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']
+            ]);
         }
 
-        $titulos = collect(['Carga', 'Preparación de clases', 'Tutoría y consejería', 'Investigación',
-            'Proyección Social', 'Cargos directivos', 'Autoridades', 'Comisiones Permanentes', 'Comisiones Transitorias',
-            'Producción Intelectual', 'Capacitación', 'Registro de información digital', 'Elaboración de material digital']);
+        $titulos = collect([
+            'Carga',
+            'Preparación de clases',
+            'Tutoría y consejería',
+            'Investigación',
+            'Proyección Social',
+            'Cargos directivos',
+            'Autoridades',
+            'Comisiones Permanentes',
+            'Comisiones Transitorias',
+            'Producción Intelectual',
+            'Capacitación',
+            'Registro de información digital',
+            'Elaboración de material digital'
+        ]);
 
         $inscrito = $trabajador->inscripcion ? 1 : 0;
         $inscritos = Inscripcion::count();
@@ -264,10 +287,11 @@ class TrabajadorController extends Controller
     public function carpeta(Trabajador $trabajador, Semestre $semestre)
     {
         $silabos = DB::connection('sqlsrv')->select('EXEC sga.kw_trabajador_silabo_index ?,?', [
-            $semestre->Semestre, $trabajador->Trabajador
+            $semestre->Semestre,
+            $trabajador->Trabajador
         ]);
         $silabos = $this->convierteConsultaAObjeto($silabos);
-        $silabos->map(function($silabo) use ($semestre){
+        $silabos->map(function ($silabo) use ($semestre) {
             $silabo->silabo = Silabo::where([
                 'escuela_id' => $silabo->curso->escuela->id,
                 'curricula' => $silabo->curso->curricula,

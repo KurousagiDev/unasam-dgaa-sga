@@ -19,7 +19,7 @@ class CuadroMeritosController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
-        $ciclos = Ciclo::select('Ciclo')->where('Ciclo', 'NOT LIKE', '%E%')->get();
+        $ciclos = Ciclo::select('id', 'Ciclo')->where('Ciclo', 'NOT LIKE', '%E%')->get();
         return view('app.escuela.cuadro_meritos.index', compact('escuela', 'ciclos'));
     }
 

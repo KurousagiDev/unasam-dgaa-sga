@@ -56,7 +56,6 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::post('escuela/{escuela}/constancia_no_presencial', 'Web\Escuela\AnalisisNoPresencialController@subirConstancia');
 
 
-    Route::resource('escuela.egresados', 'Web\Escuela\EgresadosController');
 
 
     Route::get('escuelas/bi', 'EscuelaController@bi');
@@ -83,6 +82,7 @@ Route::group(['middleware' => ['web', 'director_escuela']], function () {
  */
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('escuela/{escuela}/horario/todos', 'Web\Escuela\HorarioController@showAll');
+    Route::resource('escuela.egresados', 'Web\Escuela\EgresadosController');
 
     Route::get('escuela/{escuela}/horario/inconsistencias', 'Web\Escuela\Horario\InconsistenciasController@index')->name('escuela.horario.inconsistencias');
     Route::get('escuela/{escuela}/horario/inconsistencias/consistencia_horas', 'Web\Escuela\Horario\InconsistenciasController@consistenciaHoras')->name('escuela.horario.inconsistencias.consistencia_horas');

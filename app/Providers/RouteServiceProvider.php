@@ -46,6 +46,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapTesoreriaRoutes($router);
         $this->mapEvaluacionesRoutes($router);
         $this->mapIntegracionRoutes($router);
+        $this->mapAuditoriaRoutes($router);
 
         //
     }
@@ -116,6 +117,20 @@ class RouteServiceProvider extends ServiceProvider
             'as' => 'integracion.',
         ], function ($router) {
             require base_path('addons/integracion/routes/api.php');
+        });
+    }
+
+    /** Apis para auditoria de los sistemas de información académicos  */
+
+    protected function mapAuditoriaRoutes(Router $router)
+    {
+        $router->group([
+            'namespace' => 'Auditoria\Http\Controllers',
+            'middleware' => 'web',
+            'prefix' => 'auditoria',
+            'as' => 'auditoria.',
+        ], function ($router) {
+            require base_path('addons/auditoria/routes/web.php');
         });
     }
     /**

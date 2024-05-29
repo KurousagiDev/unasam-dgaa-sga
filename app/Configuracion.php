@@ -26,6 +26,7 @@ class Configuracion extends Model
         'evaluacion_academica' => 'boolean',
         'retiro_materias' => 'boolean',
         'retiro_materias_riesgo' => 'boolean',
+        'ver_carga' => 'boolean',
     ];
 
     /**

@@ -28,10 +28,10 @@ class CheckIfEncuestaLlena
     public function handle($request, Closure $next)
     {
         if (guard() == 'docente') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 45)->get()->isEmpty()) {
+          /*  if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 45)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
-            /*
+            
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 11)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
@@ -48,7 +48,17 @@ class CheckIfEncuestaLlena
             return $next($request);
         }
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 46)->get()->isEmpty()) {
+            
+            /** Evaluación académica */
+            $cursos = user()->rendimientos('2024-1')->get();
+            $cursos_con_encuesta = $cursos->whereLoose('Encuesta', 1);
+           // dd($cursos_con_encuesta);
+            if ($cursos_con_encuesta->count() != $cursos->count()) {
+               return redirect(route('alumno.encuesta.index', user()->getId()));
+            }
+            return $next($request);
+
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 47)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }    
             

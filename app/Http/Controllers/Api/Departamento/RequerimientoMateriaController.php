@@ -64,7 +64,7 @@ class RequerimientoMateriaController extends Controller
         ]));
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
-        $escuelas = $cursos->pluck('escuela', 'escuela_id')->values();
+        $escuelas = $cursos->pluck('escuela.nombre', 'escuela_id');
         return compact('cursos', 'escuelas');
     }
 

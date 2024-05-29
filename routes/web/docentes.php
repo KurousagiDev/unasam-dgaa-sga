@@ -18,6 +18,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
     Route::get('trabajador/{trabajador}/docente/{docente}/copy', 'TrabajadorDocenteController@copy')->name('trabajador.docente.copy');
     Route::resource('trabajador.docente', 'TrabajadorDocenteController');
     Route::resource('trabajador.actividad_semestral', 'ActividadSemestralController');
+    Route::get('trabajador/{trabajador}/cumplimiento', 'ReporteDocenteController@cumplimiento')->name('trabajador.cumplimiento');
     Route::get('trabajador/{trabajador}/reportes', 'ReporteDocenteController@reportes')->name('trabajador.reportes');
     Route::get('trabajador/{trabajador}/horario/{semestre}', 'ReporteDocenteController@horario')->name('trabajador.horario.show');
     Route::get('trabajador/{trabajador}/carga/{semestre}', 'ReporteDocenteController@carga')->name('trabajador.carga.show');
@@ -96,6 +97,13 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
  * Inasistencia
  */
 Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']], function () {
+    /** Diagnóstico de errores*/
+    Route::get('trabajador/{trabajador}/status', 'Inasistencia\StatusController@index')->name('asistencia.trabajador.status.index');
+
+    Route::get('trabajador/{trabajador}/reparar', 'Inasistencia\TrabajadorController@reparar')->name('asistencia.trabajador.reparar');
+    Route::get('trabajador/{trabajador}/reiniciar', 'Inasistencia\TrabajadorController@reiniciar')->name('asistencia.trabajador.reiniciar');
+   
+   
     Route::resource('trabajador.curso', 'Inasistencia\CursoController');
 
     Route::get('trabajador/{trabajador}/clase/{curso}/reprogramar', 'Inasistencia\ClaseController@regularizar')->name('asistencia.trabajador.clase.regularizar');

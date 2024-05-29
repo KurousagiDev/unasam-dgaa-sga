@@ -20,6 +20,10 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('departamento.actas', 'Api\Departamento\Supervision\ActasController');
     Route::resource('departamento.requerimiento_materia', 'Api\Departamento\RequerimientoMateriaController');
 
+    Route::get('departamentos/{departamento}/trabajador_semestre', 'Api\Departamento\TrabajadorSemestreController@index')->name('api.departamento.trabajador_semestre.index');
+    Route::post('departamentos/{departamento}/trabajador_semestre', 'Api\Departamento\TrabajadorSemestreController@store')->name('api.departamento.trabajador_semestre.store');
+    Route::delete('departamentos/{departamento}/trabajador_semestre/{id}', 'Api\Departamento\TrabajadorSemestreController@destroy')->name('api.departamento.trabajador_semestre.destroy');
+
 
     Route::get('departamento/cargas/integrar/{carga}', 'Api\CargaController@integrar'); 
     Route::post('departamento/cargas/integrar/{carga}', 'Api\CargaController@guardarIntegracion'); 
@@ -87,6 +91,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::patch('/validacion_matricula/{alumno}/validar', 'Api\Escuela\ValidacionMatriculaController@validar');
     Route::patch('/validacion_matricula/{alumno}/eliminar', 'Api\Escuela\ValidacionMatriculaController@eliminar');
 
+    
     /**
      * Supervisiones
      */
@@ -106,6 +111,8 @@ Route::group(['middleware' => ['auth:admin']], function () {
 });
 Route::group(['middleware' => ['auth:admin,alumno']], function () {
     Route::post('alumno/{alumno}/actualizar_curricula', 'Api\Alumno\CurriculaController@actualizarCurricula')->name('api.alumno.actualizar_curricula');
+    Route::post('alumno/{alumno}/forzar_regular', 'Api\Alumno\CurriculaController@forzarRegular')->name('api.alumno.forzar_regular');
+    Route::post('alumno/{alumno}/no_forzar_regular', 'Api\Alumno\CurriculaController@noForzarRegular')->name('api.alumno.no_forzar_regular');
     Route::resource('alumno.cuadro_meritos', 'Api\Alumno\CuadroMeritosController');
     Route::resource('alumno.verificacion', 'Api\Alumno\VerificacionController');
     Route::resource('alumno.matricula', 'Api\Alumno\MatriculaController');

@@ -221,7 +221,7 @@
                 $('#app').niftyOverlay('show');
                 this.$http.get('/api/semestres').then(function (response) {
                     this.semestres = response.data.semestres;
-                    this.semestre = response.data.semestre_activo;
+                    this.semestre = response.data.semestre_actual;
                     $('#app').niftyOverlay('hide');
                 }).catch(function (response) {
                     $('#app').niftyOverlay('hide');

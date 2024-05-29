@@ -74,6 +74,20 @@ class TrabajadorController extends Controller
         return view('asistencia.docente.curso.edit', compact('trabajador', 'tipo_hora', 'clase'));
     }
 
+  
+    public function reparar(Request $request, Trabajador $trabajador)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $query = DB::connection('sqlsrv')->insert("EXEC asistencia.usako_corregir_codigo_docente_individual ?, ?", [$trabajador->Trabajador, $semestre]);
+        return back();
+    }
+    public function reiniciar(Request $request, Trabajador $trabajador)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $fecha_inicio = $request->get('fecha_inicio');
+        $query = DB::connection('sqlsrv')->insert("EXEC asistencia.kv_programar_clases_por_docente ?, ?, ?", [$fecha_inicio, $semestre, $trabajador->Trabajador]);
+        return back();
+    }
     /**
      * Update the specified resource in storage.
      *

@@ -22,7 +22,7 @@ class EgresadosController extends Controller
      */
     public function index(Escuela $escuela)
     {
-
+        
         $this->authorizeForUser(user(), 'manage', $escuela);
         $semestre = $this->inicializarSemestre();
         list($escuelas, $semestres) = $this->inicializarSelectorEscuelas('1978-1');
