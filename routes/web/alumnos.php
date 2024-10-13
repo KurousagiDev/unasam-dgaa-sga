@@ -101,7 +101,10 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('alumno/{alumno}/actualizar_datos', 'AlumnoController@actualizarDatos')->name('alumno.actualizar_datos.create');
     Route::post('alumno/{alumno}/actualizar_datos', 'AlumnoController@guardarDatosActualizados')->name('alumno.actualizar_datos.store');
-    ;
+
+
+        Route::get('alumno/{alumno}/actualizar_datos', 'AlumnoController@actualizarDatos')->name('alumno.actualizar_datos.create');
+
 });
 
 Route::group(['prefix' => 'nivelacion', 'middleware' => ['web', 'auth:admin,alumno']], function () {

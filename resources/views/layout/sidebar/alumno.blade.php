@@ -51,13 +51,14 @@
             <a href="#">Consolidado de Notas<i class="arrow"></i></a>
             <ul class="collapse" aria-expanded="false">
                 <li>
-                    <a href="{{ route('alumno.consolidado_notas.show', [user()->getId(), config('settings')->semestre, 'tipo' => 'aprobados']) }}">
+                    <a
+                        href="{{ route('alumno.consolidado_notas.show', [user()->getId(), config('settings')->semestre, 'tipo' => 'aprobados']) }}">
                         Cursos aprobados
                     </a>
                 </li>
                 <li>
                     <a
-                       href="{{ route('alumno.consolidado_notas.show', [user()->getId(), config('settings')->semestre, 'tipo' => 'historico']) }}">Histórico</a>
+                        href="{{ route('alumno.consolidado_notas.show', [user()->getId(), config('settings')->semestre, 'tipo' => 'historico']) }}">Histórico</a>
                 </li>
             </ul>
         </li>
@@ -90,7 +91,7 @@
 
 
 <li class="list-header">Procesos</li>
-{{-- Matricula--}}
+{{-- Matricula --}}
 
 @if (config('settings.matricula'))
     <li>
@@ -101,16 +102,14 @@
         </a>
     </li>
 @endif
-@if (user()->Activo && !in_array(user()->proceso_ingreso, ['2021-2', '2022-1']))
-    
-    @include('layout.sidebar._sidebar_item', [
-        'id' => 'evaluaciones_estudiantes',
-        'url' => '/evaluaciones/seguimiento/estudiantes',
-        'icon' => 'pli-check',
-        'text' => 'Cuestionario seguimiento',
-        'is_title' => true,
-    ])
-@endif
+
+@include('layout.sidebar._sidebar_item', [
+    'id' => 'evaluaciones_estudiantes',
+    'url' => '/evaluaciones/opinionsga/alumnos',
+    'icon' => 'pli-check',
+    'text' => 'Encuesta Uso del SGA',
+    'is_title' => true,
+])
 {{-- Prematricula --}}
 @if (config('settings.prematricula'))
     <li>

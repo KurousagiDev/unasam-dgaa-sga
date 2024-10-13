@@ -265,12 +265,31 @@ class TrabajadorNotaController extends Controller
         }
 
 
-        $alumnos = Rendimiento::select('Alumno')->where([
+      
+        $alumnos_rendimientos = Rendimiento::select('Alumno','Rendimiento')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
             'TipoAprobado' => 'M'
-        ])->lists('Alumno');
+        ])->get();
 
-        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $rendimientos_inhabilitados = collect(DB::connection('sqlsrv')->table('asistencia.alumnos_inhabilitados')
+        ->whereIn('rendimiento_id', $alumnos_rendimientos->pluck('Rendimiento')->toArray())
+        ->whereNull('deleted_at')->get());
+
+        
+        $alumnos = Alumno::whereIn('Alumno', $alumnos_rendimientos->pluck('Alumno')->toArray())->orderBy('NombreCompleto')->get();
+        
+        // Asigna el rendimiento a cada alumno
+        $alumnos->map(function ($alumno) use ($alumnos_rendimientos) {
+            $alumno->rendimiento_id = $alumnos_rendimientos->whereLoose('Alumno', $alumno->alumno)->first()->Rendimiento;
+            return $alumno;
+        });
+
+        // Busca si el alumno tiene un rendimiento inhabilitado
+        $alumnos->map(function ($alumno) use ($rendimientos_inhabilitados) {
+            $alumno->inhabilitado = $rendimientos_inhabilitados->whereLoose('rendimiento_id', $alumno->rendimiento_id)->first()? true : false;
+            return $alumno;
+        });
+
 
         $variables = Formula::where('curso_programado_id', $cursoProgramado)->where('variable_id', 0)->get();
         $variables->map(function ($variable) {
@@ -356,6 +375,7 @@ class TrabajadorNotaController extends Controller
             $nota['alumno'] = $alumno->getId();
             $nota['nombre_alumno'] = $alumno->NombreCompleto;
             $nota['variables'] = [];
+            $nota['inhabilitado'] = $alumno->inhabilitado;
 
             if ($curso) {
                 $aplazado = Aplazado::where('alumno', $alumno->getId())->where('curso_programado_id', $curso->CursoProgramado)->first();
@@ -403,8 +423,13 @@ class TrabajadorNotaController extends Controller
         $ids = [];
         NotaAudit::where('curso_programado_id', $curso)->delete();
         $notas_audit = collect();
-        foreach ($request->get('notas') as $variables) {
         $batch = rand(1, 1000);
+        foreach ($request->get('notas') as $variables) {
+            
+            if (isset($variables['inhabilitado']) && $variables['inhabilitado']) {
+                continue;
+            }
+
             foreach ($variables['variables'] as $variable) {
                 if ($variable['tipo'] == 1) {
                     $nota = Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->first();

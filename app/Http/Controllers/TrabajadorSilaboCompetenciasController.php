@@ -50,9 +50,11 @@ class TrabajadorSilaboCompetenciasController extends Controller
         if ($request->ajax()) {
 
             $semestre = $request->get('semestre');
-            $cursos = $trabajador->cursoprogramado($semestre)->with(['silaboCompetencia' => function ($a) {
-                $a->select('id', 'CursoProgramado');
-            }])->get();
+            $cursos = $trabajador->cursoprogramado($semestre)->with([
+                'silaboCompetencia' => function ($a) {
+                    $a->select('id', 'CursoProgramado');
+                }
+            ])->get();
 
             $cursos->map(function ($curso) use ($semestre) {
                 return [
@@ -87,9 +89,11 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
         //return;
 
-        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->with(['silaboCompetencia' => function ($a) {
-            $a->select('id', 'CursoProgramado');
-        }])->get();
+        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->with([
+            'silaboCompetencia' => function ($a) {
+                $a->select('id', 'CursoProgramado');
+            }
+        ])->get();
 
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
 
@@ -182,17 +186,17 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 ]);
             }
         }
-/*
-        foreach ($unidades as $unidad) {
-            Formula::create([
-                'curso_programado_id' => $request->get('cursoprogramado'),
-                'variable' => 'UD' . $unidad['numero'],
-                'descripcion' => 'Unidad Didactica' . $unidad['numero'],
-                'peso' => $unidad['peso'],
-                'tipo' => 1,
-                'variable_id' => 0
-            ]);
-        }*/
+        /*
+                foreach ($unidades as $unidad) {
+                    Formula::create([
+                        'curso_programado_id' => $request->get('cursoprogramado'),
+                        'variable' => 'UD' . $unidad['numero'],
+                        'descripcion' => 'Unidad Didactica' . $unidad['numero'],
+                        'peso' => $unidad['peso'],
+                        'tipo' => 1,
+                        'variable_id' => 0
+                    ]);
+                }*/
         foreach ($libros as $libro) {
             Bibliografia::create([
                 'silabo_id' => $silabo->id,
@@ -258,6 +262,28 @@ class TrabajadorSilaboCompetenciasController extends Controller
         }
         return view('app.trabajador.silabo_competencias.reporte', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
     }
+    public function show2($cursoprogramado, Request $request)
+    {
+        $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
+        //Igualar escuela, curricula, y curso para sacar datos del curso sale del cursoprogramado
+
+        $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
+        $formulas = Formula::where('curso_programado_id', $cursoprogramado->CursoProgramado)->where('variable_id', 0)->get();
+        $formulas->map(function ($formula) {
+            $formula->detalle = Formula::where('variable_id', $formula->id)->where('tipo', 1)->get();
+            return $formula;
+        });
+        $trabajador = $cursoprogramado->trabajadorteoria;
+
+        //   return view('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
+        return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'))
+            ->setOption('enable-javascript', true)
+            ->setOption('javascript-delay', 2500)
+            ->setPaper('A4')
+            ->setOption('no-stop-slow-scripts', true)
+            ->download('Silabo ' . encode($trabajador->NombreCompleto) . ' - ' . $cursoprogramado->datoscurso->Nombre . '.pdf');
+
+    }
 
     /**
      * Show the form for editing the specified resource.
@@ -283,7 +309,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
             }
         }
 
-        $cursoprogramado->unidadcompetencia = $cursoprogramado->datoscurso->unidadescompetencias?$cursoprogramado->datoscurso->unidadescompetencias->descripcion:'';
+        $cursoprogramado->unidadcompetencia = $cursoprogramado->datoscurso->unidadescompetencias ? $cursoprogramado->datoscurso->unidadescompetencias->descripcion : '';
 
         $cursoprogramado2 = $this->convierteModeloAObjeto($cursoprogramado->toArray());
 
@@ -335,7 +361,8 @@ class TrabajadorSilaboCompetenciasController extends Controller
             'tipocompetencia',
             'curricula',
             'tiene_unidades'
-        ));
+        )
+        );
     }
 
     /**
@@ -367,19 +394,19 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $unidades = $request->get('silabo')['unidades'];
         $libros = $request->get('silabo')['libros'];
         $paginas = $request->get('silabo')['paginas'];
-         $unidades_eliminadas = $request->get('unidades_eliminadas');
-         $semanas_eliminadas = $request->get('semanas_eliminadas');
+        $unidades_eliminadas = $request->get('unidades_eliminadas');
+        $semanas_eliminadas = $request->get('semanas_eliminadas');
 
-         foreach ($unidades_eliminadas as $eliminada){
-            $unidad=Unidad::findOrFail($eliminada['id']);
+        foreach ($unidades_eliminadas as $eliminada) {
+            $unidad = Unidad::findOrFail($eliminada['id']);
             $unidad->semanas()->delete();
             $unidad->delete();
         }
-        foreach ($semanas_eliminadas as $eliminada){
-            $semana=UnidadSemana::findOrFail($eliminada['id']);
+        foreach ($semanas_eliminadas as $eliminada) {
+            $semana = UnidadSemana::findOrFail($eliminada['id']);
             $semana->delete();
         }
-        
+
         $sumilla = Sumilla::findOrFail($request->get('silabo')['sumilla_id']);
 
         $sumilla->update([
@@ -437,7 +464,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
                     ]);
                 }
 
-                if (!$unidad['nombre']){
+                if (!$unidad['nombre']) {
                     $uni->semanas()->delete();
                     $uni->delete();
                 }
@@ -539,7 +566,8 @@ class TrabajadorSilaboCompetenciasController extends Controller
             'duracion',
             'tipocompetencia',
             'curricula'
-        ));
+        )
+        );
     }
 
     public function mandarSilabo(Trabajador $trabajador, $cursoprogramado, Request $request)

@@ -122,6 +122,7 @@
                             <th width="3%">N°</th>
                             <th>Código</th>
                             <th>Alumno</th>
+                            <th>Curr.</th>
                             <th>Cred</th>
                             <th>Cursos.</th>
                             <th>Aprob.</th>
@@ -133,6 +134,7 @@
                             <td>@{{ index + 1 }}</td>
                             <td>@{{alumno.alumno}}</td>
                             <td>@{{alumno.nombrecompleto}}</td>
+                            <td>@{{alumno.curricula}}</td>
                             <td>@{{alumno.totalcreditos}}</td>
                             <td>@{{alumno.total}}</td>
                             <td>@{{alumno.aprobados}}</td>

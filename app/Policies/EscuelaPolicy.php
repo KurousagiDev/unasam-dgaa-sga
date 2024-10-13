@@ -134,7 +134,7 @@ class EscuelaPolicy
         if (is_null($semestre)) {
             $semestre = config('settings.semestre');
         }
-        if ($semestre !== config('settings.semestre')) {
+        if ($semestre !== semestre_actual() && $semestre !== semestre_adelanto()) {
             return abort(403, 'Es de otro semestre');
         }
         if (guard() === 'admin') {

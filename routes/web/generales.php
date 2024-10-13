@@ -33,6 +33,9 @@ Route::post('password/email', ['as' => 'auth.password.email', 'uses' => 'Auth\Pa
 Route::get('password/reset', ['as' => 'auth.password.reset', 'uses' => 'Auth\PasswordController@firstChange']);
 Route::post('password/reset', ['as' => 'auth.password.reset', 'uses' => 'Auth\PasswordController@saveFirstChange']);
 
+Route::get('password/{user}/reset', ['as' => 'auth.password.reset_user', 'uses' => 'Auth\PasswordController@firstChangeUser']);
+Route::post('password/{user}/reset', ['as' => 'auth.password.reset_user', 'uses' => 'Auth\PasswordController@saveFirstChangeUser']);
+
 /**
  * Rutas generales sin autentificación.
  */

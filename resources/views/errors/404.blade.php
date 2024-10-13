@@ -5,7 +5,8 @@
 
         <p class="h4 text-thin pad-btm mar-btm">
             <i class="fa fa-exclamation-circle fa-fw"></i>
-            Error. No se ha encontrado la página solicitada.
+           
+            {{ $exception->getMessage()? $exception->getMessage() : 'Página no encontrada' }}
         </p>
 
         <div class="row mar-btm">

@@ -5,7 +5,7 @@
 
 @section('content')
     @foreach ($new_notas->sortBy('batch') as $notas)
-        <div class="container" style="page-break-after: always">
+        <div class="container" style="{{$espaciado?'page-break-after: always':''}}">
             @include('auth._header')
             <div class="row">
                 <div class="col-xs-4">
@@ -14,7 +14,7 @@
                 </div>
                 <div class="col-xs-4 text-center">
                     <h1 class="mar-no">
-                        Iteración: {{ $notas['batch'] }}
+                        Código de iteración: {{ $notas['batch'] }}
                     </h1>
                 </div>
                 <div class="col-xs-4 pull-right">
@@ -70,15 +70,27 @@
 
                                     @foreach ($notas['variables'] as $variable_id => $formula_id)
                                         <td class="text-center">
-                                            <span>{{ $dato[$formula_id] }}</span>
+                                            <span>{{ $dato[$variable_id] }}</span>
                                             @if (isset($new_notas[$notas['batch'] - 1]))
-                                                <span>
-                                                    @if ($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$formula_id] != $dato[$formula_id])
-                                                        <small>
-                                                            ({{ $new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$formula_id] }})
-                                                        </small>
+                                                @if (isset($new_notas[$notas['batch'] - 1]['datos']))
+                                                    @if (isset($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']]))
+                                                        @if (isset($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id]))
+                                                            <span>
+                                                                @if ($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id] != $dato[$variable_id])
+                                                                    <small>
+                                                                        ({{ $new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id] }})
+                                                                    </small>
+                                                                @endif
+                                                            @else
+                                                                ***
+                                                            </span>
+                                                        @endif
+                                                    @else
+                                                        **
                                                     @endif
-                                                </span>
+                                                @else
+                                                    *
+                                                @endif
                                             @endif
                                         </td>
                                     @endforeach
@@ -91,7 +103,16 @@
             </div>
         </div>
     @endforeach
-
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="text-left">
+                    <h3>Leyenda</h3>
+                    <p>*** <small>Indica que la variable no fue encontrada en la iteración anterior</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 @section('css')
     <style>

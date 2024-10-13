@@ -14,6 +14,7 @@ use DB;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use Faker\Provider\DateTime;
+use Illuminate\Support\Facades\Hash;
 
 class ClaseController extends Controller
 {
@@ -71,8 +72,10 @@ class ClaseController extends Controller
             $curso_programado_type = 'App\CursoProgramadoGrupo';
         }
 
-        $alumnos = DB::connection('sqlsrv')->select("exec asistencia.kv_Listar_alumnos_ahora ?,?,?,?",
-            [$curso_programado_id, $curso_programado_type, $clase_id, $tipo]);
+        $alumnos = DB::connection('sqlsrv')->select(
+            "exec asistencia.kv_Listar_alumnos_ahora ?,?,?,?",
+            [$curso_programado_id, $curso_programado_type, $clase_id, $tipo]
+        );
         $alumnos = collect($alumnos);
         $alumnos = $this->convierteConsultaAObjeto($alumnos);
         $clase = Clases::findOrFail($clase_id);
@@ -95,13 +98,21 @@ class ClaseController extends Controller
         $tipo = $request->get('tipo');
         $clase_id = $request->get('clase_id');
         $curso_programado_type = $request->get('curso_programado_type');
-        $cursos = DB::connection('sqlsrv')->select("exec asistencia.kv_Listar_alumnos_ahora ?,?,?,?",
-            [$curso_programado_id, $curso_programado_type, $clase_id, $tipo]);
+        $cursos = DB::connection('sqlsrv')->select(
+            "exec asistencia.kv_Listar_alumnos_ahora ?,?,?,?",
+            [$curso_programado_id, $curso_programado_type, $clase_id, $tipo]
+        );
 
         $cursos = collect($cursos);
 
-        return view('asistencia.docente.curso.edit', ['docente' => $trabajador, 'cursos' => $cursos, 'clase_id' => $clase_id,
-            'curso_programado_type' => $curso_programado_type, 'curso_programado_id' => $curso_programado_id, 'tipo' => $tipo]);
+        return view('asistencia.docente.curso.edit', [
+            'docente' => $trabajador,
+            'cursos' => $cursos,
+            'clase_id' => $clase_id,
+            'curso_programado_type' => $curso_programado_type,
+            'curso_programado_id' => $curso_programado_id,
+            'tipo' => $tipo
+        ]);
     }
 
     /**
@@ -162,11 +173,19 @@ class ClaseController extends Controller
                 'delegado' => 'required'
             ]);
             $alumno = Alumno::findOrFail($request->get('delegado'));
-            $contrabd = strtolower($alumno->password);
-            $password = strtolower(decode($request->get('contra')));
-            if (trim($password) == trim($contrabd)) {
-                $clase->update(['validado' => 1, 'estado' => 'COMPLETADO', 'validador_id' => user()->getId(), 'validador_type' => get_class(user()),
-                    'fecha_ingreso' => $date, 'alumno' => $request->get('delegado')]);
+            $contrabd = $alumno->password;
+            $password = $request->get('contra');
+            if (Hash::check($password, $alumno->getPassword())) {
+
+                $clase->update([
+                    'validado' => 1,
+                    'estado' => 'COMPLETADO',
+                    'validador_id' => user()->getId(),
+                    'validador_type' => get_class(user()),
+                    'fecha_ingreso' => $date,
+                    'alumno' => $request->get('delegado')
+                ]);
+            
                 return response(['message' => 'Asistencia validada correctamente', 200]);
             } else {
                 ValidacionAsistencias::create([
@@ -196,8 +215,11 @@ class ClaseController extends Controller
 
     public function regularizar(Trabajador $trabajador, $curso_programado_id, Request $request)
     {
-
-       // return abort(403, 'Fuera de fechas');
+        if (!user()->administrador()) {
+            if (!config('settings.asistencias_regularizar')) {
+                abort(403, 'No tiene permisos para regularizar asistencias');
+            }
+        }
 
 
         $tipo = $request->get('tipo');
@@ -211,7 +233,13 @@ class ClaseController extends Controller
             );
         }
 
-        return view('asistencia.docente.curso.regularizar', ['docente' => $trabajador, 'clase_id' => $clase_id,
-            'curso_programado_type' => $curso_programado_type, 'curso_programado_id' => $curso_programado_id, 'tipo' => $tipo, 'clase' => $clase]);
+        return view('asistencia.docente.curso.regularizar', [
+            'docente' => $trabajador,
+            'clase_id' => $clase_id,
+            'curso_programado_type' => $curso_programado_type,
+            'curso_programado_id' => $curso_programado_id,
+            'tipo' => $tipo,
+            'clase' => $clase
+        ]);
     }
 }

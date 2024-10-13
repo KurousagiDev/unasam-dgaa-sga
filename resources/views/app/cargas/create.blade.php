@@ -185,9 +185,11 @@
                     });
                 },
                 modificarSeccion: function(seccion, curso) {
+                    
                     this.$http.get('/api/departamento/cargas/' + seccion.curso_programado_id + '/editar', {
                         tipo: 'T'
                     }).then(function(response) {
+                        this.seccion = seccion;
                         this.seccion_modificar = seccion;
                         this.secciones_modificar = curso.secciones;
                         this.curso = curso;
@@ -324,6 +326,7 @@
                 /** Fin Grupos **/
                 /** Integraciones **/
                 integrarSeccion: function(seccion, curso, mostrar) {
+               // console.log(seccion);
                     this.$http.get('/api/departamento/cargas/integrar/' + seccion.curso_programado_id, {
                         tipo: 'T'
                     }).then(function(response) {

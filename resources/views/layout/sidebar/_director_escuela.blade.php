@@ -30,6 +30,12 @@
 <li class="list-header">Supervisión</li>
 {{-- Formato S05 --}}
 @include('layout.sidebar._sidebar_item', [
+    'id' => 'departamento_s05_index',
+    'url' => route('supervision.escuela.s05.index', user()->escuelas->first()),
+    'text' => 'Resumen S05',
+    'is_title' => true,
+])
+@include('layout.sidebar._sidebar_item', [
     'id' => 'departamento_s05_create',
     'url' => route('supervision.escuela.s05.create', user()->escuelas->first()),
     'text' => 'Supervisión S05',

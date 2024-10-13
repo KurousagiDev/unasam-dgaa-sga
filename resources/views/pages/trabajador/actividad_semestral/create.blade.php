@@ -64,7 +64,7 @@
                         <thead>
                             <tr>
                                 <th colspan="9">1. Carga académica <span
-                                          class="text-right pull-right">AÑO Y SEMESTRE ACADEMICO: {{ config('settings')->semestre }}</span>
+                                          class="text-right pull-right">AÑO Y SEMESTRE ACADEMICO: {{ $semestre }}</span>
                                 </th>
                             </tr>
                             <tr>
@@ -384,7 +384,7 @@
                         confirmButtonText: 'Sí, guardar',
                         showLoaderOnConfirm: true
                     }, function() {
-                        self.$http.post('.', self.$data).then(function(response) {
+                        self.$http.post('/trabajador/{{$trabajador->Trabajador}}/actividad_semestral?semestre={{$semestre}}', self.$data).then(function(response) {
                             swal('Completado', 'Ficha guardada', 'success');
                         }).catch(function(response) {
                             swal('Completado', 'Ficha guardada', 'success');
@@ -392,7 +392,7 @@
                     });
                 },
                 fetchActividad: function() {
-                    this.$http.get('', {
+                    this.$http.get('/trabajador/{{$trabajador->Trabajador}}/actividad_semestral/create?semestre={{$semestre}}', {
                         ajax: true
                     }).then(function(response) {
                         if (response.data) {

@@ -67,16 +67,19 @@
                                         <td class="text-right">@{{* alumno.promedio_final = Math.round(getPromedioFinal(alumno.notas).toFixed(2)) }}</td>
                                         <td class="pad-no">
                                             <div class="form-group mar-no">
-                                                <input type="number" class="mar-no text-right" v-model="alumno.sustitutorio"
+                                                <input type="number" class="mar-no text-right form-control" v-model="alumno.sustitutorio"
                                                        placeholder="Sus." style="width: 100%; height: 100%"
+                                                       :disabled="alumno.inhabilitado"
                                                        :value="alumno.sustitutorio>20 || alumno.sustitutorio < 0?'--':alumno.sustitutorio">
                                             </div>
                                         </td>
                                         <td class="pad-no">
                                             <select v-model="alumno.nota_id" v-on:change="recoverPromedio(alumno)"
-                                                    class="mar-no"
+                                                    class="mar-no form-control"
                                                     style="width: 100%; height: 100%">
-                                                <option :value="sustituible.id" v-for="sustituible in alumno.sustituibles"
+                                                <option :value="sustituible.id" v-for="sustituible in alumno.sustituibles" 
+                                                :disabled="alumno.inhabilitado"
+
                                                         :selected="menorSustituible(sustituible, alumno.sustituibles)">
                                                     @{{ sustituible.valor }} | @{{  sustituible.peso}}
                                                     | @{{ sustituible.descripcion }}
@@ -87,14 +90,14 @@
                                             @{{ alumno.promedio_sustituido = Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id)) }}
                                         </td>
                                         <td class="pad-no">
-                                            <input type="number" class="mar-no text-right" v-model="alumno.aplazado"
+                                            <input type="number" class="mar-no text-right form-control" v-model="alumno.aplazado"
                                                    placeholder="Apl." style="width: 100%; height: 100%" lazy
-                                                   :disabled="alumno.promedio_sustituido<8"
+                                                   :disabled="alumno.promedio_sustituido<8 || alumno.inhabilitado"
                                                    :value="alumno.aplazado>20 || alumno.aplazado < 0?'--':alumno.aplazado"></td>
                                         <td class="pad-no">
                                             <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>
                                             <input type="number" v-model="alumno.promedio_calculado_final" min="0" max="20"
-                                                   class="mar-no text-right" readonly style="width: 100%; height: 100%"
+                                                   class="mar-no text-right form-control" readonly style="width: 100%; height: 100%"
                                                    :value="calculaFinal(alumno)">
                                         </td>
                                         <td class="pad-no text-center">

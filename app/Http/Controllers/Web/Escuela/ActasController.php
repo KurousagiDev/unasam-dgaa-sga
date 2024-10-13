@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Web\Escuela;
 
-use App\Acta;
-use App\Escuela;
 use DB;
 use PDF;
 use Cezpdf;
-use App\Http\Controllers\Controller;
-use App\Models\Maestros\Semestre;
+use App\Acta;
+use App\Escuela;
 use Carbon\Carbon;
+use App\Configuracion;
 use Helpers\NumerosEnLetras;
+use App\Models\Maestros\Semestre;
+use App\Http\Controllers\Controller;
 
 class ActasController extends Controller
 {
@@ -174,7 +175,7 @@ class ActasController extends Controller
 
         /**Datos */
         $font_size = $c->fuente;
-       //$semestre = $this->inicializarSemestre();
+        //$semestre = $this->inicializarSemestre();
         $semestre = $curso->semestre;
         $anio = $this->asignarVariable('anio', substr($semestre, 0, 4), request());
 
@@ -220,11 +221,22 @@ class ActasController extends Controller
         $pdf->addText($c->desaprobados->cantidad->x, $c->desaprobados->cantidad->y, $font_size, '<b>' . $curso->desaprobados . '</b>'); //175 44
         $pdf->addText($c->desaprobados->porcentaje->x, $c->desaprobados->porcentaje->y, $font_size, '<b>' . sprintf('%8.2f', $curso->desaprobados / $curso->matriculados * 100) . '</b>'); //237 44
 
-        $pdf->addText($c->fecha->dia->x, $c->fecha->dia->y, $font_size, '<b>' . /*Carbon::now()->day*/16 . '</b>');
 
+        $fecha_acta = Configuracion::where('semestre', $semestre)->first()->fecha_acta;
 
+        if ($fecha_acta) {
+            $fecha_acta = Carbon::parse($fecha_acta);
+        } else {
+            $fecha_acta = Carbon::now();
+        }
+
+        $pdf->addText($c->fecha->dia->x, $c->fecha->dia->y, $font_size, '<b>' . sprintf('%02d', $fecha_acta->day) . '</b>');
+        $pdf->addText($c->fecha->mes->x, $c->fecha->mes->y, $font_size, '<b>' . strtoupper($fecha_acta->formatLocalized('%B')) . '</b>');
+        $pdf->addText($c->fecha->anio->x, $c->fecha->anio->y, $font_size, '<b>' . $fecha_acta->year . '</b>');
+
+        /* $pdf->addText($c->fecha->dia->x, $c->fecha->dia->y, $font_size, '<b>' . Carbon::now()->day16 . '</b>');
         $pdf->addText($c->fecha->mes->x, $c->fecha->mes->y, $font_size, '<b>' . 'ENERO' . '</b>');
       //  $pdf->addText($c->fecha->mes->x, $c->fecha->mes->y, $font_size, '<b>' . strtoupper(Carbon::now()->formatLocalized('%B')) . '</b>');
-        $pdf->addText($c->fecha->anio->x, $c->fecha->anio->y, $font_size, '<b>' . 2024 . '</b>');
+        $pdf->addText($c->fecha->anio->x, $c->fecha->anio->y, $font_size, '<b>' . 2024 . '</b>');*/
     }
 }

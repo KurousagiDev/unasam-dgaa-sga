@@ -66,7 +66,6 @@
         <!-- Content -->
         <div class="flex-fill">
             <div class="row g-3">
-
                 @if (session('status'))
                     <div class="col-12">
                         <div class="alert alert-{{ session('alert') }} mt-3" role="alert">
@@ -75,10 +74,10 @@
                     </div>
                 @endif
                 @if ($alumno->pronabec)
-                    <div class="col-12 col-sm-10 col-md-8 offset-md-2 offset-sm-1">
+                    <div class="col-12 col-sm-12 col-xl-10 offset-xl-1">
                         <div class="card">
-                            <a href="https://bit.ly/postula_pronabec" target="_blank">
-                                <img src="/images/bg/bg_pronabec_2023_1.jpeg" style="width: 100%" alt="">
+                            <a href="https://bperm.pronabec.gob.pe" target="_blank">
+                                <img src="/images/bg/bg_pronabec_2024_2.png" style="width: 100%" alt="">
                             </a>
                             
                         </div>

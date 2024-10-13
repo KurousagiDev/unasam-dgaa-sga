@@ -22,7 +22,7 @@ class ReporteController extends Controller
         $cursos = DB::connection('sqlsrv')->select("exec asistencia.ck_listar_materias_total ?,?", [$trabajador->Trabajador, $semestre]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
-        return view('asistencia.docente.reportes.index', ['docente' => $trabajador, 'cursos' => $cursos,'semestre'=>$semestre]);
+        return view('asistencia.docente.reportes.index', ['docente' => $trabajador, 'cursos' => $cursos, 'semestre' => $semestre]);
     }
 
     public function create(Request $request)
@@ -82,19 +82,32 @@ class ReporteController extends Controller
 
     public function regularizar(Trabajador $trabajador, Request $request)
     {
+        
+        if (!user()->administrador()) {
+            if (!config('settings.asistencias_regularizar')) {
+                abort(403, 'No tiene permisos para regularizar asistencias');
+            }
+        }
+        
         $semestre = $this->inicializarSemestre($request);
-        $cursos = DB::connection('sqlsrv')->select("exec asistencia.ck_listar_materias_total ?,?", [$trabajador->Trabajador,
-            $semestre]);
+        $cursos = DB::connection('sqlsrv')->select("exec asistencia.ck_listar_materias_total ?,?", [
+            $trabajador->Trabajador,
+            $semestre
+        ]);
 
         $cursos = $this->convierteConsultaAObjeto(collect($cursos));
+
 
         return view('asistencia.docente.reportes.ant_regularizar', ['docente' => $trabajador, 'cursos' => $cursos, 'semestre' => $semestre]);
     }
 
-    public function asistencia_docente(Trabajador $trabajador, Request $request){
+    public function asistencia_docente(Trabajador $trabajador, Request $request)
+    {
         $semestre = $this->inicializarSemestre($request);
-        $cursos = DB::connection('sqlsrv')->select("exec asistencia.ck_listar_materias_total ?,?", [$trabajador->Trabajador,
-            $semestre]);
+        $cursos = DB::connection('sqlsrv')->select("exec asistencia.ck_listar_materias_total ?,?", [
+            $trabajador->Trabajador,
+            $semestre
+        ]);
 
         $cursos = $this->convierteConsultaAObjeto(collect($cursos));
 
@@ -103,7 +116,8 @@ class ReporteController extends Controller
 
     }
 
-    public function mostrar_asistencia_docente($curso_programado, Request $request){
+    public function mostrar_asistencia_docente($curso_programado, Request $request)
+    {
         $this->validate($request, [
             'tipo' => 'required'
         ]);
@@ -117,7 +131,7 @@ class ReporteController extends Controller
             $trabajador = Trabajador::findOrFail($curso->Trabajador);
         }
         //   $cronogramas = $curso->sesiones()->with('clases.inasistencias')->get();
-        $cronogramas = $trabajador->sesiones()->orderBy('id','ASC')->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
+        $cronogramas = $trabajador->sesiones()->orderBy('id', 'ASC')->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
 
         $cronogramas = $cronogramas->filter(function ($cronograma) use ($curso) {
             $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;
@@ -138,14 +152,16 @@ class ReporteController extends Controller
         $clases = $clases->sortBy('numero_semana');
         $clases = $clases->groupBy('numero_semana');
 
-        $clases->transform(function($clase){
+        $clases->transform(function ($clase) {
             return $clase->sortBy('sesion_id');
         });
 
         if ($request->has('pdf')) {
-            return PDF::loadView('asistencia.docente.reportes.asistencia_docente_print',
-                compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
-                ->stream('Reporte de asistencia docente - '. encode($trabajador->NombreCompleto) .'.pdf');
+            return PDF::loadView(
+                'asistencia.docente.reportes.asistencia_docente_print',
+                compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado')
+            )
+                ->stream('Reporte de asistencia docente - ' . encode($trabajador->NombreCompleto) . '.pdf');
         }
 
         return view('asistencia.docente.curso.asistencia_docente', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));

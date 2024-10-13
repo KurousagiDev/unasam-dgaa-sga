@@ -91,8 +91,8 @@
             }
         },
         created: function(){
-            this.$q.dark.set('auto')
-           // this.$q.dark.set(true)
+           // this.$q.dark.set('auto')
+            this.$q.dark.set(false)
         },
         methods: {
             obtenerEscuelas: function () {

@@ -71,7 +71,7 @@ class TrabajadorController extends Controller
             $time = number_format(($time / 1000), 2);
         }
 
-        return view('pages.trabajador.index', compact('criterio', 'resultados', 'time'));
+        return view('pages.trabajador.index', compact('criterio', 'resultados', 'time', 'semestre'));
     }
 
     /**

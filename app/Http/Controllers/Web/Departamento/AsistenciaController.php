@@ -21,6 +21,9 @@ class AsistenciaController extends Controller
 
     public function show($departamento, $semestre, Request $request)
     {
+        
+        abort(403, 'Reporte en mantenimiento');
+
         $asistencias = DB::connection('sqlsrv')->select('asistencia.kv_departamento_uso_asistencia ? ,?', [$departamento, $semestre]);
         $asistencias = $this->convierteConsultaAObjeto($asistencias);
         $semestres = Semestre::all();

@@ -35,7 +35,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\CheckIfFichaDocenteExists::class
         ],
         'encuesta' => [
-            \App\Http\Middleware\CheckIfEncuestaLLena::class
+            \App\Http\Middleware\CheckIfEncuestaLlena::class
         ],
         /*
                 'api' => [

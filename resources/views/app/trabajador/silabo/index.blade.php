@@ -186,7 +186,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-12" v-if="!carga.competencias.valido && carga.competencias.revisado">
+                                <div class="col-md-12" v-if="!carga.competencias.valido">
                                     <ul>
                                         <li v-for="notificacion in carga.notificaciones">@{{ notificacion.mensaje }}</li>
                                     </ul>

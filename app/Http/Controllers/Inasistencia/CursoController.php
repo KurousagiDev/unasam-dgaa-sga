@@ -21,7 +21,6 @@ class CursoController extends Controller
      */
     public function index(Trabajador $trabajador, Request $request)
     {
-
         return view('asistencia.docente.curso.index', ['docente' => $trabajador]);
     }
 

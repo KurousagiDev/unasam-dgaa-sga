@@ -118,6 +118,15 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia3', 'url' => route('asistencia.trabajador.reporte.regularizar', user()->Trabajador),
 'icon' => 'ti-write', 'text' => 'Regularización de asistencia', 'is_title' => true])
 --}}
+
+@include('layout.sidebar._sidebar_item', [
+    'id' => 'evaluaciones_docentes',
+    'url' => '/evaluaciones/opinionsga/docentes',
+    'icon' => 'pli-check',
+    'text' => 'Encuesta Uso del SGA',
+    'is_title' => true,
+])
+
 <li class="list-divider"></li>
 <li class="list-header">Evaluaciones</li>
 

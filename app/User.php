@@ -11,6 +11,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
 {
+
+    protected $keyType = 'string';
     /**
      * The attributes that are mass assignable.
      *
@@ -265,7 +267,19 @@ class User extends Authenticatable
 
     public function esJefeOci()
     {
-        return $this->id == 185;
+        return $this->id == 185 ;
+    }
+
+
+    public function esExperimental()
+    {
+        return $this->id == 190;
+    }
+
+
+    public function getEsSupervisorAttribute()
+    {
+        return $this->id == 178 || $this->id == 189;
     }
 
 

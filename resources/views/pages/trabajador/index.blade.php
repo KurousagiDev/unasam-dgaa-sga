@@ -60,7 +60,7 @@
                             @foreach($resultados as $resultado)
                                 <tr>
                                     <td>{{$resultado->Dni}}</td>
-                                    <td>{{$resultado->Trabajador}}</td>
+                                    <td><a href="/trabajador/{{$resultado->Trabajador}}/carga/{{$semestre}}?download=1" target="_blank">{{$resultado->Trabajador}}</a></td>
                                     <td>{{encode($resultado->NombreCompleto)}}</td>
                                     <td>{{$resultado->departamento?$resultado->departamento->nombre:'-No asignado-'}}</td>
                                     <td class="text-center min-width">
@@ -71,6 +71,10 @@
                                             <a href="{{route('trabajador.edit', $resultado)}}"
                                                data-original-title="Modificar"
                                                class="btn btn-icon pli-pen-5 icon-lg add-tooltip">
+                                            </a> 
+                                            <a href="{{route('auth.password.reset_user', $resultado)}}"
+                                               data-original-title="Cambiar contraseña"
+                                               class="btn btn-icon pli-lock icon-lg add-tooltip">
                                             </a>
                                         </div>
                                     </td>

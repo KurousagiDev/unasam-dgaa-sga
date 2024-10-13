@@ -23,6 +23,7 @@ class SvaController extends Controller
 
     public function show($escuela, $semestre, Request $request)
     {
+        abort(403);
         $sva = DB::connection('sqlsrv')->select("EXEC sva.kv_obtener_uso_cda_escuela ?,?",[$escuela, $semestre]);
         $sva = $this->convierteConsultaAObjeto($sva);
 
@@ -54,6 +55,7 @@ class SvaController extends Controller
 
     public function index($semestre, Request $request)
     {
+        abort(403);
         $sva = DB::connection('sqlsrv')->select("EXEC sva.kv_obtener_uso_cda_escuela_general ?",[$semestre]);
         $sva = $this->convierteConsultaAObjeto($sva);
 

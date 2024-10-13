@@ -159,9 +159,10 @@ class S03Controller extends Controller
     }
     public function mostrar($curso, Request $request)
     {
+        // reporte de inasistencias por alumno
 
         if (!user()->administrador()) {
-         //   abort(403, 'No se puede obtener este reporte');
+            //abort(403, 'No se puede obtener este reporte');
         }
 
         $seccion = $request->get('seccion');
@@ -190,10 +191,11 @@ class S03Controller extends Controller
         $alumnos = collect($alumnos);
 
         foreach ($alumnos as $rendimiento) {
-            $rendimiento->sesiones = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_num_sesiones ?", [$rendimiento->Rendimiento]));
             if ($request->has('alt')) {
+                $rendimiento->sesiones = collect(DB::connection('sqlsrv')->select("exec asistencia.usako_num_sesiones ?", [$rendimiento->Rendimiento]));
                 $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.kw_inasistencia_por_estudiante_por_clase ?", [$rendimiento->Rendimiento]));
             } else {
+                $rendimiento->sesiones = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_num_sesiones ?", [$rendimiento->Rendimiento]));
                 $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?", [$rendimiento->Alumno, $semestre]));
             }
             $rendimiento->clasesdictadas = $rendimiento->inasistencias->whereLoose('Rendimiento', $rendimiento->Rendimiento)->whereInLoose('estado', ['P', 'A'])->count();
@@ -202,7 +204,13 @@ class S03Controller extends Controller
 
             */
         }
-        $total_clases = ($num_semana->count()) * (count($alumnos->first()->sesiones));
+
+
+        if ($request->has('alt')) {
+            $total_clases = (count($alumnos->first()->sesiones));
+        } else {
+            $total_clases = ($num_semana->count()) * (count($alumnos->first()->sesiones));
+        }
 
         $trabajador = CursoProgramado::select('TrabajadorTeoria')->where('CursoProgramado.Semestre', $semestre)->where('CursoProgramado.Curso', $curso)->where('CursoProgramado.Seccion', $seccion)->where('CursoProgramado.Curricula', $curricula)->where('CursoProgramado.Sede', '01')->where('CursoProgramado.Escuela', $escuela_id)->first();
 
@@ -215,10 +223,19 @@ class S03Controller extends Controller
                 ->stream('Reporte S03.pdf');
         }
 
-        return view(
-            'asistencia.docente.reportes.s03',
-            compact('alumnos', 'num_semana', 'trabajador', 'nombre_curso', 'total_clases', 'nombre_esc', 'curso', 'seccion', 'curricula', 'semestre', 'grupo')
-        );
+        if ($request->has('alt')) {
+
+            return view(
+                'asistencia.docente.reportes.s03',
+                compact('alumnos', 'num_semana', 'trabajador', 'nombre_curso', 'total_clases', 'nombre_esc', 'curso', 'seccion', 'curricula', 'semestre', 'grupo')
+            );
+        } else {
+
+            return view(
+                'asistencia.docente.reportes.s03_backup',
+                compact('alumnos', 'num_semana', 'trabajador', 'nombre_curso', 'total_clases', 'nombre_esc', 'curso', 'seccion', 'curricula', 'semestre', 'grupo')
+            );
+        }
     }
 
 
@@ -240,7 +257,11 @@ class S03Controller extends Controller
         if ($request->get('tipo_integracion') == 'H') {
             DB::connection('sqlsrv')->update("exec asistencia.cr_llenar_datos_curso_hijo ?,?,?,?,?,?", [
                 $semestre,
-                $escuela_id, $curricula, $nombre_curso->Curso, $seccion, $trabajador
+                $escuela_id,
+                $curricula,
+                $nombre_curso->Curso,
+                $seccion,
+                $trabajador
             ]);
         }
 

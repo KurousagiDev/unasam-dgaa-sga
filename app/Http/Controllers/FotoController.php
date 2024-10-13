@@ -138,7 +138,7 @@ class FotoController extends Controller
             //    $nombre =  $foto->alumno_id;
 
             // $nombre = $nombre . $foto->alumno->Dni;
-            $nombre = '1_' . $foto->dni;
+            $nombre = $foto->alumno_id .'_' . $foto->dni;
             //  $nombre =  $foto->alumno_id;
 
             //$nombre = $codigo . ' - ' . $foto->alumno->Dni;

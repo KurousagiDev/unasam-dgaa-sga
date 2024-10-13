@@ -92,13 +92,13 @@ class ActividadSemestralController extends Controller
         //$semestre = '2022-2';
 
         ActividadSemestral::where('semestre', $semestre)->where('trabajador_id', $trabajador->getId())->delete();
-        ActividadSemestral::create([
+        $actividad = ActividadSemestral::create([
             'trabajador_id' => $trabajador->getId(),
-            'semestre' => config('settings.semestre'),
+            'semestre' => $semestre,
             'contenido' => json_encode($request->all()),
         ]);
 
-        return 'Correcto';
+        return $actividad;
     }
 
     /**

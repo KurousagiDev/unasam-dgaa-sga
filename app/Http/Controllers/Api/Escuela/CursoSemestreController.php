@@ -80,14 +80,9 @@ class CursoSemestreController extends Controller
      */
     public function store(Escuela $escuela, Request $request)
     {
-
         $this->authorizeForUser(user(), 'solicitar_curso_semestre', [$escuela, $request->get('semestre')]);
 
         $curso = Curso::where('id', $request->get('id'))->firstOrFail();
-        if ($escuela->escuela_id != $curso->Escuela) {
-            $mensaje = 'No puede manejar los cursos de otra escuela';
-            return compact('mensaje');
-        }
 
         $ofertas = $curso->curso_semestre()->where('semestre_id', $request->get('semestre'))->where('curso_id', $request->get('id'))->count();
 

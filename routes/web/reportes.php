@@ -16,9 +16,13 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::get('escuela/{escuela}/silabo', 'ReporteEscuelaController@silabo')->name('report.silabo');
 });
 
+
 Route::group(['middleware' => ['auth:admin']], function () {
     Route::get('escuela/{escuela}/alumno', 'EscuelaAlumnoController@passwordIndex')->name('escuela.alumno.password.index');
     Route::get('escuela/matriculados', 'EscuelaAlumnoController@matriculadosSinPago')->name('escuela.matricula.sinpago.index');
     Route::get('escuela/desaprobados', 'ReporteEscuelaController@desaprobados')->name('report.terceravez');
-
+    Route::get('escuela/egresados', 'ReporteEscuelaController@egresados')->name('reportes.escuela.egresados');
+    Route::get('escuela/riesgo_desercion', 'ReporteEscuelaController@riesgo_desercion')->name('reportes.escuela.riesgo_desercion');
+    Route::get('escuela/suspendidos', 'ReporteEscuelaController@suspendidos')->name('reportes.escuela.suspendidos');
+    Route::get('escuela/separados', 'ReporteEscuelaController@separados')->name('reportes.escuela.separados');
 });

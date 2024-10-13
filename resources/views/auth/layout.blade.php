@@ -13,9 +13,17 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_lideres_2024.png);
+                     style="background-image:url(/images/bg/bg_carnet_2024-2.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
+                </div> 
+                <div class="item"
+                     style="background-image:url(/images/bg/bg_retiro_2024-2.png);
+                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
+                </div> 
+                <div class="item"
+                     style="background-image:url(/images/bg/bg_amyga_2024.png);
+                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
+                </div> 
             </div>
             {{--
                 <div class="item" style="background-image:url(http://lorempixel.com/1200/800?3);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">

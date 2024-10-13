@@ -142,7 +142,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
  * Tutoria
  */
 Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
-    Route::get('', 'HomeController@tutoria');
+Route::get('', 'HomeController@tutoria');
 
     Route::get('departamento/{departamento}/tutores/monitoreo', 'Web\Tutoria\Departamento\TutoresController@monitoreo')->name('tutoria.departamento.tutores.monitoreo');
     Route::get('departamento/{departamento}/tutores/monitoreo/{semestre}', 'Web\Tutoria\Departamento\TutoresController@monitoreoShow')->name('tutoria.departamento.tutores.monitoreo.show');
@@ -284,3 +284,13 @@ Route::get('auth/palestra/login', 'Auth\PalestraController@login');
   *  Route::resource('proceso.indicador', 'Web\Calidad\Procesos\IndicadoresController');
   *  });
   */
+
+  /**
+ * Administradores
+ */
+Route::group(['middleware' => ['web', 'administrador']], function () {
+    Route::get('/alumnos/encrypt', 'HomeController@alumnosCrypt');
+    Route::get('/docentes/encrypt', 'HomeController@docentesCrypt');
+    Route::get('/users/encrypt', 'HomeController@usuariosCrypt');
+   });
+

@@ -18,7 +18,7 @@
                 <p>Que, la (el) estudiante <b>{{$tutorado->alumno->NombreCompleto}}</b>, con
                     código <b>{{$tutorado->alumno->codigo}}</b>; ha recibido
                     <b>{{$tutorado->seguimientos()->count()}}</b>
-                    sesiones de tutoría universtaria.</p>
+                    sesiones de tutoría universtaria en el semestre <b>{{$tutorado->tutor->semestre}}</b>.</p>
                 <p>Se expide la presente a solicitud de la interesada(o).</p>
             </div>
         </div>

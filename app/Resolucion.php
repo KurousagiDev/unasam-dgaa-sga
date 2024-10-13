@@ -6,8 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Resolucion extends Model
 {
+    protected $connection = 'sqlsrv';
+
+    protected $table = 'sga.resoluciones';
+
     protected $fillable = [
-        'motivo', 'fecha_resolucion', 'numero_resolucion', 'descripcion', 'alumnos', 'ejecutado', 'fecha_ejecucion', 'semestre'
+        'motivo', 'fecha_resolucion', 'numero_resolucion', 'descripcion', 'ejecutado', 'fecha_ejecucion', 'semestre'
     ];
 
     protected $dates = [
@@ -18,13 +22,15 @@ class Resolucion extends Model
         'ejecutado' => 'boolean'
     ];
 
-    public function getAlumnosAttribute($value)
-    {
-        return collect(json_decode($value));
-    }
-
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** Relacióna sga.alumno_resolucion */
+
+    public function alumnos()
+    {
+        return $this->belongsToMany(Alumno::class, 'sga.alumno_resolucion', 'resolucion_id', 'alumno_id');
     }
 }

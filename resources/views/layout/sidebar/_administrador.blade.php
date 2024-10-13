@@ -242,7 +242,8 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.index', user()->departamentos->first()), 'text' => 'Resumen S04', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_create', 'url' => route('supervision.departamento.s04.create', user()->departamentos->first()), 'text' => 'Supervisión S04', 'is_title' => true])
 
-        {{--Formato S05--}}
+        {{--Formato S05--}} 
+        @include('layout.sidebar._sidebar_item', [ 'id' => 'departamento_s05_index', 'url' => route('supervision.escuela.s05.index', user()->escuelas->first()), 'text' => 'Resumen S05', 'is_title' => true, ])
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s05_create', 'url' => route('supervision.escuela.s05.create', user()->escuelas->first()), 'text' => 'Supervisión S05', 'is_title' => true])
 
         @include('layout.sidebar._sidebar_item', ['id' => 'supervision_asistencia_index', 'url' => route('supervision.asistencia.index'), 'text' => 'Supervisión docente', 'is_title' => true])

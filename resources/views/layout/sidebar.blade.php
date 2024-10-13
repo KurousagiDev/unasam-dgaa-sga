@@ -23,10 +23,10 @@
                                 <i class="demo-pli-male icon-lg icon-fw"></i> Perfil
                             </a>
                             <a href="/preferencias" class="list-group-item">
-                                <i class="demo-pli-gear icon-lg icon-fw"></i> Configuración
+                                <i class="pli-gear icon-lg icon-fw"></i> Configuración
                             </a>
-                            <a href="#" class="list-group-item">
-                                <i class="demo-pli-information icon-lg icon-fw"></i> Ayuda
+                            <a href="/password/{{user()->getId()}}/reset" class="list-group-item">
+                                <i class="pli-information icon-lg icon-fw"></i> Cambiar contraseña
                             </a>
                             <a href="/logout" class="list-group-item">
                                 <i class="demo-pli-unlock icon-lg icon-fw"></i> Salir
@@ -109,5 +109,30 @@
         </div>
     </div>
 </nav>
+<style>
+    
+    @keyframes gradientAnimation {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
 
+    .standout {
+        background: linear-gradient(135deg, #4b0082, #50c878, #1c1c1c);
+        background-size: 300% 300%;
+        animation: gradientAnimation 10s ease infinite;
+        color: #fff !important;
+        font-weight: 600;
+        margin: 0 5px;
+        padding-left: 13px;
+        padding-right: 13px;
+        border-radius: 3px;    
+    }
+</style>
 

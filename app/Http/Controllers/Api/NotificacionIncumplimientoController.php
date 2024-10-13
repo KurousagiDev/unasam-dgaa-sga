@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\CursoProgramado;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
@@ -48,10 +49,10 @@ class NotificacionIncumplimientoController extends Controller
 
         $semestre = $this->inicializarSemestre($request);
         $notificado = $this->asignarVariable('notificado', '1', $request);
-
+        $curso_programado = CursoProgramado::findOrFail(decode($request->get('curso_programado_id')));
         $notificacion = new NotificacionIncumplimiento();
 
-        $notificacion->trabajador_id = $request->get('trabajador_id');
+        $notificacion->trabajador_id = $curso_programado->TrabajadorTeoria;
         $notificacion->semestre = $semestre;
         $notificacion->motivo_notificacion = $request->get('motivo_notificacion');
         $notificacion->notificado = $notificado;

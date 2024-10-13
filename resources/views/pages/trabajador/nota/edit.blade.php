@@ -100,7 +100,7 @@
                                         <div class="form-group mar-no pad-no" v-if="detalle.tipo == 1">
                                             <input type="number" class="form-control pad-no" v-model="detalle.valor"
                                                    :value="detalle.valor >= 21?'':detalle.valor"
-                                                   :disabled="fechaPasada(detalle)"
+                                                   :disabled="nota.inhabilitado"
                                                    style="text-align: right;" width="45px"
                                                    min="0" step="0.01" max="20"
                                                    title="Valor"></div>
@@ -109,7 +109,7 @@
                                         <div class="form-group mar-no pad-no" v-if="variable.tipo == 1">
                                             <input type="number" class="form-control pad-no" v-model="variable.valor"
                                                    :value="variable.valor >= 21?'No ingresado':variable.valor"
-                                                   :disabled="fechaPasada(variable)"
+                                                   :disabled="nota.inhabilitado"
                                                    width="45px"
                                                    style="text-align: right;"
                                                    :placeholder="variable.variable" min="0" max="20" step="0.01">
@@ -140,7 +140,7 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <style>
+    <style> 
         input::-webkit-outer-spin-button,
         input::-webkit-inner-spin-button {
             /* display: none; <- Crashes Chrome on hover */

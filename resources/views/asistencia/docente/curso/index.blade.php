@@ -60,37 +60,43 @@
             </div>
         </div>
         @if (user()->administrador())
-            <div class="col-sm-4">
-                <div class="panel">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Información</h3>
-                    </div>
-                    <div class="panel-body">
-                        <p>En esta sección se muestra los cursos que tiene a cargo, para registrar la asistencia de los
-                            estudiantes.</p>
-                        <p>Seleccione el curso que desea registrar la asistencia. Solo aparecerán los cursos en los que
-                            tiene
-                            clases en este momento.</p>
-                        <hr>
-                        <h4>¿Problemas?</h4>
-                        <p>Si tiene problemas al acceder al registro de asistencia, y no puede abrir el módulo, haga click
-                            en el
-                            botón reparar para intentar corregir el problema.</p>
+        <div class="col-sm-4">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Información</h3>
+                </div>
+                <div class="panel-body">
+                    <p>En esta sección se muestra los cursos que tiene a cargo, para registrar la asistencia de los
+                        estudiantes.</p>
+                    <p>Seleccione el curso que desea registrar la asistencia. Solo aparecerán los cursos en los que
+                        tiene
+                        clases en este momento.</p>
+                    <hr>
+                    <h4>Corrección detallada</h4>
+                     <a href="{{ route('asistencia.trabajador.status.index', $docente->Trabajador) }}">
+                        <button class="btn btn-primary">Ir a detalles</button>
+                    </a>
+                    <hr>
+                    <h4>¿Problemas?</h4>
+                    <p>Si tiene problemas al acceder al registro de asistencia, y no puede abrir el módulo, haga click
+                        en el
+                        botón reparar para intentar corregir el problema.</p>
+                   
                         <a href="{{ route('asistencia.trabajador.reparar', $docente->Trabajador) }}">
                             <button class="btn btn-primary">Reparar</button>
                         </a>
-                        <p class="mar-top">Si no está corregido, es posible que necesite reiniciar la asistencia del
-                            docente. Esto eliminará cualquier asistencia registrada y volverá a programar el registro de
-                            asistencia para el docente</p>
-                        <form action="{{ route('asistencia.trabajador.reiniciar', $docente->Trabajador) }}"
-                            onsubmit="return confirm('¿Realmente quiere reiniciar?')">
-                            <label for="">Fecha de inicio de semestre</label>
-                            <input type="date" class="form-control" name="fecha_inicio">
-                            <button type="submit" class="btn btn-danger">Reiniciar</button>
-                        </form>
-                    </div>
+                    <p class="mar-top">Si no está corregido, es posible que necesite reiniciar la asistencia del
+                        docente. Esto eliminará cualquier asistencia registrada y volverá a programar el registro de
+                        asistencia para el docente</p>
+                    <form action="{{ route('asistencia.trabajador.reiniciar', $docente->Trabajador) }}"
+                        onsubmit="return confirm('¿Realmente quiere reiniciar?')">
+                        <label for="">Fecha de inicio de semestre</label>
+                        <input type="date" class="form-control" name="fecha_inicio">
+                        <button type="submit" class="btn btn-danger">Reiniciar</button>
+                    </form>
                 </div>
             </div>
-        @endif
+        </div>
+    @endif
     </div>
 @endsection

@@ -40,9 +40,9 @@ Route::patch('suspension/', 'Escuela\SuspensionController@suspender_general')->n
 Route::get('asistencia/uso/{semestre}', 'Web\Departamento\AsistenciaController@index')->name('departamento.asistencia.index');
 /**
  * sva
- */
+*/
 Route::get('sva/uso/departamento/{semestre}', 'Web\Departamento\SvaController@index')->name('departamento.sva.index');
-Route::get('sva/uso/{semestre}', 'Web\Escuela\SvaController@index')->name('escuela.sva.index');
+Route::get('sva/uso/{semestre}', 'Web\Escuela\SvaController@index')->name('escuela.sva.index'); 
 /**
  * Reporte de cruces de horario
  */

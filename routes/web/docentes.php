@@ -21,8 +21,9 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
     Route::get('trabajador/{trabajador}/cumplimiento', 'ReporteDocenteController@cumplimiento')->name('trabajador.cumplimiento');
     Route::get('trabajador/{trabajador}/reportes', 'ReporteDocenteController@reportes')->name('trabajador.reportes');
     Route::get('trabajador/{trabajador}/horario/{semestre}', 'ReporteDocenteController@horario')->name('trabajador.horario.show');
-    Route::get('trabajador/{trabajador}/carga/{semestre}', 'ReporteDocenteController@carga')->name('trabajador.carga.show');
+    Route::get('trabajador/{trabajador}/horario/{semestre}/{semestre_fin}', 'ReporteDocenteController@horarioRango')->name('trabajador.horarioRango.show');
     Route::get('trabajador/{trabajador}/carga/all', 'ReporteDocenteController@cargaAll')->name('trabajador.carga.show_all');
+    Route::get('trabajador/{trabajador}/carga/{semestre}', 'ReporteDocenteController@carga')->name('trabajador.carga.show');
     Route::get('trabajador/{trabajador}/carpeta/{semestre}', 'TrabajadorController@carpeta')->name('trabajador.carpeta.show');
 
 });
@@ -50,6 +51,7 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta']
     /**
      * Silabos Competencias
      */
+    Route::get('silabo_competencias/{cursoprogramado}/download', 'TrabajadorSilaboCompetenciasController@show2');
     Route::resource('trabajador.silabo_competencias', 'TrabajadorSilaboCompetenciasController');
     Route::get('trabajador/{trabajador}/silabo_competencias/{cursoprogramado}/mostrarSilabo', 'TrabajadorSilaboCompetenciasController@mostrarSilabo')->name('mostrarSilabo');
     Route::get('trabajador/{trabajador}/silabo_competencias/{cursoprogramado}/mandarSilabo', 'TrabajadorSilaboCompetenciasController@mandarSilabo')->name('mandarSilabo');
@@ -99,6 +101,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']], function () {
     /** Diagnóstico de errores*/
     Route::get('trabajador/{trabajador}/status', 'Inasistencia\StatusController@index')->name('asistencia.trabajador.status.index');
+    Route::get('trabajador/status/{carga}', 'Inasistencia\StatusController@show')->name('asistencia.trabajador.status.show');
 
     Route::get('trabajador/{trabajador}/reparar', 'Inasistencia\TrabajadorController@reparar')->name('asistencia.trabajador.reparar');
     Route::get('trabajador/{trabajador}/reiniciar', 'Inasistencia\TrabajadorController@reiniciar')->name('asistencia.trabajador.reiniciar');

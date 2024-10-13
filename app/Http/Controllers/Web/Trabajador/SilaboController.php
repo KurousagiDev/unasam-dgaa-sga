@@ -28,7 +28,7 @@ class SilaboController extends Controller
         $semestre = $this->inicializarSemestre($request);
         $trabajador->NombreCompleto = encode($trabajador->NombreCompleto);
         $semestres = $trabajador->cursoprogramado()->distinct('Semestre')->select('Semestre')->orderBy('Semestre', 'Desc')->get();
-
+        
         return view('app.trabajador.silabo.index', compact('semestre', 'trabajador', 'semestres'));
     }
 

@@ -45,29 +45,99 @@ class ReporteDocenteController extends Controller
         return PDF::loadView('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'))->stream('Horario - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
     }
 
+    public function horarioRango(Trabajador $trabajador, Semestre $semestre, Semestre $semestre_fin)
+    {
+
+        IngresoHorario::create([
+            'perfil_id' => $trabajador->getId(),
+            'perfil_type' => get_class($trabajador),
+            'ingresante_id' => user()->getId(),
+            'ingresante_type' => get_class(user()),
+            'correcto' => 1
+        ]);
+
+        $semestres = Semestre::where('Semestre', '>=', $semestre->Semestre)->where('Semestre', '<=', $semestre_fin->Semestre)->get();
+
+        $semestres->map(function ($s) use ($trabajador) {
+            $s->cabecera = collect(
+                DB::connection('sqlsrv')->select(
+                    "kw_departamento_horario_cabecera ?,?",
+                    array($trabajador->Trabajador, $s->Semestre)
+                )
+            );
+
+            $cargas = collect(DB::connection('sqlsrv')->select(
+                'kw_reporte_carga_siga ?,?,?,?,?,?,?',
+                array(
+                    '01',
+                    $trabajador->DepartamentoAcademico,
+                    $s->Semestre,
+                    'C',
+                    $trabajador->Trabajador,
+                    'NO',
+                    4
+                )
+            ))->groupBy('codigo_agrupacion');
+
+            $cargas_codificadas = collect();
+            $cargas->each(function ($carga, $key) use ($s, $cargas_codificadas) {
+                $color = $s->cabecera->whereLoose('codigo_agrupacion', $key)->first();
+                $cargas_codificadas->push((object) [
+                    'cursos' => $carga,
+                    'color' => $color ? $color->color : '0',
+                    'codigo_color' => $color ? $color->codigo : '#FFFFFF'
+                ]);
+            });
+            $s->cargas = $cargas_codificadas;
+
+            $s->horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($trabajador->Trabajador, $s->Semestre));
+            return $s;
+        });
+
+        if (guard() == 'docente') {
+
+        }
+        return PDF::loadView('pages.trabajador.horario.rango_show', compact('trabajador', 'cabecera', 'horarios', 'semestre', 'semestre_fin', 'semestres'))
+            ->stream('Horario - ' . $trabajador->NombreCompleto . ' - Desde ' . $semestre->Semestre . ' a ' . $semestre_fin->Semestre . '.pdf');
+    }
+
     public function carga(Trabajador $trabajador, Semestre $semestre)
     {
         if (!config('settings.ver_cargas')) {
-            abort(403,'Suspendido temporalmente.');
+            abort(403, 'Suspendido temporalmente.');
         }
         //$carga = DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico, $semestre->Semestre, 'C', $trabajador->Trabajador, 'N'));
-       $cargas =  collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?,?', array(
-            '01', $trabajador->DepartamentoAcademico,
-            $semestre->Semestre, 'C', $trabajador->Trabajador, 'NO', 4
-       )))->groupBy('codigo_agrupacion');
-       $cabecera = collect(DB::connection('sqlsrv')->select("kw_departamento_horario_cabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre)));
+        $cargas = collect(
+            DB::connection('sqlsrv')->select(
+                'kw_reporte_carga_siga ?,?,?,?,?,?,?',
+                array(
+                    '01',
+                    $trabajador->DepartamentoAcademico,
+                    $semestre->Semestre,
+                    'C',
+                    $trabajador->Trabajador,
+                    'NO',
+                    4
+                )
+            )
+        )->groupBy('codigo_agrupacion');
+        $cabecera = collect(DB::connection('sqlsrv')->select("kw_departamento_horario_cabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre)));
 
-       $cargas_codificadas = collect();
-       $cargas->each(function ($carga, $key) use ($cabecera, $cargas_codificadas) {
-           $color = $cabecera->whereLoose('codigo_agrupacion', $key)->first();
-           $cargas_codificadas->push((object)[
-               'cursos' => $carga,
-               'color' => $color ? $color->color : '0',
-               'codigo_color' => $color ? $color->codigo : '#FFFFFF'
-           ]);
-       });
+        $cargas_codificadas = collect();
+        $cargas->each(function ($carga, $key) use ($cabecera, $cargas_codificadas) {
+            $color = $cabecera->whereLoose('codigo_agrupacion', $key)->first();
+            $cargas_codificadas->push((object) [
+                'cursos' => $carga,
+                'color' => $color ? $color->color : '0',
+                'codigo_color' => $color ? $color->codigo : '#FFFFFF'
+            ]);
+        });
 
-       $cargas = $cargas_codificadas;
+        $cargas = $cargas_codificadas;
+        if (request()->has('download')) {
+            return PDF::loadView('pages.trabajador.carga.show', compact('trabajador', 'cargas', 'semestre'))->download('Carga académica - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
+
+        }
         return PDF::loadView('pages.trabajador.carga.show', compact('trabajador', 'cargas', 'semestre'))->stream('Carga académica - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
 
     }
@@ -75,14 +145,15 @@ class ReporteDocenteController extends Controller
     public function cargaAll(Trabajador $trabajador)
     {
         if (!config('settings.ver_cargas')) {
-            abort(403,'Suspendido temporalmente.');
+            abort(403, 'Suspendido temporalmente.');
         }
-        $semestres = Semestre::where('Semestre', '>=', '2005-1')->get();
+
+        $semestres = Semestre::where('Semestre', '>=', '2021-1')->orderBy('Semestre')->get();
         foreach ($semestres as $semestre) {
             $semestre->carga = DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico, $semestre->Semestre, 'C', $trabajador->Trabajador, 'N'));
         }
-        return PDF::loadView('pages.trabajador.carga.show_all', compact('trabajador', 'semestres'))->stream('Carga académica desde 2005-1 - ' . $trabajador->NombreCompleto . '.pdf');
 
+        return PDF::loadView('pages.trabajador.carga.show_all', compact('trabajador', 'semestres'))->stream('Carga académica desde 2005-1 - ' . $trabajador->NombreCompleto . '.pdf');
     }
 
     public function reportes(Trabajador $trabajador)
@@ -90,65 +161,71 @@ class ReporteDocenteController extends Controller
         return view('pages.trabajador.reportes_index', compact('trabajador'));
     }
 
+    private function obtenerDatosEncuesta(Trabajador $trabajador, Semestre $semestre)
+    {
+
+        $resumen = DB::connection('sqlsrv')->select('EXEC sga.kw_docente_encuesta ?,?', [$semestre->Semestre, $trabajador->Trabajador]);
+        $resumen = $this->convierteConsultaAObjeto($resumen);
+
+        if (!$resumen->count()) {
+            abort(404, 'No se encontraron resultados para el docente seleccionado.');
+            return redirect()->back()->with('error', 'No se encontraron resultados para el docente seleccionado.');
+
+        }
+
+        $resumen = $resumen->first();
+
+        $encuestas = DB::connection('sqlsrv')->select('EXEC sga.kw_docente_encuesta_detalle ?,?', [$semestre->Semestre, $trabajador->Trabajador]);
+        $cursos = collect([]);
+        foreach ($encuestas as $key => $campo) {
+            $array = [];
+            foreach ($campo as $key => $value) {
+                $valor = encode($value);
+                array_set($array, $key, $valor);
+            }
+            $cursos->push($array);
+        }
+
+        $criterios = collect([]);
+        if ($cursos->count() > 0) {
+            foreach ($cursos->first() as $key => $item) {
+                if ($key != 'datos') {
+                    $criterios->push($key);
+                }
+            }
+        }
+
+        $cursos->transform(function ($docente) {
+
+            $docente['datos']['label'] = $this->calificacionEncuesta($docente['datos']['promedio'])->label;
+
+            $docente['datos']['calificacion'] = $this->calificacionEncuesta($docente['datos']['promedio'])->calificacion;
+
+            return $docente;
+        });
+
+        $resumen->label = $this->calificacionEncuesta($resumen->datos->promedio)->label;
+        $resumen->calificacion = $this->calificacionEncuesta($resumen->datos->promedio)->calificacion;
+
+
+        return [$cursos, $resumen, $criterios];
+    }
+
     public function encuestaIndex(Trabajador $trabajador, Semestre $semestre)
     {
-        $cursos = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
-            $semestre->Semestre,
-            '01',
-            '20',
-            '',
-            '',
-            '',
-            $trabajador->Trabajador,
-            '',
-            '',
-            '',
-            '',
-            'A',
-            'Y'
-        ]);
-        array_map(function ($curso) {
-            $curso->nombredocente = encode($curso->nombredocente);
-            $curso->nombrecurso = encode($curso->nombrecurso);
-            $curso->ponderacion = $curso->totalalumnosencuesta * $curso->promedio;
-            return $curso;
-        }, $cursos);
-        $cursos = collect($cursos);
-
-        $resultado = 0;
-        if ($cursos->sum('totalalumnosencuesta') > 0) {
-            $resultado = round($cursos->sum('ponderacion') / $cursos->sum('totalalumnosencuesta'), 2);
-        }
-        switch ($resultado) {
-            case $resultado >= 0 && $resultado < 25:
-                $calificacion = 'Muy malo';
-                break;
-            case $resultado >= 25 && $resultado < 50:
-                $calificacion = 'Malo';
-                break;
-            case $resultado >= 50 && $resultado < 65:
-                $calificacion = 'Regular';
-                break;
-            case $resultado >= 65 && $resultado < 80:
-                $calificacion = 'Bueno';
-                break;
-            case $resultado >= 80 && $resultado < 90:
-                $calificacion = 'Muy bueno';
-                break;
-            case $resultado >= 90 && $resultado < 101:
-                $calificacion = 'Sobresaliente';
-                break;
-            default:
-                $calificacion = 'No calculado';
-                break;
-        }
-
-        foreach ($cursos as $curso) {
-            $curso->objetividad = $this->analisis($curso->escuela, $curso->curricula, $curso->curso, $curso->seccion);
-        }
-
-        return view('pages.trabajador.encuesta.index', compact('cursos', 'semestre', 'trabajador', 'calificacion'));
+        list($cursos, $resumen, $criterios) = $this->obtenerDatosEncuesta($trabajador, $semestre);
+        
+        return view('pages.trabajador.encuesta.index', compact('cursos', 'semestre', 'trabajador', 'resumen', 'criterios'));
     }
+
+    public function encuestaPrint(Trabajador $trabajador, Semestre $semestre)
+    {
+        list($cursos, $resumen, $criterios) = $this->obtenerDatosEncuesta($trabajador, $semestre);
+
+        return PDF::loadView('app.trabajador.encuesta.index_print', compact('cursos', 'semestre', 'trabajador', 'resumen', 'criterios'))
+            ->stream('Resultados encuesta - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
+    }
+
 
     public function encuestaShow(Trabajador $trabajador, Request $request)
     {
@@ -178,63 +255,6 @@ class ReporteDocenteController extends Controller
         }
         return view('app.trabajador.encuesta.show', compact('resultados', 'curso', 'trabajador', 'datos_curso'));
     }
-
-    public function encuestaPrint(Trabajador $trabajador, Semestre $semestre)
-    {
-        $cursos = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
-            $semestre->Semestre,
-            '01',
-            '20',
-            '',
-            '',
-            '',
-            $trabajador->Trabajador,
-            '',
-            '',
-            '',
-            '',
-            'A',
-            'Y'
-        ]);
-        array_map(function ($curso) {
-            $curso->nombrecurso = encode($curso->nombrecurso);
-            $curso->ponderacion = $curso->totalalumnosencuesta * $curso->promedio;
-            return $curso;
-        }, $cursos);
-        $cursos = collect($cursos);
-        $resultado = 0;
-        if ($cursos->sum('totalalumnosencuesta') > 0) {
-            $resultado = round($cursos->sum('ponderacion') / $cursos->sum('totalalumnosencuesta'), 2);
-        }
-
-        switch ($resultado) {
-            case $resultado >= 0 && $resultado < 25:
-                $calificacion = 'Muy malo';
-                break;
-            case $resultado >= 25 && $resultado < 50:
-                $calificacion = 'Malo';
-                break;
-            case $resultado >= 50 && $resultado < 65:
-                $calificacion = 'Regular';
-                break;
-            case $resultado >= 65 && $resultado < 80:
-                $calificacion = 'Bueno';
-                break;
-            case $resultado >= 80 && $resultado < 90:
-                $calificacion = 'Muy bueno';
-                break;
-            case $resultado >= 90 && $resultado < 101:
-                $calificacion = 'Sobresaliente';
-                break;
-            default:
-                $calificacion = 'No calculado';
-                break;
-        }
-
-        return PDF::loadView('app.trabajador.encuesta.index_print', compact('cursos', 'semestre', 'trabajador', 'calificacion'))
-            ->stream('Resultados encuesta - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
-    }
-
 
     private function analisis($esccuela1, $curricula1, $curso1, $seccion1)
     {
@@ -423,5 +443,30 @@ class ReporteDocenteController extends Controller
 
         return PDF::loadView('app.trabajador.reportes.cumplimiento', compact('cursos', 'semestre', 'trabajador', 'legajo'))
             ->stream('Reporte de cumplimiento - ' . $semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
+    }
+
+    private function calificacionEncuesta($promedio)
+    {
+        switch ($promedio) {
+            case $promedio >= 90:
+                $calificacion = ['label' => 'success', 'calificacion' => 'Sobresaliente'];
+                break;
+            case $promedio >= 80:
+                $calificacion = ['label' => 'mint', 'calificacion' => 'Muy bueno'];
+                break;
+            case $promedio >= 65:
+                $calificacion = ['label' => 'info', 'calificacion' => 'Bueno'];
+                break;
+            case $promedio >= 50:
+                $calificacion = ['label' => 'warning', 'calificacion' => 'Regular'];
+                break;
+            case $promedio >= 25:
+                $calificacion = ['label' => 'danger', 'calificacion' => 'Malo'];
+                break;
+            default:
+                $calificacion = ['label' => 'dark', 'calificacion' => 'Muy Malo'];
+                break;
+        }
+        return (object) $calificacion;
     }
 }

@@ -131,7 +131,7 @@
         @endif
         @unless (user()->esConsultas())
             {{-- Actividad semestral --}}
-            <a href="{{ route('trabajador.actividad_semestral.create', $trabajador->Trabajador) }}"
+            <a :href="'/trabajador/{{ $trabajador->Trabajador }}/actividad_semestral/create?semestre='+semestre"
                class="list-group-item" target="_blank">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">

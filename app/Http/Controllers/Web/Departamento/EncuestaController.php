@@ -63,7 +63,7 @@ class EncuestaController extends Controller
             return $docente;
         });
 
-        $semestres = Semestre::where('Semestre','>','2000-1')->orderBy('Semestre', 'Desc')->select('Semestre')->get();
+        $semestres = Semestre::where('Semestre', '>', '2000-1')->orderBy('Semestre', 'Desc')->select('Semestre')->get();
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         return view('app.departamento.encuesta.index', compact('criterios', 'departamentos', 'escuelas', 'semestre', 'docentes', 'semestres', 'departamento'));
     }
@@ -161,10 +161,10 @@ class EncuestaController extends Controller
             case $promedio >= 25:
                 $calificacion = ['label' => 'danger', 'calificacion' => 'Malo'];
                 break;
-                deafult:
+            default:
                 $calificacion = ['label' => 'dark', 'calificacion' => 'Muy Malo'];
                 break;
         }
-        return (object)$calificacion;
+        return (object) $calificacion;
     }
 }

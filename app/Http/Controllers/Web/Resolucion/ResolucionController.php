@@ -52,9 +52,8 @@ class ResolucionController extends Controller
         ]);
 
         $datos = $request->get('resolucion');
-        $datos['alumnos'] = json_encode($datos['alumno']);
+        $datos['alumnos'] = ($datos['alumno']);
         $datos['semestre'] = $this->inicializarSemestre($request);
-
 
         if ($datos['motivo'] == 'reincorporacion') {
             if (!user()->administrador()) {
@@ -65,7 +64,7 @@ class ResolucionController extends Controller
             Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => true, 'matricula_especial' => false, 'Observaciones' => 'Reincorporación ' . $datos['semestre']]);
 
             Estado::where('semestre', $datos['semestre'])->whereIn('alumno_id', $datos['alumno'])->update([
-             //   'puede_matricularse' => true,
+                //   'puede_matricularse' => true,
                 'estado_id' => config('settings.reincorporacion_estado_id') ?: 3
             ]);
         }
@@ -110,8 +109,11 @@ class ResolucionController extends Controller
 
         unset($datos['alumno']);
 
-        user()->resoluciones()->create($datos);
-        dd($datos['motivo']);
+        $resolucion = user()->resoluciones()->create($datos);
+
+        foreach ($datos['alumnos'] as $alumno) {
+            $resolucion->alumnos()->attach($alumno);
+        }
     }
 
     public function show(Resolucion $resolucion)

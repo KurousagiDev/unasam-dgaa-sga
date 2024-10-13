@@ -5,7 +5,7 @@
 
         <p class="h4 text-thin pad-btm mar-btm">
             <i class="fa fa-exclamation-circle fa-fw"></i>
-           El sistema está en un mantenimiento programado.
+           El sistema regresará en 4 minutos.
         </p>
 
     </div>

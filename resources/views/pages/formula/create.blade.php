@@ -302,21 +302,21 @@
                 curso: {},
                 variables: [
                     {
-                        variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
+                        variable: 'UD1', descripcion: 'Unidad didáctica 1', peso: 1,
                         detalles: [], visible: false
                     },
                     {
-                        variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1,
+                        variable: 'UD2', descripcion: 'Unidad didáctica 2', peso: 1,
                         detalles: [], visible: false
                     },
                     {
-                        variable: 'EP', descripcion: 'Examen parcial', peso: 2,
+                        variable: 'UD3', descripcion: 'Unidad didáctica 3', peso: 1,
                         detalles: [], visible: false
                     },
                     {
-                        variable: 'EF', descripcion: 'Examen final', peso: 2,
+                        variable: 'UD4', descripcion: 'Unidad didáctica 4', peso: 1,
                         detalles: [], visible: false
-                    }
+                    },
                 ]
             },
             ready: function () {
@@ -332,21 +332,21 @@
                         if (this.tieneVariables(curso)) {
                             this.cursos[curso].variables = [
                                 {
-                                    variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
+                                    variable: 'UD1', descripcion: 'Unidad didáctica 1', peso: 1,
                                     detalles: [], visible: false
                                 },
                                 {
-                                    variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1,
+                                    variable: 'UD2', descripcion: 'Unidad didáctica 2', peso: 1,
                                     detalles: [], visible: false
                                 },
                                 {
-                                    variable: 'EP', descripcion: 'Examen parcial', peso: 2,
+                                    variable: 'UD3', descripcion: 'Unidad didáctica 3', peso: 1,
                                     detalles: [], visible: false
                                 },
                                 {
-                                    variable: 'EF', descripcion: 'Examen final', peso: 2,
+                                    variable: 'UD4', descripcion: 'Unidad didáctica 4', peso: 1,
                                     detalles: [], visible: false
-                                }
+                                },
                             ];
                             if (this.cursos[curso])
                                 this.cursos[curso].nuevo = true;

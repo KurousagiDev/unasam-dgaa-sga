@@ -1,39 +1,50 @@
-@if(user()->esPersonalOge())
+@if (user()->esPersonalOge())
     @include('layouts.nifty3.navigation.autoridades._personaloge')
 @endif
-@if(user()->esCoordinadorNivelacion())
+@if (user()->esCoordinadorNivelacion())
     @include('layouts.nifty3.navigation.autoridades._coordinador_nivelacion')
 @endif
-@if(user()->esSilabos())
+@if (user()->esSilabos())
     <li class="list-divider"></li>
     <li class="list-header">Sílabos</li>
-    @include('layouts.nifty3.navigation.autoridades._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true])
+    @include('layouts.nifty3.navigation.autoridades._sidebar_item', [
+        'id' => 'escuela_silabo_validacion_index',
+        'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()),
+        'icon' => 'pli-check',
+        'text' => 'Validación de sílabos',
+        'is_title' => true,
+    ])
 @endif
-@if(user()->esAsesorJuridico())
+@if (user()->esAsesorJuridico())
     @include('layouts.nifty3.navigation.autoridades._asesor_juridico')
 @endif
-@if(user()->esSecretarioFacultad())
+@if (user()->esSecretarioFacultad())
     @include('layouts.nifty3.navigation.autoridades._secretario_facultad')
 @endif
-@if(user()->administrador())
+@if (user()->administrador())
     @include('layouts.nifty3.navigation.autoridades._administrador')
 @endif
-@if(user()->roles->contains('codigo', 'consultas') && !user()->esJefeOci())
-    @include('layouts.nifty3.navigation.autoridades._consultas')
+@if (user()->roles->contains('codigo', 'consultas'))
+    @if (user()->esJefeOci() || user()->esExperimental())
+    @else
+        @include('layouts.nifty3.navigation.autoridades._consultas')
+    @endif
 @endif
-@if(user()->roles->contains('codigo', 'consultas_docentes'))
+@if (user()->roles->contains('codigo', 'consultas_docentes'))
     @include('layouts.nifty3.navigation.autoridades._consultas_docentes')
 @endif
-@if(user()->esJefeLaboratorio())
+@if (user()->esJefeLaboratorio())
     @include('layouts.nifty3.navigation.autoridades._jefes_laboratorio')
 @endif
 
 @if (user()->esJefeOci())
     @include('layouts.nifty3.navigation.autoridades._jefe_oci')
 @endif
+@if (user()->esExperimental())
+    @include('layouts.nifty3.navigation.autoridades._experimental')
+@endif
 @if (user()->esPersonalBienestar())
-
-@include('layouts.nifty3.navigation.autoridades._bienestar')
+    @include('layouts.nifty3.navigation.autoridades._bienestar')
 @endif
 @if (user()->esDirectorEscuela())
     @include('layouts.nifty3.navigation.autoridades._director_escuela')
@@ -43,7 +54,7 @@
 @endif
 @if (user()->esDecano())
     @include('layouts.nifty3.navigation.autoridades._decano')
-   {{-- <li id="tercera">
+    {{-- <li id="tercera">
         <a href="{{route('director_departamento.formula', user()->departamentos->first())}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
@@ -58,5 +69,5 @@
               <strong>Alternativas docentes</strong>
            </span>
         </a>
-    </li>--}}
+    </li> --}}
 @endif

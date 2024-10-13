@@ -18,13 +18,26 @@
             <hr>
             <label class="text-uppercase">Usuario</label>
             <input type="text" class="form-control input-lg" name="usuario" value="{{ old('usuario') }}"
-                   placeholder="Usuario" required>
+                placeholder="Usuario" required>
             <label class="text-uppercase">Password</label>
             <input type="password" class="form-control input-lg" placeholder="Password" name="password" required>
             <!--a ui-sref="user.forgot">¿Olvidó su contraseña?</a-->
-        </div>
-        <button class="btn btn-info btn-block btn-lg m-b bg-teal" type="submit">Entrar</button>
-        <button disabled class="btn btn-primary btn-block btn-lg m-b" type="submit">Ingresar con SIA</button>
+            @if (Session::has('message'))
+            <div class="alert alert-danger">
+                {{ Session::get('message') }}
+            </div>
+        @endif
+                </div>
+        <button class="btn btn-info btn-block btn-lg m-b bg-teal" type="submit">Entrar con mis credenciales</button>
+        <a href="/auth/login" class="btn btn-primary btn-block btn-lg m-b" type="submit">
+            <div class="row">
+                <div class="col-xs-2">
+                    <span><img src="/images/logo.png" alt="" height="40px"></span>
+                </div>
+                <div class="col-xs-10">
+                    Ingresar con el <br> Sistema Integrado de Acceso</div>
+            </div>
+        </a>
         <div class="divider">
             <span>O quizá está buscando</span>
         </div>
@@ -32,8 +45,10 @@
             <a class="list-group-item list-item-sm" href="/reportes">Reportes de licenciamiento</a>
             <a class="list-group-item list-item-sm active" href="/normativa">Normatividad vigente</a>
             <a class="list-group-item list-item-sm active" href="/manuales">Manuales de uso</a>
-            <a class="list-group-item list-item-sm" href="/indicadores/encuestas_academicas">Supervisión académica permanente</a>
-            <a class="list-group-item list-item-sm active" href="http://campus.unasam.edu.pe">Sistema virtual de aprendizaje</a>
+            <a class="list-group-item list-item-sm" href="/indicadores/encuestas_academicas">Supervisión académica
+                permanente</a>
+            <a class="list-group-item list-item-sm active" href="http://campus.unasam.edu.pe">Sistema virtual de
+                aprendizaje</a>
             <a class="list-group-item list-item-sm" href="https://linktr.ee/ogeunasam"> Contacto OGE </a>
         </div>
         <p class="text-center">

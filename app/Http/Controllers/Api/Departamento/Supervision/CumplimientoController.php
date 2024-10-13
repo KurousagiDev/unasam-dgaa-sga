@@ -35,9 +35,11 @@ class CumplimientoController extends Controller
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
 
         $trabajadores = Trabajador::conCarga($semestre)->select('Trabajador.Trabajador', 'Trabajador.NombreCompleto')
-            ->with(['notificaciones_incumplimiento' => function ($query) {
-                return $query->select('id', 'trabajador_id', 'semestre', 'motivo_notificacion', 'notificado');
-            }])
+            ->with([
+                'notificaciones_incumplimiento' => function ($query) {
+                    return $query->select('id', 'trabajador_id', 'semestre', 'motivo_notificacion', 'notificado');
+                }
+            ])
             ->where('DepartamentoAcademico', $departamento_academico->id)->distinct()->get();
 
         $trabajadores->map(function ($trabajador) use ($semestre) {
@@ -48,8 +50,11 @@ class CumplimientoController extends Controller
 
             $trabajador->cursos = $trabajador->cursoprogramado($semestre)
                 ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
+
                 ->get();
-            $trabajador->cursos->map(function ($curso) use ($semestre) {
+            $trabajador->cursos->map(function ($curso) use ($trabajador, $semestre) {
+                $formulas = Formula::whereIn('curso_programado_id', $trabajador->cursos->pluck('CursoProgramado')->toArray())->withCount('notas_ingresadas')->get();
+
                 $silabo = Silabo::where([
                     'escuela_id' => $curso->Escuela,
                     'curricula' => $curso->Curricula,
@@ -59,8 +64,12 @@ class CumplimientoController extends Controller
                 ])->select('slug', 'id')->first();
                 $silabo_competencias = $curso->silaboCompetencia;
                 $curso->silabo = !!$silabo || !!$silabo_competencias;
-                $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->first() ? true : false;
-                $curso->nota = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('modificado', 1)->where('variable_id', '0')->first() ? true : false;
+                $curso->formula = $formulas->whereLoose('curso_programado_id', $curso->CursoProgramado)->first() ? true : false;
+                $curso->nota = $formulas->first(function ($key, $value) {
+                    return $value->notas_ingresadas_count > 0;
+                }) ? true : false;
+                // $curso->nota = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('modificado', 1)->where('variable_id', '0')->first() ? true : false;
+                //    $curso->nota = !!$formula ? ($formula->notas_ingresadas_count != 0) : false;
 
                 return $curso;
             });
@@ -92,25 +101,28 @@ class CumplimientoController extends Controller
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         $docentes = Trabajador::conCarga($semestre)->select('Trabajador.Trabajador', 'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto as nombre_completo')
             ->where('DepartamentoAcademico', $departamento_academico->id)->distinct()
-            ->with(['cursoprogramado' => function ($q) use ($semestre) {
-                return $q->select(
-                    'Escuela.Descripcion as nombre_escuela',
-                    'Curso.Curso as codigo_curso',
-                    'Curso.Nombre as nombre_curso',
-                    'CursoProgramado.Seccion as seccion',
-                    'CursoProgramado.TrabajadorTeoria',
-                    'CursoProgramado.CursoProgramado'
-                )
-                    ->join('Curso', function ($join) {
-                        $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
-                        $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
-                        $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
-                    })
-                    ->join('Escuela', 'Escuela.Escuela', '=', 'CursoProgramado.Escuela')
-                    ->where('CursoProgramado.Semestre', $semestre);
-            }, 'cursoprogramado.formulas_ingresables' => function ($q) {
-                return $q->withCount('notas_ingresadas');
-            }])->get();
+            ->with([
+                'cursoprogramado' => function ($q) use ($semestre) {
+                    return $q->select(
+                        'Escuela.Descripcion as nombre_escuela',
+                        'Curso.Curso as codigo_curso',
+                        'Curso.Nombre as nombre_curso',
+                        'CursoProgramado.Seccion as seccion',
+                        'CursoProgramado.TrabajadorTeoria',
+                        'CursoProgramado.CursoProgramado'
+                    )
+                        ->join('Curso', function ($join) {
+                            $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
+                            $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
+                            $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
+                        })
+                        ->join('Escuela', 'Escuela.Escuela', '=', 'CursoProgramado.Escuela')
+                        ->where('CursoProgramado.Semestre', $semestre);
+                },
+                'cursoprogramado.formulas_ingresables' => function ($q) {
+                    return $q->withCount('notas_ingresadas');
+                }
+            ])->get();
 
         $docentes->map(function ($docente) {
             $docente->cursoprogramado->map(function ($curso) {
@@ -137,36 +149,39 @@ class CumplimientoController extends Controller
         ];
     }
 
-    
+
     public function indexExport($departamento_academico, Request $request)
     {
         $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         $docentes = Trabajador::conCarga($semestre)->select('Trabajador.Trabajador', 'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto as nombre_completo')
-           /* ->where('DepartamentoAcademico', $departamento_academico->id)*/->distinct()
-            ->with(['cursoprogramado' => function ($q) use ($semestre) {
-                return $q->select(
-                    'Escuela.Descripcion as nombre_escuela',
-                    'Curso.Curso as codigo_curso',
-                    'Curso.Nombre as nombre_curso',
-                    'CursoProgramado.Seccion as seccion',
-                    'CursoProgramado.TrabajadorTeoria',
-                    'CursoProgramado.CursoProgramado'
-                )
-                    ->join('Curso', function ($join) {
-                        $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
-                        $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
-                        $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
-                    })
-                    ->join('Escuela', 'Escuela.Escuela', '=', 'CursoProgramado.Escuela')
-                    ->where('CursoProgramado.Semestre', $semestre);
-            }, 'cursoprogramado.formulas_ingresables' => function ($q) {
-                return $q->withCount('notas_ingresadas');
-            }])->get();
+            /* ->where('DepartamentoAcademico', $departamento_academico->id)*/ ->distinct()
+            ->with([
+                'cursoprogramado' => function ($q) use ($semestre) {
+                    return $q->select(
+                        'Escuela.Descripcion as nombre_escuela',
+                        'Curso.Curso as codigo_curso',
+                        'Curso.Nombre as nombre_curso',
+                        'CursoProgramado.Seccion as seccion',
+                        'CursoProgramado.TrabajadorTeoria',
+                        'CursoProgramado.CursoProgramado'
+                    )
+                        ->join('Curso', function ($join) {
+                            $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
+                            $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
+                            $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
+                        })
+                        ->join('Escuela', 'Escuela.Escuela', '=', 'CursoProgramado.Escuela')
+                        ->where('CursoProgramado.Semestre', $semestre);
+                },
+                'cursoprogramado.formulas_ingresables' => function ($q) {
+                    return $q->withCount('notas_ingresadas');
+                }
+            ])->get();
 
         $docentes->map(function ($docente) {
             $docente->cursoprogramado->map(function ($curso) {
-                $curso->formulas_hasta_hoy = $curso->formulas_ingresables/*->where('es_en_el_futuro', false)*/->values();
+                $curso->formulas_hasta_hoy = $curso->formulas_ingresables/*->where('es_en_el_futuro', false)*/ ->values();
                 $curso->total_formulas = $curso->formulas_hasta_hoy->count();
                 $curso->total_formulas_con_notas = $curso->formulas_hasta_hoy->filter(function ($q) {
                     return $q->notas_ingresadas_count > 0;
@@ -195,25 +210,29 @@ class CumplimientoController extends Controller
         $docentes = Trabajador::conCarga($semestre)
             ->select('Trabajador.Trabajador', 'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto as nombre_completo', 'Trabajador.DepartamentoAcademico')
             ->distinct()
-            ->with(['cursoprogramado' => function ($q) use ($semestre) {
-                return $q->select(
-                    'Escuela.Descripcion as nombre_escuela',
-                    'Curso.Curso as codigo_curso',
-                    'Curso.Nombre as nombre_curso',
-                    'CursoProgramado.Seccion as seccion',
-                    'CursoProgramado.TrabajadorTeoria',
-                    'CursoProgramado.CursoProgramado'
-                )
-                    ->join('Curso', function ($join) {
-                        $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
-                        $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
-                        $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
-                    })
-                    ->join('Escuela', 'Escuela.Escuela', '=', 'CursoProgramado.Escuela')
-                    ->where('CursoProgramado.Semestre', $semestre);
-            }, 'cursoprogramado.formulas_ingresables' => function ($q) {
-                return $q->withCount('notas_ingresadas');
-            }, 'departamento'])->orderBy('Trabajador.DepartamentoAcademico')->orderBy('Trabajador.NombreCompleto')->get();
+            ->with([
+                'cursoprogramado' => function ($q) use ($semestre) {
+                    return $q->select(
+                        'Escuela.Descripcion as nombre_escuela',
+                        'Curso.Curso as codigo_curso',
+                        'Curso.Nombre as nombre_curso',
+                        'CursoProgramado.Seccion as seccion',
+                        'CursoProgramado.TrabajadorTeoria',
+                        'CursoProgramado.CursoProgramado'
+                    )
+                        ->join('Curso', function ($join) {
+                            $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
+                            $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
+                            $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
+                        })
+                        ->join('Escuela', 'Escuela.Escuela', '=', 'CursoProgramado.Escuela')
+                        ->where('CursoProgramado.Semestre', $semestre);
+                },
+                'cursoprogramado.formulas_ingresables' => function ($q) {
+                    return $q->withCount('notas_ingresadas');
+                },
+                'departamento'
+            ])->orderBy('Trabajador.DepartamentoAcademico')->orderBy('Trabajador.NombreCompleto')->get();
 
         $docentes->map(function ($docente) {
             $docente->cursoprogramado->map(function ($curso) {
@@ -259,7 +278,7 @@ class CumplimientoController extends Controller
             $cargas = $cursos_programados->get($trabajador->codigo)->pluck('CursoProgramado')->toArray();
 
             $trabajador->legajo = $legajos->whereLoose('trabajador', $trabajador->codigo)->first();
-            $trabajador->actividad_semestral =  $actividades->whereLoose('trabajador_id', $trabajador->codigo)->first();
+            $trabajador->actividad_semestral = $actividades->whereLoose('trabajador_id', $trabajador->codigo)->first();
             $trabajador->formulas = Formula::select('curso_programado_id')->distinct('curso_programado_id')->whereIn('curso_programado_id', $cargas)->where('variable_id', '0')->get()->count();
             $trabajador->notas = Formula::select('curso_programado_id')->distinct('curso_programado_id')->whereIn('curso_programado_id', $cargas)->where('modificado', 1)->get()->count();
             return $trabajador;

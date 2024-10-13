@@ -36,4 +36,10 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
 
     Route::get('actualizacion_perfil', 'ActualizacionPerfilController@create')->name('evaluaciones.actualizacion_perfil.create');
     Route::post('actualizacion_perfil', 'ActualizacionPerfilController@store')->name('evaluaciones.actualizacion_perfil.store');
+
+    
+    Route::get('opinionsga/alumnos', 'OpinionSatisfaccionSGAController@create')->name('evaluaciones.opinionsga.alumnos.create');
+    Route::post('opinionsga/alumnos', 'OpinionSatisfaccionSGAController@store')->name('evaluaciones.opinionsga.alumnos.store');
+    Route::get('opinionsga/docentes', 'OpinionSatisfaccionSGAController@docentesCreate')->name('evaluaciones.opinionsga.docentes.create');
+    Route::post('opinionsga/docentes', 'OpinionSatisfaccionSGAController@docentesStore')->name('evaluaciones.opinionsga.docentes.store');
 });

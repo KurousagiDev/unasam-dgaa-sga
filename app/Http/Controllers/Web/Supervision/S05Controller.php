@@ -43,8 +43,8 @@ class S05Controller extends Controller
         $semestre = $this->inicializarSemestre($request);
         $supervisiones = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_S05_index ?,?', [$escuela->id, $semestre]);
         $supervisiones = $this->convierteConsultaAObjeto($supervisiones);
-        list($departamentos, $semestres) = $this->inicializarSelectorDepartamentos();
-        return view('supervisiones.S05.index', compact('supervisiones', 'semestre', 'escuelas', 'semestres', 'escuela'));
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas();
+        return view('supervisiones.s05.index', compact('supervisiones', 'semestre', 'escuelas', 'semestres', 'escuela'));
     }
 
     /**

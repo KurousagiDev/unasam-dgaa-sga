@@ -80,10 +80,11 @@
                             confirmButtonText: 'Sí, enviar',
                             showLoaderOnConfirm: true
                         }, function () {
+                            let trabajador = "{!!$silabo->curso_programado->TrabajadorTeoria!!}";
                             self.$http.post('/api/notificacion_incumplimiento', {
                                 mensaje: self.mensaje,
                                 curso_programado_id: '{{$silabo->curso_programado->CursoProgramado}}',
-                                url: '/trabajador/{{$silabo->curso_programado->TrabajadorTeoria}}/silabo_competencias/{{$silabo->curso_programado->CursoProgramado}}/mostrarSilabo',
+                                url: '/trabajador/'+trabajador+'/silabo_competencias/{{$silabo->curso_programado->CursoProgramado}}/mostrarSilabo',
                                 motivo_notificacion: 'silabo_competencias',
                                 trabajador_id: '{{$silabo->curso_programado->TrabajadorTeoria}}',
                                 semestre: '{{$silabo->curso_programado->Semestre}}',

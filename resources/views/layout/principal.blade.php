@@ -22,8 +22,9 @@
     <!--script src="https://use.fontawesome.com/f7df602bce.js"></script-->
 
     @yield('css')
-
+    @if(user())
     <link id="theme" href="{{ asset('css/themes/' . user()->tema_aplicado['url_old'] . '.min.css') }}" rel="stylesheet">
+    @endif
     {{-- Pace --}}
     <link href="{{ asset('css/pace.min.css') }}" rel="stylesheet">
     <script src="{{ asset('js/pace.min.js') }}"></script>

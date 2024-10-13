@@ -237,12 +237,11 @@ class AlumnoPolicy
         $estado = $alumno->estado()->where('semestre', $semestre)->first();
         $tiene_estado = !!$estado;
         $puede_ver_ficha = $semestre > config('settings.semestre_inicial_kpis_id') ? (($estado && $estado->puede_matricularse) || !$tiene_estado) : true;
-
         if (guard() === 'alumno') {
-            $permiso = $usuario == $alumno && $puede_ver_ficha;
-
+            $permiso = $usuario->id == $alumno->id && $puede_ver_ficha;
+            
             if ($alumno->es_ingresante){
-                $permiso = $usuario == $alumno;
+                $permiso = $usuario->id == $alumno->id;
             }
         }
         if (guard() == 'admin') {
@@ -256,7 +255,7 @@ class AlumnoPolicy
         }
 
         if (!$permiso) {
-            $razon = !is_null($estado) ? $estado->detalle_estado->descripcion : 'No tiene permiso para acceder a esta página';
+            $razon = !is_null($estado) ? $estado->detalle_estado->descripcion : 'No tiene permiso para acceder a esta página. (1)';
             abort(403, encode($razon));
         }
         return true;

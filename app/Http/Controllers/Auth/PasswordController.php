@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
+use App\Alumno;
+use App\Trabajador;
+use App\User;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class PasswordController extends Controller
 {
@@ -50,5 +53,92 @@ class PasswordController extends Controller
         }
 
         return redirect('/');
+    }
+    public function firstChangeUser($usuario)
+    {
+        // TODO: Poner en una política de autorización
+        if (!user()->administrador() && $usuario != user()->getId()) {
+            return abort(403);
+        }
+
+        $admin = false;
+        // Revisa si $usuario es un numero
+        if (is_numeric($usuario)) {
+            $admin = true;
+        }
+
+        if ($admin) {
+            $user = User::where('id', '=', $usuario)->first();
+            if (!!$user) {
+                return view('auth.passwords.reset2', compact('user'));
+            }
+        }
+
+        $user = Alumno::where('Alumno', $usuario)->first();
+        if (!!$user) {
+            return view('auth.passwords.reset2', compact('user'));
+        }
+
+
+        $user = Trabajador::where('Trabajador', $usuario)->first();
+
+
+        if (!!$user) {
+            return view('auth.passwords.reset2', compact('user'));
+        }
+
+        return abort(404);
+    }
+
+    public function saveFirstChangeUser($usuario, Request $request)
+    {
+        if (!user()->administrador() && $usuario != user()->getId()) {
+            return abort(403);
+        }
+        $this->validate($request, [
+            'password' => 'required|confirmed'
+        ]);
+
+ 
+        $admin = false;
+        // Revisa si $usuario es un numero
+        if (is_numeric($usuario)) {
+            $admin = true;
+        }
+
+
+        $datos = $request->all();
+        $datos['password_cambiado'] = 1;
+
+
+        $user = Alumno::where('Alumno', $usuario)->first();
+
+        if (!!$user) {
+            $user->password = bcrypt($datos['password']);
+            $user->save();
+            return redirect('/');
+        }
+
+        $user = Trabajador::where('Trabajador', $usuario)->first();
+
+
+        if (!!$user) {
+
+            $user->password = bcrypt($datos['password']);
+            $user->save();
+            return redirect('/');
+        }
+
+
+        if ($admin) {
+            $user = User::find($usuario);
+
+            if (!!$user) {
+                $user->password = bcrypt($datos['password']);
+                $user->save();
+                return redirect('/');
+            }
+        }
+
     }
 }

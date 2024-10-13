@@ -2,36 +2,40 @@
 
 namespace App\Http\Controllers;
 
-use App\CargaLectiva;
+use DB;
+use Auth;
+use Evaluacion\Models\OpinionSgaDocente;
+use Session;
+use App\User;
+use App\Alumno;
 use App\Docente;
-use App\Encuesta;
 use App\Lectura;
+use App\Encuesta;
+use App\Trabajador;
+use App\Rendimiento;
+use App\CargaLectiva;
+use App\Http\Requests;
+use Illuminate\Http\Request;
+use App\Models\Tutoria\Ficha;
+use Evaluacion\Models\Progreso;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Respuesta;
-use Evaluacion\Models\ActualizacionDatos;
-use Evaluacion\Models\AutoevaluacionCampus;
-use Evaluacion\Models\Emprendedor;
-use Evaluacion\Models\EntregaDatosMoviles;
 use Evaluacion\Models\Evaluacion;
+use Evaluacion\Models\Emprendedor;
 use Evaluacion\Models\FichaDocente;
-use Evaluacion\Models\NecesidadCapacitacion;
-use Evaluacion\Models\Progreso;
-use Evaluacion\Models\RenovacionDatosMoviles;
-use Evaluacion\Models\TecnologiaDigital;
-use App\Models\Tutoria\Alumno;
-use App\Models\Tutoria\Ficha;
-use App\Rendimiento;
-use Illuminate\Http\Request;
-
-use App\Http\Requests;
-use Auth;
-use DB;
-use Session;
 use App\Http\Controllers\Controller;
-use Evaluacion\Models\ActualizacionPerfil;
+
 use Evaluacion\Models\FeRetornoClases;
+use Evaluacion\Models\OpinionSgaAlumno;
+use Evaluacion\Models\TecnologiaDigital;
+use Evaluacion\Models\ActualizacionDatos;
+use Evaluacion\Models\ActualizacionPerfil;
+use Evaluacion\Models\EntregaDatosMoviles;
+use Evaluacion\Models\AutoevaluacionCampus;
+use Evaluacion\Models\NecesidadCapacitacion;
 use Evaluacion\Models\SeguimientoEstudiante;
 use Evaluacion\Models\SeguimientoIngresante;
+use Evaluacion\Models\RenovacionDatosMoviles;
 use Evaluacion\Models\ServicioEducativoAlumno;
 use Evaluacion\Models\ServicioEducativoDocente;
 
@@ -56,15 +60,27 @@ class HomeController extends Controller
      */
     public function index()
     {
-        if (guard() == 'alumno') {
-            return redirect(route('alumno.show', user()->getId()));
+        if (!user()) {
+            return redirect('/login');
+        }
 
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 47)->get()->isEmpty()) {
+        if (guard() == 'alumno') {
+
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 54)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
-            if (user()->Escuela == '25' && Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 42)->get()->isEmpty()) {
-                return redirect(route('encuesta2.index'));
+
+            $opinion = OpinionSgaAlumno::where('alumno_id', user()->getId())->first();
+            if (!$opinion) {
+                return redirect(route('evaluaciones.opinionsga.alumnos.create'));
             }
+            
+            if (user()->rendimientos(config('settings.semestre'))->count() > 0) {
+                if (user()->fichas->where('semestre', config('settings.semestre'))->count() == 0){
+                    return redirect(route('alumno.ficha.create', user()));
+                }
+            }
+
             return redirect(route('alumno.show', user()->getId()));
         }
 
@@ -74,7 +90,13 @@ class HomeController extends Controller
                     return redirect(route('trabajador.docente.create', user()->Trabajador));
                 }
             }
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 45)->get()->isEmpty()) {
+
+            $opinion = OpinionSgaDocente::where('trabajador_id', user()->getId())->first();
+            if (!$opinion) {
+                return redirect(route('evaluaciones.opinionsga.docentes.create'));
+            }
+
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 49)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             /*
@@ -98,6 +120,12 @@ class HomeController extends Controller
         }
 
         if (guard() == 'admin') {
+            if (user()->id == 97) {
+                return redirect(route('dashboard.coordinador', user()));
+            }
+            if (user()->id == 91) {
+                return redirect('/certificaciones/alumnos');
+            }
             if (user()->esSistemaCalidad()) {
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));
@@ -163,12 +191,6 @@ class HomeController extends Controller
                 // return redirect(route('escuela.matricula.sinpago.index', user()->escuelas->first()));
                 return redirect(route('escuela.show', user()->escuelas->first()));
             }
-            if (user()->id === 97) {
-                return redirect(route('dashboard.coordinador', user()));
-            }
-            if (user()->id === 91) {
-                return redirect('/certificaciones/alumnos');
-            }
             if (!user()->administrador()) {
                 return redirect(route('user.show', user()));
             }
@@ -191,5 +213,36 @@ class HomeController extends Controller
     public function mejora_competencias()
     {
         return view('mejora_competencias');
+    }
+
+
+    public function alumnosCrypt()
+    {
+
+        $alumnos = Alumno::where('encriptado', 0)->take(2000)->get();
+        foreach ($alumnos as $alumno) {
+            $alumno->password = bcrypt(trim($alumno->password));
+            $alumno->encriptado = true;
+            $alumno->save();
+        }
+
+    }
+    public function docentesCrypt()
+    {
+        $docentes = Trabajador::where('encriptado', 0)->take(1000)->get();
+        foreach ($docentes as $docente) {
+            $docente->password = bcrypt(trim($docente->password));
+            $docente->encriptado = true;
+            $docente->save();
+        }
+    }
+    public function usuariosCrypt()
+    {
+        $users = User::where('encriptado', 0)->take(2000)->get();
+        foreach ($users as $user) {
+            $user->password = bcrypt($user->password);
+            $user->encriptado = true;
+            $user->save();
+        }
     }
 }

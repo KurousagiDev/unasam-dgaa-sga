@@ -8,6 +8,7 @@ use App\Nota;
 use App\Rendimiento;
 use App\Alumno;
 use App\Sustitutorio;
+use DB;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -110,13 +111,30 @@ class SustitutorioController extends Controller
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 
 
-        $alumnos = Rendimiento::select('Alumno')->where([
+        $alumnos_rendimientos = Rendimiento::select('Alumno','Rendimiento')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
             'TipoAprobado' => 'M'
-        ])->lists('Alumno');
+        ])->get();
 
-        $alumnos = Alumno::select('Email', 'NombreCompleto', 'Direccion', 'id', 'alumno')->whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $rendimientos_inhabilitados = collect(DB::connection('sqlsrv')->table('asistencia.alumnos_inhabilitados')
+        ->whereIn('rendimiento_id', $alumnos_rendimientos->pluck('Rendimiento')->toArray())
+        ->whereNull('deleted_at')->get());
 
+        
+        $alumnos = Alumno::select('Email', 'NombreCompleto', 'Direccion', 'id', 'alumno')
+        ->whereIn('Alumno', $alumnos_rendimientos->pluck('Alumno')->toArray())->orderBy('NombreCompleto')->get();
+
+         // Asigna el rendimiento a cada alumno
+         $alumnos->map(function ($alumno) use ($alumnos_rendimientos) {
+            $alumno->rendimiento_id = $alumnos_rendimientos->whereLoose('Alumno', $alumno->alumno)->first()->Rendimiento;
+            return $alumno;
+        });
+
+        // Busca si el alumno tiene un rendimiento inhabilitado
+        $alumnos->map(function ($alumno) use ($rendimientos_inhabilitados) {
+            $alumno->inhabilitado = $rendimientos_inhabilitados->whereLoose('rendimiento_id', $alumno->rendimiento_id)->first()? true : false;
+            return $alumno;
+        });
 
         $variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
         $variables->map(function ($variable) {
@@ -178,6 +196,10 @@ class SustitutorioController extends Controller
         Sustitutorio::whereIn('nota_id', $notas_bd)->delete();
 
         foreach ($request->get('alumnos') as $alumno) {
+            if (isset($alumno['inhabilitado']) && $alumno['inhabilitado']) {
+                continue;
+            }
+
             $nota = Nota::where('formula_id', $alumno['variable'])->where('alumno', $alumno['alumno'])->first();
             if ($nota) {
                 Sustitutorio::create([

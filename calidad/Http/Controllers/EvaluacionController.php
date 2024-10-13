@@ -38,8 +38,9 @@ class EvaluacionController extends Controller
     public function verificacion()
     {
         $curso_id = 11558;
-        $curso = Curso::with('resultados.criterios')->whereId($curso_id)->firstOrFail();
 
+        $curso = Curso::with('resultados.criterios')->where('id', $curso_id)->firstOrFail();
+        
         $curso->resultados->map(function ($resultado) {
             $resultado->criterios->map(function ($criterio) {
                 $criterios_escala = CriterioEscala::where('criterio_id', $criterio->id)->get();

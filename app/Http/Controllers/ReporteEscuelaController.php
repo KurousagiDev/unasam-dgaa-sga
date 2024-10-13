@@ -11,7 +11,6 @@ use App\Formula;
 use App\Semestre;
 use Carbon\Carbon;
 use App\Rendimiento;
-use App\Http\Requests;
 
 use Illuminate\Http\Request;
 use Chumper\Zipper\Facades\Zipper;
@@ -32,6 +31,67 @@ class ReporteEscuelaController extends Controller
         $alumnos = $this->convierteConsultaAObjeto($alumnos);
 
         return view('pages.reportes.veces', compact('escuelas', 'escuela', 'semestres', 'semestre', 'alumnos'));
+    }
+    public function egresados(Request $request)
+    {
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas();
+
+        $semestre = $this->inicializarSemestre($request);
+
+        $escuela = $request->has('escuela') ? $request->get('escuela') : $escuelas->first()->id;
+        $escuela = Escuela::findOrFail($escuela);
+
+        $egresados = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_egresados ?, ?', [$semestre, $escuela->id]);
+        $egresados = $this->convierteConsultaAObjeto($egresados);
+
+        return view('app.escuela.reportes.egresados', compact('escuelas', 'escuela', 'semestres', 'semestre', 'egresados'));
+    }
+
+    public function riesgo_desercion(Request $request)
+    {
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas();
+
+        $semestre = $this->inicializarSemestre($request);
+
+        $escuela = $request->has('escuela') ? $request->get('escuela') : $escuelas->first()->id;
+        $escuela = Escuela::findOrFail($escuela);
+
+        $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_riesgo_desercion ?, ?', [$semestre, $escuela->id]);
+        $alumnos = $this->convierteConsultaAObjeto($alumnos);
+
+        return view('app.escuela.reportes.riesgo_desercion', compact('escuelas', 'escuela', 'semestres', 'semestre', 'alumnos'));
+    }
+
+
+    public function suspendidos(Request $request)
+    {
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas();
+
+        $semestre = $this->inicializarSemestre($request);
+
+        $escuela = $request->has('escuela') ? $request->get('escuela') : $escuelas->first()->id;
+        $escuela = Escuela::findOrFail($escuela);
+
+        $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_suspendidos ?, ?', [$semestre, $escuela->id]);
+        $alumnos = $this->convierteConsultaAObjeto($alumnos);
+
+        return view('app.escuela.reportes.suspendidos', compact('escuelas', 'escuela', 'semestres', 'semestre', 'alumnos'));
+    }
+
+
+    public function separados(Request $request)
+    {
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas();
+
+        $semestre = $this->inicializarSemestre($request);
+
+        $escuela = $request->has('escuela') ? $request->get('escuela') : $escuelas->first()->id;
+        $escuela = Escuela::findOrFail($escuela);
+
+        $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_separados ?, ?', [$semestre, $escuela->id]);
+        $alumnos = $this->convierteConsultaAObjeto($alumnos);
+
+        return view('app.escuela.reportes.separados', compact('escuelas', 'escuela', 'semestres', 'semestre', 'alumnos'));
     }
 
     public function alumnos_escuela(Request $request)
@@ -94,7 +154,7 @@ class ReporteEscuelaController extends Controller
 
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
-        
+
         $recibos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_vouchers_semestre_index ?,?', [$escuela->id, $semestre]);
         foreach ($recibos as $recibo) {
             try {
@@ -191,9 +251,11 @@ class ReporteEscuelaController extends Controller
             ->whereIn('Alumno', $fotos)
             ->select('Alumno')->distinct()->lists('Alumno');
 
-        $alumnos = Alumno::whereIn('Alumno', $alumnos)->with(['fotos' => function ($query) {
-            $query->where('semestre', '=', config('settings')->semestre);
-        }])->get()->toArray();
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->with([
+            'fotos' => function ($query) {
+                $query->where('semestre', '=', config('settings')->semestre);
+            }
+        ])->get()->toArray();
 
         array_map(function ($alumno) {
             $alumno['NombreCompleto'] = encode($alumno['NombreCompleto']);

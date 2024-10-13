@@ -37,14 +37,7 @@
                                     <b>Usuario:</b> {{user()->getUsername()}}
                                 </div>
                             </div>
-                            <div class="row" v-cloak>
-                                <div class="col-md-12">
-                                    <b>Password:</b> <span v-if="ver_password">{{user()->getPassword()}}</span>
-                                    <span v-else>******</span>
-                                    <button class="btn btn-default btn-xs" @click="ver_password = !ver_password">Ver
-                                    </button>
-                                </div>
-                            </div>
+                           
                             <div class="row">
                                 <div class="col-md-12">
                                     <p>Esta contraseña es válida <b>solamente</b> si no ha hecho ninguna modificación de

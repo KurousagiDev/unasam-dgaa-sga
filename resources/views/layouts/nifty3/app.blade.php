@@ -219,7 +219,7 @@
     <!-- Sección de importación de scripts -->
     <!-- Se importa la biblioteca de jQuery -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-
+    @if(user()->getResource() == 'alumno')
     <!-- Se importa un script personalizado alojado en los activos de Laravel -->
     <script type="text/javascript" src="{{ asset('/js/scriptmodelbotogev2.js') }}"></script>
 
@@ -249,6 +249,7 @@
             document.getElementById('chatbot').setAttribute('agent-id', bot);
         }
     </script>
+    @endif
 </body>
 
 </html>

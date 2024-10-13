@@ -33,6 +33,8 @@
                                 <td>
                                     <a href="{{route('user.edit', $usuario)}}"
                                        class="btn btn-xs btn-icon fa fa-edit btn-default btn-hover-mint"></a>
+                                    <a href="{{route('auth.password.reset_user', $usuario)}}" title="Cambiar contraseña"
+                                       class="btn btn-xs btn-icon fa fa-lock btn-default btn-hover-mint"></a>
                                 </td>
                             </tr>
                         @endforeach

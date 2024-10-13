@@ -254,7 +254,7 @@ class AlumnoController extends Controller
 
         return back()->withStatus('Cambios guardados satisfactoriamente')->withAlert('success');
     }
- public function activar(Request $request, Alumno $alumno)
+    public function activar(Request $request, Alumno $alumno)
     {
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
@@ -314,26 +314,43 @@ class AlumnoController extends Controller
         return view('pages.alumno.notificacion')->withNotificacion($notificacion);
     }
 
-  
 
-    
+
+
     public function reporteInasistencias(Request $request, Alumno $alumno)
     {
 
         $semestre = $request->get('semestre');
         $cursos = $alumno->rendimientosSinCurricula($semestre)->get();
 
+        if ($request->has('pdf')) {
+            $cursos = DB::connection('sqlsrv')->select('EXEC asistencia.usako_asistencia_alumno ?,?', [$semestre, $alumno->getId()]);
+            $cursos = $this->convierteConsultaAObjeto($cursos);
+            return PDF::loadView('app.alumno.inasistencias.print', compact('cursos', 'alumno', 'semestre'))
+                ->stream('Reporte de inasistencias - ' . $alumno->getId() . ' - ' . $semestre . '.pdf');
+        }
         $num_semana = Clases::select('clases.numero_semana')->join('asistencia.sesiones', 'clases.sesion_id', '=', 'sesiones.id')
             ->where('Semestre', $semestre)->groupBy('clases.numero_semana')->orderBy('clases.numero_semana')->get();
 
-        $inasistencias = collect(DB::connection('sqlsrv')->select('exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?', [$alumno->getId(), $semestre]));
+        foreach ($cursos as $rendimiento) {
+            $rendimiento->sesiones = collect(DB::connection('sqlsrv')->select("exec asistencia.usako_num_sesiones ?", [$rendimiento->Rendimiento]));
+            $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.kw_inasistencia_por_estudiante_por_clase ?", [$rendimiento->Rendimiento]));
 
-        $cursos->map(function ($curso) use ($inasistencias, $num_semana) {
-            $curso->sesiones = DB::connection('sqlsrv')->select('exec asistencia.ck_num_sesiones ?', [$curso->Rendimiento]);
-            $curso->clasesdictadas = $inasistencias->whereLoose('Rendimiento', $curso->Rendimiento)->whereInLoose('estado', ['P', 'A'])->count();
-            $curso->totalclases = ($num_semana->count()) * (count($curso->sesiones));
-            return $curso;
-        });
+            $rendimiento->clasesdictadas = $rendimiento->inasistencias->whereLoose('Rendimiento', $rendimiento->Rendimiento)->whereInLoose('estado', ['P', 'A'])->count();
+            $rendimiento->total_clases = count($rendimiento->sesiones);
+
+            $rendimiento->efectivas_presentes = $rendimiento->inasistencias->whereLoose('Rendimiento', $rendimiento->Rendimiento)->whereLoose('estado', 'P')->count();
+            $rendimiento->efectivas_presentes_porcentaje = round(($rendimiento->efectivas_presentes / ($rendimiento->clasesdictadas == 0 ? 1 : $rendimiento->clasesdictadas)) * 100, 2);
+            $rendimiento->efectivas_ausentes = $rendimiento->inasistencias->whereLoose('Rendimiento', $rendimiento->Rendimiento)->whereLoose('estado', 'A')->count();
+            $rendimiento->efectivas_ausentes_porcentaje = round(($rendimiento->efectivas_ausentes / ($rendimiento->clasesdictadas == 0 ? 1 : $rendimiento->clasesdictadas)) * 100, 2);
+
+            $rendimiento->lectivas_presentes = $rendimiento->inasistencias->whereLoose('Rendimiento', $rendimiento->Rendimiento)->whereLoose('estado', 'P')->count();
+            $rendimiento->lectivas_presentes_porcentaje = round(($rendimiento->lectivas_presentes / ($rendimiento->total_clases == 0 ? 1 : $rendimiento->total_clases)) * 100, 2);
+            $rendimiento->lectivas_ausentes = $rendimiento->inasistencias->whereLoose('Rendimiento', $rendimiento->Rendimiento)->whereLoose('estado', 'A')->count();
+            $rendimiento->lectivas_ausentes_porcentaje = round(($rendimiento->lectivas_ausentes / ($rendimiento->total_clases == 0 ? 1 : $rendimiento->total_clases)) * 100, 2);
+
+
+        }
 
         return view('pages.alumno.Inasistencias.index', compact('alumno', 'cursos', 'num_semana', 'inasistencias'));
     }

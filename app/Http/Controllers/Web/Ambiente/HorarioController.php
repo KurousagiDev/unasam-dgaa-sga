@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\Web\Ambiente;
 
-use App\Models\Maestros\Ambiente;
-use App\Models\Maestros\AmbienteSemestre;
-use Illuminate\Http\Request;
 use PDF;
-
+use App\Escuela;
 use App\Http\Requests;
+use Illuminate\Http\Request;
+
+use App\Models\Maestros\Ambiente;
 use App\Http\Controllers\Controller;
+use App\Models\Maestros\AmbienteSemestre;
 
 class HorarioController extends Controller
 {
@@ -68,6 +69,15 @@ class HorarioController extends Controller
         return PDF::loadView('app.ambiente.horario.show2', compact('ambientes', 'semestre', 'sede'))
             ->setOrientation('landscape')
             ->stream('Horarios por ambiente - ' .  $semestre . '.pdf');
+    }
+    public function show3(Escuela $escuela, $semestre)
+    {
+        $ambientes_programados = AmbienteSemestre::where('Semestre', $semestre)->where('Escuela', $escuela->escuela_id)->get();
+        $ambientes = Ambiente::whereIn('Ambiente', $ambientes_programados->pluck('Ambiente')->toArray())->orderBy('Ambiente')->get();
+        $sede = '01';
+        return PDF::loadView('app.ambiente.horario.show2', compact('ambientes', 'semestre', 'sede'))
+            ->setOrientation('landscape')
+            ->stream($escuela->nombre . ' - Horarios por ambiente - ' .  $semestre . '.pdf');
     }
 
     /**

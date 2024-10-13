@@ -1,6 +1,6 @@
 @extends('layout.principal')
 {{--Titulo--}}
-@section('pagetitle', 'Supervisiones S04 - ' . $departamento->nombre . ' - ' . $semestre)
+@section('pagetitle', 'Supervisiones S05 - ' . $escuela->nombre . ' - ' . $semestre)
 @section('title')
     <h1 class="page-header text-overflow">Formato de supervisión de docentes</h1>
     <p class="text-light">Cumplimiento de asistencia a clases {{$semestre}}</p>
@@ -16,10 +16,10 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-4">
-                            <label class="text-bold">Departamento académico</label>
-                            <select class="form-control" name="departamento_id" id="departamento_id"
-                                    v-model="departamento_id">
-                                @foreach($departamentos as $d)
+                            <label class="text-bold">Escuela</label>
+                            <select class="form-control" name="escuela_id" id="escuela_id"
+                                    v-model="escuela_id">
+                                @foreach($escuelas as $d)
                                     <option value="{{$d->id}}">{{$d->nombre}}</option>
                                 @endforeach
                             </select>
@@ -35,7 +35,7 @@
                         </div>
                         <div class="col-md-2">
                             <label>&nbsp;</label><br>
-                            <a :href="'/supervision/departamento/'+departamento_id+'/s04?semestre='+semestre_id"
+                            <a :href="'/supervision/escuela/'+escuela_id+'/s05?semestre='+semestre_id"
                                class="btn btn-default">Seleccionar
                             </a>
                         </div>
@@ -53,16 +53,13 @@
                                     <th>Docente</th>
                                     <th>Semana</th>
                                     <th>Fecha</th>
+                                    <th>Curso</th>
+                                    <th>Sección / Grupo</th>
                                     <th>Ambiente</th>
                                     <th>Tipo</th>
                                     <th>Matri</th>
                                     <th>Asis</th>
-                                    <th>Tema <br>correcto</th>
-                                    <th>Docente <br>Presente</th>
-                                    <th>Docente <br>Suplantado</th>
-                                    <th>Otra <br>Ocurrencia</th>
-                                    <!--th>Clase <br>Recuperada</!--th>
-                                    <th-->Clase <br>Suspendida</th-->
+                                    <th>Usuario</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -71,16 +68,13 @@
                                         <td>{{$supervision->docente}}</td>
                                         <td>{{$supervision->semana}}</td>
                                         <td>{{$supervision->fecha}}</td>
+                                        <td>{{$supervision->curso}}</td>
+                                        <td>{{$supervision->seccion}}</td>
                                         <td>{{$supervision->ambiente_id}}</td>
                                         <td>{{$supervision->tipo_clases_programadas}}</td>
                                         <td>{{$supervision->matriculados}}</td>
                                         <td>{{$supervision->asistentes}}</td>
-                                        <td>{{$supervision->tema_correcto?'Sí':'No'}}</td>
-                                        <td>{{$supervision->docente_ubicado?'Sí':'No'}}</td>
-                                        <td>{{$supervision->docente_suplantado?'Sí':'No'}}</td>
-                                        <td>{{$supervision->otra_ocurrencia?'Sí':'No'}}</td>
-                                        <!--td>{{$supervision->clases_suspendidas?'Sí':'No'}}</!--td>
-                                        <td-->{{$supervision->clases_recuperadas?'Sí':'No'}}</td-->
+                                        <td>{{$supervision->usuario}}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>
@@ -107,7 +101,7 @@
         new Vue({
             el: "#app",
             data: {
-                departamento_id: '{{$departamento->id}}',
+                escuela_id: '{{$escuela->id}}',
                 semestre_id: '{{$semestre}}'
             },
             ready:function(){

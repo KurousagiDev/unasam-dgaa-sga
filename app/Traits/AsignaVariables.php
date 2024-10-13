@@ -97,6 +97,10 @@ trait AsignaVariables
                     array_set($array, substr($key, 0, (strlen($key) - 9)), \Carbon\Carbon::parse($value)->format('d/m/Y h:i A'));
                     continue;
                 }
+                if ($this->endsWith($key, '_datetimeu')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 10)), \Carbon\Carbon::parse($value));
+                    continue;
+                }
                 if ($this->endsWith($key, '_money')) {
                     array_set($array, substr($key, 0, (strlen($key) - 6)), 'S/. ' . sprintf('%0.2f', $value));
                     continue;
