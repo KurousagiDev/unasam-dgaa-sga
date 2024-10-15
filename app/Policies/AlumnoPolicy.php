@@ -270,6 +270,70 @@ class AlumnoPolicy
         }
     }
 
+    /**
+     *  TRAMITES
+     * @param mixed $usuario
+     * @param \App\Alumno $alumno
+     * @param mixed $semestre
+     * @return mixed
+     */
+    public function puede_solicitar_retiro_materias($usuario, Alumno $alumno, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        return $usuario->id == 190;
+    }
+
+
+    public function puede_ver_retiro_materias($usuario, Alumno $alumno, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        return $usuario->id == 190;
+    }
+
+    public function puede_solicitar_retiro_semestre($usuario, Alumno $alumno, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        return $usuario->id == 190;
+    }
+
+    public function puede_ver_retiro_semestre($usuario, Alumno $alumno)
+    {
+
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela);
+        }
+
+        return $usuario->id == 190;
+    }
+
+    public function puede_aprobar_retiro_materias($usuario, Alumno $alumno, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+        
+        return $usuario->id == 190;
+        if (guard() == 'admin') {
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela);
+        }
+        return false;
+    }
+
     public function before($user)
     {
         if ($user->administrador()) {

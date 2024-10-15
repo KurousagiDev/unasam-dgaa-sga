@@ -703,4 +703,26 @@ class Alumno extends Authenticatable
     {
         return false;
     }
+
+    
+    /** Trámites */
+    public function solicitudes_tramite()
+    {
+        return $this->hasMany(\Tramites\Models\Solicitud::class, 'alumno_id');
+    }
+    public function solicitudes_retiros_materia()
+    {
+        return $this->hasMany(\Tramites\Models\RetiroMateria::class, 'alumno_id');
+    }
+    public function solicitudes_retiros_semestre()
+    {
+        return $this->hasMany(\Tramites\Models\RetiroSemestre::class, 'alumno_id');
+    }
+
+    public function solicitudes_academicas()
+    {
+        return $this->hasMany(\Tramites\Models\Academico::class, 'alumno_id');
+    }
+
+    
 }

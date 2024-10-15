@@ -45,6 +45,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapCalidadRoutes($router);
         $this->mapTesoreriaRoutes($router);
         $this->mapEvaluacionesRoutes($router);
+        $this->mapTramitesRoutes($router);
         $this->mapIntegracionRoutes($router);
         $this->mapAuditoriaRoutes($router);
 
@@ -98,6 +99,17 @@ class RouteServiceProvider extends ServiceProvider
         });
     }
 
+    protected function mapTramitesRoutes(Router $router)
+    {
+        $router->group([
+            'namespace' => 'Tramites\Http\Controllers',
+            'middleware' => 'web',
+            'prefix' => 'tramites',
+            'as' => 'tramites.',
+        ], function ($router) {
+            require base_path('addons/tramites/routes/web.php');
+        });
+    }
     /** 	Apis para integración y comunicación de los sistemas de información académicos  */
 
     protected function mapIntegracionRoutes(Router $router)

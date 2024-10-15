@@ -79,6 +79,76 @@
 </div>
 
 <div class="mainnav__categoriy py-3">
+    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Trámites</h6>
+    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
+
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'tramites_escuela_solicitudes',
+            'url' => route('tramites.escuelas.solicitudes.index', '25'),
+            'icon' => 'pli-notepad',
+            'text' => 'Solicitudes',
+            'is_title' => true,
+        ])
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'tramites_escuela_solicitudes',
+            'url' => '/tramites/alumnos/102.2502.061/solicitudes/crear',
+            'icon' => 'pli-notepad',
+            'text' => 'Crear una solicitud (Alumno)',
+            'is_title' => true,
+        ])
+        
+
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'tramites_escuela_retiro_materias',
+            'url' => route('tramites.escuelas.retiro_materias.index', '8'),
+            'icon' => 'pli-file-delete',
+            'text' => 'Retiro de materias',
+            'is_title' => true,
+        ])      
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'tramites_escuela_solicitudes',
+            'url' => '/tramites/alumnos/232.0805.018/retiro_materias/crear',
+            'icon' => 'pli-notepad',
+            'text' => 'Solicitar retiro (Alumno)',
+            'is_title' => true,
+        ])
+
+
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'tramites_escuela_retiro_semestre',
+            'url' => route('tramites.escuelas.retiro_semestre.index', user()->escuelas->first()),
+            'icon' => 'pli-inbox-out',
+            'text' => 'Retiro de semestre',
+            'is_title' => true,
+        ])
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'tramites_escuela_solicitudes',
+            'url' => '/tramites/alumnos/232.0805.018/retiro_semestre/crear',
+            'icon' => 'pli-notepad',
+            'text' => 'Solicitar retiro de semestre (Alumno)',
+            'is_title' => true,
+        ])
+        
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'tramites_escuela_retiro_semestre',
+            'url' => route('tramites.escuelas.academicos.viewAll', user()->escuelas->first()),
+            'icon' => 'pli-folder-archive',
+            'text' => 'Administración académica',
+            'is_title' => true,
+        ])
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'tramites_escuela_solicitudes',
+            'url' => '/tramites/alumnos/221.2504.012/academicos',
+            'icon' => 'pli-notepad',
+            'text' => 'Solicitar documento (Alumno)',
+            'is_title' => true,
+        ])
+        
+
+    </ul>
+</div>
+
+<div class="mainnav__categoriy py-3">
     <h6 class="mainnav__caption mt-0 px-3 fw-bold">Docentes</h6>
     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
         @include('layouts.nifty3.navigation._sidebar_item', [

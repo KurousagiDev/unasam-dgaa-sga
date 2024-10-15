@@ -44,6 +44,7 @@
             "Tesoreria\\": "addons/tesoreria/",
             "Evaluacion\\": "addons/evaluaciones/",
             "Integracion\\": "addons/integracion/",
+            "Tramites\\": "addons/tramites/",
             "Auditoria\\": "addons/auditoria/",
             "Helpers\\": "helpers/"
         },
