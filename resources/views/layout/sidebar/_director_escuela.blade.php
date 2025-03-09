@@ -26,7 +26,7 @@
 
 <li class="list-divider"></li>
 <li class="list-header">Integración</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => '/integracion/escuelas', 'icon' => 'fa fa-pie-chart','text' => 'Sistemas integrados', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => 'https://integracion.unasam.dev/                           ', 'icon' => 'fa fa-pie-chart','text' => 'Sistemas integrados', 'is_title' => true])
 <li class="list-header">Supervisión</li>
 {{-- Formato S05 --}}
 @include('layout.sidebar._sidebar_item', [

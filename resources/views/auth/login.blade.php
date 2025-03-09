@@ -1,51 +1,60 @@
-@extends('auth.layout')
-@section('form')
-    <form role="form" class="form-layout" action="/login" method="POST">
+@extends('layouts.nifty3.auth')
+@section('content')
+    <form role="form" class="mt-4" action="/login" method="POST">
         {{ csrf_field() }}
-        <div class="text-center m-a-0">
-            <img src="/images/logoapp.png" alt="">
-            <h4 class="text-uppercase">Bienvenido al <br>Sistema de Gestión Académica <br>UNASAM</h4>
+        <div class="mb-3">
 
-            <p>Por favor ingrese a su cuenta</p>
-        </div>
-        <div class="form-inputs p-b">
             <label class="text-uppercase">Perfil</label>
-            <select name="tipoUsuario" id="tipoUsuario" class="form-control input-lg" style="width: 100% !important">
-                <option value="1" {{ old('tipoUsuario') == 1 ? 'selected' : '' }}>Alumno</option>
-                <option value="2" {{ old('tipoUsuario') == 2 ? 'selected' : '' }}>Docente</option>
-                <option value="3" {{ old('tipoUsuario') == 3 ? 'selected' : '' }}>Autoridad</option>
+            <select name="tipoUsuario" id="tipoUsuario" class="form-select input-lg" style="width: 100% !important">
+                <option value="1" {{ Session::get('tipoUsuario') == 1 ? 'selected' : '' }}>Alumno</option>
+                <option value="2" {{ Session::get('tipoUsuario') == 2 ? 'selected' : '' }}>Docente</option>
+                <option value="3" {{ Session::get('tipoUsuario') == 3 ? 'selected' : '' }}>Autoridad</option>
             </select>
-            <hr>
+        </div>
+        <div class="mb-3">
             <label class="text-uppercase">Usuario</label>
-            <input type="text" class="form-control input-lg" name="usuario" value="{{ old('usuario') }}"
-                   placeholder="Usuario" required>
+            <input type="text" class="form-control input-lg" name="usuario" value="{{ Session::get('usuario') }}"
+                   placeholder="Usuario" autofocus autocomplete="username" required>
+        </div>
+        <div class="mb-3">
             <label class="text-uppercase">Password</label>
-            <input type="password" class="form-control input-lg" placeholder="Password" name="password" required>
-            <!--a ui-sref="user.forgot">¿Olvidó su contraseña?</a-->
+            <input type="password" class="form-control input-lg" placeholder="Password" name="password" autocomplete="current-password" required>
         </div>
-        <button class="btn btn-info btn-block btn-lg m-b bg-teal" type="submit">Entrar</button>
-        <div class="divider">
-            <span>O quizá está buscando</span>
+
+        <div class="d-grid">
+            <button class="btn btn-primary btn-md" type="submit">Ingresar</button>
         </div>
-        <div class="list-group">
-            <a class="list-group-item list-item-sm" href="/reportes">Reportes de licenciamiento</a>
-            <a class="list-group-item list-item-sm active" href="/normativa">Normatividad vigente</a>
-            <a class="list-group-item list-item-sm active" href="/manuales">Manuales de uso</a>
-            <a class="list-group-item list-item-sm" href="/indicadores/encuestas_academicas">Supervisión académica permanente</a>
-            <a class="list-group-item list-item-sm active" href="http://campus.unasam.edu.pe">Sistema virtual de aprendizaje</a>
-            <a class="list-group-item list-item-sm" href="https://linktr.ee/ogeunasam"> Contacto OGE </a>
-        </div>
-        <p class="text-center">
-            <small><em><a href="#">Oficina General de Estudios - Vicerrectorado Académico</a></em></small>
-        </p>
     </form>
+    @if (Session::has('message'))
+        <div class="d-flex justify-content-between mt-3">
+            <div class="alert alert-danger w-100">
+                {{ Session::get('message') }}
+            </div>
+        </div>
+    @endif
+
+    <!--div class="d-flex justify-content-between gap-md-5 mt-4">
+                                <a href="./password-reminder/" class="btn-link text-decoration-none">Forgot password ?</a>
+                            </!--div-->
+
+    <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-3">
+        <h5 class="m-0">Ingresar con</h5>
+
+        <!-- Social media buttons -->
+        <div  data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="En proceso de migración" class="ms-3">
+            <button disabled href="/auth/login"  class="btn btn-outline-secondary" type="button" >
+                <img src="/images/logo.png" alt="" class="me-2" height="20px">
+                <span>Sistema Integrado de Acceso</span>
+            </button>
+        </div>
+        <!-- END : Social media buttons -->
+
+    </div>
 @endsection
 @section('js')
-    @if (count($errors) > 0)
-        <script>
-            @foreach ($errors->all() as $error)
-                swal('Error', '{{ $error }}', 'error');
-            @endforeach
-        </script>
-    @endif
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            new bootstrap.Tooltip(document.querySelector('[data-bs-toggle="tooltip"]'));
+        });
+    </script>
 @endsection

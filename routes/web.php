@@ -144,9 +144,11 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
 Route::get('', 'HomeController@tutoria');
 
+    Route::get('departamento/{departamento}/migrar', 'Web\Tutoria\Departamento\TutoresController@migrar')->name('tutoria.departamento.tutores.migrar');
     Route::get('departamento/{departamento}/tutores/monitoreo', 'Web\Tutoria\Departamento\TutoresController@monitoreo')->name('tutoria.departamento.tutores.monitoreo');
     Route::get('departamento/{departamento}/tutores/monitoreo/{semestre}', 'Web\Tutoria\Departamento\TutoresController@monitoreoShow')->name('tutoria.departamento.tutores.monitoreo.show');
     Route::resource('departamento.tutores', 'Web\Tutoria\Departamento\TutoresController');
+    Route::get('escuela/{escuela}/migrar', 'Web\Tutoria\Escuela\TutoradosController@migrar')->name('tutoria.escuela.tutorados.migrar');
     Route::resource('escuela.tutorados', 'Web\Tutoria\Escuela\TutoradosController');
     Route::resource('escuela.monitoreo', 'Web\Tutoria\Escuela\MonitoreoController');
     Route::resource('escuela.constancia', 'Web\Tutoria\Escuela\ConstanciaController');
@@ -292,5 +294,6 @@ Route::group(['middleware' => ['web', 'administrador']], function () {
     Route::get('/alumnos/encrypt', 'HomeController@alumnosCrypt');
     Route::get('/docentes/encrypt', 'HomeController@docentesCrypt');
     Route::get('/users/encrypt', 'HomeController@usuariosCrypt');
+    Route::get('/cursos/update', 'HomeController@usuariosCrypt');
    });
 

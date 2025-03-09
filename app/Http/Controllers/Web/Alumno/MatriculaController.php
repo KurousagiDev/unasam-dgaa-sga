@@ -220,9 +220,9 @@ class MatriculaController extends Controller
             $rendimiento->delete();
 
             return response([
-                'message' => "Eliminado. Mínimo: {$dato_rendimiento->alumnos_requeridos}, Matriculados: {$dato_rendimiento->matriculados}",
-                'minimo' => $dato_rendimiento->alumnos_requeridos,
-                'matriculados' => $dato_rendimiento->matriculados
+                'message' => "Eliminado.",
+                'minimo' =>  0,
+                'matriculados' => 0
             ], 200);
         }
 

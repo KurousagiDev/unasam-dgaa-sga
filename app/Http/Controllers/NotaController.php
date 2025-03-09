@@ -473,7 +473,7 @@ class NotaController extends Controller
         $batch = rand(1, 1000);
         foreach ($request->get('notas') as $variables) {
 
-            if (isset($variables['inhabilitado']) && $variables['inhabilitado']) {
+            if (isset($variables['inhabilitado']) && $variables['inhabilitado'] && !user()->administrador()) {
                 continue;
             }
 
@@ -546,8 +546,13 @@ class NotaController extends Controller
 
             }
         }
+      //  dd($notas_audit[0]);
+       // dd($notas_audit);
+       $chunks = collect($notas_audit)->chunk(100);
+       foreach ($chunks as $chunk) {
+        NotaAudit::insert($chunk->toArray());
+    }
 
-        NotaAudit::insert($notas_audit->toArray());
 
         return $ids;
     }

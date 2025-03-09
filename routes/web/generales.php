@@ -14,8 +14,8 @@
 
 
 Route::group(['middleware' => ['web']], function () {
-    Route::get('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@showLoginForm2']);
-    Route::get('login2', ['as' => 'auth.login2', 'uses' => 'Auth\AuthController@showLoginForm']);
+    Route::get('login2', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@showLoginForm2']);
+    Route::get('login', ['as' => 'auth.login2', 'uses' => 'Auth\AuthController@showLoginForm']);
     Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@login']);
     Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\AuthController@logout']);
 });
@@ -41,15 +41,20 @@ Route::post('password/{user}/reset', ['as' => 'auth.password.reset_user', 'uses'
  */
 
 Route::get('/', 'HomeController@index');
-Route::get('/landing', function () {
-    return view('auth.redirect');
+Route::get('/home', function () {
+    return view('landing.home');
+});
+Route::get('/sobre-nosotros', function () {
+    return view('landing.about');
 });
 
+Route::get('/licenciamiento-reportes', 'PagesController@reportes');
 
-/* Route::get('/gracias', function () {
+ Route::get('/gracias', function () {
      return view('pages.gracias');
  });
 
+/*
  Route::get('/test', 'TestController@test');
  Route::resource('inscripcion', 'InscripcionController');
 */

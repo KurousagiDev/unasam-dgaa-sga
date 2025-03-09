@@ -38,6 +38,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $casts = [
+        'id' => 'string',
         'nivel' => 'integer',
         'puede_llenar_carga' => 'boolean',
         'puede_llenar_horarios' => 'boolean'
@@ -309,7 +310,7 @@ class User extends Authenticatable
      */
     public function getId()
     {
-        return $this->id;
+        return (string)$this->id;
     }
 
     public function getUsername()

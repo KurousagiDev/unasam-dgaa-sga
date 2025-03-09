@@ -27,7 +27,7 @@
                             <p>
                                 Usted debe pagar
                                 <span class="fw-bold lead">
-                                    S/{{ number_format($cursos->sum('costo_creditos') + $alumno->costo_matricula, 2) }}
+                                    S/{{ number_format($cursos->sum('costo_creditos') + $alumno->getCostoMatricula($semestre->Semestre), 2) }}
                                 </span> este semestre.
                                 @if ($semestre->tipo->costo_fijo)
                                     <br>
@@ -82,13 +82,13 @@
                                     <tr>
                                         <td colspan="4" class="text-bold">Costo por matrícula:</td>
                                         <td class="text-bold text-end">
-                                            S/{{ number_format($alumno->costo_matricula, 2) }}
+                                            S/{{ number_format($alumno->getCostoMatricula($semestre->Semestre), 2) }}
                                         </td>
                                     </tr>
                                     <tr>
                                         <th colspan="4" class="text-bold">Costo total: </th>
                                         <th class="text-bold text-end">
-                                            S/{{ number_format($cursos->sum('costo_creditos') + $alumno->costo_matricula, 2) }}
+                                            S/{{ number_format($cursos->sum('costo_creditos') + $alumno->getCostoMatricula($semestre->Semestre), 2) }}
                                         </th>
                                     </tr>
                                 </tfoot>

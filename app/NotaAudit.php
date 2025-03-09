@@ -23,22 +23,23 @@ class NotaAudit extends Model
     protected $dates = ['deleted_at'];
 
     //Date format
-    protected $dateFormat = 'Y-m-d H:i:s';
+    protected $dateFormat = 'Y-m-d H:i:s.u';
 
 
     /*
-    public function formula()
-    {
-        return $this->belongsTo(Formula::class);
-    }
+        public function formula()
+        {
+            return $this->belongsTo(Formula::class);
+        }
 
-    public function sustitutorio()
-    {
-        return $this->hasOne(Sustitutorio::class);
-    }
+        public function sustitutorio()
+        {
+            return $this->hasOne(Sustitutorio::class);
+        }
 
-    public function alumno()
-    {
-        return $this->belongsTo(Alumno::class, 'alumno', 'alumno');
-    }*/
+        public function alumno()
+        {
+            return $this->belongsTo(Alumno::class, 'alumno', 'alumno');
+        }
+    */
 }

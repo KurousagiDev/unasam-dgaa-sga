@@ -426,7 +426,7 @@ class TrabajadorNotaController extends Controller
         $batch = rand(1, 1000);
         foreach ($request->get('notas') as $variables) {
             
-            if (isset($variables['inhabilitado']) && $variables['inhabilitado']) {
+            if (isset($variables['inhabilitado']) && $variables['inhabilitado'] && !user()->administrador()) {
                 continue;
             }
 

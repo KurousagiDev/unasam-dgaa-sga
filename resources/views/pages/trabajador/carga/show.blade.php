@@ -39,7 +39,7 @@
         <div class="row">
             <div class="col-xs-4">
                 <p>
-                    <strong>Departamento Académico: </strong>{{$trabajador->departamento->nombre}}
+                    <strong>Departamento Académico: </strong>{{$trabajador->departamento?$trabajador->departamento->nombre:''}}
                 </p>
             </div>
         </div>

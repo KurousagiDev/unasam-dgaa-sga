@@ -23,7 +23,6 @@ class ProrateoController extends Controller
         $cursos_integrados = DB::connection('sqlsrv')->select('EXEC sga.kw_prorateo_pagos_nivelacion ?', [$semestre->Semestre]);
         $cursos_integrados = $this->convierteConsultaAObjeto($cursos_integrados);
         $cursos_integrados = $cursos_integrados->whereInLoose('padre.escuela.id', user()->escuelas()->pluck('escuelas.escuela_id')->toArray());
-
         $cursos_integrados = $cursos_integrados->groupBy('padre.curso_programado_id');
 
         $cursos_final = collect([]);

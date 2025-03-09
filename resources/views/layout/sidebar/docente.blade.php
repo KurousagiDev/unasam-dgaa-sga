@@ -68,7 +68,7 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_departamento_cursos_index', 'url' => route('plan_estudios.departamento.cursos.index', user()->DepartamentoAcademico), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true, 'new' => false])
 
 <li id="trabajador_edit">
-    <a href="{{route('trabajador.edit', user())}}">
+    <a href="/password/{{user()->getId()}}/reset">
         <i class="fa fa-lock"></i>
         <span class="menu-title">
               Cambiar mi contraseña

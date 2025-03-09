@@ -40,6 +40,8 @@
             @if (guard()=='admin')
                 @if(user()->administrador())
                     @include('layouts.tutoria.menubar._autoridades.admin')
+                @elseif(user()->esExperimental())
+                    @include('layouts.tutoria.menubar._autoridades.asesor')
                 @elseif(user()->esDirectorDepartamento())
                     @include('layouts.tutoria.menubar._autoridades.director_departamento')
                 @elseif(user()->esDirectorEscuela())

@@ -51,7 +51,6 @@
                                 <tr>
                                     <th>Motivo</th>
                                     <th>Fecha resolución</th>
-                                    <th>Fecha registro</th>
                                     <th>Numero</th>
                                     <th>Alumnos afectados</th>
                                     <th>Ejecutado</th>
@@ -65,8 +64,7 @@
                                 @foreach($resoluciones as $resolucion)
                                     <tr>
                                         <td>{{ucfirst($resolucion->motivo)}}</td>
-                                        <td>{{$resolucion->fecha_resolucion->format('d/m/Y')}}</td>
-                                        <td>{{$resolucion->created_at->format('d/m/Y')}}</td>
+                                        <td>{{$resolucion->fecha_resolucion}}</td>
                                         <td style="white-space: nowrap">{{$resolucion->numero_resolucion}}</td>
                                         <td>{{$resolucion->alumnos->count()}}</td>
                                         <td>{{$resolucion->ejecutado?'Sí':'No'}}</td>

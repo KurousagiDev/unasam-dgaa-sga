@@ -23,6 +23,13 @@ class TutoresController extends Controller
         $departamento = DepartamentoAcademico::findOrFail($departamento);
 
         return view('tutoria.departamento.tutores.index', compact('departamento', 'semestre'));
+    }    
+    public function migrar($departamento, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+
+        return view('tutoria.departamento.tutores.migrar', compact('departamento', 'semestre'));
     }
 
     public function monitoreo($departamento, Request $request)

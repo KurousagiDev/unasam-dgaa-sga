@@ -322,7 +322,7 @@ class Alumno extends Authenticatable
     public function getCostoMatriculaAttribute()
     {
         $costo_matricula = 30;
-
+        
         if ($this->tipo_matricula == 'extemporanea') {
             $costo_matricula = 45;
         }
@@ -331,6 +331,28 @@ class Alumno extends Authenticatable
         }
         if ($this->Semestre == '2020-1') {
             $costo_matricula = 0;
+        }
+        if ($this->Semestre == '2025-0') {
+            $costo_matricula = 30;
+        }
+
+        return $costo_matricula;
+    }
+    public function getCostoMatricula($semestre)
+    {
+        $costo_matricula = 30;
+        
+        if ($this->tipo_matricula == 'extemporanea') {
+            $costo_matricula = 45;
+        }
+        if ($this->es_ingresante) {
+            $costo_matricula = 60;
+        }
+        if ($semestre == '2020-1') {
+            $costo_matricula = 0;
+        }
+        if ($semestre == '2025-0') {
+            $costo_matricula = 30;
         }
 
         return $costo_matricula;

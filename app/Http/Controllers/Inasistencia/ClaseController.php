@@ -138,7 +138,7 @@ class ClaseController extends Controller
         }
         if ($request->has('justificacion')) {
             if ($request->get('justificacion') == $clase->justificacion) {
-                return $clase->justificacion;
+               // return $clase->justificacion;
             }
             $clase->update([
                 'justificacion' => $request->get('justificacion'),
@@ -154,17 +154,17 @@ class ClaseController extends Controller
             ]);
 
             if ($request->get('tema') == $clase->tema) {
-                return $clase;
+                return $clase->tema;
             }
+            
+            $clase->tema = $request->get('tema');
+            $clase->validado = true;
+            $clase->estado = 'COMPLETADO';
+            $clase->validador_id = user()->getId();
+            $clase->validador_type = get_class(user());
+            $clase->save();
 
-            $clase->update([
-                'tema' => decode($request->get('tema')),
-                'validado' => true,
-                'estado' => 'COMPLETADO',
-                'validador_id' => user()->getId(),
-                'validador_type' => get_class(user())
-            ]);
-
+            dd($clase);
             return $clase->tema;
         } else {
             $this->validate($request, [
@@ -220,7 +220,6 @@ class ClaseController extends Controller
                 abort(403, 'No tiene permisos para regularizar asistencias');
             }
         }
-
 
         $tipo = $request->get('tipo');
         $clase_id = $request->get('clase_id');

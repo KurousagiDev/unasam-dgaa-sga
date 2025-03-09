@@ -61,13 +61,16 @@ class HomeController extends Controller
     public function index()
     {
         if (!user()) {
-            return redirect('/login');
+            return redirect('/home');
         }
 
         if (guard() == 'alumno') {
 
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 54)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 55)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
+            }
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 56)->get()->isEmpty()) {
+                return redirect(route('encuesta2.index'));
             }
 
             $opinion = OpinionSgaAlumno::where('alumno_id', user()->getId())->first();
@@ -90,32 +93,9 @@ class HomeController extends Controller
                     return redirect(route('trabajador.docente.create', user()->Trabajador));
                 }
             }
-
-            $opinion = OpinionSgaDocente::where('trabajador_id', user()->getId())->first();
-            if (!$opinion) {
-                return redirect(route('evaluaciones.opinionsga.docentes.create'));
-            }
-
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 49)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 51)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
-            /*
-                                           <iframe src="https://unmsm.online/redcap/surveys/?s=AF8LTTHDRH8JYMCN" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
- if (AutoevaluacionCampus::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.autoevaluacion_campus.create'));
-            }
-            if (Progreso::where('evaluacion_id', 3)->where('usuario_type', get_class(user()))
-                ->where('usuario_id', user()->getId())->get()->count() < 1) {
-                return redirect(route('evaluaciones.progreso.create', ['evaluacion' => 3]));
-            }
-            */
-            //return redirect(route('trabajador.show', user()));
-            /* if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 9)->get()->isEmpty()) {
-                  //  return redirect(route('encuesta.index'));
-                }
-            }
-           */
             return redirect(route('trabajador.show', user()));
         }
 

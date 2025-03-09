@@ -4,7 +4,10 @@
     $curso_programado->Seccion)
 
 @section('content')
-    @foreach ($new_notas->sortBy('batch') as $notas)
+ @php
+ $c = 1;
+ @endphp
+    @foreach ($new_notas as $notas)
         <div class="container" style="{{$espaciado?'page-break-after: always':''}}">
             @include('auth._header')
             <div class="row">
@@ -14,7 +17,7 @@
                 </div>
                 <div class="col-xs-4 text-center">
                     <h1 class="mar-no">
-                        Código de iteración: {{ $notas['batch'] }}
+                        {{ $c++ }}. Código de iteración: {{ $notas['batch'] }}
                     </h1>
                 </div>
                 <div class="col-xs-4 pull-right">

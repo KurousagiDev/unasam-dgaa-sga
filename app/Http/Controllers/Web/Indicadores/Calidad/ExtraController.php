@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Indicadores\Calidad;
 
 use App\Alumno;
+use App\Semestre;
 use DB;
 use Illuminate\Http\Request;
 
@@ -82,6 +83,33 @@ class ExtraController extends Controller
             }
         }
 
+        return $resultados;
+    }
+
+
+
+    public function estpAlumnos(Semestre $semestre)
+    {
+        // Ejecutar el procedimiento almacenado
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_estp_alumnos_index ?', [$semestre->Semestre]);
+        $resultados = $this->convierteConsultaAObjeto($resultados);
+
+        // Retornar toda la data en formato JSON
+        return $resultados;
+    }
+
+    public function estpEgresados (Semestre $semestre){
+        
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_estp_egresados_index ?', [$semestre->Semestre]);
+        $resultados = $this->convierteConsultaAObjeto($resultados);
+                
+        return $resultados;
+    }
+    public function estpDocentes (Semestre $semestre){
+        
+        $resultados = DB::connection('sqlsrv')->select('EXEC sga.kw_estp_docentes_index ?', [$semestre->Semestre]);
+        $resultados = $this->convierteConsultaAObjeto($resultados);
+                
         return $resultados;
     }
 }

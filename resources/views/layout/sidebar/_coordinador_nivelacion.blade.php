@@ -8,10 +8,13 @@
     'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => false])
 <li class="list-divider"></li>
 <li class="list-header">Procesos</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Requerimientos', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Requerimientos', 'is_title' => true])
 
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()),
 'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
+
+@include('layout.sidebar._sidebar_item', ['active' => true, 'id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Programación de horarios', 'is_title' => true])
+
 
 {{--
 @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digitales_index', 'url' => route('escuela.evaluacion_recursos_digitales.index', [user()->escuelas->first()]),'icon' => 'pli-check-2', 'text' => 'Evaluación de recursos digitales', 'is_title' => true])
@@ -93,5 +96,4 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2019-0']),'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_carga_create', 'url' => route('escuela.carga.create', user()->escuelas->first()),'icon' => 'ti-ruler-pencil', 'text' => 'Carga por escuela', 'is_title' => true])
 --}}
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Programación de horarios', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_plancurricular_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()),'icon' => 'ti-agenda', 'text' => 'Planes curriculares', 'is_title' => true])

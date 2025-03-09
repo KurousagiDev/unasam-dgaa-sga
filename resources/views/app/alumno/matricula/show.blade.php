@@ -105,14 +105,14 @@
                             </td>
                             <td colspan="2" class="text-bold">Costo por matrícula:</td>
                             <td class="text-bold text-right">
-                                S/{{ number_format($alumno->costo_matricula, 2) }}
+                                S/{{ number_format($alumno->getCostoMatricula($semestre->Semestre), 2) }}
                             </td>
                         </tr>
                         <tr>
                             <td colspan="2" class="text-bold">Costo total: {{ $semestre->tipo->costo_fijo ? '**' : '' }}
                             </td>
                             <td class="text-bold text-right">
-                                S/{{ number_format($cursos->sum('costo_creditos') + $alumno->costo_matricula, 2) }}
+                                S/{{ number_format($cursos->sum('costo_creditos') + $alumno->getCostoMatricula($semestre->Semestre), 2) }}
 
                             </td>
                         </tr>

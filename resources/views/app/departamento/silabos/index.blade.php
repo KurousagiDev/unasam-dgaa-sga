@@ -52,11 +52,11 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-bordered table-hover" id="docentes_table">
+                            <table class="table table-bordered table-condensed table-hover" id="docentes_table">
                                 <thead>
                                     <tr>
-                                        <th rowspan="2">Docente</th>
                                         <th rowspan="2">Escuela</th>
+                                        <th rowspan="2">Docente</th>
                                         <th rowspan="2">Curso</th>
                                         <th rowspan="2">Sección</th>
                                         <th class="text-center" colspan="4">Sílabo</th>
@@ -71,29 +71,35 @@
                                 <tbody>
                                     @foreach ($cargas as $carga)
                                         <tr>
-                                            <td>{{ $carga->docente->nombre_completo }}</td>
-                                            <td>{{ $carga->escuela->nombre }}</td>
-                                            <td>{{ $carga->curso->nombre }} <small class="text-muted">{{ $carga->curso->codigo }}</small></td>
+                                            <td><p>{{ $carga->escuela->nombre }}</p></td>
+                                            <td>
+                                                <h6>{{ $carga->docente->nombre_completo }}</h6>
+                                            </td>
+                                            <td>
+                                                <h6>
+                                                    {{ $carga->curso->nombre }} <br> <small class="text-muted">{{ $carga->curso->codigo }}</small>
+                                                </h6>
+                                            </td>
                                             <td class="text-center">{{ $carga->seccion }}</td>
                                             <td class="text-center">
                                                 @if ($carga->tiene_competencias)
-                                                    <span class="text-success"> <i class="fa fa-check"></i> Sí </span>
+                                                    <span class="badge badge-mint"> <i class="fa fa-check"></i> Sí </span>
                                                 @else
-                                                    <span class="text-danger"> <i class="fa fa-remove"></i> No </span>
+                                                    <span class="badge badge-danger"> <i class="fa fa-remove"></i> No </span>
                                                 @endif
                                             </td>
                                             <td class="text-center">
                                                 @if ($carga->competencias->revisado)
-                                                    <span class="text-success"> <i class="fa fa-check"></i> Sí </span>
+                                                    <span class="badge badge-mint"> <i class="fa fa-check"></i> Sí </span>
                                                 @else
-                                                    <span class="text-danger"> <i class="fa fa-remove"></i> No </span>
+                                                    <span class="badge badge-danger"> <i class="fa fa-remove"></i> No </span>
                                                 @endif
                                             </td>
                                             <td class="text-center">
                                                 @if ($carga->competencias->valido)
-                                                    <span class="text-success"> <i class="fa fa-check"></i> Sí </span>
+                                                    <span class="badge badge-mint"> <i class="fa fa-check"></i> Sí </span>
                                                 @else
-                                                    <span class="text-danger"> <i class="fa fa-remove"></i> No </span>
+                                                    <span class="badge badge-danger"> <i class="fa fa-remove"></i> No </span>
                                                 @endif
                                             </td>
                                             <td class="text-center">
@@ -114,6 +120,15 @@
     </div>
 @endsection
 {{-- Custom Imports --}}
+@section('css')
+    <style>
+        .td, .th {
+            text-align: center;
+            vertical-align: middle !important;
+        }
+    </style>
+@endsection
+
 @section('js')
     <script>
         new Vue({

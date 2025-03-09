@@ -26,6 +26,14 @@
                       </ul>
                 </div>
             </div>--}}
+            @if(user()->administrador())
+            <div class="panel-control">
+                Todo modificable
+                <div class="btn-group">
+                   <input type="checkbox" v-model="modificable_admin">
+                </div>
+            </div>
+            @endif
             <h3 class="panel-title">
                 Curso: {{$curso->datoscurso->Nombre}}
                 <small>Escuela: {{$curso->datoscurso->escuela->nombre}}</small>
@@ -100,7 +108,7 @@
                                         <div class="form-group mar-no pad-no" v-if="detalle.tipo == 1">
                                             <input type="number" class="form-control pad-no" v-model="detalle.valor"
                                                    :value="detalle.valor >= 21?'':detalle.valor"
-                                                   :disabled="nota.inhabilitado"
+                                                   :disabled="nota.inhabilitado && !modificable_admin"
                                                    style="text-align: right;" width="45px"
                                                    min="0" step="0.01" max="20"
                                                    title="Valor"></div>
@@ -109,7 +117,7 @@
                                         <div class="form-group mar-no pad-no" v-if="variable.tipo == 1">
                                             <input type="number" class="form-control pad-no" v-model="variable.valor"
                                                    :value="variable.valor >= 21?'No ingresado':variable.valor"
-                                                   :disabled="nota.inhabilitado"
+                                                   :disabled="nota.inhabilitado && !modificable_admin"
                                                    width="45px"
                                                    style="text-align: right;"
                                                    :placeholder="variable.variable" min="0" max="20" step="0.01">
@@ -171,7 +179,8 @@
                 variables: [],
                 //  alumnos: [],
                 notas: [],
-                criterio: 'nombre_alumno'
+                criterio: 'nombre_alumno',
+                modificable_admin: false
             },
             ready: function () {
                 this.variables = JSON.parse($('#variables').val());

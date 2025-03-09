@@ -3,8 +3,8 @@
     <form role="form" class="form-layout" action="/login" method="POST">
         {{ csrf_field() }}
         <div class="text-center m-a-0">
-            <img src="/images/logoapp.png" alt="">
-            <h4 class="text-uppercase">Bienvenido al <br>Sistema de Gestión Académica <br>UNASAM</h4>
+            <img src="/images/logo_frase.png" style="width: 350px;" alt="">
+            <h4 class="text-uppercase">Bienvenido al <br>Sistema de Gestión Académica <br><b>SGA UNASAM</b></h4>
 
             <p>Por favor ingrese a su cuenta</p>
         </div>
@@ -41,7 +41,7 @@
         <div class="divider">
             <span>O quizá está buscando</span>
         </div>
-        <div class="list-group">
+        <!--div class="list-group">
             <a class="list-group-item list-item-sm" href="/reportes">Reportes de licenciamiento</a>
             <a class="list-group-item list-item-sm active" href="/normativa">Normatividad vigente</a>
             <a class="list-group-item list-item-sm active" href="/manuales">Manuales de uso</a>
@@ -50,7 +50,7 @@
             <a class="list-group-item list-item-sm active" href="http://campus.unasam.edu.pe">Sistema virtual de
                 aprendizaje</a>
             <a class="list-group-item list-item-sm" href="https://linktr.ee/ogeunasam"> Contacto OGE </a>
-        </div>
+        </!--div-->
         <p class="text-center">
             <small><em><a href="#">Oficina General de Estudios - Vicerrectorado Académico</a></em></small>
         </p>

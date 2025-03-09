@@ -15,6 +15,8 @@ class Clase extends Model
     ];
 
     
+
+    
     public function alumnos()
     {
         return $this->belongsToMany(\App\Alumno::class, 'asistencia.asistencias', 'clase_id', 'alumno')

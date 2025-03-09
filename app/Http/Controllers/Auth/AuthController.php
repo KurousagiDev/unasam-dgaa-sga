@@ -84,13 +84,16 @@ class AuthController extends Controller
         }
 
         
+        Session::flash('usuario', $request->get('usuario'));
+        Session::flash('tipoUsuario', $request->get('tipoUsuario'));
+        
         if (is_null($usuario)) {
-            Session::flash('message', 'Credenciales incorrectas 1 ');
+            Session::flash('message', 'Error. No se encontró el usuario.');
             return redirect('login');
         }
         if (!Hash::check($request->get('password'), $usuario->getPassword())) {
             // El hash coincide con el valor en texto plano
-            Session::flash('message', 'Credenciales incorrectas 2 ');
+            Session::flash('message', 'Error. Credenciales incorrectas.');
             return redirect('login');
         }
         
@@ -109,7 +112,7 @@ class AuthController extends Controller
 
             return redirect('/');
         }
-        Session::flash('message', 'Credenciales incorrectas 3 ');
+        Session::flash('message', 'Error. No se pudo iniciar sesión.');
 
 
         return redirect('login');

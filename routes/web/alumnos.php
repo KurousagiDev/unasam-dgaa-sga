@@ -24,6 +24,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
      */
     Route::resource('alumno', 'AlumnoController');
     Route::patch('alumno/{alumno}/activar', 'AlumnoController@activar');
+    Route::get('alumno/{alumno}/ficha/crear', 'FichaAlumnoController@create2')->name('alumno.ficha_socioeconomica.create');
     Route::resource('alumno.dni', 'Web\Alumno\DniController');
     Route::resource('alumno.foto', 'Web\Alumno\FotoController');
     Route::resource('alumno.estado', 'Web\Alumno\EstadoController');
@@ -37,6 +38,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
     Route::get('alumno/{alumno}/rci', 'Web\Alumno\ReportesController@rci')->name('alumno.rci.show');
     Route::get('alumno/{alumno}/cursos_faltantes', 'Web\Alumno\ReportesController@cursosFaltantes')->name('alumno.cursos_faltantes.show');
     Route::get('alumno/{alumno}/veces_llevadas', 'Web\Alumno\ReportesController@vecesLlevadas')->name('alumno.veces_llevadas.show');
+    Route::get('alumno/{alumno}/resumen_pronabec', 'Web\Alumno\ReportesController@resumenPronabec')->name('alumno.resumen_pronabec.show');
     Route::get('alumno/{alumno}/avance_notas/{semestre}', 'Web\Alumno\ReportesController@avance_notas')->name('alumno.avance_notas.show');
     Route::get('alumno/{alumno}/boleta_notas/{semestre}', 'Web\Alumno\ReportesController@boleta_notas')->name('alumno.boleta_notas.show');
     Route::get('alumno/{alumno}/consolidado_notas/{semestre}', 'Web\Alumno\ReportesController@consolidado_notas')->name('alumno.consolidado_notas.show');

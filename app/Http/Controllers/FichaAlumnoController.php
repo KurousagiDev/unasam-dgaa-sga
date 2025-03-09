@@ -59,9 +59,23 @@ class FichaAlumnoController extends Controller
         return view('pages.ficha.create', compact('modalidades', 'alumno', 'departamentos', 'distritos'));
     }
 
+    public function create2(Alumno $alumno)
+    {
+        if (user()->cannot('manage', [$alumno, guard()])) {
+            abort(403);
+        }
+        if ($alumno->fichas->where('semestre', config('settings')->semestre)->count()) {
+            return redirect(route('alumno.ficha.index', $alumno))->with('mensaje', 'Ya tienes registrada una ficha en el semestre ' . config('settings')->semestre);
+        }
+        $departamentos = Departamento::all();
+        $distritos = Distrito::all();
+        $modalidades = Modalidad::all();
+        return view('pages.ficha.crear', compact('modalidades', 'alumno', 'departamentos', 'distritos'));
+    }
+
     public function store(Alumno $alumno, StoreFichaRequest $request)
     {
-        //   dd($request->all());
+        // Guarda los datos de la ficha socioenonómica
 
         $alumno->update($request->get('alumno'));
         $this->guardarFicha($alumno, $request);

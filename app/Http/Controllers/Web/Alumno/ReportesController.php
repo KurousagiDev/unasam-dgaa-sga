@@ -14,6 +14,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Nota;
+use App\Models\Asistencia\Clases;
+use App\Resolucion;
 use App\Rendimiento;
 use App\Semestre;
 use League\Flysystem\Exception;
@@ -86,6 +88,47 @@ class ReportesController extends Controller
         $cursos = DB::connection('sqlsrv')->select('kw_analisis_academico_curricula_nueva ?', [$alumno->getId()]);
 
         return PDF::loadView('app.alumno.reportes.veces_llevadas.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Veces llevadas - ' . $alumno->getId() . '.pdf');
+    }
+
+    public function resumenPronabec(Alumno $alumno, Request $request)
+    {
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
+
+        $semestre = $this->inicializarSemestre($request);
+        $cursos = DB::connection('sqlsrv')->select('kw_analisis_academico_curricula_nueva ?', [$alumno->getId()]);
+
+        $cursos_matriculados = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre]);
+        $cursos_matriculados = collect($this->convierteConsultaAObjeto($cursos_matriculados));
+        
+        $cursos_asistencia = DB::connection('sqlsrv')->select('EXEC asistencia.usako_asistencia_alumno ?,?', [$semestre, $alumno->getId()]);
+        $cursos_asistencia = $this->convierteConsultaAObjeto($cursos_asistencia);
+
+        $reserva = Resolucion::join('sga.alumno_resolucion', 'sga.resoluciones.id', '=', 'sga.alumno_resolucion.resolucion_id')
+            ->where('sga.alumno_resolucion.alumno_id', $alumno->getId())
+            ->where('sga.resoluciones.motivo', 'reserva')
+            ->where('sga.resoluciones.semestre', $semestre)
+            ->get();
+
+        $retiro = Resolucion::join('sga.alumno_resolucion', 'sga.resoluciones.id', '=', 'sga.alumno_resolucion.resolucion_id')
+            ->where('sga.alumno_resolucion.alumno_id', $alumno->getId())
+            ->where('sga.resoluciones.motivo', 'retiro')
+            ->where('sga.resoluciones.semestre', $semestre)
+            ->get();
+
+
+        $cursos_detalle_asistencia = $alumno->rendimientosSinCurricula($semestre)->get();
+
+        $num_semana = Clases::select('clases.numero_semana')->join('asistencia.sesiones', 'clases.sesion_id', '=', 'sesiones.id')
+            ->where('Semestre', $semestre)->groupBy('clases.numero_semana')->orderBy('clases.numero_semana')->get();
+
+        foreach ($cursos_detalle_asistencia as $rendimiento) {
+            $rendimiento->sesiones = collect(DB::connection('sqlsrv')->select("exec asistencia.usako_num_sesiones ?", [$rendimiento->Rendimiento]));
+            $rendimiento->inasistencias = collect(DB::connection('sqlsrv')->select("exec asistencia.kw_inasistencia_por_estudiante_por_clase ?", [$rendimiento->Rendimiento]));
+        }
+
+        return PDF::loadView('app.alumno.reportes.resumen_pronabec.show', 
+        compact('cursos_matriculados', 'cursos_asistencia', 'alumno', 'semestre', 'reserva', 'retiro', 'cursos_detalle_asistencia'))
+            ->stream('Reporte de inasistencias - ' . $alumno->getId() . ' - ' . $semestre . '.pdf');
     }
 
 

@@ -16,6 +16,13 @@ class SilaboController extends Controller
 {
     use AsignaVariables;
 
+
+    public function __construct()
+    {
+      
+     //   abort('403', 'El módulo está temporalmente fuera de servicio debido a labores de mantenimiento. Agradecemos su comprensión y ofrecemos disculpas por los inconvenientes ocasionados.');	
+    }
+
     /**
      * Display a listing of the resource.
      *

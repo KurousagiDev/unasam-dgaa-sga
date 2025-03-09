@@ -60,14 +60,14 @@ class AcademicosController extends Controller
     public function edit(Academico $academico)
     {
 
-        $this->authorizeForUser(user(), 'puede_revisar_solicitudes', [$academico]);
+       // $this->authorizeForUser(user(), 'puede_revisar_solicitudes', [$academico]);
 
         return view('app.alumno.tramites.academicos.edit', compact('academico'));
     }
     public function update(Academico $academico, Request $request)
     {
 
-        $this->authorizeForUser(user(), 'puede_revisar_solicitudes', [$academico]);
+       // $this->authorizeForUser(user(), 'puede_revisar_solicitudes', [$academico]);
 
         $academico->update([
             'revisado' => true,

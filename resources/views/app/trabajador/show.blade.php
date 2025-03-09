@@ -184,7 +184,7 @@
                     </div>
                     <div class="panel-body">
                         <div class="row">
-                            Total de horas: {{$actividad_semestre->sum('value')}}
+                            Total de horas: {{--$actividad_semestre->sum('value')--}}
                         </div>
                         <div class="row" id="grafico_actividad_semestral" style="width: 100%; height:500px"></div>
                     </div>

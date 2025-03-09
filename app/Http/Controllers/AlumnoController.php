@@ -322,7 +322,7 @@ class AlumnoController extends Controller
 
         $semestre = $request->get('semestre');
         $cursos = $alumno->rendimientosSinCurricula($semestre)->get();
-
+        
         if ($request->has('pdf')) {
             $cursos = DB::connection('sqlsrv')->select('EXEC asistencia.usako_asistencia_alumno ?,?', [$semestre, $alumno->getId()]);
             $cursos = $this->convierteConsultaAObjeto($cursos);
@@ -348,8 +348,6 @@ class AlumnoController extends Controller
             $rendimiento->lectivas_presentes_porcentaje = round(($rendimiento->lectivas_presentes / ($rendimiento->total_clases == 0 ? 1 : $rendimiento->total_clases)) * 100, 2);
             $rendimiento->lectivas_ausentes = $rendimiento->inasistencias->whereLoose('Rendimiento', $rendimiento->Rendimiento)->whereLoose('estado', 'A')->count();
             $rendimiento->lectivas_ausentes_porcentaje = round(($rendimiento->lectivas_ausentes / ($rendimiento->total_clases == 0 ? 1 : $rendimiento->total_clases)) * 100, 2);
-
-
         }
 
         return view('pages.alumno.Inasistencias.index', compact('alumno', 'cursos', 'num_semana', 'inasistencias'));

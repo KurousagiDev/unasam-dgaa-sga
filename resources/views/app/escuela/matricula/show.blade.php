@@ -104,19 +104,19 @@
                         <td colspan="5"></td>
                         <td colspan="2" class="text-bold">Costo por matrícula:</td>
                         <td class="text-bold text-right">
-                            S/. {{ $alumno->costo_matricula}}
+                            S/. {{ $alumno->getCostoMatricula($semestre)}}
                             @if(user()->administrador())
-                                -- {{ $alumno->costo_matricula}}
+                                -- {{ $alumno->getCostoMatricula($semestre)}}
                             @endif</td>
                     </tr>
                     <tr>
                         <td colspan="5"></td>
                         <td colspan="2" class="text-bold">Costo total:</td>
                         <td class="text-bold text-right">
-                            S/. {{$alumno->cursos->sum('costo') + $alumno->costo_matricula}}
+                            S/. {{$alumno->cursos->sum('costo') + $alumno->getCostoMatricula($semestre)}}
                             .00
                             @if(user()->administrador())
-                                -- {{$alumno->cursos->sum('costo') + $alumno->costo_matricula}}
+                                -- {{$alumno->cursos->sum('costo') + $alumno->getCostoMatricula($semestre)}}
                             @endif
                         </td>
                     </tr>

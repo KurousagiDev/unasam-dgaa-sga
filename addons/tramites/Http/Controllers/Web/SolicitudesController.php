@@ -20,7 +20,7 @@ class SolicitudesController extends Controller
 
         $solicitudes = DB::connection('sqlsrv')->select('EXEC sga.kw_tramites_escuelas_solicitudes_index ?, ?', [$escuela->id, $semestre]);
         $solicitudes = $this->convierteConsultaAObjeto($solicitudes);
-
+        
         return view('app.alumno.tramites.solicitudes.index', compact('escuela', 'semestre', 'solicitudes'));
     }
 

@@ -19,7 +19,7 @@ class PosgradoController extends Controller
 
     public function getAll()
     {
-        $certificados = Certificado::where('tipo','posgrado_2024')->latest()->get();
+        $certificados = Certificado::where('tipo','posgrado_2025')->latest()->get();
         return view('certificaciones.posgrado.all', compact('certificados'));
 
     }
@@ -73,7 +73,7 @@ class PosgradoController extends Controller
 
     public function show(Alumno $alumno)
     {
-        $numero = Certificado::where('tipo', 'posgrado_2024')->max('numero') + 1;
+        $numero = Certificado::where('tipo', 'posgrado_2025')->max('numero') + 1;
 
         $notas = collect(DB::connection('posgrado')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
 
@@ -129,7 +129,7 @@ class PosgradoController extends Controller
         $certificado->alumno_id = $alumno->id;
         $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
         $certificado->numero = $numero;
-        $certificado->tipo = 'posgrado_2024';
+        $certificado->tipo = 'posgrado_2025';
         $certificado->nivel = 'posgrado';
         $certificado->anio = config('settings.anio');
         $certificado->cursos = $cursos->count();

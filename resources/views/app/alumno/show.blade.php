@@ -31,7 +31,6 @@
 {{-- Contenido --}}
 @section('content')
 
-
     <div class="d-md-flex gap-4">
         <!-- Sidebar -->
         <div class="w-md-250px flex-shrink-0 mb-3">
@@ -79,7 +78,7 @@
                             <a href="https://bperm.pronabec.gob.pe" target="_blank">
                                 <img src="/images/bg/bg_pronabec_2024_2.png" style="width: 100%" alt="">
                             </a>
-                            
+
                         </div>
                     </div>
                 @endif
@@ -131,7 +130,8 @@
 
                                 @if (!$validacion)
                                     <h5>
-                                        Recuerde que el proceso de validación de matrícula es obligatorio y debe ser realizado en las fechas establecidas según el
+                                        Recuerde que el proceso de validación de matrícula es obligatorio y debe ser realizado en las fechas establecidas según
+                                        el
                                         cronograma.
                                     </h5>
                                     @if (user()->can('puede_registrar_recibos', $alumno))
@@ -195,7 +195,8 @@
                                             <div class="col-12">
                                                 <div class="alert alert-danger mb-0">
                                                     <h2 class="alert-heading">
-                                                        <span class="fw-lighter">No se tiene establecida una fecha final para la validación de matrícula.</span>
+                                                        <span class="fw-lighter">No se tiene establecida una fecha final para la validación de
+                                                            matrícula.</span>
                                                     </h2>
                                                 </div>
                                             </div>
@@ -217,9 +218,10 @@
                                         @if (($vouchers->count() > 0 && !$validacion) || !$fecha_final_validacion)
                                             <div class="col-12">
                                                 <div class="alert alert-info pb-0">
-                                                    Usted está matriculado en <span class="fw-bold">{{ $cursos->count() }}</span> cursos y debe pagar un total de
+                                                    Usted está matriculado en <span class="fw-bold">{{ $cursos->count() }}</span> cursos y debe pagar un total
+                                                    de
                                                     <span
-                                                          class="fw-bold lead">S/{{ number_format($cursos->sum('costo_creditos') + $alumno->costo_matricula, 2) }}</span>.
+                                                          class="fw-bold lead">S/{{ number_format($cursos->sum('costo_creditos') + $alumno->getCostoMatricula($semestre), 2) }}</span>.
                                                     <br>
                                                     Se ha registrado pagos por un monto de <span
                                                           class="fw-bold lead">S/{{ number_format($vouchers->sum('monto'), 2) }}</span>.<br>
@@ -261,8 +263,9 @@
                                                 @if (user()->administrador())
                                                     <br>
                                                     Actualmente se tienen registrados pagos por
-                                                    S/{{ number_format($cursos->sum('costo_creditos') + $alumno->costo_matricula, 2) }}
-                                                    y se calcula un costo total de S/{{ number_format($vouchers->sum('monto'), 2) }} por los cursos matriculados.
+                                                    S/{{ number_format($cursos->sum('costo_creditos') + $alumno->getCostoMatricula($semestre), 2) }}
+                                                    y se calcula un costo total de S/{{ number_format($vouchers->sum('monto'), 2) }} por los cursos
+                                                    matriculados.
                                                 @endif
                                             </div>
                                         </div>
@@ -383,4 +386,10 @@
             </div>
         </div>
     </aside>
+@endsection
+
+@section('js')
+    <script>
+        document.getElementById('tema').value = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    </script>
 @endsection

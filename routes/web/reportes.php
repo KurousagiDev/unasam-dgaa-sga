@@ -25,4 +25,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::get('escuela/riesgo_desercion', 'ReporteEscuelaController@riesgo_desercion')->name('reportes.escuela.riesgo_desercion');
     Route::get('escuela/suspendidos', 'ReporteEscuelaController@suspendidos')->name('reportes.escuela.suspendidos');
     Route::get('escuela/separados', 'ReporteEscuelaController@separados')->name('reportes.escuela.separados');
+    Route::get('estp/alumnos', 'ReporteEstpController@alumnos')->name('reportes.estp.alumnos');
+    Route::get('estp/docentes', 'ReporteEstpController@docentes')->name('reportes.estp.docentes');
+    Route::get('estp/egresados', 'ReporteEstpController@egresados')->name('reportes.estp.egresados');
 });

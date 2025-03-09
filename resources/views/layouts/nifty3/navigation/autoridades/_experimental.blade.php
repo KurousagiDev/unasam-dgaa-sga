@@ -1,4 +1,27 @@
 <div class="mainnav__categoriy py-3">
+    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Nueva funcionalidad</h6>
+    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
+
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'plataforma_tutoria',
+            'url' => '/tutoria',
+            'icon' => 'psi-doctor',
+            'text' => 'Sistema de tutoría',
+            'is_title' => true,
+            'class' => '',
+        ])
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => 'plataforma_tutoria2',
+            'url' => '/alumno/102.2502.061/ficha/crear',
+            'icon' => 'psi-file',
+            'text' => 'Ficha socioeconómica',
+            'is_title' => true,
+            'class' => '',
+        ])
+    </ul>
+</div>
+
+<div class="mainnav__categoriy py-3">
     <h6 class="mainnav__caption mt-0 px-3 fw-bold">Alumnos</h6>
     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
         @include('layouts.nifty3.navigation._sidebar_item', [
@@ -13,6 +36,13 @@
             'icon' => 'pli-layout-grid',
             'text' => 'Fichas socioeconómicas',
         ])
+
+
+    </ul>
+</div>
+<div class="mainnav__categoriy py-3">
+    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Nuevo (Dir. Escuela)</h6>
+    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
         {{-- Matriculados sin pago --}}
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'sinpago_index',
@@ -74,7 +104,6 @@
             'is_title' => false,
         ])
 
-
     </ul>
 </div>
 
@@ -96,7 +125,7 @@
             'text' => 'Crear una solicitud (Alumno)',
             'is_title' => true,
         ])
-        
+
 
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'tramites_escuela_retiro_materias',
@@ -104,7 +133,7 @@
             'icon' => 'pli-file-delete',
             'text' => 'Retiro de materias',
             'is_title' => true,
-        ])      
+        ])
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'tramites_escuela_solicitudes',
             'url' => '/tramites/alumnos/232.0805.018/retiro_materias/crear',
@@ -116,7 +145,7 @@
 
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'tramites_escuela_retiro_semestre',
-            'url' => route('tramites.escuelas.retiro_semestre.index', user()->escuelas->first()),
+            'url' => route('tramites.escuelas.retiro_semestre.index', '8'),
             'icon' => 'pli-inbox-out',
             'text' => 'Retiro de semestre',
             'is_title' => true,
@@ -128,7 +157,7 @@
             'text' => 'Solicitar retiro de semestre (Alumno)',
             'is_title' => true,
         ])
-        
+
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'tramites_escuela_retiro_semestre',
             'url' => route('tramites.escuelas.academicos.viewAll', user()->escuelas->first()),
@@ -143,7 +172,7 @@
             'text' => 'Solicitar documento (Alumno)',
             'is_title' => true,
         ])
-        
+
 
     </ul>
 </div>

@@ -27,7 +27,7 @@
             @if (guard()=='docente')
                 @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria/dashboard/trabajador/'.user()->getId()])
             @endif
-            @if (guard()=='admin')
+            @if (guard()=='admin')  
             @endif
 
             @if (guard()=='alumno')

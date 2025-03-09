@@ -24,6 +24,13 @@ class TutoradosController extends Controller
         return view('tutoria.escuela.tutorados.index', compact('escuela', 'semestre'));
     }
 
+    public function migrar(Escuela $escuela, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+
+        return view('tutoria.escuela.tutorados.migrar', compact('escuela', 'semestre'));
+    }
+
     /**
      * Show the form for creating a new resource.
      *

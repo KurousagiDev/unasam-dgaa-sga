@@ -19,7 +19,7 @@ class RetiroMateriasController extends Controller
 
         $semestre = $this->inicializarSemestre(request());
 
-        $this->authorizeForUser(user(), 'puede_realizar_retiro_materias', [$escuela, $semestre]);
+        $this->authorizeForUser(user(), 'puede_realizar_retiro_materias_tramite', [$escuela, $semestre]);
 
         $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_tramites_alumnos_retiros_solicitudes_index ?, ?', [$escuela->id, $semestre]);
         $alumnos = $this->convierteConsultaAObjeto($alumnos);

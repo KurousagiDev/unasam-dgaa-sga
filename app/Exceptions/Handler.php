@@ -6,6 +6,7 @@ use Exception;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Log;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 
@@ -33,8 +34,16 @@ class Handler extends ExceptionHandler
      */
     public function report(Exception $e)
     {
-     //   dd($e);
-     //  return parent::report($e);
+        try {
+           // Log::error($e->getMessage());  // Log the message
+           // Log::error($e->getTraceAsString());  // Log the stack trace
+    
+            // Call parent report method
+            parent::report($e);
+        } catch (Exception $ex) {
+            // Log the new exception if something goes wrong in the parent method
+            Log::emergency('Exception while reporting: ' . $ex->getMessage());
+        }
     }
 
     /**

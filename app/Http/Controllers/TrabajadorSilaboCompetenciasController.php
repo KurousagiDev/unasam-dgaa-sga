@@ -137,10 +137,10 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $paginas = $request->get('silabo')['paginas'];
 
         $sumilla = Sumilla::create([
-            'resumen' => $request->get('silabo')['resumen'],
-            'competencia' => $request->get('silabo')['competencia'],
-            'tipoCompetencia_id' => $request->get('silabo')['tipocompetencia'],
-            'unidadCompetencia' => $request->get('silabo')['unidadcompetencia']
+            'resumen' => $request->get('silabo')['resumen'] ?? '-',
+            'competencia' => $request->get('silabo')['competencia'] ?? '-',
+            'tipoCompetencia_id' => $request->get('silabo')['tipocompetencia'] ?? 1,
+            'unidadCompetencia' => $request->get('silabo')['unidadcompetencia']  ?? '-'
         ]);
         foreach ($capacidades as $capacidad) {
             SumillaCapacidad::create([

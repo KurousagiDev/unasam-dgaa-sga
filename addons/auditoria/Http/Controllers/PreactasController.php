@@ -46,7 +46,9 @@ class PreactasController extends Controller
             ->join('Alumno', 'Alumno.Alumno', '=', 'sga.notas.alumno_id')
             ->where('curso_programado_id', $curso_programado->CursoProgramado)->withTrashed()
             
-            ->orderBy('nombre_completo')->get();
+            ->orderBy('created_at')
+            ->orderBy('nombre_completo')
+            ->get();
         $espaciado = true;
 
         if ($request->has('alumno')) {
@@ -57,7 +59,7 @@ class PreactasController extends Controller
         // From notas, get the unique batches and created_at date
         $batches = $notas->pluck('created_at', 'batch')->sort();
 
-        $notas_agrupadas = $notas->groupBy('batch');
+        $notas_agrupadas = $notas->groupBy('batch')->values();
         $curso_programado->load('datoscurso');
         $new_notas = collect();
 
@@ -85,6 +87,9 @@ class PreactasController extends Controller
                 })
             ];
         }
+
+        //dd($notas_agrupadas->first()[0]);
+        
         return compact('curso_programado', 'notas_agrupadas', 'batches', 'new_notas', 'espaciado');
     }
 }

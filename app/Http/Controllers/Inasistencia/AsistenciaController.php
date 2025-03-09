@@ -38,7 +38,7 @@ class AsistenciaController extends Controller
      */
     public function store(Request $request)
     {
-        $inasistencia=Inasistencias::create($request->all());
+        $inasistencia = Inasistencias::create($request->all());
         if($request->ajax() || $request->wantsJson()){
             return $inasistencia;
         }

@@ -90,6 +90,34 @@ class EscuelaPolicy
     }
 
 
+    public function puede_realizar_retiro_materias_tramite($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+
+        return $usuario->id == 190;
+    }
+
+
+    public function puede_aprobar_retiro_semestres($usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+
+        if ($semestre !== config('settings.semestre')) {
+            return abort(403, 'Es de otro semestre');
+        }
+
+        return $usuario->id == 190;
+    }
+
+
     public function puede_ver_solicitudes_tramite($usuario, Escuela $escuela, $semestre = null)
     {
         if (is_null($semestre)) {

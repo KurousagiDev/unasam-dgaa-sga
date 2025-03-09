@@ -15,7 +15,7 @@ class Resolucion extends Model
     ];
 
     protected $dates = [
-        'fecha_resolucion', 'fecha_ejecucion'
+        //'fecha_resolucion', 'fecha_ejecucion'
     ];
 
     protected $casts = [

@@ -8,6 +8,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\DB;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -18,10 +19,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-
+       /* DB::listen(function ($query) {
+            \Log::info($query->sql, $query->bindings);
+        });*/
         Carbon::setUTF8(true);
         Carbon::setLocale(config('app.locale_carbon'));
         setlocale(LC_TIME, config('app.locale_carbon'));
+
+        //DB::connection('sqlsrv')->getPdo()->exec("SET LANGUAGE English");
+
 
         View::addNamespace('integracion', realpath(base_path('addons/integracion/resources/views')));
         View::addNamespace('auditoria', realpath(base_path('addons/auditoria/resources/views')));

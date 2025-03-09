@@ -37,6 +37,9 @@ Route::group(['prefix' => 'asistencia'], function () {
   Route::get('/api/indicadores/extra/indicadores/06/{numero}', 'Web\Indicadores\Calidad\ExtraController@indicador');
 
 
+  Route::get('/api/estp/alumnos/{semestre}', 'Web\Indicadores\Calidad\ExtraController@estpAlumnos');
+  Route::get('/api/estp/docentes/{semestre}', 'Web\Indicadores\Calidad\ExtraController@estpDocentes');
+  Route::get('/api/estp/egresados/{semestre}', 'Web\Indicadores\Calidad\ExtraController@estpEgresados');
 
 
   Route::get('/api/alumnos/{dni}/matricula/monto', 'Web\Alumno\MatriculaController@apiMontoMatricula');

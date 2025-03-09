@@ -35,11 +35,18 @@ class PlanesController extends Controller
      */
     public function index(Request $request)
     {
-        $grupo = $request->get('v', PlanEstudio::max('grupo_id'));
+        $grupo = $request->get('v');
 
-        $planes = PlanEstudio::select('id', 'escuela_id', 'curricula', 'codigo', 'denominacion')
+        $grupos = PlanEstudio::distinct()->select('grupo_id')->orderBy('grupo_id','DESC')->pluck('grupo_id')->take(2)->toArray();
+     
+        if (!!$grupo){
+            $grupos = [$grupo];
+        }
+
+
+        $planes = PlanEstudio::select('id', 'escuela_id', 'curricula', 'codigo', 'denominacion', 'grupo_id')
             ->whereIn('escuela_id', user()->escuelas()->pluck('escuelas.id')->toArray())
-            ->where('grupo_id', $grupo)
+            ->whereIn('grupo_id', $grupos)
             ->with('escuela')->orderBy('id')->get();
 
         $planes = $planes->sortBy('escuela.nombre')->sortByDesc('id')->values();
@@ -278,6 +285,9 @@ class PlanesController extends Controller
             });
 
             $escuelas = $escuelas->sortByDesc('porcentaje');
+            if ($plan->grupo_id === 4) {
+                return view('addons.plan_estudios.planes.editv4', compact('plan', 'datos', 'escuelas'));
+            } 
             if ($plan->grupo_id === 3) {
                 return view('addons.plan_estudios.planes.editv3', compact('plan', 'datos', 'escuelas'));
             }

@@ -36,6 +36,13 @@
         ])
     </ul>
 </li>
+@include('layout.sidebar._sidebar_item', [
+    'id' => 'escuela_alumno_index',
+    'url' => route('escuela.alumnos.index', user()->escuelas->first()),
+    'icon' => 'ti-id-badge',
+    'text' => 'Reporte de matriculados',
+    'is_title' => true,
+])
 
 <li class="list-divider"></li>
 <li class="list-header">Docentes</li>
@@ -100,6 +107,28 @@
             'text' => 'Horarios',
             'is_title' => false,
         ])
+
+        @if(user()->id == 54)
+            {{-- ESTP --}}
+            @include('layout.sidebar._sidebar_item', [
+                'id' => 'estp_egresados',
+                'url' => '/estp/egresados',
+                'text' => 'Egresados',
+                'is_title' => false,
+            ])
+            @include('layout.sidebar._sidebar_item', [
+                'id' => 'estp_docentes',
+                'url' => '/estp/docentes',
+                'text' => 'Docentes',
+                'is_title' => false,
+            ])
+            @include('layout.sidebar._sidebar_item', [
+                'id' => 'estp_alumnos',
+                'url' => '/estp/alumnos',
+                'text' => 'Alumnos matriculados',
+                'is_title' => false,
+            ])
+        @endif
     </ul>
 </li>
 
@@ -132,7 +161,13 @@
         'text' => 'Evaluación de recursos digitales',
         'is_title' => true,
     ])
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.alumnos.index', user()->escuelas->first()),'icon' => 'ti-id-badge', 'text' => 'Reporte de matriculados', 'is_title' => true])
+    @include('layout.sidebar._sidebar_item', [
+        'id' => 'escuela_alumno_index',
+        'url' => route('escuela.alumnos.index', user()->escuelas->first()),
+        'icon' => 'ti-id-badge',
+        'text' => 'Reporte de matriculados',
+        'is_title' => true,
+    ])
 
     <li class="list-divider"></li>
     <li class="list-header">Campus Digital</li>

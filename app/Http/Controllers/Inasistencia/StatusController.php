@@ -23,7 +23,7 @@ use PDF;
 class StatusController extends Controller
 {
 
-    public $fecha_inicio = '2024-09-02';
+    public $fecha_inicio = '2025-01-13';
     public function index(Trabajador $trabajador)
     {
         $semestre = $this->inicializarSemestre();
@@ -41,7 +41,7 @@ class StatusController extends Controller
         ]);
         $sesiones_reales = $this->convierteConsultaAObjeto($sesiones_reales);
 
-        $fecha_inicial = '2024-09-02';
+        $fecha_inicial = $this->fecha_inicio;
 
         $sesiones_simuladas->map(function ($sesion) use ($sesiones_reales) {
             $sesion->sesion_real = $sesiones_reales->where('curso_programado_id', $sesion->curso_programado_id)

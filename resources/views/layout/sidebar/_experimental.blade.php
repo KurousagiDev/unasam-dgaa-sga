@@ -1,3 +1,7 @@
+<li class="list-header">Nueva funcionalidad</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria', 'icon' => 'psi-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
+@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria2', 'url' => '/alumno/102.2502.061/ficha/crear', 'icon' => 'psi-file', 'text' => 'Ficha socioeconómica', 'is_title' => true, 'class'=> ''])
+
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', [
     'id' => 'alumno_index',
@@ -13,6 +17,7 @@
     'text' => 'Fichas socioeconómicas',
     'is_title' => true,
 ])
+<li class="list-header">Nuevos (Dir. Escuela)</li>
 {{-- Matriculados sin pago --}}
 @include('layout.sidebar._sidebar_item', [
     'id' => 'sinpago_index',

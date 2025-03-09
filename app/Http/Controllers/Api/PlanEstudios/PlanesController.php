@@ -656,7 +656,7 @@ class PlanesController extends Controller
                     }
 
                     $capa->update([
-                        'nombre' => decode($capacidad['nombre'])
+                        'nombre' => decode($capacidad['nombre'])    
                     ]);
                 } else {
                     $curso->capacidades()->create([

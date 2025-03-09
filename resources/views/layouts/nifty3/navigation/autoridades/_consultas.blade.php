@@ -67,6 +67,28 @@
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
                 {{--Horarios--}}
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios', 'is_title' => false])
+
+                @if(user()->id == 54)
+                    {{-- ESTP --}}
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'estp_egresados',
+                        'url' => '/estp/egresados',
+                        'text' => 'Egresados',
+                        'is_title' => false,
+                    ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'estp_docentes',
+                        'url' => '/estp/docentes',
+                        'text' => 'Docentes',
+                        'is_title' => false,
+                    ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'estp_alumnos',
+                        'url' => '/estp/alumnos',
+                        'text' => 'Alumnos matriculados',
+                        'is_title' => false,
+                    ])
+                @endif
             </ul>
         </li>
         <li  class="nav-item has-sub">
