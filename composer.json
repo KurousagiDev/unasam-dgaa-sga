@@ -45,6 +45,7 @@
             "Evaluacion\\": "addons/evaluaciones/",
             "Integracion\\": "addons/integracion/",
             "ComunidadesCampesinas\\": "addons/comunidades_campesinas/",
+            "PlanEstudios\\": "addons/plan_estudios/",
             "Tramites\\": "addons/tramites/",
             "Auditoria\\": "addons/auditoria/",
             "Helpers\\": "helpers/"

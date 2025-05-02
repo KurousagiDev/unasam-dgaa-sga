@@ -9,7 +9,7 @@
  
                   <!-- Brand logo -->
                   <a href="/" class="brand-img stretched-link">
-                     <img src="{{ asset('images/logo.png') }}" alt="Nifty Logo" class="Nifty logo" width="24" height="24">
+                     <img src="{{ asset('images/logo.png') }}" alt="SGA UNASAM" class="" width="24" height="24">
                   </a>
  
  
@@ -48,8 +48,6 @@
                <!-- Content Header - Right Side: -->
                <div class="header__content-end">
  
-                  <div class="vr mx-1 d-none d-md-block"></div>
- 
                   <div class="form-check form-check-alt form-switch mx-md-2">
                      <input id="headerThemeToggler" class="form-check-input mode-switcher" type="checkbox" role="switch">
                      <label class="form-check-label ps-1 fw-bold d-none d-md-flex align-items-center " for="headerThemeToggler">
@@ -58,7 +56,6 @@
                      </label>
                   </div>
  
-                  <div class="vr mx-1 d-none d-md-block"></div>
  
  
                </div>

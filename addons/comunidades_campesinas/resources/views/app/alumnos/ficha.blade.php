@@ -9,7 +9,7 @@
             </ol>
         </nav>
         <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Ficha Consolidada del Alumno</h1>
-        <p class="lead text-muted">Resumen académico y estado actual del alumno proveniente de comunidad campesina.</p>
+        <p class="lead">Resumen académico y estado actual del alumno proveniente de comunidad campesina.</p>
     </div>
 @endsection
 

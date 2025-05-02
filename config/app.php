@@ -186,6 +186,7 @@ return [
         //   Fruitcake\Cors\CorsServiceProvider::class
 
         ComunidadesCampesinas\ComunidadesCampesinasServiceProvider::class,
+        PlanEstudios\PlanEstudiosServiceProvider::class,
 
     ],
 

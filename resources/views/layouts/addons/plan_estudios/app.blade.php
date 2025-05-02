@@ -26,7 +26,7 @@
 
     @yield('css')
 
-    <link id="theme" href="{{asset('css/themes/type-c/theme-ocean.min.css')}}" rel="stylesheet">
+    <link id="theme" href="{{asset('css/themes/type-a/theme-pear.min.css')}}" rel="stylesheet">
     {{--Pace--}}
     <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">
     <script src="{{asset('js/pace.min.js')}}"></script>

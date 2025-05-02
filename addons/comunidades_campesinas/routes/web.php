@@ -20,8 +20,6 @@ Route::group(['prefix' => 'escuelas', 'as' => 'escuelas.'], function () {
     Route::get('ingresantes', 'ReportesEscuelasController@ingresantes')->name('ingresantes');
     Route::get('distribucion-geografica', 'ReportesEscuelasController@distribucionGeografica')->name('distribucion-geografica');
     Route::get('rendimiento-academico', 'ReportesEscuelasController@rendimientoAcademico')->name('rendimiento-academico');
-    //Route::get('continuidad-deserciones', 'ReportesEscuelasController@continuidadDeserciones')->name('continuidad-deserciones');
-    //Route::get('apoyos-institucionales', 'ReportesEscuelasController@apoyosInstitucionales')->name('apoyos-institucionales');
     Route::get('alertas-academicas', 'ReportesEscuelasController@alertasAcademicas')->name('alertas-academicas');
     Route::get('duracion-promedio', 'ReportesEscuelasController@duracionPromedio')->name('duracion-promedio');
 });
@@ -39,5 +37,3 @@ Route::group(['prefix' => 'alertas', 'as' => 'alertas.'], function () {
     Route::get('bajo-avance', 'AlertasController@bajoAvance')->name('bajo-avance');
     Route::get('perdida-cursos', 'AlertasController@perdidaCursos')->name('perdida-cursos');
 });
-
-
