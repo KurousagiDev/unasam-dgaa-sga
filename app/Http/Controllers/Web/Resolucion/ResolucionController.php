@@ -56,7 +56,7 @@ class ResolucionController extends Controller
         $datos['semestre'] = $this->inicializarSemestre($request);
 
         if ($datos['motivo'] == 'reincorporacion') {
-            if (!user()->administrador() && !user()->id != 79) {
+            if (!user()->administrador() && !user()->id != 81) {
                 if (!config('settings.reincorporacion')) {
                     return abort(403, 'El proceso de registro de resoluciones ha terminado');
                 }
@@ -69,7 +69,7 @@ class ResolucionController extends Controller
             ]);
         }
         if ($datos['motivo'] == 'reserva') {
-            if (!user()->administrador()&& !user()->id != 79) {
+            if (!user()->administrador()) {
                 if (!config('settings.reserva')) {
                     return abort(403, 'El proceso de registro de resoluciones ha terminado');
                 }
@@ -87,7 +87,7 @@ class ResolucionController extends Controller
             Rendimiento::whereIn('alumno', $datos['alumno'])->where('TipoAprobado', 'M')->where('Semestre', $datos['semestre'])->delete();
         }
         if ($datos['motivo'] == 'retiro') {
-            if (!user()->administrador()&& !user()->id != 79) {
+            if (!user()->administrador()) {
                 if (!config('settings.retiro')) {
                     return abort(403, 'El proceso de registro de resoluciones ha terminado');
                 }

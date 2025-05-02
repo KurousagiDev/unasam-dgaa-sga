@@ -83,6 +83,7 @@
                                         <th>Créditos Totales</th>
                                         <th>Créditos en Currícula</th>
                                         <th>Código</th>
+                                        <th>¿Validado?</th>
                                     </tr>
                                 </thead>
                             </table>
@@ -165,7 +166,8 @@
                              { data: 'modalidad_estudios' },
                              { data: 'creditos_total' },
                              { data: 'creditos_en_curricula' },
-                             { data: 'codigo' }
+                             { data: 'codigo' },
+                             { data: 'esta_validado' }
                         ]
                     });
                 },

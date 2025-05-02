@@ -38,6 +38,11 @@ class Trabajador extends Authenticatable
     ];
 
 
+    public function getHorasMaximasAttribute()
+    {
+        return $this->Condicion == '01' ? 5 : 6;
+    }
+
     public function getFechanacimientoAttribute($value)
     {
         return Carbon::parse($value)->format('Y-m-d');

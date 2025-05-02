@@ -140,7 +140,7 @@
                                             </div>
                                             <div class="media-body">
                                                 <p class="mar-no">{{$departamento->nombre}}</p>
-                                                <small class="text-muted">{{$departamento->facultad->nombre}}</small>
+                                                <small class="text-muted">{{$departamento->facultad?$departamento->facultad->nombre:'-'}}</small>
                                             </div>
                                         </a>
                                     @endforeach

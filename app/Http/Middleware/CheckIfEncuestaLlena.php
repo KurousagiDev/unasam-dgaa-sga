@@ -29,7 +29,7 @@ class CheckIfEncuestaLlena {
     public function handle($request, Closure $next)
     {
         if (guard() == 'docente') {
-           if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 51)->get()->isEmpty()) {
+          /*  if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 51)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             $opinion = OpinionSgaDocente::where('trabajador_id', user()->getId())->first();
@@ -37,7 +37,7 @@ class CheckIfEncuestaLlena {
                 return redirect(route('evaluaciones.opinionsga.docentes.create'));
             }
             
-            /* 
+            
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 11)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
@@ -54,11 +54,13 @@ class CheckIfEncuestaLlena {
             return $next($request);
         }
         if (guard() == 'alumno') {
+            /*
             if (user()->rendimientos(config('settings.semestre'))->count() > 0) {
                 if (user()->fichas->where('semestre', config('settings.semestre'))->count() == 0){
                     return redirect(route('alumno.ficha.create', user()));
                 }
             }
+                */
             /** Evaluación académica */
          /*
             $cursos = user()->rendimientos('2024-1')->get();
@@ -67,6 +69,7 @@ class CheckIfEncuestaLlena {
                return redirect(route('alumno.encuesta.index', user()->getId()));
             }
 */
+/*
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 55)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }    
@@ -77,7 +80,7 @@ class CheckIfEncuestaLlena {
             $opinion = OpinionSgaAlumno::where('alumno_id', user()->getId())->first();
             if (!$opinion) {
                 return redirect(route('evaluaciones.opinionsga.alumnos.create'));
-            }
+            }*/
 
         }
         return $next($request);

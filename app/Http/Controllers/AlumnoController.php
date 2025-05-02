@@ -117,6 +117,7 @@ class AlumnoController extends Controller
             abort(403);
         }
 
+
         $semestre = $this->inicializarSemestre();
 
         $promedios = collect(DB::connection('sqlsrv')->select("EXEC kw_alumnos_resumen_curricular ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre]))->first();

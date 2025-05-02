@@ -145,6 +145,8 @@ class RouteServiceProvider extends ServiceProvider
             require base_path('addons/auditoria/routes/web.php');
         });
     }
+
+    
     /**
      * Define the "api" routes for the application.
      *

@@ -67,13 +67,15 @@ class S02Controller extends Controller
         //dd($clases);
 
         if ($request->has('pdf')) {
+           // return view('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
+            
             return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
-                ->stream('Formato S02.pdf');
+                ->setPaper('A4')->stream('S02 ' . $curso->TrabajadorTeoria . ' - '.$curso->escuela->nombre. ' - ' . $curso->datoscurso->Nombre . ', Sección ' . $curso->Seccion .'.pdf');
         }
         if ($request->has('todo')) {
 
             return PDF::loadView('asistencia.docente.reportes.s02_print_all', compact('cronogramas', 'curso', 'trabajador', 'clase', 'tipo', 'curso_programado'))
-                ->stream('Formatos S02.pdf');
+                ->stream('Formatos S023.pdf');
 
         }
 
@@ -301,9 +303,8 @@ class S02Controller extends Controller
             });
             $clase->alumnos = $clase->alumnos->chunk(30);
         }
-
         return PDF::loadView('asistencia.docente.reportes.s02_print_all', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'))
-            ->stream('Formatos S02 - '.$curso->escuela->nombre.'.pdf');
+            ->stream('Formatos S02 ' . $curso->TrabajadorTeoria . ' - '.$curso->escuela->nombre. ' - ' . $curso->datoscurso->Nombre . ', Sección ' . $curso->Seccion .'.pdf');
 
     }
 }

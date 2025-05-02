@@ -112,7 +112,8 @@
                     Trabajador: '',
                     TrabajadorTeoria: '',
                     Seccion: 1,
-                    Capacidad: 50
+                    Capacidad: 50,
+                    Dirigido: false
                 },
                 grupo: {
                     Trabajador: '',
@@ -198,6 +199,7 @@
                         this.seccion.TrabajadorTeoria = response.data.seccion.TrabajadorTeoria;
                         this.seccion.Seccion = response.data.seccion.Seccion;
                         this.seccion.Capacidad = response.data.seccion.Capacidad;
+                        this.seccion.Dirigido = response.data.seccion.Dirigido;
 
                         this.secciones = response.data.secciones;
 

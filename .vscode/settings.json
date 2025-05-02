@@ -1,4 +1,6 @@
 {
     "nuxt.isNuxtApp": false,
-    "php.version": "5.6"
+    "php.version": "5.6",
+    "editor.fontFamily": "CaskaydiaCove Nerd Font",
+    "editor.fontSize": 15
 }

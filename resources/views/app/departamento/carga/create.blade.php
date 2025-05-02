@@ -155,7 +155,8 @@
                     Trabajador: '',
                     TrabajadorTeoria: '',
                     Seccion: 1,
-                    Capacidad: 40
+                    Capacidad: 40,
+                    Dirigido: false
                 },
                 grupo: {
                     Trabajador: '',

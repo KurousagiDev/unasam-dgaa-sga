@@ -12,7 +12,7 @@ class NotaAudit extends Model
     protected $connection = 'sqlsrv';
     protected $table = 'sga.notas';
     protected $fillable = [
-        'alumno_id', 'valor', 'formula_id', 'curso_programado_id', 'usuario_id', 'variable', 'tipo', 'batch'
+        'alumno_id', 'valor', 'formula_id', 'curso_programado_id', 'usuario_id', 'variable', 'tipo', 'batch', 'device', 'ip'
     ];
 
     protected $casts = [
@@ -23,7 +23,7 @@ class NotaAudit extends Model
     protected $dates = ['deleted_at'];
 
     //Date format
-    protected $dateFormat = 'Y-m-d H:i:s.u';
+    protected $dateFormat = 'Y-m-d H:i:s';
 
 
     /*

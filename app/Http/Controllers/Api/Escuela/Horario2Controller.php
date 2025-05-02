@@ -10,6 +10,7 @@ use App\CursoProgramado;
 use App\Escuela;
 use App\Horario;
 use App\Semestre;
+use App\Trabajador;
 use Carbon\Carbon;
 use DB;
 use App\Traits\AsignaVariables;
@@ -131,8 +132,9 @@ class Horario2Controller extends Controller
         $seccion = $curso->seccion;
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
 
+        $docente = Trabajador::where('Trabajador', $curso->docente_id)->firstOrFail();
 
-        if (!user()->administrador() && !user()->esJefeLaboratorio()) {
+        if (!user()->administrador()/* && !user()->esJefeLaboratorio()*/) {
             $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                 ->join('CursoProgramado', function ($join) {
                     $join->on('CursoProgramado.Sede', '=', 'CargaLectivaZet.Sede');
@@ -149,12 +151,12 @@ class Horario2Controller extends Controller
                 ->distinct('CargaLectivaZet.Horario')
                 ->get()
                 ->count();
-            /*
-            if ($horas_por_dia + 1 > 6) {
+          
+            if ($horas_por_dia + 1 > $docente->horas_maximas) {
                 $sin_errores = false;
-                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.';
+                $mensaje = 'No se pueden asignar más de ' . $docente->horas_maximas . ' horas a un docente por día.';
             }
-            */
+            
         }
 
         if ($sin_errores) {
@@ -163,7 +165,6 @@ class Horario2Controller extends Controller
                     $sede, $escuela->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
                     , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id,
                     0, user()->getId(), get_class(user()), user()->administrador()?1:0]);
-
                 if ($resultado != Null) {
                     $mensaje = encode($resultado[0]->mensaje);
                 } else {

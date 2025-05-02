@@ -458,7 +458,9 @@ class TrabajadorNotaController extends Controller
                         'curso_programado_id' => $curso,
                         'valor' => $variable['valor'],
                         'created_at' => Carbon::now(),
-                        'batch' => $batch
+                        'batch' => $batch,
+                        'device' => $request->cookie('laravel_device') ?: 'Not set',
+                        'ip' => $request->ip()
                     ]);
                 }
 
@@ -489,7 +491,9 @@ class TrabajadorNotaController extends Controller
                         'curso_programado_id' => $curso,
                         'valor' => $nota['valor'],
                         'created_at' => Carbon::now(),
-                        'batch' => $batch
+                        'batch' => $batch,
+                        'device' => $request->cookie('laravel_device') ?: 'Not set',
+                        'ip' => $request->ip()
                     ]);
                 }
             }

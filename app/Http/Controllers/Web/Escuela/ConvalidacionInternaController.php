@@ -67,7 +67,7 @@ class ConvalidacionInternaController extends Controller
      */
     public function show(Escuela $escuela, $alumno)
     {
-        $alumno = Alumno::select('alumno as codigo', 'Escuela', 'Nombrecompleto as nombres', 'Curricula as curricula', 'Sede as sede')
+        $alumno = Alumno::select('alumno as codigo', 'Escuela', 'Nombrecompleto as nombres', 'Curricula as curricula', 'Sede as sede', 'Dni')
             ->with('escuela')->findOrFail($alumno);
 
         if (user()->cannot('manage', [$alumno, guard()])) {
@@ -82,7 +82,7 @@ class ConvalidacionInternaController extends Controller
         $alumno->cursos_convalidados = collect(DB::connection('sqlsrv')->select('kw_escuela_convalidacion_interna_cursos_listar ?,?,?', [$alumno->codigo, $alumno->Escuela, 'TI']));
 
         $alumno->cursos_nuevos = collect(DB::connection('sqlsrv')->select('kw_escuela_convalidacion_interna_cursos_faltantes ?,?,?,?,?,?,?', array($alumno->codigo, $alumno->Escuela, $alumno->curricula, '', 'E', 'A', 'P')));
-        $alumno->cursos_anteriores = collect(DB::connection('sqlsrv')->select('kw_escuela_convalidacion_interna_cursos_anteriores ?,?', array($alumno->codigo, $alumno->Escuela)));
+        $alumno->cursos_anteriores = collect(DB::connection('sqlsrv')->select('kw_escuela_convalidacion_interna_cursos_anteriores ?,?', array($alumno->Dni, $alumno->Escuela)));
 
 
         $alumno->cursos_nuevos->map(function ($curso) {

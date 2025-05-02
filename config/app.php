@@ -185,6 +185,8 @@ return [
         Barryvdh\Debugbar\ServiceProvider::class,
         //   Fruitcake\Cors\CorsServiceProvider::class
 
+        ComunidadesCampesinas\ComunidadesCampesinasServiceProvider::class,
+
     ],
 
     /*

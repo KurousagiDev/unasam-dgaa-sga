@@ -198,7 +198,6 @@ class CargaController extends Controller
      */
     public function edit($carga, Request $request)
     {
-
         $tipo = $this->asignarVariable('tipo', 'T', $request);
 
         if ($tipo === 'T') {
@@ -206,6 +205,7 @@ class CargaController extends Controller
             $this->authorizeForUser(user(), 'registrar_carga', [$carga->datoscurso->departamento, $carga->Semestre]);
 
             $secciones = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            $carga->Dirigido = $carga->CuentaCarga != '1';
             return response([
                 'seccion' => $carga,
                 'secciones' => $secciones
@@ -221,7 +221,6 @@ class CargaController extends Controller
                 'grupos' => $grupos
             ], 200);
         }
-
         return response([
             'message' => 'Actualize la página'
         ], 403);
@@ -272,6 +271,8 @@ class CargaController extends Controller
             $datos['Nombredocente'] = $docente;
             $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria'] ? $datos['TrabajadorTeoria'] : null;
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
+            $datos['CuentaCarga'] = $datos['Dirigido'] ? '0' : '1';
+            $datos['device'] = $request->cookie('laravel_device') ?: 'Not set';
             $carga->update($datos);
 
             CargaModificada::create([

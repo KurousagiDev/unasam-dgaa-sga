@@ -44,6 +44,7 @@
             "Tesoreria\\": "addons/tesoreria/",
             "Evaluacion\\": "addons/evaluaciones/",
             "Integracion\\": "addons/integracion/",
+            "ComunidadesCampesinas\\": "addons/comunidades_campesinas/",
             "Tramites\\": "addons/tramites/",
             "Auditoria\\": "addons/auditoria/",
             "Helpers\\": "helpers/"

@@ -245,7 +245,7 @@ class AlumnoPolicy
             }
         }
         if (guard() == 'admin') {
-            $permiso = $usuario->escuelas->contains('id', (int)$alumno->Escuela) && $puede_ver_ficha;
+            $permiso = $usuario->escuelas->contains('id', (int)$alumno->Escuela) /*&& $puede_ver_ficha*/;
 
             
             if ($alumno->es_ingresante){

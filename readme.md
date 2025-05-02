@@ -25,3 +25,9 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](http://opensource.org/licenses/MIT).
+
+# Pendientes
+
+ - En tutoría (docentes), seguimientos, agregar un filtro.
+ - Para directores escuela. Tener una manera de saber donde se abre "MAte I" en otras escuelas.
+ - A ver si los directores de escuela, puedan imprimir la carga académica, aunquen sea lo que corresponde a la escuela.

@@ -52,7 +52,10 @@ class ActaController extends Controller
         $cursos_programados = CursoProgramado::programados($semestre)->get();
         // $cursos_en_actas = Acta::where('semestre', $semestre)->select('curso_programado_id')->get();
         $cursos_programados = $cursos_programados->load('acta');
-        $docentes = Trabajador::select('NombreCompleto', 'Trabajador', 'DepartamentoAcademico')->whereIn('Trabajador', $cursos_programados->pluck('TrabajadorTeoria')->toArray())->get();
+        $docentes = Trabajador::select('NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
+        ->whereIn('Trabajador', $cursos_programados->pluck('TrabajadorTeoria')->toArray())
+        ->with('departamento')
+        ->get();
         $cursos_programados->map(function ($curso) use ($docentes) {
             $curso->nombre = encode($curso->nombre);
             $curso->nombre_escuela = encode($curso->nombre_escuela);

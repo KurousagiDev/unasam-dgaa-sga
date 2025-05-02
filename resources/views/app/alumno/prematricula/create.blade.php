@@ -201,6 +201,7 @@
                     @if (!user()->administrador())
                         if (this.creditosMatriculados + parseInt(curso.curso.numero_creditos) > this.promedios.creditos_posibles) {
                             Swal.fire('Error', 'No puede pre matricularse a mas de ' + this.promedios.creditos_posibles + ' créditos', 'error');
+                            //console.log(this.creditosMatriculados + parseInt(curso.curso.numero_creditos));
                             return;
                         }
                     @endif

@@ -507,7 +507,9 @@ class NotaController extends Controller
                         'valor' => $variable['valor'],
                         'created_at' => Carbon::now(),
                         // batch = random number between 1 and 1000
-                        'batch' => $batch
+                        'batch' => $batch,
+                        'device' => $request->cookie('laravel_device') ?: 'Not set',
+                        'ip' => $request->ip()
                     ]);
 
                 }
@@ -538,7 +540,9 @@ class NotaController extends Controller
                         'curso_programado_id' => $curso,
                         'valor' => $nota['valor'],
                         'created_at' => Carbon::now(),
-                        'batch' => $batch
+                        'batch' => $batch,
+                        'device' => $request->cookie('laravel_device') ?: 'Not set',
+                        'ip' => $request->ip()
                     ]);
                 }
 

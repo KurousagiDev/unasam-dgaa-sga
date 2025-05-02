@@ -62,6 +62,18 @@
                                 </button>
                             </div>
                         </div>
+                        @if(user()->administrador())
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" id="dirigido" name="dirigido"
+                                           v-model="seccion.Dirigido"
+                                           placeholder="dirigido">
+                                    <label for="dirigido" class="control-label">Es Dirigido?</label>
+                                </div>
+                            </div>
+                        </div>
+                        @endif
                     </div>
                     <div class="col-md-4">
                         @include('app.departamento.carga.create.reportes_rapidos')
