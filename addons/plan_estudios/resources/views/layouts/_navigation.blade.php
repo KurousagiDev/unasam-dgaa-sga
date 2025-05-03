@@ -38,17 +38,13 @@
                 <div class="mainnav__categoriy py-3">
                     <h6 class="mainnav__caption mt-0 px-3 fw-bold">General</h6>
                     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
-                        @include('layouts.nifty3.navigation._sidebar_item', [ 'id' => 'dashboard', 'url' => "route('plan_estudios.dashboard')", 'icon' => 'pli-dashboard', 'text' => 'Dashboard', ])
-                    </ul>
-                </div>
-
-                <div class="mainnav__categoriy py-3">
-                    <h6 class="mainnav__caption mt-0 px-3 fw-bold">General</h6>
-                    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
                         @if(user()->administrador())
-                            @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.edit', 21), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
+                          @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
+
+                           {{--}} @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.edit', 21), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
                             @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'alumno2_index', 'url' => route('plan_estudios.plan.show', 21), 'icon' => 'pli-pie-chart-2','text' => 'Ver plan', 'is_title' => true])
                             @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'alumno3_index', 'url' => route('plan_estudios.plan.reunion', 21), 'icon' => 'pli-business-mens','text' => 'Reuniones de trabajo', 'is_title' => true])
+                       --}}
                         @elseif(user()->esDirectorEscuela())
                             @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
                         @elseif(user()->esDirectorDepartamento())

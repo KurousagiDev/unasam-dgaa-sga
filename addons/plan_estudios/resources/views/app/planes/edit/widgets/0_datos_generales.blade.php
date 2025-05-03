@@ -2,7 +2,7 @@
     <div class="col-md-1 text-center">
         @include('plan_estudios::app.planes.edit._numero_modulo', ['numero' => '-', 'porcentaje' => round(($datos->dg0 * 100) / 6)])
     </div>
-    <div class="col-md-5">
+    <div class="col-md-6">
         <div class="row">
             <div class="col-md-12">
                 <h5>Generalidades</h5>

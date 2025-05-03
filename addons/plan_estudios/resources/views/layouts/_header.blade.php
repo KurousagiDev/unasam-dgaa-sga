@@ -1,15 +1,15 @@
 <!-- HEADER -->
       <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
-      <header class="header">
+      <header class="header" >
          <div class="header__inner">
  
             <!-- Brand -->
-            <div class="header__brand">
+            <div class="header__brand" style="min-width: 15rem !important;">
                <div class="brand-wrap">
  
                   <!-- Brand logo -->
                   <a href="/" class="brand-img stretched-link">
-                     <img src="{{ asset('images/logo.png') }}" alt="SGA UNASAM" class="" width="24" height="24">
+                     <img src="{{ asset('images/logo.png') }}" alt="SGA UNASAM" class="" width="16" height="16">
                   </a>
  
  
@@ -33,13 +33,7 @@
  
                <!-- Content Header - Left Side: -->
                <div class="header__content-start">
- 
- 
-                  <!-- Navigation Toggler -->
-                  <button type="button" class="nav-toggler header__btn btn btn-icon btn-sm" aria-label="Nav Toggler">
-                     <i class="psi-list-view"></i>
-                  </button>
- 
+
 
                </div>
                <!-- End - Content Header - Left Side -->

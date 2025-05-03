@@ -2,7 +2,7 @@
     <div class="col-md-1 text-center">
         @include('plan_estudios::app.planes.edit._numero_modulo', ['numero' => 1, 'porcentaje' => round($datos->dg1*100/4)])
     </div>
-    <div class="col-md-5">
+    <div class="col-md-6">
         <div class="row">
             <div class="col-md-12">
                 <h5>Descripción de la carrera</h5>
@@ -34,10 +34,9 @@
                     @else
                         <span class="badge bg-success rounded-pill"><i class="fa fa-check"></i></span>
                     @endif
-                    <div class="tooltip-container" data-bs-toggle="tooltip" data-bs-placement="top"
-                         title="{{$datos->bases_legales}} registradas">
-                        <i class="fa fa-info-circle"></i>
-                    </div>
+                    <ui-tooltip position="top-end" animation="shift-away">
+                        {{$datos->bases_legales}} registradas
+                    </ui-tooltip>
                 </div>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center py-2 text-muted">
@@ -50,11 +49,10 @@
                     <span class="badge bg-{{$datos->dg1_3<1?'danger':($datos->dg1_3<2?'warning':'success')}} rounded-pill">
                         {{$datos->dg1_3}}/2
                     </span>
-                    <div class="tooltip-container" data-bs-toggle="tooltip" data-bs-placement="top"
-                         data-bs-html="true"
-                         title="Misión: {{$datos->mision?'Sí':'No'}} <br> Visión: {{$datos->vision?'Sí':'No'}}">
-                        <i class="fa fa-info-circle"></i>
-                    </div>
+                    <ui-tooltip position="top-end" animation="shift-away">
+                        Misión: {{$datos->mision?'Sí':'No'}} <br>
+                        Visión: {{$datos->vision?'Sí':'No'}}
+                    </ui-tooltip>
                 </div>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center py-2">
@@ -70,12 +68,3 @@
         </ul>
     </div>
 </div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl);
-        });
-    });
-</script>

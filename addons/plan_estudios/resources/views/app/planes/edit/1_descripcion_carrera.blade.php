@@ -1,34 +1,34 @@
 @extends('plan_estudios::layouts.app')
-@section('title')
-    <h1 class="page-header text-overflow">Plan de estudios</h1>
+@section('header')
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a href="#" class="text-decoration-none">{{ $plan->escuela->nombre }}</a></li>
+            <li class="breadcrumb-item active">Descripción de la carrera</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-0 display-6 fw-bold">Plan de estudios</h1>
+    <p class="lead">Edición de plan de estudios</p>
 @endsection
-@section('breadcrumb')
-    <li>
-        <a href="{{ route('plan_estudios.plan.edit', ['plan' => $plan->id]) }}">{{ $plan->escuela->abreviatura }}</a>
-    </li>
-    <li class="active">Descripción de la carrera</li>
-@endsection
-
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-12">
-            <div class="panel panel-bordered-default" id="panel" data-target="#panel">
-                <div class="anchor" id="bases_legales"></div>
-                <div class="panel-heading">
-                    <h3 class="panel-title">1.2 Bases legales
-                        <ui-button color="primary" type="secondary" icon="add"
-                                   @click="agregar('bases_legales')">
-                            Agregar
-                        </ui-button>
-                    </h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row" v-for="(base, index) in plan.bases_legales">
-                        <div class="col-md-12">
-                            <div class="input-group mar-btm-xs">
-                                <input type="text" class="form-control" required
-                                       v-model="base.nombre" placeholder="Base legal">
-                                <div class="input-group-btn">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body" id="panel_carga" data-target="#panel_carga">
+                    <div class="anchor" id="bases_legales"></div>
+                    <div class="card-title">
+                        <h3>1.2 Bases legales
+                            <ui-button color="primary" type="secondary" icon="add"
+                                       @click="agregar('bases_legales')">
+                                Agregar
+                            </ui-button>
+                        </h3>
+                    </div>
+                    <div class="card-text">
+                        <div class="row mb-2" v-for="(base, index) in plan.bases_legales">
+                            <div class="col-md-12">
+                                <div class="input-group mb-1">
+                                    <input type="text" class="form-control" required
+                                           v-model="base.nombre" placeholder="Base legal">
                                     <ui-button color="red" type="secondary" icon="remove"
                                                @click="quitar('bases_legales', index)">
                                         Eliminar
@@ -37,34 +37,32 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="anchor" id="mision_vision"></div>
-                <div class="panel-heading">
-                    <h3 class="panel-title">1.4 Misión y visión de la facultad
-                    </h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <ui-textbox floating-label label="Misión de la facultad" multi-line :rows="5" required
-                                        v-model="plan.mision.descripcion_mision"></ui-textbox>
-                        </div>
-                        <div class="col-md-6">
-                            <ui-textbox floating-label label="Visión de la facultad" multi-line :rows="5" required
-                                        v-model="plan.vision.descripcion_vision"></ui-textbox>
+                    <div class="anchor" id="mision_vision"></div>
+                    <div class="card-title">
+                        <h3>1.4 Misión y visión de la facultad</h3>
+                    </div>
+                    <div class="card-text">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ui-textbox floating-label label="Misión de la facultad" multi-line :rows="5" required
+                                            v-model="plan.mision.descripcion_mision"></ui-textbox>
+                            </div>
+                            <div class="col-md-6">
+                                <ui-textbox floating-label label="Visión de la facultad" multi-line :rows="5" required
+                                            v-model="plan.vision.descripcion_vision"></ui-textbox>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="anchor" id="justificacion"></div>
-                <div class="panel-heading">
-                    <h3 class="panel-title">1.5 Justificación de mejora continua de planes de estudio basado en el enfoque por competencias.
-                    </h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <ui-textbox floating-label label="Justificación" multi-line :rows="10" required
-                                        v-model="plan.justificacion"></ui-textbox>
+                    <div class="anchor" id="justificacion"></div>
+                    <div class="card-title">
+                        <h3>1.5 Justificación de mejora continua de planes de estudio basado en el enfoque por competencias.</h3>
+                    </div>
+                    <div class="card-text">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <ui-textbox floating-label label="Justificación" multi-line :rows="10" required
+                                            v-model="plan.justificacion"></ui-textbox>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -72,39 +70,39 @@
         </div>
     </div>
 @endsection
-@section('containerclass', 'aside-in aside-bright')
 @section('aside')
-
-    <div class="pad-all text-center">
-        <ui-button style="width: 100%; height: 4rem; font-size: 1.2rem;" size="large" :loading="loading" color="primary"
-                   @click="guardar">Guardar
+    <div class="p-2 text-center">
+        <ui-button buttonType="a" style="width: 80%" size="small" href="{{ route('plan_estudios.plan.edit', [$plan]) }}"
+                   type="secondary" color="black">
+            <i class="psi-arrow-out-left me-2"></i> Atrás
         </ui-button>
     </div>
-    <div class="pad-all text-center">
-        <ui-button buttonType="a" style="width: 100%; height: 4rem; font-size: 1.2rem" size="small" href="{{ route('plan_estudios.plan.edit', [$plan]) }}"
-                   type="secondary" color="red" raised>Atrás
-        </ui-button>
+    <div class="p-2 text-center">
+        <button class="btn btn-primary btn-lg" @click="guardar">
+            <i class="psi-save me-2"></i> Guardar
+        </button>
+
     </div>
     <hr>
-    <h5 class="pad-all text-main text-uppercase text-bold">Navegación</h5>
-    <div class="list-group bg-trans">
-        <div class="list-group-item list-item-sm">
-            <h6 class="text-uppercase">
-                <div class="badge badge-success badge-icon badge-fw pull-left">1</div>
+    <h5 class="p-3 text-uppercase fw-bold">Navegación</h5>
+    <div class="list-group">
+        <div class="list-group-item">
+            <h6 class="text-uppercase mb-0">
+                <span class="badge bg-success rounded-pill me-2">1</span>
                 Datos y aspectos generales
             </h6>
         </div>
-        <div class="list-group bg-trans">
-            <a href="#bases_legales" class="list-group-item list-item-sm">
-                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+        <div class="list-group">
+            <a href="#bases_legales" class="list-group-item list-group-item-action">
+                <span class="badge bg-primary rounded-pill me-2"></span>
                 Bases legales
             </a>
-            <a href="#mision_vision" class="list-group-item list-item-sm">
-                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+            <a href="#mision_vision" class="list-group-item list-group-item-action">
+                <span class="badge bg-primary rounded-pill me-2"></span>
                 Misión y visión
             </a>
-            <a href="#justificacion" class="list-group-item list-item-sm">
-                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+            <a href="#justificacion" class="list-group-item list-group-item-action">
+                <span class="badge bg-primary rounded-pill me-2"></span>
                 Justificación
             </a>
         </div>
@@ -127,15 +125,15 @@
                 filtro: ''
             },
             mounted: function() {
-                $("#panel").niftyOverlay();
+                this.loading = true;
                 this.obtenerDatos();
             },
             methods: {
                 obtenerDatos: function() {
-                    $("#panel").niftyOverlay('show');
+                    this.loading = true;
                     this.$http.get('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/descripcion_carrera').then(function(response) {
                         this.plan = response.data.plan;
-                        $("#panel").niftyOverlay('hide');
+                        this.loading = false;
                     });
                 },
                 agregar: function(arreglo) {
@@ -146,11 +144,9 @@
                 },
                 guardar: function() {
                     this.loading = true;
-                    $("#panel").niftyOverlay('show');
                     this.$http.post('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/descripcion_carrera', this.plan)
                         .then(function(response) {
                             this.loading = false;
-                            $("#panel").niftyOverlay('hide');
                             this.obtenerDatos();
                             $.niftyNoty({
                                 type: 'success',
@@ -162,7 +158,6 @@
                             });
                         }).catch(function(response) {
                             this.loading = false;
-                            $("#panel").niftyOverlay('hide');
                             $.niftyNoty({
                                 type: 'danger',
                                 container: "floating",
@@ -179,21 +174,12 @@
 @endsection
 @section('css')
     <style>
-        .table-control {
-            border-radius: 0;
-            border-color: rgba(0, 0, 0, 0);
-        }
-
         .mar-btm-xs {
             margin-bottom: 3px;
         }
 
         .text-middle {
             vertical-align: middle !important;
-        }
-
-        .panel-title {
-            font-weight: 500;
         }
 
         .anchor {

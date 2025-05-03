@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="light" data-scheme="blue">
+<html lang="es" data-bs-theme="dark" data-scheme="pear">
 
 <head>
     <meta http-equiv="content-type" content="text/html; charset=UTF-8">
@@ -26,7 +26,7 @@
 
 <body>
 
-    <div id="main_app" class="root mn--max tm--expanded-hd">
+    <div id="main_app" class="root mn--max sb--pinned tm--primary-mn sb--unite">
 
         @include('plan_estudios::layouts._header')
         @include('plan_estudios::layouts._navigation')
@@ -45,6 +45,7 @@
             </div>
 
         </section>
+        @include('plan_estudios::layouts._sidebar')
     </div>
     <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
     <!-- END - PAGE CONTAINER -->

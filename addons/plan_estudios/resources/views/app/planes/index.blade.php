@@ -11,7 +11,7 @@
 @endsection
 @section('content')
     <div class="row" id="app">
-        <div class="col-12 col-sm-10">
+        <div class="col-12">
             <div class="card mb-4 border">
                 <div class="card-header">
                     <ul class="nav nav-tabs card-header-tabs" id="planesTab" role="tablist">
