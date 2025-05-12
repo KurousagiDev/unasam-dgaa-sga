@@ -1,0 +1,83 @@
+<?php
+
+/**
+ * --------------------------------------------------------------------------
+ * Certificados
+ * --------------------------------------------------------------------------
+ *
+ * Rutas para el Sistema de emisión, firma y verificación de certificados
+ *
+ */
+
+use Illuminate\Support\Facades\Route;
+
+/**
+ * Grupo de rutas para la gestión de certificados de pregrado y posgrado
+ * Todas las rutas requieren autenticación de administrador
+ */
+Route::group(['middleware' => ['auth:admin']], function () {
+   // Rutas comentadas para futura implementación
+   // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController'); 
+   // Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
+
+   /**
+    * Rutas para la gestión de alumnos y certificados de pregrado
+    */
+   Route::get('alumnos', 'PregradoController@index')->name('alumnos'); // Lista todos los alumnos
+   Route::get('/', 'PregradoController@getAll'); // Obtiene todos los registros de pregrado
+
+   // Rutas para obtener datos de configuración de pregrado
+   Route::get('pregrado/anios', 'PregradoController@getAnios'); // Obtiene los años disponibles
+   Route::get('pregrado/certificados', 'PregradoController@getCertificados'); // Obtiene los tipos de certificados
+
+   // Rutas para gestionar certificados individuales de pregrado
+   Route::get('alumnos/{alumno}/certificado/imprimir', 'PregradoController@imprimir'); // Imprime certificado de pregrado
+   Route::get('alumnos/{alumno}/certificado', 'PregradoController@show'); // Muestra certificado de pregrado
+
+   // Rutas para gestionar certificados individuales de posgrado
+   Route::get('alumnos/{alumno}/posgrado/imprimir', 'PosgradoController@imprimir'); // Imprime certificado de posgrado
+   Route::get('alumnos/{alumno}/posgrado', 'PosgradoController@show'); // Muestra certificado de posgrado
+
+   /**
+    * Rutas para la gestión de posgrado
+    */
+   Route::get('posgrado/buscar', 'PosgradoController@index'); // Búsqueda de registros de posgrado
+   Route::get('posgrado', 'PosgradoController@getAll'); // Obtiene todos los registros de posgrado
+   Route::get('posgrado/anios', 'PosgradoController@getAnios'); // Obtiene los años disponibles
+   Route::get('posgrado/certificados', 'PosgradoController@getCertificados'); // Obtiene los tipos de certificados
+
+   /**
+    * Rutas para la gestión general de certificados
+    */
+   Route::delete('/certificados/{certificado}', 'PregradoController@destroy'); // Elimina un certificado
+   Route::get('/certificados/{certificado}', 'PregradoController@view'); // Visualiza un certificado específico
+   Route::get('/verificar/{uuid}', 'PregradoController@verificar'); // Verifica la autenticidad de un certificado
+});
+
+/**
+ * --------------------------------------------------------------------------
+ * Impresión de actas
+ * --------------------------------------------------------------------------
+ * 
+ * Grupo de rutas para la gestión e impresión de actas
+ * Todas las rutas requieren autenticación de administrador
+ */
+Route::group(['middleware' => ['auth:admin']], function () {
+   /**
+    * Rutas principales para la gestión de actas
+    */
+   Route::get('escuelas/actas', 'ActasController@index')->name('escuela.actas.index'); // Lista todas las actas
+   Route::get('escuelas/actas/configuracion', 'ActasController@configuracion')->name('escuela.actas.configuracion'); // Configuración general
+   Route::get('escuelas/actas/configuracion/datos', 'ActasController@configuracionDatos')->name('escuela.actas.configuracion.datos'); // Datos de configuración
+   Route::post('escuelas/actas/configuracion/datos', 'ActasController@configuracionDatosStore')->name('escuela.actas.configuracion.store'); // Guarda datos de configuración
+   Route::get('escuelas/actas/datos', 'ActasController@datos')->name('escuela.actas.datos'); // Obtiene datos para actas
+   Route::get('escuelas/actas/escuelas', 'ActasController@escuelas')->name('escuela.actas.escuelas'); // Lista escuelas disponibles
+
+   /**
+    * Rutas para la gestión de actas por escuela
+    */
+   Route::get('escuelas/{escuela}/actas/maestro', 'ActasController@maestro')->name('escuela.actas.maestro'); // Vista maestro de actas
+   Route::get('escuelas/{escuela}/actas/cursos', 'ActasController@cursos')->name('escuela.actas.cursos'); // Lista cursos por escuela
+   Route::get('escuelas/{escuela}/actas/imprimir', 'ActasController@imprimir')->name('escuela.actas.imprimir'); // Imprime actas por escuela
+   Route::get('escuelas/actas/{carga}', 'ActasController@imprimirIndividual')->name('escuela.actas.imprimirIndividual'); // Imprime acta individual
+});

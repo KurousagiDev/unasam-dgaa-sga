@@ -20,25 +20,10 @@
             </q-card-actions>
         </q-card>
         <q-list>
-
-            @if (guard()=='alumno')
-                @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria'])
-            @endif
-            @if (guard()=='docente')
-                @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria/dashboard/trabajador/'.user()->getId()])
-            @endif
-            @if (guard()=='admin')  
-            @endif
-
-            @if (guard()=='alumno')
-                @include('layouts.tutoria.menubar.alumnos')
-            @endif
-            @if (guard()=='docente')
-                @include('layouts.tutoria.menubar.docentes')
-            @endif
             @if (guard()=='admin')
                     <q-item-label header>Actas</q-item-label>
-                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Impresión de actas','icon' => 'list', 'route' => '/escuelas/actas'])
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Impresión de actas','icon' => 'list', 'route' => '/certificaciones/escuelas/actas'])
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Configuración','icon' => 'settings', 'route' => '/certificaciones/escuelas/actas/configuracion'])
                     <q-item-label header>Pregrado</q-item-label>
                     @include('layouts.tutoria.menubar._list_item', ['title' => 'Certificados emitidos','icon' => 'list', 'route' => '/certificaciones'])
                     @include('layouts.tutoria.menubar._list_item', ['title' => 'Emisión de certificados','icon' => 'mdi-karate', 'route' => '/certificaciones/alumnos'])

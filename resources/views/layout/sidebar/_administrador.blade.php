@@ -1,5 +1,5 @@
 <li class="list-divider"></li>
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_actas_index', 'url' => '/escuelas/actas', 'icon' => 'ti-printer','text' => 'Impresión de actas', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_actas_index', 'url' => '/certificaciones/escuelas/actas', 'icon' => 'ti-printer','text' => 'Impresión de actas', 'is_title' => true])
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
 <li>

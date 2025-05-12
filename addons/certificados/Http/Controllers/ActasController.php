@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Web\Escuela;
+namespace Certificados\Http\Controllers;
 
-use DB;
-use PDF;
+use Illuminate\Support\Facades\DB;
+use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Cezpdf;
 use App\Acta;
 use App\Escuela;
@@ -13,15 +13,26 @@ use Helpers\NumerosEnLetras;
 use App\Models\Maestros\Semestre;
 use App\Http\Controllers\Controller;
 
+/**
+ * Controlador para la gestión de actas académicas
+ * Maneja la generación y visualización de actas de notas para cursos
+ */
 class ActasController extends Controller
 {
+    /**
+     * Muestra la vista principal de actas
+     */
     public function index()
     {
-        return view('certificaciones.actas.index');
+        return view('certificados::app.actas.index');
     }
+
+    /**
+     * Obtiene los datos iniciales para el formulario de actas
+     * @return array Datos de escuelas y semestres disponibles
+     */
     public function datos()
     {
-
         $semestres = Semestre::select('Semestre as value', 'Semestre as label')->orderBy('Semestre', 'DESC')->get();
         $semestre = $this->inicializarSemestre();
 
@@ -31,6 +42,11 @@ class ActasController extends Controller
         $escuela = $escuelas->first() ? $escuelas->first()->value : 0;
         return compact('escuelas', 'semestres', 'semestre', 'escuela');
     }
+
+    /**
+     * Obtiene la lista de escuelas disponibles para el semestre actual
+     * @return array Datos de escuelas y semestre
+     */
     public function escuelas()
     {
         $semestre = $this->inicializarSemestre();
@@ -41,20 +57,34 @@ class ActasController extends Controller
         $escuela = $escuelas->first() ? $escuelas->first()->value : 0;
         return compact('escuelas', 'semestre', 'escuela');
     }
+
+    /**
+     * Genera el PDF del listado maestro de actas para una escuela específica
+     * @param Escuela $escuela Escuela seleccionada
+     * @return PDF Stream del documento generado
+     */
     public function maestro(Escuela $escuela)
     {
         $semestre = $this->inicializarSemestre();
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_actas_escuela_cursos_con_alumnos ?, ?', [$escuela->id, $semestre]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
-        return PDF::loadView('certificaciones.actas.maestro', compact('escuela', 'cursos', 'semestre'))->stream();
+        return PDF::loadView('certificados::app.actas.maestro', compact('escuela', 'cursos', 'semestre'))->stream();
     }
+
+    /**
+     * Obtiene la lista de cursos con su estado de validación
+     * @param Escuela $escuela Escuela seleccionada
+     * @return array Lista de cursos con información de validación
+     */
     public function cursos(Escuela $escuela)
     {
         $semestre = $this->inicializarSemestre();
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_actas_escuela_cursos_con_alumnos ?, ?', [$escuela->id, $semestre]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
-        $actas = Acta::where('aprobado', true)->whereIn('curso_programado_id', $cursos->pluck('curso_programado_id'))->get();
+        $actas = Acta::where('aprobado', true)
+            ->whereIn('curso_programado_id', $cursos->pluck('curso_programado_id'))
+            ->get();
         $actas = $actas->pluck('curso_programado_id')->unique();
 
         $cursos->map(function ($curso) use ($actas) {
@@ -64,28 +94,41 @@ class ActasController extends Controller
         return compact('cursos');
     }
 
+    /**
+     * Genera el PDF de actas para una escuela específica
+     * @param Escuela $escuela Escuela seleccionada
+     * @return PDF Stream del documento generado
+     */
     public function imprimir(Escuela $escuela)
     {
         $semestre = $this->inicializarSemestre();
+        $solo_validados = $this->asignarVariable('solo_validados', 0, request()) == 1;
 
-        $solo_validados = $this->asignarVariable('solo_validados', 0, request());
-        $solo_validados = $solo_validados == 1 ? true : false;
-
-        $configuracion = DB::connection('sqlsrv')->table('sga.configuraciones_generales')->where('nombre', 'actas')->first();
+        // Obtiene la configuración de actas desde la base de datos
+        $configuracion = DB::connection('sqlsrv')
+            ->table('sga.configuraciones_generales')
+            ->where('nombre', 'actas')
+            ->first();
         $configuracion = json_decode($configuracion->configuracion);
 
+        // Obtiene los cursos y alumnos
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_actas_escuela_cursos ?, ?', [$escuela->id, $semestre]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
         $alumnos = DB::connection('sqlsrv')->select('EXEC sga.kw_actas_escuela_alumnos ?, ?', [$escuela->id, $semestre]);
         $alumnos = $this->convierteConsultaAObjeto($alumnos);
 
+        // Filtra solo los cursos validados si es necesario
         if ($solo_validados) {
-            $actas = Acta::where('aprobado', true)->whereIn('curso_programado_id', $cursos->pluck('curso_programado_id'))->get();
+            $actas = Acta::where('aprobado', true)
+                ->whereIn('curso_programado_id', $cursos->pluck('curso_programado_id'))
+                ->get();
             $actas = $actas->pluck('curso_programado_id')->unique()->toArray();
             $cursos = $cursos->whereInLoose('curso_programado_id', $actas)->values();
             $alumnos = $alumnos->whereInLoose('curso_programado_id', $actas)->values();
         }
+
+        // Procesa los datos de los cursos y alumnos
         $cursos = collect($cursos)->map(function ($curso) use ($alumnos) {
             $alumnos = $alumnos->where('curso_programado_id', $curso->curso_programado_id)->values();
             $curso->alumnos = $alumnos->chunk(30);
@@ -94,32 +137,31 @@ class ActasController extends Controller
             $curso->desaprobados = $alumnos->where('aprobado', false)->count();
             return $curso;
         });
-        /**Datos */
-        $font_size = 8;
-        $anio = $this->asignarVariable('anio', '2023', request());
-        /**End datos */
 
         $pdf = new Cezpdf('letter');
-        // $pdf->ezSetCmMargins(1, 1, 1.5, 1.5);
 
+        // Genera las páginas del PDF para cada curso
         foreach ($cursos->sortBy('curso.nombre')->values() as $indice => $curso) {
             foreach ($curso->alumnos as $key => $chunk) {
                 $new_page = $key == 0 && $indice == 0 ? false : true;
-                /* $pdf->addText(50, 770, $font_size, 'Key: ' . $key);
-                $pdf->addText(100, 770, $font_size, 'Indice: ' . $indice);*/
                 $this->preparaDatos($pdf, $curso, $key, $new_page, $chunk, $configuracion);
             }
         }
 
-
         return response($pdf->ezOutput())->header('Content-type', 'application/pdf');
-
-        $pdf->ezStream();
-        // return PDF::loadView('certificaciones.actas.print', compact('escuela', 'cursos', 'semestre'))->stream();
     }
+
+    /**
+     * Genera el PDF de actas para un curso individual
+     * @param int $carga ID del curso programado
+     * @return PDF Stream del documento generado
+     */
     public function imprimirIndividual($carga)
     {
-        $configuracion = DB::connection('sqlsrv')->table('sga.configuraciones_generales')->where('nombre', 'actas')->first();
+        $configuracion = DB::connection('sqlsrv')
+            ->table('sga.configuraciones_generales')
+            ->where('nombre', 'actas')
+            ->first();
         $configuracion = json_decode($configuracion->configuracion);
 
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_actas_escuela_cursos_individual ?', [$carga]);
@@ -138,7 +180,6 @@ class ActasController extends Controller
         });
 
         $pdf = new Cezpdf('letter');
-        // $pdf->ezSetCmMargins(1, 1, 1.5, 1.5);
 
         foreach ($cursos->sortBy('curso.nombre')->values() as $indice => $curso) {
             foreach ($curso->alumnos as $key => $chunk) {
@@ -150,45 +191,65 @@ class ActasController extends Controller
         return response($pdf->ezOutput())->header('Content-type', 'application/pdf');
     }
 
-
-    /** Configuración */
+    /**
+     * Muestra la vista de configuración de actas
+     */
     public function configuracion()
     {
-        return view('certificaciones.actas.configuracion');
+        return view('certificados::app.actas.configuracion');
     }
+
+    /**
+     * Obtiene los datos de configuración de actas
+     * @return string JSON con la configuración
+     */
     public function configuracionDatos()
     {
-        $configuracion = DB::connection('sqlsrv')->table('sga.configuraciones_generales')->where('nombre', 'actas')->first();
+        $configuracion = DB::connection('sqlsrv')
+            ->table('sga.configuraciones_generales')
+            ->where('nombre', 'actas')
+            ->first();
         $configuracion = json_decode($configuracion->configuracion);
         return json_encode($configuracion);
     }
+
+    /**
+     * Guarda los datos de configuración de actas
+     */
     public function configuracionDatosStore()
     {
         $datos = request()->all();
-        DB::connection('sqlsrv')->table('sga.configuraciones_generales')->where('nombre', 'actas')->update(['configuracion' => json_encode($datos)]);
-        dd($datos);
+        DB::connection('sqlsrv')
+            ->table('sga.configuraciones_generales')
+            ->where('nombre', 'actas')
+            ->update(['configuracion' => json_encode($datos)]);
+       // dd($datos);
     }
 
-    /**Datos */
+    /**
+     * Prepara y agrega los datos al PDF de actas
+     * @param Cezpdf $pdf Instancia del PDF
+     * @param object $curso Datos del curso
+     * @param int $key Índice de la página
+     * @param bool $new_page Indica si es una nueva página
+     * @param Collection $chunk Grupo de alumnos
+     * @param object $c Configuración del PDF
+     */
     public function preparaDatos($pdf, $curso, $key, $new_page, $chunk, $c)
     {
-
-        /**Datos */
         $font_size = $c->fuente;
-        //$semestre = $this->inicializarSemestre();
         $semestre = $curso->semestre;
         $anio = $this->asignarVariable('anio', substr($semestre, 0, 4), request());
-
-        /**End datos */
 
         if ($new_page) {
             $pdf->ezNewPage();
         }
 
-        $pdf->addText($c->escuela->x, $c->escuela->y, $font_size, $curso->escuela->nombre); //150 700
-        $pdf->addText($c->curso->codigo->x, $c->curso->codigo->y, $font_size, $curso->curso->codigo); //150 675
-        $pdf->addText($c->curso->nombre->x, $c->curso->nombre->y, $font_size, $curso->curso->nombre); //186 675
-        $pdf->addText($c->docente->x, $c->docente->y, $font_size, $curso->docente_actas); //150 650
+        // Agrega la información del encabezado
+        $pdf->addText($c->escuela->x, $c->escuela->y, $font_size, $curso->escuela->nombre);
+        $pdf->addText($c->curso->codigo->x, $c->curso->codigo->y, $font_size, $curso->curso->codigo);
+        $pdf->addText($c->curso->nombre->x, $c->curso->nombre->y, $font_size, $curso->curso->nombre);
+        $pdf->addText($c->docente->x, $c->docente->y, $font_size, $curso->docente_actas);
 
         $pdf->addText($c->paginas->actual->x, $c->paginas->actual->y, $font_size, $key + 1); //510 725
         $pdf->addText($c->paginas->total->x, $c->paginas->total->y, $font_size, $curso->alumnos->count()); //545 725
@@ -221,14 +282,9 @@ class ActasController extends Controller
         $pdf->addText($c->desaprobados->cantidad->x, $c->desaprobados->cantidad->y, $font_size, '<b>' . $curso->desaprobados . '</b>'); //175 44
         $pdf->addText($c->desaprobados->porcentaje->x, $c->desaprobados->porcentaje->y, $font_size, '<b>' . sprintf('%8.2f', $curso->desaprobados / $curso->matriculados * 100) . '</b>'); //237 44
 
-
+        // Agrega la fecha del acta
         $fecha_acta = Configuracion::where('semestre', $semestre)->first()->fecha_acta;
-
-        if ($fecha_acta) {
-            $fecha_acta = Carbon::parse($fecha_acta);
-        } else {
-            $fecha_acta = Carbon::now();
-        }
+        $fecha_acta = $fecha_acta ? Carbon::parse($fecha_acta) : Carbon::now();
 
         $pdf->addText($c->fecha->dia->x, $c->fecha->dia->y, $font_size, '<b>' . sprintf('%02d', $fecha_acta->day) . '</b>');
         $pdf->addText($c->fecha->mes->x, $c->fecha->mes->y, $font_size, '<b>' . strtoupper($fecha_acta->formatLocalized('%B')) . '</b>');

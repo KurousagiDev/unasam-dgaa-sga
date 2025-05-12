@@ -27,8 +27,8 @@
 
 <div>
     <q-layout view="hHh LpR lFr" id="app">
-        @include('layouts.certificados._header')
-        @include('layouts.certificados._menubar')
+        @include('certificados::layouts._header')
+        @include('certificados::layouts._menubar')
 
         <q-page-container :class="$q.screen.gt.sm?'bg-grey-1':''">
             <q-page :padding="$q.screen.gt.sm" :style="$q.screen.gt.sm?'padding-top: 75px':'padding-top: 56px'">

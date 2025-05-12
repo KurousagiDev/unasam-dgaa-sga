@@ -2,5 +2,15 @@
     "nuxt.isNuxtApp": false,
     "php.version": "5.6",
     "editor.fontFamily": "CaskaydiaCove Nerd Font",
-    "editor.fontSize": 15
+    "editor.fontSize": 15,
+    "intelephense.diagnostics.undefinedMethods": true,
+    "intelephense.diagnostics.undefinedFunctions": true,
+    "intelephense.diagnostics.undefinedProperties": true,
+    "intelephense.diagnostics.undefinedSymbols": true,
+    "intelephense.diagnostics.undefinedClassConstants": true,
+    "intelephense.diagnostics.undefinedTypes": true,
+    "intelephense.diagnostics.undefinedConstants": true,
+    "intelephense.diagnostics.typeErrors": true,
+    "intelephense.diagnostics.undefinedVariables": true,
+    "intelephense.diagnostics.unexpectedTokens": true
 }

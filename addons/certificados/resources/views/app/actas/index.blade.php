@@ -1,4 +1,4 @@
-@extends('layouts.certificados.app')
+@extends('certificados::layouts.app')
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>
@@ -21,14 +21,14 @@
                     <q-checkbox name="solo_validados" v-model="solo_validados" label="Solo imprimir validados"></q-checkbox>
                 </div>
                 <div class="col-12 col-sm-6 col-md-3 text-right">
-                  <q-btn target="_blank" :href="'/escuelas/' + escuela + '/actas/imprimir?semestre=' + semestre + '&solo_validados='+(solo_validados?1:0)" label="Imprimir" icon="print" color="primary"></q-btn>
+                  <q-btn target="_blank" :href="'/certificaciones/escuelas/' + escuela + '/actas/imprimir?semestre=' + semestre + '&solo_validados='+(solo_validados?1:0)" label="Imprimir" icon="print" color="primary"></q-btn>
                 </div>
             </div>
         </q-card-section>
         <q-card-section>
             
             <div class="col-12">
-                <q-btn target="_blank" :href="'/escuelas/' + escuela + '/actas/maestro?semestre=' + semestre" flat label="Listado maestro" icon="list" color="primary"></q-btn>
+                <q-btn target="_blank" :href="'/certificaciones/escuelas/' + escuela + '/actas/maestro?semestre=' + semestre" flat label="Listado maestro" icon="list" color="primary"></q-btn>
               </div>
 
             <q-table title="Resultados" square dense flat bordered :data="cursos" :columns="columns" separator="vertical"
@@ -53,7 +53,7 @@
                         </q-td>
                         <q-td key="acciones" :props="props">
                             <q-btn flat label="Ver" icon="print" color="primary" type="a" target="_blank"
-                                   :href="'/escuelas/actas/' + props.row.curso_programado_id"></q-btn>
+                                   :href="'/certificaciones/escuelas/actas/' + props.row.curso_programado_id"></q-btn>
                         </q-td>
                     </q-tr>
                 </template>
@@ -122,7 +122,7 @@
             methods: {
                 obtenerEscuelas: function() {
                     this.loading = true;
-                    this.$http.get('/escuelas/actas/escuelas', {
+                    this.$http.get('/certificaciones/escuelas/actas/escuelas', {
                         params: {
                             semestre: this.semestre
                         }
@@ -136,7 +136,7 @@
                 },
                 obtenerDatos: function() {
                     this.loading = true;
-                    this.$http.get('/escuelas/actas/datos',{
+                    this.$http.get('/certificaciones/escuelas/actas/datos',{
                         params: {
                             semestre: this.semestre,
                             escuela: this.escuela
@@ -153,7 +153,7 @@
                 },
                 obtenerActas: function() {
                     this.loading = true;
-                    this.$http.get('/escuelas/' + this.escuela + '/actas/cursos?semestre='+this.semestre).then(function(response) {
+                    this.$http.get('/certificaciones/escuelas/' + this.escuela + '/actas/cursos?semestre='+this.semestre).then(function(response) {
                         this.cursos = response.data.cursos;
                         this.loading = false;
                     }).catch(function() {

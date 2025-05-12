@@ -1,4 +1,4 @@
-@extends('layouts.certificados.app')
+@extends('certificados::layouts.app')
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>
@@ -15,54 +15,54 @@
         <q-card-section>
             <div class="row q-col-gutter-sm">
                 <div class="col-12 col-sm-6 row q-col-gutter-xs">
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Fuente', 'variable' => 'fuente', 'simple' => true])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Fuente', 'variable' => 'fuente', 'simple' => true])
 
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Escuela', 'variable' => 'escuela'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Curso código', 'variable' => 'curso.codigo'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Curso nombre', 'variable' => 'curso.nombre'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Docente', 'variable' => 'docente'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Página actual', 'variable' => 'paginas.actual'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Página total', 'variable' => 'paginas.total'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Año', 'variable' => 'anio'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Semestre', 'variable' => 'semestre'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Ciclo', 'variable' => 'ciclo'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Currícula', 'variable' => 'curricula'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Créditos', 'variable' => 'creditos'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Sección', 'variable' => 'seccion'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Alumno código', 'variable' => 'alumnos.codigo'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Alumno nombre', 'variable' => 'alumnos.nombre'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Alumno nota', 'variable' => 'alumnos.nota'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Alumno aplazado', 'variable' => 'alumnos.aplazado'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Separador', 'variable' => 'separador'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Alumno espaciado', 'variable' => 'alumnos.espaciado', 'simple' => true])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Alumno cantidad', 'variable' => 'alumnos.cantidad', 'simple' => true])
-                    @include('certificaciones.actas._item_configuracion', [
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Escuela', 'variable' => 'escuela'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Curso código', 'variable' => 'curso.codigo'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Curso nombre', 'variable' => 'curso.nombre'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Docente', 'variable' => 'docente'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Página actual', 'variable' => 'paginas.actual'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Página total', 'variable' => 'paginas.total'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Año', 'variable' => 'anio'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Semestre', 'variable' => 'semestre'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Ciclo', 'variable' => 'ciclo'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Currícula', 'variable' => 'curricula'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Créditos', 'variable' => 'creditos'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Sección', 'variable' => 'seccion'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Alumno código', 'variable' => 'alumnos.codigo'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Alumno nombre', 'variable' => 'alumnos.nombre'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Alumno nota', 'variable' => 'alumnos.nota'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Alumno aplazado', 'variable' => 'alumnos.aplazado'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Separador', 'variable' => 'separador'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Alumno espaciado', 'variable' => 'alumnos.espaciado', 'simple' => true])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Alumno cantidad', 'variable' => 'alumnos.cantidad', 'simple' => true])
+                    @include('certificados::app.actas._item_configuracion', [
                         'nombre' => 'Matriculados cantidad',
                         'variable' => 'matriculados.cantidad',
                     ])
-                    @include('certificaciones.actas._item_configuracion', [
+                    @include('certificados::app.actas._item_configuracion', [
                         'nombre' => 'Matriculados porcentaje',
                         'variable' => 'matriculados.porcentaje',
                     ])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Aprobados cantidad', 'variable' => 'aprobados.cantidad'])
-                    @include('certificaciones.actas._item_configuracion', [
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Aprobados cantidad', 'variable' => 'aprobados.cantidad'])
+                    @include('certificados::app.actas._item_configuracion', [
                         'nombre' => 'Aprobados porcentaje',
                         'variable' => 'aprobados.porcentaje',
                     ])
-                    @include('certificaciones.actas._item_configuracion', [
+                    @include('certificados::app.actas._item_configuracion', [
                         'nombre' => 'Desaprobados cantidad',
                         'variable' => 'desaprobados.cantidad',
                     ])
-                    @include('certificaciones.actas._item_configuracion', [
+                    @include('certificados::app.actas._item_configuracion', [
                         'nombre' => 'Desaprobados porcentaje',
                         'variable' => 'desaprobados.porcentaje',
                     ])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Día', 'variable' => 'fecha.dia'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Mes', 'variable' => 'fecha.mes'])
-                    @include('certificaciones.actas._item_configuracion', ['nombre' => 'Año', 'variable' => 'fecha.anio'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Día', 'variable' => 'fecha.dia'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Mes', 'variable' => 'fecha.mes'])
+                    @include('certificados::app.actas._item_configuracion', ['nombre' => 'Año', 'variable' => 'fecha.anio'])
                 </div>
                 <div class="col-12 col-sm-6 row q-col-gutter-xs">
-                    <iframe :src="'/escuelas/actas/161110?rand=' + random" width="100%" frameborder="0"></iframe>
+                    <iframe :src="'/certificaciones/escuelas/actas/161110?rand=' + random" width="100%" frameborder="0"></iframe>
                 </div>
             </div>
         </q-card-section>
@@ -205,7 +205,7 @@
             methods: {
                 obtenerDatos: function() {
                     this.loading = true;
-                    this.$http.get('/escuelas/actas/configuracion/datos').then(function(response) {
+                    this.$http.get('/certificaciones/escuelas/actas/configuracion/datos').then(function(response) {
 
                         this.c.escuela.x = response.data.escuela.x;
                         this.c.escuela.y = response.data.escuela.y;
@@ -271,7 +271,7 @@
                 },
                 guardarDatos: function() {
                     this.loading = true;
-                    this.$http.post('/escuelas/actas/configuracion/datos', this.c).then(function(response) {
+                    this.$http.post('/certificaciones/escuelas/actas/configuracion/datos', this.c).then(function(response) {
                         this.cursos = response.data.cursos;
                         this.random = Math.random();
                         this.loading = false;

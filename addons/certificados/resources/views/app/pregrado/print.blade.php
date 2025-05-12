@@ -46,7 +46,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($cursos->primera_mitad as $curso)
+                    @foreach($cursos['primera_mitad'] as $curso)
                         <tr>
                             <td class="text-center">{{$curso->curso}}</td>
                             <td  style="width: 500px !important">{{$curso->nombre}} <small class="text-muted" style="font-size: 7px; white-space: normal  !important">{{$curso->descripcion}}</small></td>
@@ -76,7 +76,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($cursos->segunda_mitad as $curso)
+                    @foreach($cursos['segunda_mitad'] as $curso)
                         <tr>
                             <td class="text-center">{{$curso->curso}}</td>
                             <td  style="width: 500px !important">{{$curso->nombre}} <small class="text-muted" style="font-size: 7px; white-space: normal  !important">{{$curso->descripcion}}</small></td>

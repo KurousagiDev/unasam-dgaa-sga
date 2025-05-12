@@ -1,35 +1,51 @@
 <?php
 
-namespace App\Http\Controllers\Web\Certificados;
+namespace Certificados\Http\Controllers;
 
-use App\Models\Posgrado\Alumno;
-use App\Models\Posgrado\Persona;
-use App\Models\Certificados\Certificado;
+use App\Alumno;
+use Certificados\Models\Certificado;
 use Carbon\Carbon;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Helpers\NumerosEnLetras;
-use PDF;
+use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Illuminate\Http\Request;
 
-use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+/**
+ * Controlador para gestionar los certificados de posgrado
+ */
 class PosgradoController extends Controller
 {
-
+    /**
+     * Obtiene todos los certificados de posgrado del año 2025
+     * 
+     * @return \Illuminate\View\View Vista que muestra la lista de certificados
+     */
     public function getAll()
     {
         $certificados = Certificado::where('tipo','posgrado_2025')->latest()->get();
-        return view('certificaciones.posgrado.all', compact('certificados'));
-
+        return view('certificados::app.posgrado.all', compact('certificados'));
     }
 
+    /**
+     * Obtiene los años disponibles para los certificados de posgrado
+     * 
+     * @return array Array con los años disponibles y el año actual configurado
+     */
     public function getAnios()
     {
         $anios = Certificado::where('nivel','posgrado')->select('anio')->distinct('anio')->orderBy('anio')->get()->pluck('anio');
         $anio = config('settings.anio');
         return compact('anios', 'anio');
     }
+
+    /**
+     * Obtiene los certificados de posgrado filtrados por año
+     * 
+     * @param Request $request Solicitud HTTP que contiene el año a filtrar
+     * @return array Array con los certificados encontrados
+     */
     public function getCertificados(Request $request)
     {
         $certificados = Certificado::where('nivel','posgrado')->where('anio', $request->get('anio'))
@@ -37,9 +53,15 @@ class PosgradoController extends Controller
         return compact('certificados');
     }
 
+    /**
+     * Muestra la página principal de búsqueda de alumnos de posgrado
+     * 
+     * @param Request $request Solicitud HTTP que puede contener criterios de búsqueda
+     * @return \Illuminate\View\View Vista con los resultados de la búsqueda
+     * @throws \Illuminate\Validation\ValidationException Si el criterio de búsqueda es menor a 4 caracteres
+     */
     public function index(Request $request)
     {
-
         $this->validate($request, [
             'q' => 'min:4'
         ]);
@@ -67,10 +89,15 @@ class PosgradoController extends Controller
             $time = number_format(($time / 1000), 2);
         }
 
-
-        return view('certificaciones.posgrado.index', compact('criterio', 'resultados', 'activos'));
+        return view('certificados::app.posgrado.index', compact('criterio', 'resultados', 'activos'));
     }
 
+    /**
+     * Muestra la vista detallada de un alumno de posgrado con sus cursos y notas
+     * 
+     * @param Alumno $alumno Modelo del alumno a mostrar
+     * @return \Illuminate\View\View Vista con los detalles del alumno
+     */
     public function show(Alumno $alumno)
     {
         $numero = Certificado::where('tipo', 'posgrado_2025')->max('numero') + 1;
@@ -94,11 +121,16 @@ class PosgradoController extends Controller
             'promedio_ponderado' => $cursos->where('condicion', 'A')->sum('valor')/($cursos->where('condicion', 'A')->sum('numero_creditos')>0?$cursos->where('condicion', 'A')->sum('numero_creditos'):1)
         ];
 
-        return view('certificaciones.posgrado.show', compact('alumno', 'cursos', 'numero', 'resumen'));
- /*       return PDF::loadView('certificaciones.posgrado.show', compact('alumno', 'cursos', 'numero'))
-            ->setOption('margin-bottom', '5')->setPaper('A4')->stream();*/
+        return view('certificados::app.posgrado.show', compact('alumno', 'cursos', 'numero', 'resumen'));
     }
 
+    /**
+     * Genera e imprime el certificado de posgrado para un alumno
+     * 
+     * @param Alumno $alumno Modelo del alumno
+     * @param Request $request Solicitud HTTP que contiene el número de certificado
+     * @return \Barryvdh\Snappy\Pdf\Pdf PDF del certificado generado
+     */
     public function imprimir(Alumno $alumno, Request $request)
     {
         $numero = $request->get('numero');
@@ -123,8 +155,6 @@ class PosgradoController extends Controller
             'promedio_ponderado' => $cursos->where('condicion', 'A')->sum('valor')/($cursos->where('condicion', 'A')->sum('numero_creditos')>0?$cursos->where('condicion', 'A')->sum('numero_creditos'):1)
         ];
 
-
-
         $certificado = new Certificado();
         $certificado->alumno_id = $alumno->id;
         $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
@@ -135,20 +165,30 @@ class PosgradoController extends Controller
         $certificado->cursos = $cursos->count();
         $certificado->save();
 
-        $pdf = PDF::loadView('certificaciones.posgrado.print', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all', 'resumen'))
+        $pdf = PDF::loadView('certificados::app.posgrado.print', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all', 'resumen'))
             ->setOption('margin-bottom', '5')->setPaper('A4');
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
 
         return $pdf->stream();
     }
 
+    /**
+     * Elimina un certificado de posgrado
+     * 
+     * @param Certificado $certificado Modelo del certificado a eliminar
+     * @return void
+     */
     public function destroy(Certificado $certificado)
     {
         $certificado->delete();
-
-        //return back();
     }
 
+    /**
+     * Redirige a la vista del PDF del certificado
+     * 
+     * @param Certificado $certificado Modelo del certificado a visualizar
+     * @return \Illuminate\Http\RedirectResponse Redirección al archivo PDF
+     */
     public function view(Certificado $certificado)
     {
         return redirect('/res/certificados/' . $certificado->uuid . '.pdf');

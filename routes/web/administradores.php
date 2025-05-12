@@ -68,17 +68,3 @@ Route::get('reportes/rci', 'Reportes\RciController@index');
 Route::post('reportes/rci', 'Reportes\RciController@printRci')->name('reportes.rci');
 
 
-/** Impresión de actas */
-
-Route::group(['middleware' => ['auth:admin']], function () {
-    Route::get('escuelas/actas', 'Web\Escuela\ActasController@index')->name('escuela.actas.index');
-    Route::get('escuelas/actas/configuracion', 'Web\Escuela\ActasController@configuracion')->name('escuela.actas.configuracion');
-    Route::get('escuelas/actas/configuracion/datos', 'Web\Escuela\ActasController@configuracionDatos')->name('escuela.actas.configuracion.datos');
-    Route::post('escuelas/actas/configuracion/datos', 'Web\Escuela\ActasController@configuracionDatosStore')->name('escuela.actas.configuracion.store');
-    Route::get('escuelas/actas/datos', 'Web\Escuela\ActasController@datos')->name('escuela.actas.datos');
-    Route::get('escuelas/actas/escuelas', 'Web\Escuela\ActasController@escuelas')->name('escuela.actas.escuelas');
-    Route::get('escuelas/{escuela}/actas/maestro', 'Web\Escuela\ActasController@maestro')->name('escuela.actas.maestro');
-    Route::get('escuelas/{escuela}/actas/cursos', 'Web\Escuela\ActasController@cursos')->name('escuela.actas.cursos');
-    Route::get('escuelas/{escuela}/actas/imprimir', 'Web\Escuela\ActasController@imprimir')->name('escuela.actas.imprimir');
-    Route::get('escuelas/actas/{carga}', 'Web\Escuela\ActasController@imprimirIndividual')->name('escuela.actas.imprimirIndividual');
-});

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Certificados;
+namespace Certificados\Models;
 
 use App\Models\Posgrado\Alumno;
 use Carbon\Carbon;

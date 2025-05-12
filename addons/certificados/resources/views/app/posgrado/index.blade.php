@@ -1,4 +1,4 @@
-@extends('layouts.certificados.app')
+@extends('certificados::layouts.app')
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>

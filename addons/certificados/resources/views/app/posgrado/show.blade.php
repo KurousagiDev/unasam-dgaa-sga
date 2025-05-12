@@ -1,4 +1,4 @@
-@extends('layouts.certificados.app')
+@extends('certificados::layouts.app')
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>
@@ -11,7 +11,7 @@
     <q-card>
         <q-card-actions align="end">
             <q-input outlined name="numero" v-model="numero"></q-input>
-            <q-btn type="a" :href="'/certificaciones/alumnos/{{$alumno->id}}/posgrado/imprimir?numero='+numero" label="Emitir certificado" color="primary" flat icon="print"></q-btn>
+            <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{$alumno->id}}/posgrado/imprimir?numero='+numero" label="Emitir certificado" color="primary" flat icon="print"></q-btn>
         </q-card-actions>
         <q-separator></q-separator>
         <q-card-section>
@@ -80,6 +80,7 @@
             el: '#app',
             data: {
                 activo: true,
+                loading: false,
                 numero: '{{$numero}}'
             },
             mounted: function(){

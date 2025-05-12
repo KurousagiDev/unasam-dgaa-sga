@@ -187,7 +187,7 @@ return [
 
         ComunidadesCampesinas\ComunidadesCampesinasServiceProvider::class,
         PlanEstudios\PlanEstudiosServiceProvider::class,
-
+        Certificados\CertificadosServiceProvider::class,
     ],
 
     /*

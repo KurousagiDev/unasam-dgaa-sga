@@ -48,6 +48,7 @@
             "PlanEstudios\\": "addons/plan_estudios/",
             "Tramites\\": "addons/tramites/",
             "Auditoria\\": "addons/auditoria/",
+            "Certificados\\": "addons/certificados/",
             "Helpers\\": "helpers/"
         },
         "files": [

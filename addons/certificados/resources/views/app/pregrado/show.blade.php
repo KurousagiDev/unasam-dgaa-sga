@@ -1,4 +1,4 @@
-@extends('layouts.certificados.app')
+@extends('certificados::layouts.app')
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>
@@ -11,10 +11,10 @@
     <q-card>
         <q-card-actions align="end">
             <q-input outlined name="numero" v-model="numero"></q-input>
-            <q-btn type="a" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?numero=' + numero + '&con_equivalencias=' + con_equivalencias" label="Emitir certificado"
+            <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?numero=' + numero + '&con_equivalencias=' + con_equivalencias" label="Emitir certificado"
                    color="primary" flat icon="print"></q-btn>
             <q-space></q-space>
-            <q-btn type="a" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?con_horas=1&numero=' + numero + '&con_equivalencias=' + con_equivalencias"
+            <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?con_horas=1&numero=' + numero + '&con_equivalencias=' + con_equivalencias"
                    label="Emitir certificado con horas" color="primary" flat icon="print"></q-btn>
             <q-checkbox v-model="con_equivalencias" label="Con equivalencias" color="primary" class="q-ma-sm"></q-checkbox>
         </q-card-actions>
@@ -86,6 +86,7 @@
             data: {
                 con_equivalencias: false,
                 activo: true,
+                loading: false,
                 numero: '{{ $numero }}'
             },
             mounted: function() {}
