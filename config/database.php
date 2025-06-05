@@ -122,12 +122,11 @@ return [
             'database' => env('DB_DATABASE_MSSQL', 'forge'),
             'username' => env('DB_USERNAME_MSSQL', 'forge'),
             'password' => env('DB_PASSWORD_MSSQL', ''),
-'port' => '1433',
-          //  'collation' => 'Modern_Spanish_CI_AS',
-           'charset' => 'utf8',
-           // 'charset' => 'latin1',
+            'port' => '1433',
+            //  'collation' => 'Modern_Spanish_CI_AS',
+            'charset' => 'utf8',
+            // 'charset' => 'latin1',
             'prefix' => '',
-            
         ],
         'sqlsrv_cap' => [
             'driver' => 'sqlsrv',
@@ -135,13 +134,13 @@ return [
             'database' => env('DB_DATABASE2_MSSQL', 'forge'),
             'username' => env('DB_USERNAME2_MSSQL', 'forge'),
             'password' => env('DB_PASSWORD2_MSSQL', ''),
-          //  'collation' => 'Modern_Spanish_CI_AS',
-           'charset' => 'utf8',
-           // 'charset' => 'latin1',
+            //  'collation' => 'Modern_Spanish_CI_AS',
+            'charset' => 'utf8',
+            // 'charset' => 'latin1',
             'prefix' => '',
         ],
 
-        
+
         /* Integracion V1 **/
         'admision' => [
             'driver' => 'mysql',

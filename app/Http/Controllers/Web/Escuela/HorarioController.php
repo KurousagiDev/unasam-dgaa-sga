@@ -174,44 +174,58 @@ class HorarioController extends Controller
         $semestre =  $this->inicializarSemestre($request);
         $semestre = Semestre::findOrFail($semestre);
         $escuelas = Escuela::where('activo', 1)->get();
+  
         foreach ($escuelas as $escuela) {
-            $escuela->ciclos = [];
-
-
-            $curricula = $this->asignarVariable('curricula', $escuela->curricula(true)->firstOrFail()->Curricula, $request);
-            $ciclo = $request->has('ciclo') ? $request->get('ciclo') : 'All';
-            $escuela->ciclos_nombres = [$ciclo];
-            if ($ciclo == 'All') {
-                $escuela->ciclos_nombres = Ciclo::where('Ciclo', 'not like', 'E%')->pluck('Ciclo');
-            }
-            $escuela->ciclos = collect([]);
-            foreach ($escuela->ciclos_nombres as $ciclo) {
-                $secciones = DB::connection('sqlsrv')->select('EXEC kw_horario_listar_secciones ?,?,?,?,?', [
-                    '01', $semestre->Semestre, $escuela->getId(), $curricula, $ciclo
-                ]);
-
-                $horarios = collect([]);
-
-                foreach ($secciones as $seccion) {
-                    $binds = [
-                        '01', $semestre->Semestre, $escuela->getId(), $ciclo, $seccion->seccion, $curricula
-                    ];
-                    $cabecera = DB::connection('sqlsrv')->select('EXEC kw_horario_ciclo_cabecera ?,?,?,?,?,?', $binds);
-
-                    $cuerpo = DB::connection('sqlsrv')->select('EXEC kw_horario_ciclo_cuerpo ?,?,?,?,?,?', $binds);
-                    $horarios->push([
-                        'cabecera' => $cabecera,
-                        'cuerpo' => $cuerpo,
-                        'seccion' => $seccion->seccion
-                    ]);
+            $escuela->curriculas = collect();
+            $curriculas = CargaLectiva::where('Semestre', $semestre->Semestre)->where('Escuela', $escuela->escuela_id)->pluck('Curricula')->unique()->values();
+            foreach ($curriculas as $curricula) {
+                $ciclo = $request->has('ciclo') ? $request->get('ciclo') : 'All';
+                $escuela->ciclos_nombres = [$ciclo];
+                if ($ciclo == 'All') {
+                    $escuela->ciclos_nombres = Ciclo::where('Ciclo', 'not like', 'E%')->whereIn('Ciclo', ['I','II','III','IV'])->pluck('Ciclo');
                 }
-                $escuela->ciclos->push([
-                    'horarios' => $horarios,
-                    'ciclo' => $ciclo,
-                ]);
+                $escuela->curricula = $curricula;
+                $escuela->ciclos_new = collect([]);
+                
+                foreach ($escuela->ciclos_nombres as $ciclo) {
+                    $ciclo = trim($ciclo);
+                    $secciones = DB::connection('sqlsrv')->select('EXEC kw_horario_listar_secciones ?,?,?,?,?', [
+                        '01', $semestre->Semestre, $escuela->getId(), $curricula, $ciclo
+                    ]);
+                    $horarios = collect([]);
+
+                    foreach ($secciones as $seccion) {
+                        $binds = [
+                            '01', $semestre->Semestre, $escuela->getId(), $ciclo, $seccion->seccion, $curricula
+                        ];
+                        $cabecera = DB::connection('sqlsrv')->select('EXEC kw_horario_ciclo_cabecera ?,?,?,?,?,?', $binds);
+
+                        $cuerpo = DB::connection('sqlsrv')->select('EXEC kw_horario_ciclo_cuerpo ?,?,?,?,?,?', $binds);
+                        $horarios->push([
+                            'cabecera' => $cabecera,
+                            'cuerpo' => $cuerpo,
+                            'seccion' => $seccion->seccion
+                        ]);
+                    }
+
+                    $escuela->ciclos_new->push(
+                        [
+                        'horarios' => $horarios,
+                        'ciclo' => $ciclo,
+                        'curricula' => $curricula
+                        ]
+                    );
+                }
+            
+                $escuela->curriculas->push(
+                    [
+                    'curricula' => $escuela->curricula,
+                    'ciclos_new' => $escuela->ciclos_new
+                    ]
+                );
             }
         }
-
+        
         // return view('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'));
         return PDF::loadView('app.horario.show_all', compact('semestre', 'secciones', 'escuelas', 'curricula'))
             ->setOption('footer-center', 'P-[page]')->stream('Horario - Todo.pdf');

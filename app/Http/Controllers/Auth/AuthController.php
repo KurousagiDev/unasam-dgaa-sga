@@ -219,6 +219,7 @@ class AuthController extends Controller
         curl_close($ch);
 
         if ($httpCode != 200) {
+            dd($response);
             dd('Not ok');
         }
 

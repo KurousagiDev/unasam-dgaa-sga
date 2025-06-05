@@ -11,7 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
 {
-
+    protected $connection = 'mysql';
     protected $keyType = 'string';
     /**
      * The attributes that are mass assignable.

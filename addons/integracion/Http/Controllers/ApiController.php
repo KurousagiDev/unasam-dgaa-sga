@@ -9,7 +9,7 @@ use App\Facultad;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Sga\Egresado;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class ApiController extends Controller
 {
@@ -17,7 +17,8 @@ class ApiController extends Controller
     public function index(Request $request)
     {
         return view('integracion::pages.index');
-    }    public function monitoreo(Request $request)
+    }
+    public function monitoreo(Request $request)
     {
         return view('integracion::pages.monitoreo');
     }
@@ -74,5 +75,49 @@ class ApiController extends Controller
     public function egresado($egresado, Request $request)
     {
         return Egresado::with('alumno')->where('alumno_id', $egresado)->first();
+    }
+
+    public function cargas(Escuela $escuela, $semestre, Request $request)
+    {
+
+        $cargas = DB::connection('sqlsrv')->table('CursoProgramado')
+            ->join('Curso', function ($q) {
+                return $q->on('CursoProgramado.Curso', '=', 'Curso.Curso')
+                    ->on('CursoProgramado.Escuela', '=', 'Curso.Escuela')
+                    ->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
+            })
+            ->join('Escuela', 'CursoProgramado.Escuela', '=', 'Escuela.Escuela')
+            ->join('Trabajador', 'CursoProgramado.TrabajadorTeoria', '=', 'Trabajador.Trabajador')
+            ->where('CursoProgramado.Escuela', $escuela->escuela_id)
+            ->where('CursoProgramado.Semestre', $semestre)
+            ->select(
+                'Curso.id as id',
+                'Curso.id as curso_id',
+                'Curso.Curso as codigo',
+                'Curso.Nombre as curso',
+                'Curso.NumeroCreditos as creditos',
+                'Curso.HorasTeoria as horas_teoria',
+                'Curso.HorasPractica as horas_practica',
+                'Escuela.Descripcion as escuela',
+                DB::raw("CONCAT(Curso.Ciclo, ' - ', Curso.Nombre, ' (Cur. ', Curso.Curricula, ')') as nombre")
+            )->distinct()->get();
+      
+
+
+        return $cargas;
+    }
+
+    public function matriculadosCodigos(Escuela $escuela, $semestre, Request $request)
+    {
+        $codigos = DB::connection('sqlsrv')->table('Rendimiento')
+        ->where('Escuela', $escuela->escuela_id)
+        ->where('Semestre', $semestre)
+        ->select('Rendimiento.Alumno as alumno_id')
+        ->select('Rendimiento.Alumno as codigo')
+        ->select('Rendimiento.Alumno as id')
+        ->distinct()
+        ->get();
+
+        return $codigos;
     }
 }

@@ -41,12 +41,10 @@
         <h5 class="m-0">Ingresar con</h5>
 
         <!-- Social media buttons -->
-        <div  data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="En proceso de migración" class="ms-3">
-            <button disabled href="/auth/login"  class="btn btn-outline-secondary" type="button" >
-                <img src="/images/logo.png" alt="" class="me-2" height="20px">
-                <span>Sistema Integrado de Acceso</span>
-            </button>
-        </div>
+        <a href="/auth/login"  class="btn btn-outline-secondary" type="button" >
+            <img src="/images/logo.png" alt="" class="me-2" height="20px">
+            <span>Sistema Integrado de Acceso</span>
+        </a>
         <!-- END : Social media buttons -->
 
     </div>

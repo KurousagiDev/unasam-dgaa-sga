@@ -26,6 +26,8 @@ Route::group(['prefix' => 'api', 'as' => 'api.', 'middleware' => ['api_all']], f
    Route::get('facultades/{facultad}', 'ApiController@facultad')->name('facultad');
    Route::get('curriculas', 'ApiController@curriculas')->name('curriculas');
    Route::get('curriculas/{escuela}/{curricula}', 'ApiController@curricula')->name('curricula');
+   Route::get('cargas/{escuela}/{semestre}', 'ApiController@cargas')->name('cargas');
+   Route::get('matriculados/{escuela}/{semestre}/codigos', 'ApiController@matriculadosCodigos')->name('matriculados_codigos');
  
    Route::get('dbu/matriculados/{semestre}', 'Especificos\DbuController@matriculados')->name('dbu.matriculados');
    Route::get('dbu/matriculados/{semestre}/escuelas/{escuela}', 'Especificos\DbuController@matriculadosEscuela')->name('dbu.matriculados_escuela');
@@ -40,4 +42,7 @@ Route::group(['prefix' => 'api', 'as' => 'api.', 'middleware' => ['api_all']], f
    Route::get('egresados/semestres/{semestre}', 'Especificos\EgresadosController@matriculados')->name('egresados.matriculados');
    Route::get('egresados/semestres/{semestre}/escuelas/{escuela}', 'Especificos\EgresadosController@matriculadosEscuela')->name('egresados.matriculados_escuela');
    Route::get('egresados/escuelas/{escuela}', 'Especificos\EgresadosController@matriculadosSoloEscuela')->name('egresados.matriculadosSoloEscuela');
+
+
+
 });

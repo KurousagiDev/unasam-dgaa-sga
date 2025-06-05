@@ -48,6 +48,16 @@ require 'web/reportes.php';
  * Trabajadores.
  */
 
+ Route::get('/testsql', function () {
+    try {
+        $pdo = DB::connection('sqlsrv')->getPdo();
+        dd("Connected using pdo_sqlsrv!", $pdo);
+    } catch (\Exception $e) {
+        dd($e->getMessage(), $e->getTraceAsString());
+    }
+});
+
+
 Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
     Route::resource('trabajador', 'TrabajadorController');
     Route::resource('carga', 'Web\Departamento\CargaController');

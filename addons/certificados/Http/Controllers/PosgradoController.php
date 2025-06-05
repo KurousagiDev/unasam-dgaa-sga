@@ -2,7 +2,7 @@
 
 namespace Certificados\Http\Controllers;
 
-use App\Alumno;
+use App\Models\Posgrado\Alumno;
 use Certificados\Models\Certificado;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
