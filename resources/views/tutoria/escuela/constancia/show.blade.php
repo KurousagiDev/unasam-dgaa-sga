@@ -12,14 +12,10 @@
         </div>
         <div class="row" style="margin-top: 150px">
             <div class="col-xs-10 col-xs-offset-1">
-                <p> La (el) Docente de la Escuela Profesional de <b>{{$escuela->nombre}}</b> de la Facultad
-                    de <b>{{$escuela->facultad->nombre}}</b> que suscribe.</p>
+                <p> El (la) Docente de la Escuela Profesional de <strong>{{$escuela->nombre}}</strong> de la Facultad de <strong>{{$escuela->facultad->nombre}}</strong> que suscribe.</p>
                 <p><b>HACE CONSTAR:</b></p>
-                <p>Que, la (el) estudiante <b>{{$tutorado->alumno->NombreCompleto}}</b>, con
-                    código <b>{{$tutorado->alumno->codigo}}</b>; ha recibido
-                    <b>{{$tutorado->seguimientos()->count()}}</b>
-                    sesiones de tutoría universtaria en el semestre <b>{{$tutorado->tutor->semestre}}</b>.</p>
-                <p>Se expide la presente a solicitud de la interesada(o).</p>
+                <p>Que, el (la) estudiante <b>{{$tutorado->alumno->NombreCompleto}}</b>, con código <b>{{$tutorado->alumno->codigo}}</b>; ha recibido <b>{{$tutorado->seguimientos()->count()}}</b> sesión(es) de tutoría universtaria en el semestre <b>{{$tutorado->tutor->semestre}}</b>.</p>
+                <p>Se expide la presente a solicitud del interesado(a).</p>
             </div>
         </div>
         <div class="row" style="margin-top: 150px">
@@ -53,7 +49,7 @@
     <style>
         p {
             font-size: 22px;
-            font-weight: 300 !important;
+            font-weight: 400 !important;
             text-align: justify;
         }
 

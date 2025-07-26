@@ -459,7 +459,7 @@ class TrabajadorNotaController extends Controller
                         'valor' => $variable['valor'],
                         'created_at' => Carbon::now(),
                         'batch' => $batch,
-                        'device' => $request->cookie('laravel_device') ?: 'Not set',
+                        'device' => $request->cookie('laravel_device_new') ?: 'Not set',
                         'ip' => $request->ip()
                     ]);
                 }
@@ -492,7 +492,7 @@ class TrabajadorNotaController extends Controller
                         'valor' => $nota['valor'],
                         'created_at' => Carbon::now(),
                         'batch' => $batch,
-                        'device' => $request->cookie('laravel_device') ?: 'Not set',
+                        'device' => $request->cookie('laravel_device_new') ?: 'Not set',
                         'ip' => $request->ip()
                     ]);
                 }

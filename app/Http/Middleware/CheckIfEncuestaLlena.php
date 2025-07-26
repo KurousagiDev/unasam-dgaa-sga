@@ -29,9 +29,10 @@ class CheckIfEncuestaLlena {
     public function handle($request, Closure $next)
     {
         if (guard() == 'docente') {
-          /*  if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 51)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 52)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
+            /* 
             $opinion = OpinionSgaDocente::where('trabajador_id', user()->getId())->first();
             if (!$opinion) {
                 return redirect(route('evaluaciones.opinionsga.docentes.create'));
@@ -54,6 +55,10 @@ class CheckIfEncuestaLlena {
             return $next($request);
         }
         if (guard() == 'alumno') {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 57)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }  
+
             /*
             if (user()->rendimientos(config('settings.semestre'))->count() > 0) {
                 if (user()->fichas->where('semestre', config('settings.semestre'))->count() == 0){

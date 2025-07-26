@@ -4,6 +4,36 @@
 @section('content')
     <div class="fixed-fluid" id="app" data-target="#app">
         <div class="fluid">
+            @if(guard() == 'docente')
+                <div class="col-md-12">
+                    <div class="panel panel-bordered-danger">
+                        <div class="panel-body" style="background: linear-gradient(45deg, #dc3545, #e57373); color: white; text-align: center;">
+                            <div style="padding: 20px;">
+                                <i class="fa fa-exclamation-triangle fa-3x" style="color: #fff200; margin-bottom: 15px;"></i>
+                                <h1 style="color: white; font-weight: bold; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                                    🚨 AVISO IMPORTANTE 🚨
+                                </h1>
+                                <h2 style="color: white; margin-bottom: 15px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+                                    EXTENSIÓN DE FECHAS DE INGRESO DE NOTAS Y VALIDACIÓN
+                                </h2>
+                                <div style="background-color: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 20px 0;">
+                                    <h3 style="color: #fff200; font-weight: bold; margin-bottom: 10px;">
+                                        📅 NUEVA FECHA LÍMITE:
+                                    </h3>
+                                    <h2 style="color: white; font-size: 2.5em; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">
+                                        27/07/2025 - 23:59
+                                    </h2>
+                                </div>
+                                <div style="background-color: rgba(255,255,255,0.1); padding: 10px; border-radius: 5px; border: 2px dashed white;">
+                                    <p style="margin: 0; font-weight: bold;">
+                                        📢 TODOS LOS DOCENTES deben completar el ingreso y validación de notas antes de la fecha límite
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
             {{--}}
             <div class="col-md-12">
                 <div class="panel panel-bordered-primary">

@@ -65,6 +65,10 @@ class HomeController extends Controller
         }
 
         if (guard() == 'alumno') {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 57)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }  
+            
 /*
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 55)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
@@ -88,6 +92,9 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 52)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
            /*  if (config('settings')->pedir_ficha) {
                 if (Docente::where('trabajador', user()->Trabajador)->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
                     return redirect(route('trabajador.docente.create', user()->Trabajador));

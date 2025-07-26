@@ -6,18 +6,21 @@ use App\Escuela;
 use App\Models\Maestros\Semestre;
 use App\Trabajador;
 use App\User;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use App\Alumno;
 use Validator;
 use Redirect;
 use App\Http\Controllers\Controller;
 use Carbon\Carbon;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Http;
 use Illuminate\Http\Request;
 use Faker\Provider\Uuid;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cookie;
 
 class AuthController extends Controller
 {
@@ -36,17 +39,17 @@ class AuthController extends Controller
      */
     public function showLoginForm(Request $request)
     {
-        if ($request->cookie('laravel_device')) {
+        if ($request->cookie('laravel_device_new')) {
             return view('auth.login');
         }
-        return response(view('auth.login'))->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
+        return response(view('auth.login'))->withCookie(cookie()->forever('laravel_device_new', Uuid::uuid()));
     }
     public function showLoginForm2(Request $request)
     {
-        if ($request->cookie('laravel_device')) {
+        if ($request->cookie('laravel_device_new')) {
             return view('auth.login2');
         }
-        return response(view('auth.login2'))->withCookie(cookie()->forever('laravel_device', Uuid::uuid()));
+        return response(view('auth.login2'))->withCookie(cookie()->forever('laravel_device_new', Uuid::uuid()));
     }
 
     /**
@@ -65,12 +68,20 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
+        // Implementar throttling custom
+        /*$key = $this->throttleKey($request);
+        
+        if ($this->hasTooManyLoginAttempts($request)) {
+            $this->fireLockoutEvent($request);
+            return $this->sendLockoutResponse($request);
+        }*/
+
         if ($request->get('tipoUsuario') == 1) {
             $auth = auth()->guard('alumno');
             Session::put('guard', 'alumno');
             $usuario = Alumno::where('puede_ingresar_al_sga', 1)
                 ->where(function ($q) use ($request) {
-                    return $q->where('alumno', $request->get('usuario'))->orWhere('codigo_alternativo', $request->get('usuario'));
+                    return $q->where('alumno', $request->get('usuario'))/*->orWhere('codigo_alternativo', $request->get('usuario'))*/;
                 })->first();
         } elseif ($request->get('tipoUsuario') == 2) {
             $auth = auth()->guard('docente');
@@ -88,14 +99,19 @@ class AuthController extends Controller
         Session::flash('tipoUsuario', $request->get('tipoUsuario'));
         
         if (is_null($usuario)) {
+            $this->incrementLoginAttempts($request);
             Session::flash('message', 'Error. No se encontró el usuario.');
             return redirect('login');
         }
         if (!Hash::check($request->get('password'), $usuario->getPassword())) {
+            $this->incrementLoginAttempts($request);
             // El hash coincide con el valor en texto plano
             Session::flash('message', 'Error. Credenciales incorrectas.');
             return redirect('login');
         }
+        
+        // Login exitoso - limpiar intentos
+        $this->clearLoginAttempts($request);
         
         if (!is_null($usuario)) {
             $auth->login($usuario, $request->get('remember') == 1);
@@ -104,7 +120,7 @@ class AuthController extends Controller
                 'usuario_id' => $usuario->getId(),
                 'usuario_type' => get_class($usuario),
                 'ip' => $request->ip(),
-                'cookie' => $request->cookie('laravel_device') ?: 'Not set',
+                'cookie' => $request->cookie('laravel_device_new') ?: 'Not set',
                 'nombre_usuario' => $usuario->getName(),
                 'cliente' => $request->header('User-Agent'),
                 'created_at' => Carbon::now()->toDateTimeString()
@@ -112,8 +128,9 @@ class AuthController extends Controller
 
             return redirect('/');
         }
+        
+        $this->incrementLoginAttempts($request);
         Session::flash('message', 'Error. No se pudo iniciar sesión.');
-
 
         return redirect('login');
     }
@@ -224,22 +241,23 @@ class AuthController extends Controller
         }
 
         $usuario = json_decode($response, true);
-
+        
 
        // $usuario = $response->json('sga');
         $usuario = $usuario['sga'];
+     
+
+        $user = Trabajador::where('Dni', $usuario)->first();
+        if (!!$user) {
+            $this->loginUser($user, 'docente', $request);
+            return redirect('/');
+        }
 
         $user = Alumno::where('puede_ingresar_al_sga', 1)->where(function ($q) use ($usuario) {
             return $q->where('alumno', $usuario)->orWhere('codigo_alternativo', $usuario);
         })->first();
         if (!!$user) {
             $this->loginUser($user, 'alumno', $request);
-            return redirect('/');
-        }
-
-        $user = Trabajador::where('Dni', $usuario)->first();
-        if (!!$user) {
-            $this->loginUser($user, 'docente', $request);
             return redirect('/');
         }
 
@@ -262,11 +280,94 @@ class AuthController extends Controller
             'usuario_id' => $usuario->getId(),
             'usuario_type' => get_class($usuario),
             'ip' => $request->ip(),
-            'cookie' => $request->cookie('laravel_device') ?: 'Not set',
+            'cookie' => $request->cookie('laravel_device_new') ?: 'Not set2',
             'nombre_usuario' => $usuario->getName(),
-            'cliente' => $request->header('User-Agent'),
+            'cliente' => $request->header('User-Agent') . '--SIA',
             'created_at' => Carbon::now()->toDateTimeString()
         ]);
     }
 
+    /**
+     * Get the throttle key for the given request.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return string
+     */
+    protected function throttleKey(Request $request)
+    {
+        return strtolower($request->input('usuario')).'|'.$request->ip();
+    }
+
+    /**
+     * Determine if the user has too many failed login attempts.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return bool
+     */
+    protected function hasTooManyLoginAttempts(Request $request)
+    {
+        return Cache::has($this->throttleKey($request));
+    }
+
+    /**
+     * Increment the login attempts for the user.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return void
+     */
+    protected function incrementLoginAttempts(Request $request)
+    {
+        $key = $this->throttleKey($request);
+        $attempts = Cache::get($key, 0) + 1;
+        
+        if ($attempts >= 5) {
+            // Bloquear por 15 minutos después de 5 intentos fallidos
+            Cache::put($key, $attempts, 15);
+        } else {
+            // Mantener el contador por 5 minutos
+            Cache::put($key, $attempts, 5);
+        }
+    }
+
+    /**
+     * Clear the login locks for the given user credentials.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return void
+     */
+    protected function clearLoginAttempts(Request $request)
+    {
+        Cache::forget($this->throttleKey($request));
+    }
+
+    /**
+     * Fire an event when a lockout occurs.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return void
+     */
+    protected function fireLockoutEvent(Request $request)
+    {
+        // Opcional: registrar evento de bloqueo
+        \Log::warning('Usuario bloqueado por demasiados intentos de login', [
+            'ip' => $request->ip(),
+            'usuario' => $request->input('usuario'),
+            'tiempo' => now()
+        ]);
+    }
+
+    /**
+     * Redirect the user after determining they are locked out.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    protected function sendLockoutResponse(Request $request)
+    {
+        $seconds = Cache::get($this->throttleKey($request), 0) >= 5 ? 900 : 300; // 15 min o 5 min
+        
+        Session::flash('message', 'Demasiados intentos de login fallidos. Intente nuevamente en ' . ($seconds / 60) . ' minutos.');
+        
+        return redirect('login');
+    }
 }

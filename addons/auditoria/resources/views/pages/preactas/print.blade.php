@@ -17,7 +17,7 @@
                 </div>
                 <div class="col-xs-4 text-center">
                     <h1 class="mar-no">
-                        {{ $c++ }}. Código de iteración: {{ $notas['batch'] }}
+                        {{ $c++ }}. Código de iteración: {{ $notas['batch'] }} <small>({{ $notas['batch_original'] }})</small>
                     </h1>
                 </div>
                 <div class="col-xs-4 pull-right">

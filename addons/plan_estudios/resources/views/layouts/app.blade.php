@@ -22,6 +22,7 @@
 
     <link href="{{asset('css/plan_estudios/keen.css')}}" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="https://unpkg.com/vue-select@3.0.0/dist/vue-select.css">
+    @yield('css')
 </head>
 
 <body>

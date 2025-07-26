@@ -34,7 +34,9 @@ Route::get('password/reset', ['as' => 'auth.password.reset', 'uses' => 'Auth\Pas
 Route::post('password/reset', ['as' => 'auth.password.reset', 'uses' => 'Auth\PasswordController@saveFirstChange']);
 
 Route::get('password/{user}/reset', ['as' => 'auth.password.reset_user', 'uses' => 'Auth\PasswordController@firstChangeUser']);
+Route::get('password/{user}/reset/new', ['as' => 'auth.password.reset_user_new', 'uses' => 'Auth\PasswordController@firstChangeNewUser']);
 Route::post('password/{user}/reset', ['as' => 'auth.password.reset_user', 'uses' => 'Auth\PasswordController@saveFirstChangeUser']);
+Route::post('password/{user}/reset/new', ['as' => 'auth.password.reset_user_new', 'uses' => 'Auth\PasswordController@saveFirstChangeNewUser']);
 
 /**
  * Rutas generales sin autentificación.
@@ -79,6 +81,7 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::resource('reforzamiento.horario', 'Web\Reforzamiento\HorarioController');*/
     //
 });
+Route::get('plancurricular/all', 'PlanCurricularController@all');
 
 Route::resource('escuela.plancurricular', 'PlanCurricularController');
 

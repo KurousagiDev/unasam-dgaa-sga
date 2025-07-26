@@ -68,6 +68,7 @@ class PreactasController extends Controller
             $usuarios = collect($usuarios)->pluck('nombre')->implode('nombre');
             $new_notas[$batch] = [
                 'batch' => $batch,
+                'batch_original' => $n->first()->batch,
                 'fecha_min' => $n->min('created_at'),
                 'fecha_max' => $n->max('created_at'),
                 'usuarios' => $usuarios,

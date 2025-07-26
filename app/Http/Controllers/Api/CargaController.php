@@ -272,7 +272,7 @@ class CargaController extends Controller
             $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria'] ? $datos['TrabajadorTeoria'] : null;
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
             $datos['CuentaCarga'] = $datos['Dirigido'] ? '0' : '1';
-            $datos['device'] = $request->cookie('laravel_device') ?: 'Not set';
+            $datos['device'] = $request->cookie('laravel_device_new') ?: 'Not set';
             $carga->update($datos);
 
             CargaModificada::create([

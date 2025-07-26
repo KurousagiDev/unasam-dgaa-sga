@@ -12,7 +12,7 @@
 /**
  * Legajos docentes
  */
-Route::group(['middleware' => ['auth:admin,docente']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], function () {
     Route::resource('trabajador.notificaciones', 'Trabajador\NotificacionesController');
 
     Route::get('trabajador/{trabajador}/docente/{docente}/copy', 'TrabajadorDocenteController@copy')->name('trabajador.docente.copy');
@@ -32,7 +32,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 /**
  * Encuestas
  */
-Route::group(['middleware' => ['auth:admin,docente']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], function () {
     Route::get('trabajador/{trabajador}/encuesta/{semestre}/imprimir', 'ReporteDocenteController@encuestaPrint')->name('trabajador.encuesta.print');
     Route::get('trabajador/{trabajador}/encuesta/{semestre}', 'ReporteDocenteController@encuestaIndex')->name('trabajador.encuesta.index');
     Route::post('trabajador/{trabajador}/encuesta', 'ReporteDocenteController@encuestaShow')->name('trabajador.encuesta.show');
@@ -42,7 +42,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 /**
  * Silabos, fórmulas y Notas
  */
-Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta', 'password_cambiado']], function () {
     /**
      * Silabos
      */
@@ -91,7 +91,7 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta']
 /**
  * PreCarga Academica
  */
-Route::group(['middleware' => ['auth:admin,docente']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], function () {
     Route::resource('trabajador.precarga', 'Nivelacion\Docentes\CargaController');
     Route::resource('trabajador.alumnos', 'Trabajador\AlumnosController');
 });
@@ -99,7 +99,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 /**
  * Inasistencia
  */
-Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']], function () {
+Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente', 'password_cambiado']], function () {
     /** Diagnóstico de errores*/
     Route::get('trabajador/{trabajador}/status', 'Inasistencia\StatusController@index')->name('asistencia.trabajador.status.index');
     Route::get('trabajador/status/{carga}', 'Inasistencia\StatusController@show')->name('asistencia.trabajador.status.show');
@@ -142,7 +142,9 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']],
 /**
  * Rúbrica
  */
-Route::resource('trabajador.rubrica', 'RubricaController');
+Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], function () {
+    Route::resource('trabajador.rubrica', 'RubricaController');
+});
 
 
 /**
@@ -150,5 +152,7 @@ Route::resource('trabajador.rubrica', 'RubricaController');
  * TODO
  * Incluir en otras rutas?
  */
-Route::resource('trabajador.ficha_salud', 'Web\Trabajador\FichaSaludController');
+Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], function () {
+    Route::resource('trabajador.ficha_salud', 'Web\Trabajador\FichaSaludController');
+});
 

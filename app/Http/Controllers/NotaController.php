@@ -159,7 +159,6 @@ class NotaController extends Controller
             $notas->push($nota);
         }
 
-        //  dd(json_encode($notas));
         return view('pages.nota.create', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
     }
 
@@ -203,10 +202,14 @@ class NotaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
-        $this->repairSecciones($curso_programado);
 
-        if (!$curso_programado->correcto) {
-            $this->reparaAlumnos($curso_programado);
+        if ($request->has('restore')) {
+            $this->restoreNotasEliminadas($curso_programado);
+        } else {
+            $this->repairSecciones($curso_programado);
+            if (!$curso_programado->correcto) {
+                $this->reparaAlumnos($curso_programado);
+            }
         }
 
         if (guard() == 'docente') {
@@ -508,10 +511,9 @@ class NotaController extends Controller
                         'created_at' => Carbon::now(),
                         // batch = random number between 1 and 1000
                         'batch' => $batch,
-                        'device' => $request->cookie('laravel_device') ?: 'Not set',
+                        'device' => $request->cookie('laravel_device_new') ?: 'Not set',
                         'ip' => $request->ip()
                     ]);
-
                 }
 
                 foreach ($variable['detalles'] as $nota) {
@@ -541,21 +543,16 @@ class NotaController extends Controller
                         'valor' => $nota['valor'],
                         'created_at' => Carbon::now(),
                         'batch' => $batch,
-                        'device' => $request->cookie('laravel_device') ?: 'Not set',
+                        'device' => $request->cookie('laravel_device_new') ?: 'Not set',
                         'ip' => $request->ip()
                     ]);
                 }
-
-
-
             }
         }
-      //  dd($notas_audit[0]);
-       // dd($notas_audit);
-       $chunks = collect($notas_audit)->chunk(100);
-       foreach ($chunks as $chunk) {
-        NotaAudit::insert($chunk->toArray());
-    }
+        $chunks = collect($notas_audit)->chunk(100);
+        foreach ($chunks as $chunk) {
+            NotaAudit::insert($chunk->toArray());
+        }
 
 
         return $ids;
@@ -629,8 +626,6 @@ class NotaController extends Controller
             return response(['Correcto'], 200);
         }
 
-        //   $correcto = $request->get('correcto');
-        // dd($correcto);
         return view('pages.nota.show3', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador', 'correcto'));
 
         return $pdf->stream($filename);
@@ -691,6 +686,7 @@ class NotaController extends Controller
 
         $alumnosMatriculados = $curso->alumnos_matriculados->toArray();
         $alumnosConNotas = $curso->alumnos_con_notas->toArray();
+        // dd($alumnosMatriculados, $alumnosConNotas);
         $alumnosMatriculadosSinNotas = array_diff($alumnosMatriculados, $alumnosConNotas);
         $alumnosNoMatriculados = array_diff($alumnosConNotas, $alumnosMatriculados);
 
@@ -711,5 +707,23 @@ class NotaController extends Controller
         }
         Nota::insert($notas);
     }
-}
 
+    private function restoreNotasEliminadas($curso)
+    {
+        $alumnos = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso,
+            'Seccion' => $curso->Seccion,
+            'Escuela' => $curso->Escuela,
+            'Curricula' => $curso->Curricula,
+            'Semestre' => $curso->Semestre,
+            'TipoAprobado' => 'M'
+        ])->lists('Alumno');
+        $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
+
+        // Alumnos que tengan al menos una nota (entre 0 y 20) en la tabla Nota
+        $alumnos_con_notas = Nota::whereIn('formula_id', $formulas)->whereBetween('valor', [0, 20])->select('alumno')->distinct()->pluck('alumno');
+        $alumnos_sin_notas = $alumnos->diff($alumnos_con_notas);
+        $notas = Nota::whereIn('alumno', $alumnos_sin_notas)->whereIn('formula_id', $formulas)->whereBetween('valor', [0, 20])->restore();
+        return $notas;
+    }
+}

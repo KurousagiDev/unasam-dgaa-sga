@@ -48,18 +48,13 @@ require 'web/reportes.php';
  * Trabajadores.
  */
 
- Route::get('/testsql', function () {
-    try {
-        $pdo = DB::connection('sqlsrv')->getPdo();
-        dd("Connected using pdo_sqlsrv!", $pdo);
-    } catch (\Exception $e) {
-        dd($e->getMessage(), $e->getTraceAsString());
-    }
-});
 
 
-Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,docente', 'password_cambiado']], function () {
     Route::resource('trabajador', 'TrabajadorController');
+});
+Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
+ 
     Route::resource('carga', 'Web\Departamento\CargaController');
 });
 
@@ -236,8 +231,8 @@ Route::get('contancia_meritos/{orden}', 'AlumnoController@constanciaVerificaPron
 /** OAuth */
 
 
-Route::get('auth/login', 'Auth\AuthController@authLogin');
-Route::get('auth/callback', 'Auth\AuthController@authCallback');
+Route::get('auth/login', 'Auth\AuthController@authLogin', ['middleware' => 'throttle:10,1']);
+Route::get('auth/callback', 'Auth\AuthController@authCallback', ['middleware' => 'throttle:10,1']);
 
 
 Route::get('auth/palestra/login', 'Auth\PalestraController@login');

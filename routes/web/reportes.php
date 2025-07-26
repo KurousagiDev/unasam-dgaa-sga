@@ -28,4 +28,5 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::get('estp/alumnos', 'ReporteEstpController@alumnos')->name('reportes.estp.alumnos');
     Route::get('estp/docentes', 'ReporteEstpController@docentes')->name('reportes.estp.docentes');
     Route::get('estp/egresados', 'ReporteEstpController@egresados')->name('reportes.estp.egresados');
+    Route::get('reportes/departamento/carga', 'ReporteDepartamentoController@carga')->name('reportes.departamento.carga');
 });

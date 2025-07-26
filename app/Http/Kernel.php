@@ -79,6 +79,7 @@ class Kernel extends HttpKernel
         'carga_habilitada' => Middleware\Departamento\RevisaCargaHabilitada::class,
         'horario_habilitado' => Middleware\Escuela\RevisaHorarioHabilitado::class,
         'matricula_habilitada' => Middleware\Escuela\RevisaMatriculaHabilitada::class,
+        'password_cambiado' => Middleware\RevisaPasswordCambiado::class,
         /** Controles generales */
         'alumno_datos_actualizados' => Middleware\PideActualizarDatosAlumno::class,
         /*

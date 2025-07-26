@@ -124,8 +124,9 @@
             </div-->
             <div class="col-xs-8 text-right" style="padding-top: 25px">
                 <div class="row mar-no pad-no">
-                    <div class="col-xs-6 mar-no pad-no text-nowrap">
-                        <div style="padding-top: 75px; font-size: 10px; vertical-align: bottom">
+                    <div class="col-xs-6 mar-no pad-no text-nowrap text-left">
+                        <div style="margin-top: -54px; font-size: 10px; vertical-align: bottom">
+                            <div style="margin-bottom: 0">{!! QrCode::errorCorrection('L')->margin(0)->size(125)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
                             Puede verificar la validez de este certificado en la siguiente url: </b><span
                             class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
                         </div>
@@ -140,7 +141,6 @@
                 </div>
             </div>
             <div class="col-xs-4 pad-no mar-no text-right">
-                <div style="margin-bottom: 0">{!! QrCode::errorCorrection('L')->margin(0)->size(125)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
             </div>
 
             <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
