@@ -315,6 +315,17 @@ class TrabajadorNotaController extends Controller
     public function update(Trabajador $trabajador, Request $request, $curso)
     {
 
+        $cursoProgramado = CursoProgramado::find($curso);
+        if (guard() == 'docente') {
+            if ($cursoProgramado->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
+            }
+        }
+        if ($cursoProgramado->acta) {
+            if ($cursoProgramado->acta->imprimir) {
+                return response(['No puede modificar esta acta'], 403);
+            }
+        }
 
         $vars = Formula::where('curso_programado_id', $curso)->get();
 

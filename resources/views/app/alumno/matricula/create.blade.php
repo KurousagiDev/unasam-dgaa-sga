@@ -455,7 +455,7 @@
                                     </div>
                                     <div class="flex-grow-1 ms-3">
                                         <h5 class="h2 mb-0">{{ $resumen_academico->aprobados_anterior }} de {{ $resumen_academico->creditos_anterior }}</h5>
-                                        <p class="mb-0">Creditos aprobados</p>
+                                        <p class="mb-0">Créditos aprobados</p>
                                     </div>
                                 </div>
                             </div>

@@ -124,16 +124,21 @@ class ActaController extends Controller
     public function edit($curso)
     {
         $curso_programado = CursoProgramado::find($curso);
+        
         if (guard() == 'docente') {
             if (date('Y-m-d') > '2025-03-03') {
                 //return response(['message' => 'Proceso de validación finalizada'], 403);
             }
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
-            }/*
+            }
+            /*
             if(!$curso_programado->no_presencial){
                 abort(403, 'El coordinador de nivelación no ha señalado que este curso se puede dictar de manera no presencial.');
             }*/
+            if (!config('settings.actas_validables')) {
+                return abort(403, 'No puede acceder, periodo de validación de actas finalizado');
+            }
         }
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         Nota::whereIn('formula_id', $formulas)->where('valor', 21)->update([

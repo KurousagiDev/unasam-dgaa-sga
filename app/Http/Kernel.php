@@ -37,6 +37,9 @@ class Kernel extends HttpKernel
         'encuesta' => [
             \App\Http\Middleware\CheckIfEncuestaLlena::class
         ],
+        'cambio_curricula' => [
+            \App\Http\Middleware\RevisaSiDebeCambiarDeCurricula::class
+        ],
         /*
                 'api' => [
                     'throttle:60,1',

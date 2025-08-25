@@ -10,14 +10,14 @@
             {{ \Carbon\Carbon::parse($alumno->FechaNacimiento)->format('d/m/Y') }}
         </div>
     </div>
-    <div class="col-xs-3">
+    <div class="col-xs-4">
         <div class="form-group">
             <label for="sexo" class="control-label">Sexo</label><br>
             {{ $alumno->Varon==0?'Femenino':'Masculino' }}
         </div>
         </d>
     </div>
-    <div class="col-xs-5">
+    <div class="col-xs-4">
         <div class="form-group">
             <label for="lugar_nacimiento" class="control-label">Lugar de nacimiento</label><br>
             {{$ficha->lugar_nacimiento}}
@@ -51,7 +51,7 @@
             {{ encode($alumno->Email) }}
         </div>
     </div>
-    <div class="col-xs-5">
+    <div class="col-xs-4">
         <div class="form-group">
             <label for="persona_contacto" class="control-label">Persona a contactar en caso de emergencia</label><br>
             {{encode($ficha->persona_contacto)}}

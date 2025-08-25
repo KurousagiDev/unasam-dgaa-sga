@@ -60,7 +60,7 @@ class SeguimientoController extends Controller
 
 
         if ($request->has('pdf'))
-            return PDF::loadView('tutoria.tutorado.seguimientos.print', compact('tutorado', 'seguimiento'))->stream();
+            return PDF::setPaper('a4')->loadView('tutoria.tutorado.seguimientos.print', compact('tutorado', 'seguimiento'))->stream();
 
         return view('tutoria.tutorado.seguimientos.show', compact('tutorado', 'seguimiento'));
 

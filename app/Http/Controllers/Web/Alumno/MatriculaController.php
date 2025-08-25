@@ -82,9 +82,9 @@ class MatriculaController extends Controller
         $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
 
         
-        if (substr($alumno->Curricula, 0, 1) == 'A') {
+      //  if (substr($alumno->Curricula, 0, 1) == 'A') {
             DB::connection('sqlsrv')->update('EXEC spIT_CAConvalidarEquivalenciaGrupo ?, ?, ?', [$alumno->codigo, $alumno->Escuela, $alumno->Curricula]);
-        }
+      //  }
         
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
         $resumen_academico = $alumno->getCondicionAcademica($semestre);

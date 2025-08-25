@@ -11,30 +11,6 @@
 
 {{--Content--}}
 @section('content')
-    @if(guard() == 'docente')
-        <div class="row">
-            <div class="col-md-12" style="margin-bottom: 15px;">
-                <div class="panel panel-bordered-danger">
-                    <div class="panel-body" style="background: linear-gradient(45deg, #dc3545, #e57373); color: white; text-align: center; padding: 15px;">
-                        <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
-                            <i class="fa fa-exclamation-triangle fa-2x" style="color: #fff200;"></i>
-                            <div>
-                                <h3 style="color: white; font-weight: bold; margin: 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
-                                    🚨 EXTENSIÓN DE FECHAS - INGRESO Y VALIDACIÓN DE NOTAS
-                                </h3>
-                                <div style="background-color: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 5px; margin: 8px 0; display: inline-block;">
-                                    <span style="color: #fff200; font-weight: bold;">📅 NUEVA FECHA LÍMITE: </span>
-                                    <span style="color: white; font-size: 1.3em; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">
-                                        27/07/2025 - 23:59
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @endif
     <div class="panel panel-bordered-primary" id="app">
         <div class="panel-heading">
             {{--  <div class="panel-control">

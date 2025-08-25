@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\DB;
 
 class PasswordController extends Controller
 {
@@ -152,7 +153,10 @@ class PasswordController extends Controller
         $user = Alumno::where('Alumno', $usuario)->first();
 
         if (!!$user) {
-            $user->password = bcrypt($datos['password']);
+            $password_old = $user->password;
+            $password_new = bcrypt($datos['password']);
+            $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
+            $user->password = $password_new;
             $user->save();
             return redirect('/');
         }
@@ -161,8 +165,10 @@ class PasswordController extends Controller
 
 
         if (!!$user) {
-
-            $user->password = bcrypt($datos['password']);
+            $password_old = $user->password;
+            $password_new = bcrypt($datos['password']);
+            $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
+            $user->password = $password_new;
             $user->save();
             return redirect('/');
         }
@@ -172,7 +178,10 @@ class PasswordController extends Controller
             $user = User::find($usuario);
 
             if (!!$user) {
-                $user->password = bcrypt($datos['password']);
+                $password_old = $user->password;
+                $password_new = bcrypt($datos['password']);
+                $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
+                $user->password = $password_new;
                 $user->save();
                 return redirect('/');
             }
@@ -185,7 +194,7 @@ class PasswordController extends Controller
             return abort(403);
         }
         $this->validate($request, [
-            'password' => 'required|confirmed'
+            'password' => 'required|confirmed|min:8',
         ]);
 
  
@@ -203,7 +212,11 @@ class PasswordController extends Controller
         $user = Alumno::where('Alumno', $usuario)->first();
 
         if (!!$user) {
-            $user->password = bcrypt($datos['password']);
+
+            $password_old = $user->password;
+            $password_new = bcrypt($datos['password']);
+            $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
+            $user->password = $password_new;
             $user->save();
             return redirect('/');
         }
@@ -218,9 +231,12 @@ class PasswordController extends Controller
                 return redirect()->back();
             }
 
-
+            $password_old = $user->password;
+            $password_new = bcrypt($datos['password']);
+            $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
             $user->password_cambiado = 1;
-            $user->password = bcrypt($datos['password']);
+            $user->password_seguro = 1;
+            $user->password = $password_new;
             $user->save();
             return redirect('/');
         }
@@ -230,11 +246,25 @@ class PasswordController extends Controller
             $user = User::find($usuario);
 
             if (!!$user) {
-                $user->password = bcrypt($datos['password']);
+                $password_old = $user->password;
+                $password_new = bcrypt($datos['password']);
+                $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
+                $user->password = $password_new;
                 $user->save();
                 return redirect('/');
             }
         }
 
+    }
+
+    private function saveAudit($usuario, $device, $ip, $old, $new)
+    {
+        $audit = DB::connection('sqlsrv')->table('audit.cambios_password')->insert([
+            'usuario_id' => $usuario,
+            'device' => $device,
+            'ip' => $ip,
+            'old' => $old,
+            'new' => $new,
+        ]);
     }
 }

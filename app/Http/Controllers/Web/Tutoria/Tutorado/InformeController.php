@@ -7,6 +7,7 @@ use App\Models\Tutoria\Informe;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Tutoria\Tutorado;
+use PDF;
 
 class InformeController extends Controller
 {
@@ -61,7 +62,7 @@ class InformeController extends Controller
 
 
         if ($request->has('pdf'))
-            return PDF::loadView('tutoria.tutorado.informes.print', compact('tutorado', 'informe'))->stream();
+            return PDF::setPaper('a4')->loadView('tutoria.tutorado.informes.print', compact('tutorado', 'informe'))->stream();
 
         return view('tutoria.tutorado.informes.show', compact('tutorado', 'informe'));
 

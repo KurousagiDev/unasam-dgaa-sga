@@ -69,12 +69,12 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         // Implementar throttling custom
-        /*$key = $this->throttleKey($request);
+        $key = $this->throttleKey($request);
         
         if ($this->hasTooManyLoginAttempts($request)) {
             $this->fireLockoutEvent($request);
-            return $this->sendLockoutResponse($request);
-        }*/
+       //     return $this->sendLockoutResponse($request);
+        }
 
         if ($request->get('tipoUsuario') == 1) {
             $auth = auth()->guard('alumno');
@@ -349,10 +349,10 @@ class AuthController extends Controller
     protected function fireLockoutEvent(Request $request)
     {
         // Opcional: registrar evento de bloqueo
-        \Log::warning('Usuario bloqueado por demasiados intentos de login', [
+        \Log::warning('Usuario bloqueado por demasiados intentos de login: ', [
             'ip' => $request->ip(),
             'usuario' => $request->input('usuario'),
-            'tiempo' => now()
+            'tiempo' => Carbon::now()->toDateTimeString()
         ]);
     }
 

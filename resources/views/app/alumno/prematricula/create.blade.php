@@ -402,6 +402,19 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-12">
+                            <div class="card border-1 border-light mb-3 mb-xl-3">
+                                <div class="card-body py-3 d-flex align-items-stretch">
+                                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-start text-teal">
+                                        <i class="pli-book fs-1"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h5 class="h2 mb-0">{{ $alumno->Curricula }}</h5>
+                                        <p class="mb-0">Currícula actual</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                 </div>

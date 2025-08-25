@@ -5,8 +5,8 @@
     <div class="col-xs-4">
         <p><b>Escuela: </b><br>{{ $alumno->escuela->nombre }}</p>
     </div>
-    <div class="col-xs-4 text-right">
-        <!--img src="{{-- public_path() .'/res/fotos/'.$alumno->alumno.'.jpg'--}}" style="height: 150px;"-->
+    <div class="col-xs-4">
+        <p><b>Fecha: </b><br>{{\Carbon\Carbon::parse($ficha->created_at)->format('d/m/Y h:i a')}}</p>
     </div>
 </div>
 <div class="row">

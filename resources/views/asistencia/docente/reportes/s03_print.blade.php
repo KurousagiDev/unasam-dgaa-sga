@@ -59,9 +59,10 @@
                         <th class="text-center bg-gray-dark centrar" rowspan="2">N°</th>
                         <th class="text-center bg-gray-dark centrar" rowspan="2">CÓDIGO</th>
                         <th class="text-center bg-gray-dark centrar" rowspan="2">APELLIDOS Y NOMBRES</th>
-                        @foreach($num_semana as $semana)
-                            <th class="text-center bg-gray-dark"
-                                colspan="{{count($alumnos->first()->sesiones)}}">{{$semana->numero_semana}}</th>
+                        @foreach ($alumnos->first()->sesiones->sortBy('numero_semana')->groupBy('numero_semana') as $semana => $sesiones)
+                            <th class="text-center bg-gray-dark" colspan="{{ $sesiones->count() }}">
+                                {{ $semana }}
+                            </th>
                         @endforeach
                         <th class="text-center bg-gray-dark centrar colorborde" colspan="4"
                             style="white-space: nowrap">
@@ -75,9 +76,10 @@
 
                     <tr>
 
-                        @foreach($num_semana as $semana)
-                            @foreach($alumnos->first()->sesiones as $sesion)
-                                <th class="text-center bg-gray-dark">{{$sesion->numero_sesion}}
+                        @foreach ($alumnos->first()->sesiones->sortBy('numero_semana')->groupBy('numero_semana') as $semana => $sesiones)
+                            @foreach ($sesiones->sortBy('clase_id') as $sesion)
+                                <th class="text-center bg-gray-dark">
+                                    {{ $sesion->numero_sesion }}
                                 </th>
                             @endforeach
                         @endforeach
@@ -98,22 +100,19 @@
                             <td>{{$k+1}}</td>
                             <td>{{$alumno->Alumno}}</td>
                             <td style="white-space: nowrap">{{encode($alumno->NombreCompleto)}}</td>
-                            @foreach($num_semana as $semana)
-                                @foreach($alumno->sesiones as $sesion)
+                            @foreach ($alumnos->first()->sesiones->sortBy('numero_semana')->groupBy('numero_semana') as $semana => $sesiones)
+                                @foreach ($sesiones->sortBy('clase_id') as $sesion)
                                     <td class="text-center" style="vertical-align: middle; padding: 2px">
-                                        @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first())
-                                            -
-                                        @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->estado
-                                                =='-')
-                                            -
-                                        @else
-                                            @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->estado
-                                               =='P')
-                                                P
+                                        @if ($alumno->inasistencias->whereLoose('clase_id', $sesion->clase_id)->whereLoose('Rendimiento', $alumno->Rendimiento)->first())
+                                            @if ($alumno->inasistencias->whereLoose('clase_id', $sesion->clase_id)->whereLoose('Rendimiento', $alumno->Rendimiento)->first()->estado == '-')
+                                                -
                                             @else
-                                                A
+                                                @if ($alumno->inasistencias->whereLoose('clase_id', $sesion->clase_id)->whereLoose('Rendimiento', $alumno->Rendimiento)->first()->estado == 'P')
+                                                        P
+                                                @else
+                                                        A
+                                                @endif
                                             @endif
-                                        @endif
                                         @endif
                                     </td>
                                 @endforeach

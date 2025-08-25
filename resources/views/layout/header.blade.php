@@ -5,7 +5,7 @@
         <!--================================-->
         <div class="navbar-header">
             <a href="/" class="navbar-brand">
-                <img src="{{asset('images/logo_sm.png')}}" alt="Nifty Logo" class="brand-icon">
+                <img src="{{ asset('images/logo_sm.png') }}" alt="Nifty Logo" class="brand-icon">
                 <div class="brand-title">
                     <span class="brand-text">UNASAM</span>
                 </div>
@@ -51,7 +51,7 @@
             </ul>
             <ul class="nav navbar-top-links">
                 <li style="vertical-align: middle;">
-                    <img src="{{asset('images/logo_ogevl_md.png')}}" alt="Nifty Logo" class="brand-icon"
+                    <img src="{{ asset('images/logo_ogevl_md.png') }}" alt="Nifty Logo" class="brand-icon"
                          style="width: 120px; height: 48px;">
                 </li>
 
@@ -69,8 +69,8 @@
                         <div class="nano scrollable has-scrollbar" style="height: 0px;">
                             <div class="nano-content" tabindex="0" style="right: -17px;">
                                 <ul class="head-list">
-                                    @if(guard()=='docente')
-                                        @foreach(user()->notificaciones_incumplimiento()->where('semestre', config('settings.semestre'))->get() as $notificacion)
+                                    @if (guard() == 'docente')
+                                        @foreach (user()->notificaciones_incumplimiento()->where('semestre', config('settings.semestre'))->get() as $notificacion)
                                             <li>
                                                 <a href="#" class="media add-tooltip"
                                                    title="">
@@ -78,8 +78,8 @@
                                                         <i class="demo-pli-data-settings icon-2x text-main"></i>
                                                     </div>
                                                     <div class="media-body">
-                                                        <p class="text-nowrap text-main text-semibold">{{ucfirst($notificacion->motivo_notificacion)}}</p>
-                                                        <p class="mar-no text-nowrap text-main text-semibold">{{$notificacion->mensaje}}</p>
+                                                        <p class="text-nowrap text-main text-semibold">{{ ucfirst($notificacion->motivo_notificacion) }}</p>
+                                                        <p class="mar-no text-nowrap text-main text-semibold">{{ $notificacion->mensaje }}</p>
                                                     </div>
                                                 </a>
 
@@ -109,13 +109,13 @@
                 <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
                 <li id="dropdown-user" class="dropdown">
                     <a href="#" data-toggle="dropdown" class="dropdown-toggle text-right">
-                                <span class="ic-user pull-right">
-                                    <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
-                                    <!--You can use an image instead of an icon.-->
-                                    <!--<img class="img-circle img-user media-object" src="img/profile-photos/1.png" alt="Profile Picture">-->
-                                    <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
-                                    <i class="pli-male"></i>
-                                </span>
+                        <span class="ic-user pull-right">
+                            <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+                            <!--You can use an image instead of an icon.-->
+                            <!--<img class="img-circle img-user media-object" src="img/profile-photos/1.png" alt="Profile Picture">-->
+                            <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+                            <i class="pli-male"></i>
+                        </span>
                         <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
                         <!--You can also display a user name in the navbar.-->
                         <!--<div class="username hidden-xs">Aaron Chavez</div>-->
@@ -124,7 +124,13 @@
 
 
                     <div class="dropdown-menu dropdown-menu-sm dropdown-menu-right panel-default">
+
                         <ul class="head-list">
+                            @if (user()->administrador())
+                                <li>
+                                    <a href="/configuraciones"><i class="pli-gear icon-lg icon-fw"></i> Configuraciones</a>
+                                </li>
+                            @endif
                             <li>
                                 <a href="/logout"><i class="pli-unlock icon-lg icon-fw"></i> Salir</a>
                             </li>

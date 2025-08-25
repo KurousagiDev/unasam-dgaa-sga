@@ -70,7 +70,7 @@
                             <table class="table table-bordered table-hover pad-top table-condensed" id="docentes_table"
                                    style="font-size: 11px; text-align: center">
                                 <thead>
-                                <tr class="bg-gray">
+                                <tr>
                                     <th width="30%">Docente</th>
                                     <th width="12%" colspan="2" class="text-center">Legajo</th>
                                     <th colspan="2" class="text-center">Sílabo</th>
@@ -191,7 +191,7 @@
                                         <span v-else class="badge badge-danger">No llenado</span>
                                     </td>
                                     <td width="5%" class="text-left no-bord-lft">
-                                        <a :href="'/trabajador/'+docente.Trabajador+'/actividad_semestral/'+docente.actividad_semestral.id"
+                                        <a :href="'/trabajador/'+docente.Trabajador+'/actividad_semestral/'+docente.actividad_semestral.id + '/revisar'"
                                            v-if="docente.actividad_semestral"
                                            data-toggle="tooltip" data-original-title="Ver plan de acción semanal"
                                            class="btn btn-xs btn-hover-info btn-icon add-tooltip">

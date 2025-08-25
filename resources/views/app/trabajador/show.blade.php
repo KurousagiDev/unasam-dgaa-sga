@@ -4,31 +4,18 @@
 @section('content')
     <div class="fixed-fluid" id="app" data-target="#app">
         <div class="fluid">
-            @if(guard() == 'docente')
+            @if(guard() == 'docente' && $trabajador->tiene_aviso == 1)
                 <div class="col-md-12">
-                    <div class="panel panel-bordered-danger">
-                        <div class="panel-body" style="background: linear-gradient(45deg, #dc3545, #e57373); color: white; text-align: center;">
-                            <div style="padding: 20px;">
-                                <i class="fa fa-exclamation-triangle fa-3x" style="color: #fff200; margin-bottom: 15px;"></i>
-                                <h1 style="color: white; font-weight: bold; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
-                                    🚨 AVISO IMPORTANTE 🚨
-                                </h1>
-                                <h2 style="color: white; margin-bottom: 15px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
-                                    EXTENSIÓN DE FECHAS DE INGRESO DE NOTAS Y VALIDACIÓN
-                                </h2>
-                                <div style="background-color: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 20px 0;">
-                                    <h3 style="color: #fff200; font-weight: bold; margin-bottom: 10px;">
-                                        📅 NUEVA FECHA LÍMITE:
-                                    </h3>
-                                    <h2 style="color: white; font-size: 2.5em; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">
-                                        27/07/2025 - 23:59
-                                    </h2>
-                                </div>
-                                <div style="background-color: rgba(255,255,255,0.1); padding: 10px; border-radius: 5px; border: 2px dashed white;">
-                                    <p style="margin: 0; font-weight: bold;">
-                                        📢 TODOS LOS DOCENTES deben completar el ingreso y validación de notas antes de la fecha límite
-                                    </p>
-                                </div>
+                    <div class="diplomado-hero">    
+                        <div class="diplomado-hero__content">
+                            <div class="diplomado-hero__text">
+                                <h2 class="diplomado-title">Diplomado en Orientación y Tutoría en el Sistema Universitario</h2>
+                                <p class="diplomado-subtitle">Invitación dirigida a docentes para registrarse en el diplomado.</p>
+                                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf9o9gq1FdfifPsg11WiXbxJvS3DlTASkJARe-fpXJaEBIOJw/viewform"
+                                   target="_blank" rel="noopener"
+                                   class="cta-button" aria-label="Inscribirse al Diplomado en Orientación y Tutoría">
+                                    Inscribirse ahora
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -233,6 +220,80 @@
 
         .text-center {
             vertical-align: middle !important;
+        }
+
+        /* Hero diplomado (tema claro) */
+        .diplomado-hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px;
+            background: radial-gradient(1200px 600px at 10% -10%, rgba(13,110,253,0.08), rgba(13,110,253,0) 40%),
+                        linear-gradient(135deg, #ffffff 0%, #f7fafc 60%, #eef2f7 100%);
+            color: #0f172a;
+            box-shadow: 0 10px 24px rgba(15,23,42,0.08), inset 0 0 0 1px rgba(15,23,42,0.06);
+            padding: 34px 28px;
+            margin-bottom: 20px;
+            isolation: isolate;
+        }
+        .diplomado-hero::before {
+            content: "";
+            position: absolute;
+            right: -120px;
+            top: -120px;
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle at 30% 30%, rgba(147, 197, 253, 0.35), rgba(147, 197, 253, 0) 60%),
+                        radial-gradient(circle at 70% 70%, rgba(253, 230, 138, 0.3), rgba(253, 230, 138, 0) 60%);
+            filter: blur(10px);
+            z-index: 0;
+        }
+        .diplomado-hero__content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+        }
+        .diplomado-hero__text {
+            text-align: center;
+            max-width: 920px;
+        }
+        .diplomado-title {
+            color: #0f172a;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            margin: 0 0 10px;
+            line-height: 1.25;
+            font-size: clamp(22px, 3vw, 34px);
+            text-shadow: none;
+        }
+        .diplomado-subtitle {
+            color: #334155;
+            margin: 0 0 18px;
+            font-size: clamp(14px, 1.6vw, 18px);
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff !important;
+            font-weight: 800;
+            padding: 12px 22px;
+            border-radius: 999px;
+            text-decoration: none !important;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            letter-spacing: .3px;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 30px rgba(29, 78, 216, 0.35);
+            filter: none;
+        }
+        .cta-button:active { transform: translateY(0); }
+        .cta-button:focus { outline: none; }
+        .cta-button:focus-visible {
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25), 0 10px 20px rgba(37, 99, 235, 0.25);
         }
     </style>
 @endsection

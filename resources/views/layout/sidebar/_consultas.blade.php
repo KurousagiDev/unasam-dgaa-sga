@@ -273,6 +273,8 @@
     </a>
     <ul class="collapse">
         {{-- Carga --}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'actividad_semestral_index', 'url' => route('actividad_semestral.index'), 'text' => 'Actividad semestral'])
+
         @include('layout.sidebar._sidebar_item', [
             'id' => 'departamento_carga_index',
             'url' => route('departamento.carga.index', user()->departamentos()->first()),
@@ -288,7 +290,6 @@
         @include('layout.sidebar._sidebar_item', [
             'id' => 'departamento_procesos_cumplimiento_index',
             'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
-            'icon' => 'ti-check-box',
             'text' => 'Cumplimiento SGA',
             'is_title' => true,
         ])

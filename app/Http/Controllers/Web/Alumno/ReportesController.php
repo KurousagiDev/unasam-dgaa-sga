@@ -48,14 +48,14 @@ class ReportesController extends Controller
 
     public function rci(Alumno $alumno, Request $request)
     {
-
+        
         $this->authorizeForUser(user(), 'ver_reportes_generales', $alumno);
-
+       
         $semestre = $this->inicializarSemestre($request);
 
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_rci ?', [$alumno->getId()]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
-
+        
         $datos = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?, ?", [
             $alumno->alumno, $semestre
         ]))->first();

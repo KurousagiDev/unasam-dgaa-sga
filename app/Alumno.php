@@ -82,7 +82,8 @@ class Alumno extends Authenticatable
         'variable' => 'integer',
         'pronabec' => 'boolean',
         'encuestable' => 'boolean',
-        'actualizado' => 'boolean'
+        'actualizado' => 'boolean',
+        'no_convalidar' => 'boolean'
     ];
 
     /**

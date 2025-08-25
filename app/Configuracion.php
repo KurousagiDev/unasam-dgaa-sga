@@ -9,7 +9,9 @@ class Configuracion extends Model
     protected $table = 'configuraciones';
 
     protected $fillable = [
-        'actas', 'numero_maximo_cursos', 'permitir_adelantar_cursos', 'matricula', 'monto_matricula', 'pedir_ficha', 'semestre'
+        'actas',
+        'numero_maximo_cursos', 'permitir_adelantar_cursos', 'matricula', 'monto_matricula', 'pedir_ficha', 'semestre',
+        'prematricula', 'intencion_matricula', 'vouchers', 'evaluacion_academica', 'retiro_materias', 'retiro_materias_riesgo', 'ver_carga', 'actas_validables', 'puede_matricular'
     ];
 
 
@@ -27,6 +29,10 @@ class Configuracion extends Model
         'retiro_materias' => 'boolean',
         'retiro_materias_riesgo' => 'boolean',
         'ver_carga' => 'boolean',
+        'actas_validables' => 'boolean',
+        'convalidacion_forzar_proceso' => 'boolean',
+        'convalidacion_curricula_grupo_desde' => 'integer',
+        'convalidacion_curricula_grupo_hasta' => 'integer',
     ];
 
     /**

@@ -17,7 +17,7 @@
                                     Cambiar departamento académico</label>
                                 <select v-model="departamento" id="departamento" class="form-control">
                                     <option value="0">Seleccione un departamento</option>
-                                    @foreach(user()->departamentos as $dep)
+                                    @foreach($departamentos as $dep)
                                         <option value="{{$dep->id}}">{{$dep->nombre}}</option>
                                     @endforeach
                                 </select>
@@ -34,10 +34,20 @@
                                 <option value="4">Todos</option>
                             </select>
                         </div>
+                        <div class="col-md-3">
+                            <label for="semestre" class="control-label text-bold">
+                                Semestre
+                            </label>
+                            <select v-model="semestre" id="semestre" class="form-control">
+                                @foreach($semestres as $semestre)
+                                    <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>    
+                                @endforeach
+                            </select>
+                        </div>
                         <div class="col-md-4">
                             <label class="control-label text-bold">&nbsp;</label><br>
                             <a :disabled="departamento == 0"
-                               :href="'/actividad_semestral/departamento/'+departamento+'?filtro='+filtro"
+                               :href="'/actividad_semestral/departamento/'+departamento+'?filtro='+filtro+'&semestre='+semestre"
                                class="btn btn-bordered-primary btn-hover-primary btn-rounded"
                                :class="{'disabled' : departamento == 0}" target="_blank">
                                 <i class="ti-check"> </i> Imprimir reporte
@@ -54,8 +64,9 @@
         new Vue({
             el: "#app",
             data: {
-                departamento: 0,
-                filtro: 1
+                departamento: '{{$departamentos->first()->id}}',
+                filtro: 4,
+                semestre: '{{$semestres->first()->Semestre}}'
             }
         });
     </script>

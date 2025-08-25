@@ -231,8 +231,8 @@ Route::get('contancia_meritos/{orden}', 'AlumnoController@constanciaVerificaPron
 /** OAuth */
 
 
-Route::get('auth/login', 'Auth\AuthController@authLogin', ['middleware' => 'throttle:10,1']);
-Route::get('auth/callback', 'Auth\AuthController@authCallback', ['middleware' => 'throttle:10,1']);
+Route::get('auth/login', 'Auth\AuthController@authLogin');
+Route::get('auth/callback', 'Auth\AuthController@authCallback');
 
 
 Route::get('auth/palestra/login', 'Auth\PalestraController@login');

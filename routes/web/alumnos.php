@@ -63,17 +63,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
 
     Route::resource('alumno.cuadro_meritos', 'Web\Alumno\CuadroMeritosController');
 
-    /**
-     * Procesos académicos
-     */
 
-    /**  Matrícula y Prematrícula */
-    Route::get('alumno/{alumno}/matricula/eliminadas', 'Web\Alumno\MatriculaController@verEliminadas')->name('alumno.matricula.eliminadas');
-    Route::get('alumno/{alumno}/matricula/crear', 'Web\Alumno\MatriculaController@create2');
-    Route::resource('alumno.matricula', 'Web\Alumno\MatriculaController');
-
-    Route::get('alumno/{alumno}/prematricula/crear', 'Web\Alumno\PreMatriculaController@create2');
-    Route::resource('alumno.prematricula', 'Web\Alumno\PreMatriculaController')/*->only(['create', 'store'])*/ ;
     Route::resource('alumno.compromiso', 'Web\Alumno\CompromisoController');
 
 
@@ -94,6 +84,23 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
      */
 
     Route::resource('alumno.mostrarencuesta', 'EncuestaObjeController');
+
+    Route::get('alumnos/{alumno}/convalidacion/obligatoria', 'Web\Alumno\CambioCurriculaController@convalidacionObligatoria')->name('alumno.convalidacion.obligatoria');
+    Route::post('alumnos/{alumno}/convalidacion/obligatoria', 'Web\Alumno\CambioCurriculaController@convalidacionObligatoriaStore')->name('alumno.convalidacion.obligatoria.store');
+});
+/**
+ * Procesos académicos
+ */
+
+Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_datos_actualizados', 'cambio_curricula']], function () {
+
+    /**  Matrícula y Prematrícula */
+    Route::get('alumno/{alumno}/matricula/eliminadas', 'Web\Alumno\MatriculaController@verEliminadas')->name('alumno.matricula.eliminadas');
+    Route::get('alumno/{alumno}/matricula/crear', 'Web\Alumno\MatriculaController@create2');
+    Route::resource('alumno.matricula', 'Web\Alumno\MatriculaController');
+
+    Route::get('alumno/{alumno}/prematricula/crear', 'Web\Alumno\PreMatriculaController@create2');
+    Route::resource('alumno.prematricula', 'Web\Alumno\PreMatriculaController')/*->only(['create', 'store'])*/;
 });
 
 /**
@@ -105,8 +112,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::post('alumno/{alumno}/actualizar_datos', 'AlumnoController@guardarDatosActualizados')->name('alumno.actualizar_datos.store');
 
 
-        Route::get('alumno/{alumno}/actualizar_datos', 'AlumnoController@actualizarDatos')->name('alumno.actualizar_datos.create');
-
+    Route::get('alumno/{alumno}/actualizar_datos', 'AlumnoController@actualizarDatos')->name('alumno.actualizar_datos.create');
 });
 
 Route::group(['prefix' => 'nivelacion', 'middleware' => ['web', 'auth:admin,alumno']], function () {

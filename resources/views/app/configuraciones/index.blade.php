@@ -67,7 +67,7 @@
                                 </td>
                                 <td>
                                     <div class="btn-group">
-
+                                        <a class="btn btn-primary btn-labeled fa fa-pencil" href="{{route('configuraciones.edit', $configuracion->id)}}">Editar</a>
                                     </div>
                                 </td>
                             </tr>

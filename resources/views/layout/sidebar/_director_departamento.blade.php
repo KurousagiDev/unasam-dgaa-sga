@@ -41,7 +41,8 @@
 ])
 
 <li class="list-header">Cierre de semestre</li>
-
+@include('layout.sidebar._sidebar_item', ['id' => 'actividad_semestral_index', 'url' => route('actividad_semestral.index'),
+'icon' => 'ti ti-file', 'text' => 'Actividad semestral', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', [ 'id' => 'departamento_procesos_cumplimiento_index', 'url' => route( 'departamento.cumplimiento.index', user()->departamentos()->first()), 'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true, ])
 @include('layout.sidebar._sidebar_item', [ 'id' => 'departamento_procesos_cumplimiento_index2', 'url' => route( 'departamento.cumplimiento.indexNotas', user()->departamentos()->first()), 'icon' => 'ti-check-box', 'text' => 'Ingreso de notas a tiempo', 'is_title' => true, ])
 @include('layout.sidebar._sidebar_item', [ 'id' => 'departamento_actas_index', 'url' => route('departamento.actas.index', [ user()->departamentos()->first() ]), 'icon' => 'ti-check', 'text' => 'Constancia de validación de actas', 'is_title' => true, ])

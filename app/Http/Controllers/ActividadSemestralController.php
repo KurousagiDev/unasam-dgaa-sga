@@ -32,8 +32,9 @@ class ActividadSemestralController extends Controller
      */
     public function indexDepartamento()
     {
-        $departamentos = DepartamentoAcademico::get();
-        return view('app.actividad_semestral.index', compact('departamentos'));
+        $departamentos = user()->departamentos()->orderBy('nombre')->get();
+        $semestres = $this->listarSemestres();
+        return view('app.actividad_semestral.index', compact('departamentos', 'semestres'));
     }
 
     /**
@@ -136,7 +137,46 @@ class ActividadSemestralController extends Controller
         $cargas->map(function ($curso) {
             return $curso->datoscurso;
         });
+        
+        $cargas = $cargas->pluck('datoscurso');
+        $actividad_semestre = collect(json_decode($actividad_semestre->contenido));
+        $actividad_semestre = $actividad_semestre['actividad'];
 
+
+        $horas = 0;
+        foreach ($actividad_semestre->horas as $hora) {
+            $horas = $horas + $hora;
+        }
+
+        if (request()->has('ajax')) {
+            return ActividadSemestral::findOrFail($id);
+        }
+        //return view('pages.trabajador.actividad_semestral.show', compact('trabajador', 'cursos', 'actividades', 'cargas', 'horas', 'actividad_semestre'));
+        return PDF::loadView('pages.trabajador.actividad_semestral.show', compact('semestre', 'trabajador', 'cursos', 'actividades', 'cargas', 'horas', 'actividad_semestre'))->setPaper('a3')->setOrientation('portrait')->stream();
+    }
+    
+    public function revisar(Request $request, Trabajador $trabajador, $actividad)
+    {
+        $actividad_semestre = ActividadSemestral::findOrFail($actividad);
+        $semestre = $actividad_semestre->semestre;
+        //$semestre = $actividad_semestre->semestre;
+        $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array(
+            '01',
+            $trabajador->DepartamentoAcademico,
+            $semestre,
+            'C',
+            $trabajador->Trabajador,
+            'N'
+        )));
+        //dd($cursos);
+        $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', $semestre)
+            ->whereIn('tipo', ['N', 'P'])
+            ->get();
+
+        $cargas->map(function ($curso) {
+            return $curso->datoscurso;
+        });
+        
         $cargas = $cargas->pluck('datoscurso');
         $actividad_semestre = collect(json_decode($actividad_semestre->contenido));
         $actividad_semestre = $actividad_semestre['actividad'];
@@ -253,6 +293,7 @@ GROUP BY trabajador_id'));
     public function showDepartamento(Request $request, $departamento)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $semestre = $this->inicializarSemestre($request);
         $docentes = $departamento->trabajadores()->where('Dedicacion', '!=', 'JP')->get();
 
         $filtro = $request->get('filtro');
@@ -274,8 +315,7 @@ GROUP BY trabajador_id'));
                 $docentes = collect([]);
                 break;
         }
-        $docentes = CursoProgramado::where('Semestre', config('settings.semestre'))->whereIn('TrabajadorTeoria', $docentes->pluck('Trabajador'))->select('TrabajadorTeoria as Trabajador')->get();
-
+        $docentes = CursoProgramado::where('Semestre', $semestre)->whereIn('TrabajadorTeoria', $docentes->pluck('Trabajador'))->select('TrabajadorTeoria as Trabajador')->get();
         $actividades = ActividadSemestral::select('trabajador_id', DB::raw('MAX(semestre) AS semestre'), DB::raw('MAX(id) AS id'))
             ->whereIn('trabajador_id', $docentes->pluck('Trabajador'))->groupBy('trabajador_id')->get();
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->get();
@@ -311,7 +351,9 @@ GROUP BY trabajador_id'));
 
             $actividad_semestre->horas_sum = 0;
             foreach ($actividad_semestre->horas as $hora) {
-                $actividad_semestre->horas_sum = $actividad_semestre->horas_sum + $hora;
+                if (is_numeric($hora)) {
+                    $actividad_semestre->horas_sum = $actividad_semestre->horas_sum + $hora;
+                }
             }
         }
 

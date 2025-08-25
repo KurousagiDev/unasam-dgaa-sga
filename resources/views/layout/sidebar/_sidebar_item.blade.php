@@ -1,5 +1,5 @@
 <li id="{{ $id }}" class="{{ ends_with(request()->url(), $url) ? 'active-link' : '' }}">
-    <a href="{{ $url }}" class="{{ isset($class) ? $class : '' }} {{isset($active) ? 'standout' : ''}}" target="{{ isset($target) ? $target : '' }}">
+    <a href="{{ $url }}" class="{{ isset($class) ? $class : '' }} {{isset($active) && $active ? 'standout' : ''}}" target="{{ isset($target) ? $target : '' }}">
         @if (isset($icon))
             <i class="{{ $icon }}"></i>
         @endif

@@ -16,7 +16,7 @@ class RecibosController extends Controller
 {
     public function create(Alumno $alumno)
     {
-        $this->authorizeForUser(user(), 'puede_registrar_recibos', $alumno);
+        $this->authorizeForUser(user(), 'puede_registrar_recibos', $alumno); $this->authorizeForUser(user(), 'puede_registrar_recibos', $alumno);
 
         $semestres = $alumno->rendimientos()->join('Semestre', 'Semestre.Semestre', '=', 'Rendimiento.Semestre')
             ->select('Semestre.orden', 'Rendimiento.Semestre as id', 'Rendimiento.Semestre as nombre')->distinct()->orderBy('Semestre.orden', 'desc')

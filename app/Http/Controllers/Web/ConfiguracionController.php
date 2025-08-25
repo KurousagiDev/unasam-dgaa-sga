@@ -33,6 +33,20 @@ class ConfiguracionController extends Controller
         return redirect(route('configuraciones.index'));
     }
 
+    public function edit($id)
+    {
+        $configuracion = Configuracion::find($id);
+        return view('app.configuraciones.edit', compact('configuracion'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $configuracion = Configuracion::find($id);
+        $configuracion->update($request->all());
+
+        return redirect(route('configuraciones.index'))->with('success', 'Configuración actualizada correctamente');
+    }
+
 
     public function preferencias(Request $request)
     {

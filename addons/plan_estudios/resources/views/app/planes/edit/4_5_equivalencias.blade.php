@@ -174,6 +174,7 @@
                 filtro: '',
             },
             mounted: function() {
+                console.log(this.$http.headers);
                 this.obtenerDatos();
                 $("#main_app").removeClass("sb--pinned");
                 // Initialize Bootstrap tooltips

@@ -18,6 +18,7 @@
                                     'escuela' => $nombre_esc->escuela_id,
                                     'semestre' => $semestre,
                                     'grupo' => $grupo,
+                                    'alt' => 1,
                                     'pdf' => true,
                                 ]) }}"
                                 class="btn btn-primary" type="button"><i class="fa fa-print"> </i> Imprimir</a>

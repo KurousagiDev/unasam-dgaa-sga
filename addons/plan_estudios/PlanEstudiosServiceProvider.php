@@ -49,7 +49,7 @@ class PlanEstudiosServiceProvider extends ServiceProvider
       if (file_exists($apiRoutes)) {
          $router->group([
             'namespace'  => 'PlanEstudios\Http\Controllers\Api',
-            'middleware' => 'api',
+            //'middleware' => 'api',
             'prefix'     => 'api/plan_estudios',
             'as'         => 'api.plan_estudios.',
          ], function ($router) use ($apiRoutes) {
