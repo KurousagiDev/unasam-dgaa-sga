@@ -61,6 +61,9 @@
             @if (guard() == 'alumno')
                 @include('layouts.nifty3.navigation._alumno')
             @endif
+            @if (guard() == 'docente')
+                @include('layouts.nifty3.navigation._docente')
+            @endif
             @if (guard() == 'admin')
                 @include('layouts.nifty3.navigation._autoridad')
             @endif

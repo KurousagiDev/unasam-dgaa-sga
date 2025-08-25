@@ -219,37 +219,6 @@
     <!-- Sección de importación de scripts -->
     <!-- Se importa la biblioteca de jQuery -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    @if(user()->getResource() == 'alumno')
-    <!-- Se importa un script personalizado alojado en los activos de Laravel -->
-    <script type="text/javascript" src="{{ asset('/js/scriptmodelbotogev2.js') }}"></script>
-
-    <!-- Se importa bootstrap.js de Dialogflow, necesario para el componente de chat -->
-    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
-
-    <!-- Inserción del chatbot -->
-    <df-messenger id="chatbot"
-        chat-icon="https://firebasestorage.googleapis.com/v0/b/chatbotoge.appspot.com/o/ogechatbot.png?alt=media&token=d3846f07-18d8-49f6-a29b-0a84ba64674d"
-        intent = "WELCOME"
-        chat-title="OGEBOT"
-        agent-id=""
-        language-code="es"
-    ></df-messenger>
-
-    <!-- Script de JavaScript que se ejecuta al cargar la página. Este selecciona un bot al azar -->
-    <script>
-        window.onload = function() {
-            var bots = [
-                "62a4fdec-25f9-4f21-a860-6ba96e4ae614",
-                "1f04fcc1-ff7d-4514-a9ff-034eb4f9719c",
-                "fed9205a-7338-4a0c-90b9-831fa52dc9af",
-                "45c621c0-e573-4999-98a1-a6bd48a28f18",
-                "8633a84e-531e-49c2-a0ff-dca0b4bc896c",
-            ];
-            var bot = bots[Math.floor(Math.random() * bots.length)];
-            document.getElementById('chatbot').setAttribute('agent-id', bot);
-        }
-    </script>
-    @endif
 </body>
 
 </html>

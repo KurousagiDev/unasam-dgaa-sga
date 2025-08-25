@@ -23,39 +23,7 @@ class Docente extends Model
     /**
      * Formatea fechas para su ingreso a la BD
      */
-    public function setFechaNacimientoAttribute($value)
-    {
-        $this->attributes['fecha_nacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
-    }
-
-    public function setFechaResolucionIngresoAttribute($value)
-    {
-        $this->attributes['fecha_resolucion_ingreso'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
-    }
-
-    public function setFechaIngresoUnasamAttribute($value)
-    {
-        $this->attributes['fecha_ingreso_unasam'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
-    }
-
-    /**
-     * Formatea fechas para su salida de la BD
-     */
-    public function getFechaNacimientoAttribute($value)
-    {
-        return Carbon::parse($value)->format('d/m/Y');
-    }
-
-    public function getFechaResolucionIngresoAttribute($value)
-    {
-        return Carbon::parse($value)->format('d/m/Y');
-    }
-
-    public function getFechaIngresoUnasamAttribute($value)
-    {
-        return Carbon::parse($value)->format('d/m/Y');
-        return Carbon::parse($value)->format('d/m/Y');
-    }
+  
 
     public function titulos()
     {
@@ -69,6 +37,41 @@ class Docente extends Model
     public function grados()
     {
         return $this->hasMany(\App\Titulo::class);
+    }
+
+    public function experienciasDocente()
+    {
+        return $this->hasMany(\App\DocenteExperienciaDocente::class);
+    }
+
+    public function experienciasNoDocente()
+    {
+        return $this->hasMany(\App\DocenteExperienciaNoDocente::class);
+    }
+
+    public function afiliaciones()
+    {
+        return $this->hasMany(\App\DocenteAfiliacion::class);
+    }
+
+    public function honores()
+    {
+        return $this->hasMany(\App\DocenteHonor::class);
+    }
+
+    public function responsabilidadesSociales()
+    {
+        return $this->hasMany(\App\DocenteResponsabilidadSocial::class);
+    }
+
+    public function publicaciones()
+    {
+        return $this->hasMany(\App\DocentePublicacion::class);
+    }
+
+    public function desarrollosProfesionales()
+    {
+        return $this->hasMany(\App\DocenteDesarrolloProfesional::class);
     }
 
     public function departamento()

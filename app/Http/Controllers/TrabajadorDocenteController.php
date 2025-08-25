@@ -40,6 +40,9 @@ class TrabajadorDocenteController extends Controller
             Session::flash('type', 'warning');
             return redirect(route('trabajador.docente.index', $trabajador))->with(['message', 'type']);
         }
+
+
+
         return view('pages.trabajador.docente.create')->withDocente($trabajador);
     }
 
@@ -52,7 +55,6 @@ class TrabajadorDocenteController extends Controller
      */
     public function store(Trabajador $trabajador, StoreDocenteRequest $request)
     {
-        //  dd($request->all());
         $docente = $request->get('docente');
         $docente['trabajador'] = $trabajador->Trabajador;
         $docente['departamento_academico'] = $trabajador->DepartamentoAcademico;
@@ -64,7 +66,6 @@ class TrabajadorDocenteController extends Controller
             ], 403);
         }
         $docente = Docente::create($docente);
-
         if (count($request->get('grados')) > 0) {
             foreach ($request->get('grados') as $grado) {
                 $docente->titulos()->create($grado);
@@ -73,6 +74,55 @@ class TrabajadorDocenteController extends Controller
         if (count($request->get('idiomas')) > 0) {
             foreach ($request->get('idiomas') as $idioma) {
                 $docente->idiomas()->create($idioma);
+            }
+        }
+
+        // Guardar experiencias docente
+        if ($request->has('experienciasDocente') && count($request->get('experienciasDocente')) > 0) {
+            foreach ($request->get('experienciasDocente') as $experiencia) {
+                $docente->experienciasDocente()->create($experiencia);
+            }
+        }
+
+        // Guardar experiencias no docente
+        if ($request->has('experienciasNoDocente') && count($request->get('experienciasNoDocente')) > 0) {
+            foreach ($request->get('experienciasNoDocente') as $experiencia) {
+                $docente->experienciasNoDocente()->create($experiencia);
+            }
+        }
+
+        // Guardar afiliaciones
+        if ($request->has('afiliaciones') && count($request->get('afiliaciones')) > 0) {
+            foreach ($request->get('afiliaciones') as $afiliacion) {
+                $docente->afiliaciones()->create($afiliacion);
+            }
+        }
+
+        // Guardar honores
+        if ($request->has('honores') && count($request->get('honores')) > 0) {
+            foreach ($request->get('honores') as $honor) {
+                $docente->honores()->create($honor);
+            }
+        }
+
+        // Guardar responsabilidades sociales
+        if ($request->has('responsabilidadesSociales') && count($request->get('responsabilidadesSociales')) > 0) {
+            foreach ($request->get('responsabilidadesSociales') as $responsabilidad) {
+                $docente->responsabilidadesSociales()->create($responsabilidad);
+            }
+        }
+
+        // Guardar publicaciones
+        if ($request->has('publicaciones') && count($request->get('publicaciones')) > 0) {
+            foreach ($request->get('publicaciones') as $publicacion) {
+                $docente->publicaciones()->create($publicacion);
+            }
+        }
+
+        // Guardar desarrollos profesionales
+        if ($request->has('desarrollosProfesionales') && count($request->get('desarrollosProfesionales')) > 0) {
+            foreach ($request->get('desarrollosProfesionales') as $desarrollo) {
+                $docente->desarrollosProfesionales()->create($desarrollo);
             }
         }
 
@@ -139,12 +189,68 @@ class TrabajadorDocenteController extends Controller
 
         $docente->titulos()->delete();
         $docente->idiomas()->delete();
+        $docente->experienciasDocente()->delete();
+        $docente->experienciasNoDocente()->delete();
+        $docente->afiliaciones()->delete();
+        $docente->honores()->delete();
+        $docente->responsabilidadesSociales()->delete();
+        $docente->publicaciones()->delete();
+        $docente->desarrollosProfesionales()->delete();
 
         foreach ($request->get('grados') as $grado) {
             $docente->titulos()->create($grado);
         }
         foreach ($request->get('idiomas') as $idioma) {
             $docente->idiomas()->create($idioma);
+        }
+
+        // Actualizar experiencias docente
+        if ($request->has('experienciasDocente') && count($request->get('experienciasDocente')) > 0) {
+            foreach ($request->get('experienciasDocente') as $experiencia) {
+                $docente->experienciasDocente()->create($experiencia);
+            }
+        }
+
+        // Actualizar experiencias no docente
+        if ($request->has('experienciasNoDocente') && count($request->get('experienciasNoDocente')) > 0) {
+            foreach ($request->get('experienciasNoDocente') as $experiencia) {
+                $docente->experienciasNoDocente()->create($experiencia);
+            }
+        }
+
+        // Actualizar afiliaciones
+        if ($request->has('afiliaciones') && count($request->get('afiliaciones')) > 0) {
+            foreach ($request->get('afiliaciones') as $afiliacion) {
+                $docente->afiliaciones()->create($afiliacion);
+            }
+        }
+
+        // Actualizar honores
+        if ($request->has('honores') && count($request->get('honores')) > 0) {
+            foreach ($request->get('honores') as $honor) {
+                $docente->honores()->create($honor);
+            }
+        }
+
+        // Actualizar responsabilidades sociales
+        if ($request->has('responsabilidadesSociales') && count($request->get('responsabilidadesSociales')) > 0) {
+            foreach ($request->get('responsabilidadesSociales') as $responsabilidad) {
+                $docente->responsabilidadesSociales()->create($responsabilidad);
+            }
+        }
+
+        // Actualizar publicaciones
+        if ($request->has('publicaciones') && count($request->get('publicaciones')) > 0) {
+            foreach ($request->get('publicaciones') as $publicacion) {
+                $docente->publicaciones()->create($publicacion);
+            }
+        }
+
+        // Actualizar desarrollos profesionales
+        if ($request->has('desarrollosProfesionales') && count($request->get('desarrollosProfesionales')) > 0) {
+            foreach ($request->get('desarrollosProfesionales') as $desarrollo) {
+                $docente->desarrollosProfesionales()->create($desarrollo);
+            }
         }
     }
 

@@ -5,6 +5,7 @@ new Vue({
         $('#docente_fechanacimiento').datepicker();
         $('#informacion_fecha_ingreso').datepicker();
         $('#informacion_fecha_resolucion').datepicker();
+        $('.fecha-picker').datepicker();
     },
     data: {
         docente: {
@@ -32,6 +33,13 @@ new Vue({
         },
         grados: [],
         idiomas: [],
+        experienciasDocente: [],
+        experienciasNoDocente: [],
+        afiliaciones: [],
+        honores: [],
+        responsabilidadesSociales: [],
+        publicaciones: [],
+        desarrollosProfesionales: [],
         nivel: ''
     },
     components: {grados},
@@ -43,6 +51,27 @@ new Vue({
         },
         addIdioma: function () {
             this.idiomas.push({});
+        },
+        addExperienciaDocente: function () {
+            this.experienciasDocente.push({});
+        },
+        addExperienciaNoDocente: function () {
+            this.experienciasNoDocente.push({});
+        },
+        addAfiliacion: function () {
+            this.afiliaciones.push({});
+        },
+        addHonor: function () {
+            this.honores.push({});
+        },
+        addResponsabilidadSocial: function () {
+            this.responsabilidadesSociales.push({});
+        },
+        addPublicacion: function () {
+            this.publicaciones.push({});
+        },
+        addDesarrolloProfesional: function () {
+            this.desarrollosProfesionales.push({});
         },
         reset: function () {
             window.location = "./";
@@ -60,6 +89,7 @@ new Vue({
         $('#docente_fechanacimiento').datepicker();
        $('#informacion_fecha_ingreso').datepicker();
         $('#informacion_fecha_resolucion').datepicker();
+        $('.fecha-picker').datepicker();
         this.docente = JSON.parse($('#docente').val());
         this.grados = JSON.parse($('#grados').val());
         this.idiomas = JSON.parse($('#idiomas').val());
@@ -90,6 +120,13 @@ new Vue({
         },
         grados: [],
         idiomas: [],
+        experienciasDocente: [],
+        experienciasNoDocente: [],
+        afiliaciones: [],
+        honores: [],
+        responsabilidadesSociales: [],
+        publicaciones: [],
+        desarrollosProfesionales: [],
         nivel: ''
     },
     components: {grados},
@@ -101,6 +138,27 @@ new Vue({
         },
         addIdioma: function () {
             this.idiomas.push({});
+        },
+        addExperienciaDocente: function () {
+            this.experienciasDocente.push({});
+        },
+        addExperienciaNoDocente: function () {
+            this.experienciasNoDocente.push({});
+        },
+        addAfiliacion: function () {
+            this.afiliaciones.push({});
+        },
+        addHonor: function () {
+            this.honores.push({});
+        },
+        addResponsabilidadSocial: function () {
+            this.responsabilidadesSociales.push({});
+        },
+        addPublicacion: function () {
+            this.publicaciones.push({});
+        },
+        addDesarrolloProfesional: function () {
+            this.desarrollosProfesionales.push({});
         },
         reset: function () {
             window.location = "./";
@@ -117,6 +175,7 @@ new Vue({
         $('#docente_fechanacimiento').datepicker();
         $('#informacion_fecha_ingreso').datepicker();
         $('#informacion_fecha_resolucion').datepicker();
+        $('.fecha-picker').datepicker();
         this.docente = JSON.parse($('#docente').val());
         this.grados = JSON.parse($('#grados').val());
         this.idiomas = JSON.parse($('#idiomas').val());
@@ -147,6 +206,13 @@ new Vue({
         },
         grados: [],
         idiomas: [],
+        experienciasDocente: [],
+        experienciasNoDocente: [],
+        afiliaciones: [],
+        honores: [],
+        responsabilidadesSociales: [],
+        publicaciones: [],
+        desarrollosProfesionales: [],
         nivel: ''
     },
     components: {grados},
@@ -158,6 +224,27 @@ new Vue({
         },
         addIdioma: function () {
             this.idiomas.push({});
+        },
+        addExperienciaDocente: function () {
+            this.experienciasDocente.push({});
+        },
+        addExperienciaNoDocente: function () {
+            this.experienciasNoDocente.push({});
+        },
+        addAfiliacion: function () {
+            this.afiliaciones.push({});
+        },
+        addHonor: function () {
+            this.honores.push({});
+        },
+        addResponsabilidadSocial: function () {
+            this.responsabilidadesSociales.push({});
+        },
+        addPublicacion: function () {
+            this.publicaciones.push({});
+        },
+        addDesarrolloProfesional: function () {
+            this.desarrollosProfesionales.push({});
         },
         reset: function () {
             window.location = "./";
