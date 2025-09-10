@@ -26,6 +26,12 @@
 @if(!isset($palestra) || $palestra)
 	@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios', 'url' => '/auth/palestra/login', 'icon' => 'psi-full-view', 'text' => 'Palestra', 'is_title' => true, 'class'=> ''])
 @endif
+@if(!isset($comunidades) || $comunidades)
+	@include('layout.sidebar._sidebar_item', ['id' => 'comunidades_campesinas_plataforma', 'url' => route('comunidades-campesinas.dashboard'), 'icon' => 'psi-cow', 'text' => 'Comunidades campesinas', 'is_title' => true, 'class'=> ''])
+@endif
+@if(!isset($seguimiento) || $seguimiento)
+	@include('layout.sidebar._sidebar_item', ['id' => 'seguimiento_academico_plataforma', 'url' => route('seguimiento-academico.dashboard'), 'icon' => 'psi-eyebrow-2', 'text' => 'Seguimiento académico', 'is_title' => true, 'class'=> ''])
+@endif
 @if(user()->id == 49)
 	@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios', 'url' => '/calidad/modulos/resultados', 'icon' => 'psi-wacom-tablet', 'text' => 'Evaluación resultados', 'is_title' => true, 'class'=> ''])
 @endif	
