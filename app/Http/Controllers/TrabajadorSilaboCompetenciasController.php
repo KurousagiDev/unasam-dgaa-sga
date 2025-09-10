@@ -18,6 +18,8 @@ use App\Models\Sga\SumillaProblema;
 use App\Models\Sga\TipoCompetencia;
 use App\Models\Sga\Unidad;
 use App\Models\Sga\UnidadSemana;
+use App\Models\Biblioteca\School;
+use App\Models\Biblioteca\Course;
 use App\PreRequisito;
 use App\Silabo;
 use App\Trabajador;
@@ -293,6 +295,10 @@ class TrabajadorSilaboCompetenciasController extends Controller
      */
     public function edit(Trabajador $trabajador, $cursoprogramado)
     {
+        if (!config('settings')->permitir_llenado_docente && !user()->administrador()){
+            abort(403, 'No disponible');
+        }
+        
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
         $cursoprogramado->resumen = $cursoprogramado->datoscurso->resumen;
         $tiene_unidades = false;
@@ -353,6 +359,14 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
         $curricula = Curricula::where('Escuela', $cursoprogramado->Escuela)->where('Curricula', $cursoprogramado->Curricula)->first();
 
+        // Fetch books from School model
+        $schoolBooks = School::where('school_id', (int) $cursoprogramado->Escuela)->get();
+        
+        // Fetch books from Course model  
+        $courseBooks = Course::where('school_id', (int) $cursoprogramado->Escuela)
+                            ->where('course_id', trim($cursoprogramado->Curso))
+                            ->get();
+
         return view('app.trabajador.silabo_competencias.index', compact(
             'cursoprogramado',
             'cursoprogramado2',
@@ -360,7 +374,9 @@ class TrabajadorSilaboCompetenciasController extends Controller
             'duracion',
             'tipocompetencia',
             'curricula',
-            'tiene_unidades'
+            'tiene_unidades',
+            'schoolBooks',
+            'courseBooks'
         )
         );
     }
@@ -560,12 +576,22 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
         $curricula = Curricula::where('Escuela', $cursoprogramado->Escuela)->where('Curricula', $cursoprogramado->Curricula)->first();
 
+        // Fetch books from School model
+        $schoolBooks = School::where('school_id', (int) $cursoprogramado->Escuela)->get();
+        
+        // Fetch books from Course model  
+        $courseBooks = Course::where('school_id', (int) $cursoprogramado->Escuela)
+                            ->where('course_id', trim($cursoprogramado->Curso))
+                            ->get();
+
         return view('app.trabajador.silabo_competencias.edit', compact(
             'cursoprogramado',
             'trabajador',
             'duracion',
             'tipocompetencia',
-            'curricula'
+            'curricula',
+            'schoolBooks',
+            'courseBooks'
         )
         );
     }

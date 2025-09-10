@@ -465,126 +465,142 @@
                                 </div>
 
                                 <!--five tab-->
-                                <div id="demo-step-tab5" class="tab-pane mar-btm text-center">
-                                    <div class="form-group">
-                                        <label class="col-lg-2 control-label"><b>Referencia bibliográfica</b></label>
-                                        <div class="col-md-2">
-                                            <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
-                                                    v-on:click.prevent="agregarLibro()">Agregar
-                                            </button>
+                                <div id="demo-step-tab5" class="tab-pane mar-btm">
+                                    <!-- Book Selector Section -->
+                                    <div class="panel panel-bordered-primary">
+                                        <div class="panel-heading">
+                                            <div class="panel-title"><i class="fa fa-book"></i> Selector de Libros</div>
                                         </div>
-                                        <label class="col-lg-2 control-label"><b>Referencia electrónica</b></label>
-
-                                        <div class="col-md-3">
-                                            <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
-                                                    v-on:click.prevent="agregarPagina()">Agregar
-                                            </button>
-                                        </div>
-
-                                    </div>
-                                    <div class="row">
-                                        <div class="panel-body panel-bordered-primary" v-for="libro in silabo.libros">
-                                            <div class="form-group">
-                                                <label class="col-lg-3 control-label"><b>Referencia
-                                                        bibliográfica:</b></label>
-                                                <div class="col-lg-6">
-                                                    <input type="text" placeholder="referencia bibliográfica"
-                                                           v-model="libro.referencia"
-                                                           class="form-control" required>
+                                        <div class="panel-body">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label text-semibold">Seleccionar libros de la biblioteca:</label>
+                                                        <select class="form-control input-lg" v-model="selectedBook" @change="agregarLibroSeleccionado">
+                                                            <option value="">-- Seleccionar libro de la biblioteca --</option>
+                                                            <optgroup label="📚 Libros de la Escuela">
+                                                                @foreach($schoolBooks as $book)
+                                                                    <option value="school-{{ $book->biblionumber }}">{{ $book->title }} - {{ $book->author }}</option>
+                                                                @endforeach
+                                                            </optgroup>
+                                                            <optgroup label="📖 Libros del Curso">
+                                                                @foreach($courseBooks as $book)
+                                                                    <option value="course-{{ $book->biblionumber }}">{{ $book->title }} - {{ $book->author }}</option>
+                                                                @endforeach
+                                                            </optgroup>
+                                                        </select>
+                                                        <p class="help-block">Seleccione un libro de la biblioteca para agregarlo automáticamente a la bibliografía</p>
+                                                    </div>
                                                 </div>
-                                                <div class="col-lg-2">
-                                                    <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                            v-on:click.prevent="silabo.libros.$remove(libro)">
-                                                        Eliminar referencia
-                                                    </button>
-                                                </div>
-
-                                                {{-- <label class="col-lg-1 control-label"><b>Autor(es):</b></label>
-                                            <div class="col-lg-3">
-                                                <input type="text" placeholder="autor" v-model="libro.autor"
-                                                       class="form-control" required>
                                             </div>
-                                            <label class="col-lg-1 control-label"><b>Titulo</b></label>
-                                            <div class="col-lg-3">
-                                                <input type="text" placeholder="titulo" v-model="libro.titulo"
-                                                       class="form-control" required>
-                                            </div>
-                                            <label class="col-lg-1 control-label"><b>Editorial</b></label>
-                                            <div class="col-lg-3">
-                                                <input type="text" placeholder="editorial" v-model="libro.editorial"
-                                                       class="form-control" required>
-                                            </div>
-
                                         </div>
-                                        <div class="form-group">
-                                            <label class="col-lg-1 control-label"><b>Año:</b></label>
-                                            <div class="col-lg-3">
-                                                <input type="number" placeholder="autor" v-model="libro.anio"
-                                                       class="form-control" required>
-                                            </div>
-                                            <label class="col-lg-1 control-label"><b>País:</b></label>
-                                            <div class="col-lg-3">
-                                                <input type="text" placeholder="país" v-model="libro.pais"
-                                                       class="form-control" required>
-                                            </div>
-                                            <div class="col-lg-2">
-                                                <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                        v-on:click.prevent="silabo.libros.$remove(libro)">
-                                                    Eliminar referencia
-                                                </button>
-                                            </div>
-                                            --}}
+                                        <!-- Manual Entry Section -->
+                                        <div class="panel-heading">
+                                            <div class="panel-title"><i class="fa fa-edit"></i> Entrada Manual de Referencias</div>
+                                        </div>
+                                        <div class="panel-body">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group text-center">
+                                                        <label class="control-label text-semibold">Referencia Bibliográfica</label>
+                                                        <br>
+                                                        <button class="btn btn-sm btn-success btn-labeled" v-on:click.prevent="agregarLibro()">
+                                                            <span class="btn-label"><i class="fa fa-plus"></i></span>
+                                                            Agregar Libro
+                                                        </button>
+                                                        <p class="help-block">Para libros, revistas, tesis, etc.</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group text-center">
+                                                        <label class="control-label text-semibold">Referencia Electrónica</label>
+                                                        <br>
+                                                        <button class="btn btn-sm btn-primary btn-labeled" v-on:click.prevent="agregarPagina()">
+                                                            <span class="btn-label"><i class="fa fa-plus"></i></span>
+                                                            Agregar Web
+                                                        </button>
+                                                        <p class="help-block">Para páginas web, documentos digitales, etc.</p>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="panel-body panel-bordered-primary" v-for="pagina in silabo.paginas">
-                                            <div class="form-group">
-                                                <label class="col-lg-2 control-label"><b>Referencia electrónica</b></label>
-                                                <div class="col-lg-6">
-                                                    <input type="text" placeholder="link"
-                                                           v-model="pagina.referenciaelectronica"
-                                                           class="form-control" required>
-                                                </div>
-
-                                                <div class="col-lg-2">
-                                                    <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                            v-on:click.prevent="silabo.paginas.$remove(pagina)">
-                                                        Eliminar referencia
-                                                    </button>
-                                                </div>
 
 
-                                                {{-- <label class="col-lg-2 control-label"><b>Página web (link):</b></label>
-                                            <div class="col-lg-5">
-                                                <input type="text" placeholder="link" v-model="pagina.link"
-                                                       class="form-control" required>
-                                            </div>
-
-                                            <label class="col-lg-2 control-label"><b>Nombre de página web</b></label>
-                                            <div class="col-lg-3">
-                                                <input type="text" placeholder="nombre de la página web"
-                                                       v-model="pagina.nombre"
-                                                       class="form-control" required>
-                                            </div>
+                                    <!-- Bibliography Display Section -->
+                                    <div class="panel panel-info" v-if="silabo.libros.length > 0">
+                                        <div class="panel-heading">
+                                            <h3 class="panel-title"><i class="fa fa-list-alt"></i> Referencias Bibliográficas Agregadas</h3>
                                         </div>
-                                        <div class="form-group">
-                                            <label class="col-lg-2 control-label"><b>Fecha de Consulta:</b></label>
-                                            <div class="col-lg-3">
-                                                <input type="date" placeholder="fecha de consulta"
-                                                       v-model="pagina.fecha"
-                                                       class="form-control" required>
-                                            </div>
-                                            <div class="col-lg-2">
-                                                <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                        v-on:click.prevent="silabo.paginas.$remove(pagina)">
-                                                    Eliminar página
-                                                </button>
+                                        <div class="panel-body">
+                                            <div class="row" v-for="(index, libro) in silabo.libros">
+                                                <div class="col-md-12">
+                                                    <div class="well well-sm">
+                                                        <div class="row">
+                                                            <div class="col-md-1">
+                                                                <span class="badge badge-primary">@{{ index + 1 }}</span>
+                                                            </div>
+                                                            <div class="col-md-9">
+                                                                <div class="form-group">
+                                                                    <label class="sr-only">Referencia bibliográfica</label>
+                                                                    <textarea class="form-control" rows="2" 
+                                                                            placeholder="Ingrese la referencia bibliográfica completa..."
+                                                                            v-model="libro.referencia" required></textarea>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-2">
+                                                                <button class="btn btn-sm btn-danger btn-block" 
+                                                                        v-on:click.prevent="silabo.libros.$remove(libro)">
+                                                                    <i class="fa fa-trash"></i> Eliminar
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    --}}
+
+                                    <!-- Electronic References Display Section -->
+                                    <div class="panel panel-warning" v-if="silabo.paginas.length > 0">
+                                        <div class="panel-heading">
+                                            <h3 class="panel-title"><i class="fa fa-globe"></i> Referencias Electrónicas Agregadas</h3>
+                                        </div>
+                                        <div class="panel-body">
+                                            <div class="row" v-for="(index, pagina) in silabo.paginas">
+                                                <div class="col-md-12">
+                                                    <div class="well well-sm">
+                                                        <div class="row">
+                                                            <div class="col-md-1">
+                                                                <span class="badge badge-warning">@{{ index + 1 }}</span>
+                                                            </div>
+                                                            <div class="col-md-9">
+                                                                <div class="form-group">
+                                                                    <label class="sr-only">Referencia electrónica</label>
+                                                                    <textarea class="form-control" rows="2" 
+                                                                            placeholder="Ingrese la URL o referencia electrónica completa..."
+                                                                            v-model="pagina.referenciaelectronica" required></textarea>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-2">
+                                                                <button class="btn btn-sm btn-danger btn-block" 
+                                                                        v-on:click.prevent="silabo.paginas.$remove(pagina)">
+                                                                    <i class="fa fa-trash"></i> Eliminar
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Empty State Messages -->
+                                    <div v-if="silabo.libros.length === 0 && silabo.paginas.length === 0" class="text-center">
+                                        <div class="alert alert-info">
+                                            <i class="fa fa-info-circle"></i>
+                                            <strong>Sin referencias agregadas.</strong> 
+                                            Utilice el selector de libros o los botones de entrada manual para agregar referencias bibliográficas.
                                         </div>
                                     </div>
                                 </div>
@@ -635,6 +651,9 @@
                     libros: [],
                     paginas: []
                 },
+                selectedBook: '',
+                schoolBooks: {!! json_encode($schoolBooks) !!},
+                courseBooks: {!! json_encode($courseBooks) !!},
                 c: 0,
                 modificable: {{$curricula->Vigente?'false':'true'}},
                 cargando: false,
@@ -695,18 +714,37 @@
                 },
                 agregarLibro: function() {
                     this.silabo.libros.push({
-                        autor: '',
-                        titulo: '',
-                        editorial: '',
-                        anio: '',
-                        pais: ''
+                        referencia: ''
                     });
+                },
+                agregarLibroSeleccionado: function() {
+                    if (this.selectedBook === '') return;
+                    
+                    let [tipo, biblionumber] = this.selectedBook.split('-');
+                    let libro = null;
+                    
+                    if (tipo === 'school') {
+                        libro = this.schoolBooks.find(b => b.biblionumber == biblionumber);
+                    } else if (tipo === 'course') {
+                        libro = this.courseBooks.find(b => b.biblionumber == biblionumber);
+                    }
+                    
+                    if (libro) {
+                        let referencia = `${libro.author} (${libro.año || 'S.A.'}). ${libro.title}. ${libro.editorial || 'S.E.'}.`;
+                        if (libro.ciudad) {
+                            referencia += ` ${libro.ciudad}.`;
+                        }
+                        
+                        this.silabo.libros.push({
+                            referencia: referencia
+                        });
+                        
+                        this.selectedBook = ''; // Reset selection
+                    }
                 },
                 agregarPagina: function() {
                     this.silabo.paginas.push({
-                        link: '',
-                        nombre: '',
-                        fecha: ''
+                        referenciaelectronica: ''
                     });
                 },
                 guardarSilabo: function() {

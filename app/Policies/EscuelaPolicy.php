@@ -83,7 +83,8 @@ class EscuelaPolicy
         }
 
         if (guard() === 'admin') {
-            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.retiro_materias');
+            $usuario_con_permiso = $usuario->esDirectorEscuela() || $usuario->administrador();
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.retiro_materias') && $usuario_con_permiso;
         }
 
         return false;

@@ -194,6 +194,19 @@ return [
             'strict' => false,
             'engine' => null
         ],
+        'api_biblioteca' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_API_BIBLIOTECA', 'localhost'),
+            'database' => env('DB_DATABASE_API_BIBLIOTECA', 'forge'),
+            'username' => env('DB_USERNAME_API_BIBLIOTECA', 'forge'),
+            'password' => env('DB_PASSWORD_API_BIBLIOTECA', ''),
+            'port' => env('DB_PORT_API_BIBLIOTECA', '3306'),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+            'engine' => null
+        ],
 
     ],
 

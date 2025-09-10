@@ -7,8 +7,7 @@ use App\Http\Requests\StoreDocenteRequest;
 use App\Trabajador;
 use PDF;
 use Illuminate\Http\Request;
-use App;
-
+use Illuminate\Support\Facades\App;
 use App\Http\Requests;
 use Illuminate\Support\Facades\Session;
 
@@ -23,6 +22,9 @@ class TrabajadorDocenteController extends Controller
      */
     public function index(Trabajador $trabajador)
     {
+        if (!config('settings')->permitir_llenado_docente && !user()->administrador()){
+            abort(403, 'No disponible');
+        }
         $docentes = Docente::where('trabajador', $trabajador->Trabajador)->orderBy('semestre','DESC')->get();
         return view('pages.trabajador.docente.index')->withFichas($docentes)->withTrabajador($trabajador);
     }
@@ -35,6 +37,9 @@ class TrabajadorDocenteController extends Controller
      */
     public function create(Trabajador $trabajador)
     {
+        if (!config('settings')->permitir_llenado_docente && !user()->administrador()){
+            abort(403, 'No disponible');
+        }
         if (!Docente::tieneficha($trabajador)->get()->isEmpty()) {
             Session::flash('message', 'Ya existe una ficha de datos registrada para este semestre');
             Session::flash('type', 'warning');
@@ -138,6 +143,19 @@ class TrabajadorDocenteController extends Controller
      */
     public function show(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
+        // Load all relationships for the PDF
+        $docente->load([
+            'grados', 
+            'idiomas', 
+            'experienciasDocente', 
+            'experienciasNoDocente', 
+            'afiliaciones', 
+            'honores', 
+            'responsabilidadesSociales', 
+            'publicaciones', 
+            'desarrollosProfesionales'
+        ]);
+        
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->loadView('pages.trabajador.docente.show', ['docente' => $docente])->setPaper('a4');
         $filename = 'Ficha de datos - ' . $docente->nombre_completo() . ' - ' . $docente->semestre . '.pdf';
@@ -156,12 +174,14 @@ class TrabajadorDocenteController extends Controller
      */
     public function edit(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
+        abort(403, 'No disponible');
        // $trabajador->FechaNacimiento = Carbon::parse($trabajador->FechaNacimiento);
         return view('pages.trabajador.docente.edit')->withDocente($docente->load('grados'))
             ->withTrabajador($trabajador);
     }
     public function copy(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
+        abort(403, 'No disponible');
         if (!Docente::tieneficha($trabajador)->get()->isEmpty()) {
             Session::flash('message', 'Ya existe una ficha de datos registrada para este semestre');
             Session::flash('type', 'warning');
@@ -182,9 +202,9 @@ class TrabajadorDocenteController extends Controller
      */
     public function update(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
-        //
+        abort(403, 'No disponible');
         //  $docente->delete();
-
+        
         $docente->update($request->get('docente'));
 
         $docente->titulos()->delete();
@@ -269,6 +289,15 @@ class TrabajadorDocenteController extends Controller
             Session::flash('type', 'danger');
             return redirect(route('docente.index'))->with(['message', 'type']);
         }
+        $docente->grados()->delete();
+        $docente->idiomas()->delete();
+        $docente->experienciasDocente()->delete();
+        $docente->experienciasNoDocente()->delete();
+        $docente->afiliaciones()->delete();
+        $docente->honores()->delete();
+        $docente->responsabilidadesSociales()->delete();
+        $docente->publicaciones()->delete();
+        $docente->desarrollosProfesionales()->delete();
         $docente->delete();
         Session::flash('message', 'Eliminado. Ya puede registrar una nueva ficha de datos');
         Session::flash('type', 'success');

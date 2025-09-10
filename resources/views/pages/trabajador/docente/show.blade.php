@@ -1,73 +1,36 @@
-<!DOCTYPE html>
-<html>
-<head>
-    {{-- <link href="css/bootstrap.min.css" rel="stylesheet"> --}}
-    <title>{{$docente->nombre_completo() . ' - Ficha de datos'}}</title>
-    <style>
-        <?php include(public_path() . '/css/main.css');?>
-        <?php include(public_path() . '/css/bootstrap.css');?>
-    </style>
-    <style>
-        @media print {
-            table {
-                page-break-after: auto
-            }
+@extends('print.layout')
 
-            tr {
-                page-break-inside: avoid;
-                page-break-after: auto
-            }
+@section('title', 'Ficha Docente - ' . $docente->nombre_completo())
 
-            td {
-                page-break-inside: avoid;
-                page-break-after: auto
-            }
-
-            thead {
-                display: table-header-group
-            }
-
-            tfoot {
-                display: table-footer-group
-            }
-        }
-    </style>
-</head>
-<body style="font-size: 8px">
-<div class="container" style="color: #0a0b0e">
+@section('content')
+<div class="container">
+    @include('auth._header')
+    <div class="row">
+        <div class="col-xs-8">
+            <h3>LEGAJO DEL DOCENTE UNIVERSITARIO</h3>
+        </div>
+        <div class="col-xs-4 pull-right">
+            <div class="text-right">
+                {{Carbon::now()->format('d/m/Y')}}
+                <br>
+                Semestre: {{$docente->semestre}}
+            </div>
+        </div>
+    </div>
     <div class="row">
         <div class="col-xs-12">
-            <h5 class="text-center">
-                <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}" width="50px" height="50px" alt="Unasam"
-                     style="float: left;">
-                UNIVERSIDAD NACIONAL "SANTIAGO ANTÚNEZ DE MAYOLO" <br>
-                Una Nueva Universidad Para el Desarrollo
-                <br>
-                <b>Vicerrectorado Académico</b>
-                <br>
-            </h5>
-        </div>
-    </div>
-    <div class="row">
-        <h3 class="text-center"> LEGAJO DEL DOCENTE UNIVERSITARIO</h3>
-    </div>
-    <div class="row" style="font-size: 9px">
-        <div class="col-xs-8">
-            <p>
-                <span class="text-bold">Esta información será utilizada para acciones de Licenciamiento Institucional de la UNASAM</span>
-                <br>
-                Por favor escriba con letra legible o imprenta
+            <p class="text-center">
+                Esta información será utilizada para acciones de Licenciamiento Institucional de la UNASAM
             </p>
-        </div>
-        <div class="col-xs-4  pull-right">
-            <p class="text-right"><span class="text-bold">Fecha: </span>{{Carbon::now()}}</p>
         </div>
     </div>
     <hr>
+
+    {{-- DATOS PERSONALES --}}
     <div class="row">
-        <table class="table table-bordered table-condensed" style="font-size: 8px">
+        <table class="table table-bordered table-condensed" style="font-size: 9px">
             <tbody>
-            <tr class="bg-gray-dark text-center">
+            <tr class="bg-gray text-center">
                 <td colspan="12" class="text-bold">DATOS PERSONALES</td>
             </tr>
             <tr>
@@ -87,12 +50,14 @@
                 <td colspan="2">{{$docente->dni}}</td>
                 <td colspan="2" class="text-bold">ESTADO CIVIL</td>
                 <td colspan="2">{{$docente->estado_civil}}</td>
-                <td colspan="2" class="text-bold">FECHA DE NACIMIENTO</td>
-                <td colspan="2">{{$docente->fecha_nacimiento}}</td>
+                <td colspan="2" class="text-bold">NACIONALIDAD</td>
+                <td colspan="2">{{$docente->nacionalidad}}</td>
             </tr>
             <tr>
-                <td colspan="4" class="text-bold">EMAIL</td>
-                <td colspan="8">{{$docente->email}}</td>
+                <td colspan="2" class="text-bold">FECHA NACIMIENTO</td>
+                <td colspan="4">{{$docente->fecha_nacimiento ? Carbon::parse($docente->fecha_nacimiento)->format('d/m/Y') : ''}}</td>
+                <td colspan="2" class="text-bold">EMAIL</td>
+                <td colspan="4">{{$docente->email}}</td>
             </tr>
             <tr>
                 <td colspan="2" class="text-bold">TELÉFONO</td>
@@ -100,251 +65,348 @@
                 <td colspan="2" class="text-bold">CELULAR</td>
                 <td colspan="4">{{$docente->celular}}</td>
             </tr>
-            <tr class="bg-gray-dark text-center">
+            </tbody>
+        </table>
+    </div>
+
+    {{-- INFORMACIÓN DE LA UNASAM --}}
+    <div class="row">
+        <table class="table table-bordered table-condensed" style="font-size: 9px">
+            <tbody>
+            <tr class="bg-gray text-center">
                 <td colspan="12" class="text-bold">INFORMACIÓN DE LA UNASAM</td>
             </tr>
             <tr>
-                <td colspan="4" class="text-bold">N° DE RESOLUCIÓN DE INGRESO</td>
-                <td colspan="4">{{$docente->num_resolucion_ingreso}}</td>
-                <td colspan="2" class="text-bold">FECHA</td>
-                <td colspan="2">{{$docente->fecha_resolucion_ingreso}}</td>
+                <td colspan="4" class="text-bold">FECHA INGRESO UNASAM</td>
+                <td colspan="4">{{$docente->fecha_ingreso_unasam ? Carbon::parse($docente->fecha_ingreso_unasam)->format('d/m/Y') : ''}}</td>
+                <td colspan="2" class="text-bold">N° RESOLUCIÓN</td>
+                <td colspan="2">{{$docente->num_resolucion_ingreso}}</td>
             </tr>
             <tr>
-                <td colspan="8" class="text-bold">FECHA DE INGRESO A LA LABOR DOCENTE EN LA UNASAM</td>
-                <td colspan="2" class="text-bold">FECHA</td>
-                <td colspan="2">{{$docente->fecha_ingreso_unasam}}</td>
-            </tr>
-            <tr class="bg-gray-dark text-center">
-                <td colspan="3">CONDICIÓN</td>
-                <td colspan="3">REGIMEN DE DEDICACIÓN</td>
-                <td colspan="3">CATEGORÍA</td>
-                <td colspan="3" style="font-size: 8px">NIVELES EN EL QUE EJERCE LA DOCENCIA</td>
+                <td colspan="4" class="text-bold">FECHA RESOLUCIÓN</td>
+                <td colspan="4">{{$docente->fecha_resolucion_ingreso ? Carbon::parse($docente->fecha_resolucion_ingreso)->format('d/m/Y') : ''}}</td>
+                <td colspan="2" class="text-bold">CONDICIÓN</td>
+                <td colspan="2">{{$docente->tipo_contrato}}</td>
             </tr>
             <tr>
-                <td colspan="2" rowspan="6">Nombrado</td>
-                <td rowspan="6"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->tipo_contrato=='Nombrado'?'X':''}}</p>
-                </td>
-                <td colspan="2" rowspan="4">Tiempo Completo</td>
-                <td rowspan="4"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Tiempo completo'?'X':''}}</p>
-                </td>
-                <td colspan="2" rowspan="3">Principal</td>
-                <td rowspan="3"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Principal'?'X':''}}</p>
-                </td>
-                <td colspan="2" rowspan="4">Pregrado</td>
-                <td rowspan="4"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_pregrado?'X':''}}</p>
-                </td>
+                <td colspan="3" class="text-bold">DEDICACIÓN</td>
+                <td colspan="3">{{$docente->dedicacion}}</td>
+                <td colspan="3" class="text-bold">CATEGORÍA</td>
+                <td colspan="3">{{$docente->categoria}}</td>
             </tr>
             <tr>
-            </tr>
-            <tr>
-            </tr>
-            <tr>
-                <td colspan="2" rowspan="3">Asociado</td>
-                <td rowspan="3"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Asociado'?'X':''}}
+                <td colspan="4" class="text-bold">NIVELES DOCENCIA</td>
+                <td colspan="8">
+                    @if($docente->docencia_pregrado) Pregrado @endif
+                    @if($docente->docencia_postgrado_maestria) | Postgrado-Maestría @endif
+                    @if($docente->docencia_postgrado_doctorado) | Postgrado-Doctorado @endif
                 </td>
             </tr>
-            <tr>
-                <td colspan="2" rowspan="4">Dedicación Exclusiva</td>
-                <td rowspan="4"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Dedicación exclusiva'?'X':''}}</p>
-                </td>
-                <td colspan="2" rowspan="4">Postgrado - Maestría</td>
-                <td rowspan="4"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_postgrado_maestria?'X':''}}</p>
-                </td>
-            </tr>
-            <tr>
-            </tr>
-            <tr>
-                <td colspan="2" rowspan="6">Contratado</td>
-                <td rowspan="6"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->tipo_contrato=='Contratado'?'X':''}}</p>
-                </td>
-                <td colspan="2" rowspan="3">Auxiliar</td>
-                <td rowspan="3"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Auxiliar'?'X':''}}
-                </td>
-            </tr>
-            <tr>
-            </tr>
-            <tr>
-                <td colspan="2" rowspan="4">Tiempo Parcial</td>
-                <td rowspan="4"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Tiempo parcial'?'X':''}}</p>
-                </td>
-                <td colspan="2" rowspan="4">Postgrado - Doctorado</td>
-                <td rowspan="4"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_postgrado_doctorado?'X':''}}</p>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2" rowspan="3">Jefe de práctica</td>
-                <td rowspan="3"><p
-                            style="font-size: 12px; text-align: center; vertical-align: middle; text-align: center; vertical-align: middle text-align: center; vertical-align: middle">{{$docente->categoria=='Jefe de práctica'?'X':''}}
-                </td>
-            </tr>
-            <tr></tr>
-            <tr></tr>
             </tbody>
         </table>
-        <br>
-        <br>
-        <table class="table table-bordered  table-condensed" style="font-size: 8px">
+    </div>
+
+    {{-- GRADOS Y TÍTULOS --}}
+    <div class="row">
+        <table class="table table-bordered table-condensed" style="font-size: 9px">
             <tr>
-                <th colspan="12" class="bg-gray-dark">GRADOS Y TITULOS</th>
+                <th colspan="12" class="bg-gray text-bold">GRADOS Y TÍTULOS</th>
             </tr>
             <tr>
-                <td colspan="4">BACHILLER EN:</td>
+                <td colspan="4" class="text-bold">BACHILLER EN:</td>
                 <td colspan="8">{{$docente->bachiller}}</td>
             </tr>
             <tr>
-                <td colspan="4">TÍTULO PROFESIONAL</td>
+                <td colspan="4" class="text-bold">TÍTULO PROFESIONAL</td>
                 <td colspan="8">{{$docente->titulo_profesional}}</td>
             </tr>
             <tr>
-                <td colspan="4">UNIVERSIDAD QUE LE OTORGÓ</td>
+                <td colspan="4" class="text-bold">UNIVERSIDAD QUE LE OTORGÓ</td>
                 <td colspan="8">{{$docente->universidad_titulo}}</td>
             </tr>
-            @foreach($docente->titulos as $titulo)
-                <tbody style="page-break-inside: avoid;">
-                <tr style="page-break-inside: avoid;">
-                    <th colspan="12" class="bg-gray">Estudios de {{$titulo->nivel}}</th>
-                </tr>
-                <tr style="page-break-inside: avoid;">
-                    <td colspan="4">¿Está actualmente estudiando?</td>
-                    <td colspan="8">{{$titulo->estudios_concluidos && $titulo->graduado ? 'Concluidos':'Sí'}}</td>
-                </tr>
-                <tr style="page-break-inside: avoid;">
-                    <td colspan="3">¿Estudios concluidos?</td>
-                    <td colspan="3">{{$titulo->estudios_concluidos?'Sí':'No'}}</td>
-                    <td colspan="3">Graduado</td>
-                    <td colspan="3">{{$titulo->graduado?'Sí':'No'}}</td>
-                </tr>
+            @foreach($docente->grados as $grado)
                 <tr>
-                    <td colspan="4">{{$titulo->nivel}} en:</td>
-                    <td colspan="8">{{$titulo->titulo}}</td>
+                    <td colspan="2" class="text-bold">{{$grado->nivel}}</td>
+                    <td colspan="4">{{$grado->denominacion}}</td>
+                    <td colspan="4">{{$grado->universidad}}</td>
+                    <td colspan="2">{{$grado->ano}}</td>
                 </tr>
-                <tr>
-                    <td colspan="4">Mención:</td>
-                    <td colspan="8">{{$titulo->mencion}}</td>
-                </tr>
-                <tr>
-                    <td colspan="5">Universidad que otorgó el grado:</td>
-                    <td colspan="7">{{$titulo->universidad_titulo}}</td>
-                </tr>
-                <tr>
-                    <td colspan="5">País en el que se otorgó el grado:</td>
-                    <td colspan="7">{{$titulo->pais_titulo}}</td>
-                </tr>
-                <tr>
-                    <td colspan="4">Año de graduación</td>
-                    <td colspan="8">{{$titulo->anio_graduacion}}</td>
-                </tr>
-                </tbody>
             @endforeach
         </table>
     </div>
-    <div style="page-break-inside: avoid">
-        <div class="row">
-            <table class="table table-bordered  table-condensed" style="font-size: 8px">
-                <tr>
-                    <td colspan="3">OTROS DATOS</td>
-                </tr>
-                @foreach($docente->idiomas as $idioma)
-                    <tr>
-                        <td>{{$idioma->idioma}}</td>
-                        <td>{{$idioma->nivel}}</td>
-                        <td>{{$idioma->lugar}}</td>
-                    </tr>
-                @endforeach
-            </table>
-        </div>
-        <div class="row">
-            <div class="col-xs-6">
-                <b> ¿Actualmente es integrante en algún proyecto de investigación?</b>
-            </div>
-            <div class="col-xs-6">
-                {{$docente->tiene_proyecto?'Sí':'No'}}
-            </div>
-        </div>
-        @if($docente->tiene_proyecto)
-            <div class="row">
-                <div class="col-xs-4">
-                    <b> Fuente de financiamiento</b>
-                </div>
-                <div class="col-xs-2">
-                    {{$docente->fuente_financiamiento}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-4">
-                    <b> Título de su proyecto</b>
-                </div>
-                <div class="col-xs-8">
-                    {{$docente->titulo_proyecto}}
-                </div>
-            </div>
-        @endif
-        <div class="row">
-            <div class="col-xs-6">
-                <b> ¿Se encuentra inscrito en el DINA?</b>
-            </div>
-            <div class="col-xs-6">
-                {{$docente->dina?'Sí':'No'}}
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-xs-6">
-                <b>¿Actualmente ocupa algún cargo administrativo en la UNASAM?</b>
-            </div>
-            <div class="col-xs-6">
-                {{$docente->tiene_cargo_administrativo?'Sí':'No'}}
-            </div>
-        </div>
-        @if($docente->tiene_cargo_administrativo)
-            <div class="row">
-                <div class="col-xs-4">
-                    <b>Especifique el cargo</b>
-                </div>
-                <div class="col-xs-8">
-                    {{$docente->cargo}}
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-4">
-                    <b>Unidad o dependencia</b>
-                </div>
-                <div class="col-xs-8">
-                    {{$docente->dependencia}}
-                </div>
-            </div>
-        @endif
-        <hr>
-        <div class="row">
-            <div class="col-md-12">
-                <b>Declaro bajo juramento que la información consignada en este documento es veraz.</b>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4 pull-right">
 
-                Huaraz, {{Carbon::now()->format('d \d\e M \d\e Y')}}
-            </div>
+    {{-- IDIOMAS --}}
+    @if($docente->idiomas->count() > 0)
+    <div class="row">
+        <table class="table table-bordered table-condensed" style="font-size: 9px">
+            <tr>
+                <th colspan="12" class="bg-gray text-bold">IDIOMAS</th>
+            </tr>
+            <tr class="bg-gray">
+                <td colspan="4" class="text-bold">IDIOMA</td>
+                <td colspan="4" class="text-bold">NIVEL</td>
+                <td colspan="4" class="text-bold">INSTITUCIÓN</td>
+            </tr>
+            @foreach($docente->idiomas as $idioma)
+                <tr>
+                    <td colspan="4">{{$idioma->idioma}}</td>
+                    <td colspan="4">{{$idioma->nivel}}</td>
+                    <td colspan="4">{{$idioma->lugar}}</td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+    @endif
+
+    {{-- EXPERIENCIA DOCENTE --}}
+    @if($docente->experienciasDocente->count() > 0)
+    <div class="row" style="page-break-inside: avoid">
+        <table class="table table-bordered table-condensed" style="font-size: 8px">
+            <tr>
+                <th colspan="12" class="bg-gray text-bold">EXPERIENCIA DOCENTE</th>
+            </tr>
+            <tr class="bg-gray">
+                <td colspan="3" class="text-bold">INSTITUCIÓN</td>
+                <td colspan="2" class="text-bold">CATEGORÍA</td>
+                <td colspan="2" class="text-bold">RÉGIMEN</td>
+                <td colspan="3" class="text-bold">CURSOS</td>
+                <td colspan="2" class="text-bold">PERÍODO</td>
+            </tr>
+            @foreach($docente->experienciasDocente as $experiencia)
+                <tr>
+                    <td colspan="3">{{$experiencia->institucion}}</td>
+                    <td colspan="2">{{$experiencia->categoria}}</td>
+                    <td colspan="2">{{$experiencia->regimen}}</td>
+                    <td colspan="3">{{$experiencia->cursos}}</td>
+                    <td colspan="2">
+                        {{$experiencia->inicio ? Carbon::parse($experiencia->inicio)->format('d/m/Y') : ''}} - 
+                        {{$experiencia->fin ? Carbon::parse($experiencia->fin)->format('d/m/Y') : ''}}
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+    @endif
+
+    {{-- EXPERIENCIA NO DOCENTE --}}
+    @if($docente->experienciasNoDocente->count() > 0)
+    <div class="row" style="page-break-inside: avoid">
+        <table class="table table-bordered table-condensed" style="font-size: 8px">
+            <tr>
+                <th colspan="12" class="bg-gray text-bold">EXPERIENCIA NO DOCENTE</th>
+            </tr>
+            <tr class="bg-gray">
+                <td colspan="4" class="text-bold">CARGO</td>
+                <td colspan="4" class="text-bold">INSTITUCIÓN</td>
+                <td colspan="4" class="text-bold">PERÍODO</td>
+            </tr>
+            @foreach($docente->experienciasNoDocente as $experiencia)
+                <tr>
+                    <td colspan="4">{{$experiencia->cargo}}</td>
+                    <td colspan="4">{{$experiencia->institucion}}</td>
+                    <td colspan="4">
+                        {{$experiencia->inicio ? Carbon::parse($experiencia->inicio)->format('d/m/Y') : ''}} - 
+                        {{$experiencia->fin ? Carbon::parse($experiencia->fin)->format('d/m/Y') : ''}}
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+    @endif
+
+    {{-- PUBLICACIONES --}}
+    @if($docente->publicaciones->count() > 0)
+    <div class="row" style="page-break-inside: avoid">
+        <table class="table table-bordered table-condensed" style="font-size: 8px">
+            <tr>
+                <th colspan="12" class="bg-gray text-bold">PUBLICACIONES</th>
+            </tr>
+            <tr class="bg-gray">
+                <td colspan="6" class="text-bold">DENOMINACIÓN</td>
+                <td colspan="4" class="text-bold">INSTITUCIÓN/REVISTA</td>
+                <td colspan="2" class="text-bold">PERÍODO</td>
+            </tr>
+            @foreach($docente->publicaciones as $publicacion)
+                <tr>
+                    <td colspan="6">{{$publicacion->denominacion}}</td>
+                    <td colspan="4">{{$publicacion->institucion}}</td>
+                    <td colspan="2">
+                        {{$publicacion->inicio ? Carbon::parse($publicacion->inicio)->format('d/m/Y') : ''}} - 
+                        {{$publicacion->fin ? Carbon::parse($publicacion->fin)->format('d/m/Y') : ''}}
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+    @endif
+
+    {{-- DESARROLLO PROFESIONAL --}}
+    @if($docente->desarrollosProfesionales->count() > 0)
+    <div class="row" style="page-break-inside: avoid">
+        <table class="table table-bordered table-condensed" style="font-size: 8px">
+            <tr>
+                <th colspan="12" class="bg-gray text-bold">DESARROLLO PROFESIONAL</th>
+            </tr>
+            <tr class="bg-gray">
+                <td colspan="6" class="text-bold">DENOMINACIÓN</td>
+                <td colspan="4" class="text-bold">INSTITUCIÓN</td>
+                <td colspan="2" class="text-bold">PERÍODO</td>
+            </tr>
+            @foreach($docente->desarrollosProfesionales as $desarrollo)
+                <tr>
+                    <td colspan="6">{{$desarrollo->denominacion}}</td>
+                    <td colspan="4">{{$desarrollo->institucion}}</td>
+                    <td colspan="2">
+                        {{$desarrollo->inicio ? Carbon::parse($desarrollo->inicio)->format('d/m/Y') : ''}} - 
+                        {{$desarrollo->fin ? Carbon::parse($desarrollo->fin)->format('d/m/Y') : ''}}
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+    @endif
+
+    {{-- AFILIACIONES PROFESIONALES --}}
+    @if($docente->afiliaciones->count() > 0)
+    <div class="row" style="page-break-inside: avoid">
+        <table class="table table-bordered table-condensed" style="font-size: 8px">
+            <tr>
+                <th colspan="12" class="bg-gray text-bold">AFILIACIONES PROFESIONALES</th>
+            </tr>
+            <tr class="bg-gray">
+                <td colspan="6" class="text-bold">DENOMINACIÓN</td>
+                <td colspan="4" class="text-bold">INSTITUCIÓN</td>
+                <td colspan="2" class="text-bold">PERÍODO</td>
+            </tr>
+            @foreach($docente->afiliaciones as $afiliacion)
+                <tr>
+                    <td colspan="6">{{$afiliacion->denominacion}}</td>
+                    <td colspan="4">{{$afiliacion->institucion}}</td>
+                    <td colspan="2">
+                        {{$afiliacion->inicio ? Carbon::parse($afiliacion->inicio)->format('d/m/Y') : ''}} - 
+                        {{$afiliacion->fin ? Carbon::parse($afiliacion->fin)->format('d/m/Y') : ''}}
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+    @endif
+
+    {{-- HONORES Y DISTINCIONES --}}
+    @if($docente->honores->count() > 0)
+    <div class="row" style="page-break-inside: avoid">
+        <table class="table table-bordered table-condensed" style="font-size: 8px">
+            <tr>
+                <th colspan="12" class="bg-gray text-bold">HONORES Y DISTINCIONES</th>
+            </tr>
+            <tr class="bg-gray">
+                <td colspan="6" class="text-bold">DENOMINACIÓN</td>
+                <td colspan="4" class="text-bold">INSTITUCIÓN</td>
+                <td colspan="2" class="text-bold">FECHA</td>
+            </tr>
+            @foreach($docente->honores as $honor)
+                <tr>
+                    <td colspan="6">{{$honor->denominacion}}</td>
+                    <td colspan="4">{{$honor->institucion}}</td>
+                    <td colspan="2">{{$honor->fecha ? Carbon::parse($honor->fecha)->format('d/m/Y') : ''}}</td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+    @endif
+
+    {{-- RESPONSABILIDADES SOCIALES --}}
+    @if($docente->responsabilidadesSociales->count() > 0)
+    <div class="row" style="page-break-inside: avoid">
+        <table class="table table-bordered table-condensed" style="font-size: 8px">
+            <tr>
+                <th colspan="12" class="bg-gray text-bold">RESPONSABILIDADES SOCIALES</th>
+            </tr>
+            <tr class="bg-gray">
+                <td colspan="6" class="text-bold">DENOMINACIÓN</td>
+                <td colspan="4" class="text-bold">INSTITUCIÓN</td>
+                <td colspan="2" class="text-bold">PERÍODO</td>
+            </tr>
+            @foreach($docente->responsabilidadesSociales as $responsabilidad)
+                <tr>
+                    <td colspan="6">{{$responsabilidad->denominacion}}</td>
+                    <td colspan="4">{{$responsabilidad->institucion}}</td>
+                    <td colspan="2">
+                        {{$responsabilidad->inicio ? Carbon::parse($responsabilidad->inicio)->format('d/m/Y') : ''}} - 
+                        {{$responsabilidad->fin ? Carbon::parse($responsabilidad->fin)->format('d/m/Y') : ''}}
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+    @endif
+
+    {{-- INFORMACIÓN ADICIONAL --}}
+    <div class="row" style="page-break-inside: avoid">
+        <table class="table table-bordered table-condensed" style="font-size: 9px">
+            <tr>
+                <th colspan="12" class="bg-gray text-bold">INFORMACIÓN ADICIONAL</th>
+            </tr>
+            <tr>
+                <td colspan="6" class="text-bold">¿Es integrante de proyecto de investigación?</td>
+                <td colspan="6">{{$docente->tiene_proyecto ? 'Sí' : 'No'}}</td>
+            </tr>
+            @if($docente->tiene_proyecto)
+            <tr>
+                <td colspan="4" class="text-bold">Fuente de financiamiento:</td>
+                <td colspan="8">{{$docente->fuente_financiamiento}}</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-bold">Título del proyecto:</td>
+                <td colspan="8">{{$docente->titulo_proyecto}}</td>
+            </tr>
+            @endif
+            <tr>
+                <td colspan="6" class="text-bold">¿Se encuentra inscrito en el DINA?</td>
+                <td colspan="6">{{$docente->dina ? 'Sí' : 'No'}}</td>
+            </tr>
+            <tr>
+                <td colspan="6" class="text-bold">¿Ocupa cargo administrativo en la UNASAM?</td>
+                <td colspan="6">{{$docente->tiene_cargo_administrativo ? 'Sí' : 'No'}}</td>
+            </tr>
+            @if($docente->tiene_cargo_administrativo)
+            <tr>
+                <td colspan="4" class="text-bold">Cargo:</td>
+                <td colspan="8">{{$docente->cargo}}</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-bold">Dependencia:</td>
+                <td colspan="8">{{$docente->dependencia}}</td>
+            </tr>
+            @endif
+        </table>
+    </div>
+
+    {{-- DECLARACIÓN Y FIRMA --}}
+    <div class="row" style="margin-top: 50px; height: 300px; page-break-inside: avoid !important">
+        <div class="col-xs-12">
+            <p><strong>Declaro bajo juramento que la información consignada en este documento es veraz.</strong></p>
         </div>
-        <hr>
-        <div class="row" style="padding-top: 80px">
-            <div class="col-md-4 pull-right text-center">
-                ____________________________________________
+        <div class="col-xs-6">
+            <p>Huaraz, {{Carbon::now()->format('d \d\e M \d\e Y')}}</p>
+        </div>
+        <div class="col-xs-6 text-center">
+            <div style="margin-top: 150px; border-top: 1px solid #000; padding-top: 5px;">
+                Firma del Docente
                 <br>
-                Firma
+                <strong>{{$docente->nombre_completo()}}</strong>
             </div>
         </div>
     </div>
 </div>
-</body>
-</html>
+@endsection
+
+@section('css')
+<style>
+    .text-bold { font-weight: bold; }
+    .bg-gray { background-color: #666 !important; }
+    .bg-gray { background-color: #f0f0f0 !important; }
+    table { margin-bottom: 15px; }
+    .table-condensed > tbody > tr > td { padding: 3px; }
+</style>
+@endsection

@@ -109,7 +109,9 @@ class AlumnoPolicy
         $permitido = $permitido &&  (!!$estado && $estado->puede_matricularse);
 
         if (guard() == 'admin') {
-            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && $permitido && (config('settings.matricula') || config('settings.matricula_extemporanea'));
+            $usuario_con_permiso = $usuario->esDirectorEscuela() || $usuario->administrador();
+
+            return $usuario_con_permiso && $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && $permitido && (config('settings.matricula') || config('settings.matricula_extemporanea'));
         }
         if (guard() == 'docente') {
             return false;
