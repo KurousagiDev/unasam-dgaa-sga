@@ -43,5 +43,9 @@ Route::group(['prefix' => 'asistencia'], function () {
 
 
   Route::get('/api/alumnos/{dni}/matricula/monto', 'Web\Alumno\MatriculaController@apiMontoMatricula');
+  Route::get('/api/facultad/docentes/{semestre}', 'Web\Alumno\MatriculaController@apiDocentes');
+  Route::get('/api/facultad/docentes/detalle/{semestre}', 'Web\Alumno\MatriculaController@apiDocentesDetalle');
+
+  
 
     /** Com */

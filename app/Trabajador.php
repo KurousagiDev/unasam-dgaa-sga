@@ -150,6 +150,10 @@ class Trabajador extends Authenticatable
     {
         return false;
     }
+    public function administrador_general()
+    {
+        return false;
+    }
 
 
     /**

@@ -107,6 +107,19 @@ class MatriculaController extends Controller
         return view('app.alumno.matricula.eliminadas', compact('semestre', 'alumno', 'matriculas_eliminadas'));
     }
 
+    public function apiDocentes($semestre)
+    {
+        $docentes = DB::connection('sqlsrv')->select('EXEC sga.kw_facultad_docentes_resumen ?', [$semestre]);
+        $docentes = $this->convierteConsultaAObjeto($docentes);
+        return $docentes;
+    }
+    public function apiDocentesDetalle($semestre)
+    {
+        $docentes = DB::connection('sqlsrv')->select('EXEC sga.kw_facultad_docentes_resumen_detalle ?', [$semestre]);
+        $docentes = $this->convierteConsultaAObjeto($docentes);
+        return $docentes;
+    }
+
     /**
      * Store a newly created resource in storage.
      *
