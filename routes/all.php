@@ -46,6 +46,11 @@ Route::group(['prefix' => 'asistencia'], function () {
   Route::get('/api/facultad/docentes/{semestre}', 'Web\Alumno\MatriculaController@apiDocentes');
   Route::get('/api/facultad/docentes/detalle/{semestre}', 'Web\Alumno\MatriculaController@apiDocentesDetalle');
 
-  
+  /** User API Routes */
+  Route::get('/api/usuarios/alumnos', 'Api\UserController@alumnos');
+  Route::get('/api/usuarios/docentes', 'Api\UserController@docentes');
+  Route::get('/api/usuarios/administrativos', 'Api\UserController@administrativos');
 
-    /** Com */
+  
+  /** Procesos automaticos */
+  Route::get('/api/procesos/sincronizar_egresados', 'Api\ProcesosAutomaticosController@sincronizarEgresados');

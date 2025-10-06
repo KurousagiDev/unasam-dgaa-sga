@@ -43,6 +43,6 @@ Route::group(['prefix' => 'api', 'as' => 'api.', 'middleware' => ['api_all']], f
    Route::get('egresados/semestres/{semestre}/escuelas/{escuela}', 'Especificos\EgresadosController@matriculadosEscuela')->name('egresados.matriculados_escuela');
    Route::get('egresados/escuelas/{escuela}', 'Especificos\EgresadosController@matriculadosSoloEscuela')->name('egresados.matriculadosSoloEscuela');
 
-
+   // TODO: Actualizar rutas de egresados para usar token: 6VJVX4PdQRBG05HLvDGhKM2EmkG7JaEWwhIonsuPac4NMMLy6ucuLLnaBcPfSu8OdSTi
 
 });
