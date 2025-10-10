@@ -148,6 +148,7 @@ Route::get('alumno/{alumno}/inasistencias', 'AlumnoController@reporteInasistenci
  */
 Route::get('alumno/{alumno}/constancia', 'AlumnoController@constancia')->name('pages.alumno.constancia');
 Route::get('alumno/{alumno}/constancia_especial', 'AlumnoController@constanciaEspecial')->name('pages.alumno.constancia_especial');
+Route::get('alumno/{alumno}/constancia_pronabec_20252', 'Web\Pronabec\ConstanciaController@constanciaPronabec20252')->name('pages.alumno.constancia_pronabec_20252');
 
 /**
  * 

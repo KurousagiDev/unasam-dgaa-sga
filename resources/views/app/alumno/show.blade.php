@@ -75,10 +75,50 @@
                 @if ($alumno->pronabec)
                     <div class="col-12 col-sm-12 col-xl-10 offset-xl-1">
                         <div class="card">
-                            <a href="https://bperm.pronabec.gob.pe" target="_blank">
-                                <img src="/images/bg/bg_pronabec_2024_2.png" style="width: 100%" alt="">
+                            <a href="https://becas.pronabec.gob.pe/bperm" target="_blank">
+                                <img src="/images/bg/bg_pronabec_20252.png" style="width: 100%" alt="Beca Permanencia PRONABEC 2025">
                             </a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-xl-10 offset-xl-1">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title text-primary">Beca Permanencia PRONABEC 2025</h4>
+                                <p class="card-text">¡Culmina tus estudios universitarios sin preocupaciones económicas!</p>
+                                
+                                <h5 class="mt-4">Requisitos:</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="psi-check text-success me-2"></i>Tener nacionalidad peruana</li>
+                                    <li><i class="psi-check text-success me-2"></i>Ser estudiante de una universidad pública elegible con matrícula vigente del 2.º ciclo o año académico en adelante</li>
+                                    <li><i class="psi-check text-success me-2"></i>Acreditar buen rendimiento académico: medio superior, como mínimo</li>
+                                    <li><i class="psi-check text-success me-2"></i>Acreditar condición de pobreza o pobreza extrema, según el Sisfoh del Ofis</li>
+                                </ul>
 
+                                <h5 class="mt-4">Condiciones Priorizables:</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="psi-star text-warning me-2"></i>Acreditar condición de pobreza extrema, según Sisfoh</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Ser víctima de la violencia ocurrida en el país durante los años 1980 y 2000</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Acreditar discapacidad</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Ser bombero activo o hijo de bomberos</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Ser voluntario reconocido por el Ministerio de la Mujer y Poblaciones Vulnerables</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Pertenecer a los distritos incorporados al ámbito del Huallaga o del Vraem</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Pertenecer a comunidades nativas amazónicas, campesinas o pueblo afroperuano</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Ser licenciado del Servicio Militar Voluntario</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Ser parte de la población beneficiaria de la Ley que promueve la protección integral de niñas, niños y adolescentes que se encuentran en situación de orfandad</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Ser parte de la población expuesta a metales pesados y otras sustancias químicas</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Ser agente comunitario de salud</li>
+                                    <li><i class="psi-star text-warning me-2"></i>Haber crecido en desprotección familiar</li>
+                                </ul>
+
+                                <div class="text-center mt-4">
+                                    <a href="https://becas.pronabec.gob.pe/bperm" target="_blank" class="btn btn-primary btn-lg me-3">
+                                        <i class="psi-external-link me-2"></i>Postular a la Beca
+                                    </a>
+                                    <a href="{{ route('pages.alumno.constancia_pronabec_20252', [$alumno]) }}" class="btn btn-info btn-lg">
+                                        <i class="psi-diploma-2 me-2"></i>Emitir Constancia de Rendimiento
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 @endif

@@ -267,15 +267,15 @@
                 filtro: '',
             },
             mounted: function() {
-                $("#panel").niftyOverlay();
+                //$("#panel").niftyOverlay();
                 this.obtenerDatos();
             },
             methods: {
                 obtenerDatos: function() {
-                    $("#panel").niftyOverlay('show');
+                    //$("#panel").niftyOverlay('show');
                     this.$http.get('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/cursos').then(function(response) {
                         this.plan = response.data.plan;
-                        $("#panel").niftyOverlay('hide');
+                        //$("#panel").niftyOverlay('hide');
                     });
                 },
                 eliminarCurso: function(curso) {
@@ -286,14 +286,14 @@
                     }).catch(function(response) {
                         curso.loading = false;
                         this.obtenerDatos();
-                        $.niftyNoty({
+                     /*   $.niftyNoty({
                             type: 'danger',
                             container: "floating",
                             title: 'Error',
                             message: 'No eliminado, revise que no sea prerequisito de otro curso',
                             closeBtn: true,
                             timer: 500
-                        });
+                        });*/
                     });
                 },
                 editarCurso: function(curso) {
@@ -307,14 +307,14 @@
                         curso.editando = false;
                         curso.loading = false;
                         this.obtenerDatos();
-                        $.niftyNoty({
+                      /*  $.niftyNoty({
                             type: 'danger',
                             container: "floating",
                             title: 'Error',
                             message: 'No eliminado, revise que no sea prerequisito de otro curso',
                             closeBtn: true,
                             timer: 500
-                        });
+                        });*/
                     });
                 },
                 obtenerLongitudArea: function(area) {
@@ -329,30 +329,30 @@
                 },
                 agregarCurso: function() {
                     this.loading = true;
-                    $("#panel").niftyOverlay('show');
+                    //$("#panel").niftyOverlay('show');
                     this.$http.post('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/cursos', this.curso).then(function(response) {
                         this.loading = false;
-                        $("#panel").niftyOverlay('hide');
+                        //$("#panel").niftyOverlay('hide');
                         this.obtenerDatos();
-                        $.niftyNoty({
+                      /*  $.niftyNoty({
                             type: 'success',
                             container: "floating",
                             title: 'Completado',
                             message: 'Datos guardados',
                             closeBtn: true,
                             timer: 500
-                        });
+                        });*/
                     }).catch(function(response) {
                         this.loading = false;
-                        $("#panel").niftyOverlay('hide');
-                        $.niftyNoty({
+                        //$("#panel").niftyOverlay('hide');
+                        /*$.niftyNoty({
                             type: 'danger',
                             container: "floating",
                             title: 'Error',
                             message: 'No guardado',
                             closeBtn: true,
                             timer: 500
-                        });
+                        });*/
                     });
                 },
                 quitar: function(arreglo, index) {
@@ -366,27 +366,27 @@
                     $("#panel").niftyOverlay('show');
                     this.$http.post('/api/plan_estudios/plan/' + '{{ $plan->id }}' + '/perfil_egreso', this.plan).then(function(response) {
                         this.loading = false;
-                        $("#panel").niftyOverlay('hide');
+                        //$("#panel").niftyOverlay('hide');
                         //    this.obtenerDatos();
-                        $.niftyNoty({
+                       /* $.niftyNoty({
                             type: 'success',
                             container: "floating",
                             title: 'Completado',
                             message: 'Datos guardados',
                             closeBtn: true,
                             timer: 500
-                        });
+                        });*/
                     }).catch(function(response) {
                         this.loading = false;
-                        $("#panel").niftyOverlay('hide');
-                        $.niftyNoty({
+                        //$("#panel").niftyOverlay('hide');
+                        /*$.niftyNoty({
                             type: 'danger',
                             container: "floating",
                             title: 'Error',
                             message: 'No guardado',
                             closeBtn: true,
                             timer: 500
-                        });
+                        });*/
                     });
                 }
             }

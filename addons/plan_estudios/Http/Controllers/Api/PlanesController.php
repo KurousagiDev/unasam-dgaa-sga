@@ -483,6 +483,7 @@ class PlanesController extends Controller
         $curso = $plan->cursos()->where('id', $curso)->firstOrFail();
        // dd($curso);
         if ($curso) {
+            
             $curso->delete();
         }
     }

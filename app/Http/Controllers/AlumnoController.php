@@ -487,4 +487,5 @@ class AlumnoController extends Controller
         // return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
         return redirect('/constancias/verificar/' . $constancia->uuid);
     }
+
 }
