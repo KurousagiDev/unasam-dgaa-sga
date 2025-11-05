@@ -22,16 +22,21 @@ class ConstanciaController extends Controller
       $re_emitir = false;
       $uuid = (string) Uuid::uuid();
 
+
+      $tipo = 'pronabec20252k';
+
       if (user()->administrador()) {
-         $re_emitir = $request->has('corregir');
+         $re_emitir = true;
          $uuid = $request->get('uuid', (string) Uuid::uuid());
+
+         $tipo = 'pronabec20252k';
       }
 
-      $tipo = 'pronabec20252h';
 
-      $constancia_generada = Constancia::where('tipo', $tipo)
+      $constancia_generada = Constancia::where('tipo', 'LIKE', 'pronabec20252k%')
          ->where('receptor_id', $alumno->getId())
          ->where('receptor_type', get_class($alumno))
+         ->orderBy('id', 'desc')
          ->first();
 
       if ($constancia_generada && !$re_emitir) {

@@ -9,13 +9,9 @@ class Semestre20252 extends Model
     protected $table = 'pronabec.semestre20252';
     protected $connection = 'sqlsrv';
 
-    protected $hidden = [
-        'created_at', 'updated_at', 'deleted_at'
-    ];
-
     protected $fillable = [
         'facultad',
-        'escuela', 
+        'escuela',
         'codigo',
         'dni',
         'alumno',
@@ -33,10 +29,69 @@ class Semestre20252 extends Model
     protected $casts = [
         'duracion_semestres' => 'integer',
         'puesto_20251' => 'integer',
-        'ponderado_20251' => 'decimal:2',
-        'ponderado_20252' => 'decimal:2'
+        'ciclo_20251' => 'integer',
+        'ponderado_20251' => 'float',
+        'ciclo_20252' => 'integer',
+        'ponderado_20252' => 'float'
     ];
 
+    public $timestamps = false;
+
+
+
+    /**
+     * Scope para buscar por código
+     */
+    public function scopePorCodigo($query, $codigo)
+    {
+        return $query->where('codigo', 'like', '%' . $codigo . '%');
+    }
+
+    /**
+     * Scope para buscar por DNI
+     */
+    public function scopePorDni($query, $dni)
+    {
+        return $query->where('dni', 'like', '%' . $dni . '%');
+    }
+
+    /**
+     * Scope para buscar por nombre de alumno
+     */
+    public function scopePorAlumno($query, $alumno)
+    {
+        return $query->where('alumno', 'like', '%' . $alumno . '%');
+    }
+
+    /**
+     * Scope para filtrar por escuela
+     */
+    public function scopePorEscuela($query, $escuela)
+    {
+        return $query->where('escuela', 'like', '%' . $escuela . '%');
+    }
+
+    /**
+     * Scope para filtrar por facultad
+     */
+    public function scopePorFacultad($query, $facultad)
+    {
+        return $query->where('facultad', 'like', '%' . $facultad . '%');
+    }
+
+    /**
+     * Scope para búsqueda general
+     */
+    public function scopeBuscar($query, $termino)
+    {
+        return $query->where(function($q) use ($termino) {
+            $q->where('codigo', 'like', '%' . $termino . '%')
+              ->orWhere('dni', 'like', '%' . $termino . '%')
+              ->orWhere('alumno', 'like', '%' . $termino . '%');
+        });
+    }
+
+    
     /**
      * Buscar alumno por código
      */

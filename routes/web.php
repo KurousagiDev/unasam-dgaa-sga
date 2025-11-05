@@ -224,7 +224,7 @@ Route::group(['prefix' => 'campus', 'middleware' => ['web']], function () {
  * Modificar esto para que no esté en alumno
  *
  */
-Route::get('constancias/verificar/{constancia}', 'AlumnoController@constanciaVerifica')->name('app.constancia.show');
+Route::get('constancias/verificar/{constancia}', 'Web\Pronabec\ConstanciaController@verificar')->name('app.constancia.show');
 Route::get('contancia_meritos/{orden}', 'AlumnoController@constanciaVerificaPronabecAntiguo');
 
 
@@ -254,5 +254,17 @@ Route::group(['middleware' => ['web', 'administrador']], function () {
     Route::get('/docentes/encrypt', 'HomeController@docentesCrypt');
     Route::get('/users/encrypt', 'HomeController@usuariosCrypt');
     Route::get('/cursos/update', 'HomeController@usuariosCrypt');
+    
+    // Rutas para gestión de créditos por escuela-ciclo
+    Route::get('escuela-ciclo-creditos/curriculas', 'EscuelaCicloCreditoController@getCurriculas');
+    Route::get('escuela-ciclo-creditos/data', 'EscuelaCicloCreditoController@getCreditos');
+    Route::post('escuela-ciclo-creditos/save', 'EscuelaCicloCreditoController@saveCredito');
+    Route::delete('escuela-ciclo-creditos/delete', 'EscuelaCicloCreditoController@deleteCredito');
+    Route::resource('escuela-ciclo-creditos', 'EscuelaCicloCreditoController');
+    
+    // Rutas para gestión de Semestre 2025-2
+    Route::get('pronabec/semestre20252/data', 'Pronabec\Semestre20252Controller@getData');
+    Route::post('pronabec/semestre20252/save', 'Pronabec\Semestre20252Controller@saveRegistro');
+    Route::resource('pronabec/semestre20252', 'Pronabec\Semestre20252Controller');
    });
 

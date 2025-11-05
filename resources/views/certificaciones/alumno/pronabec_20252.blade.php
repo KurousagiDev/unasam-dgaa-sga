@@ -19,7 +19,7 @@
                 </div>
                 <br>
                 <h1 class="text-center text-bold main-title" style="font-size: 22px; text-decoration: underline; color: #000;">
-                    CONSTANCIA DE ESTUDIOS <br> BECA PERMANENCIA 2025 - PRONABEC - N° {{ str_pad($numero + 1, 7, '0', STR_PAD_LEFT) }}
+                    CONSTANCIA DE ESTUDIOS <br> BECA PERMANENCIA 2025 - PRONABEC - N° K{{ str_pad($numero + 1, 7, '0', STR_PAD_LEFT) }}
                 </h1>
             </div>
         </div>

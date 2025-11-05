@@ -30,6 +30,14 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     //Nueva carga a partir de 2023-1 - Migrado de Dev-Carga
     Route::get('departamento/cargas/{departamento}/crear', 'Web\CargaController@create')->name('departamento.cargas.create');
+    Route::get('departamento/cargas/{departamento}/mensual/crear', 'Web\CursoModalidadDictadoController@createMensual')->name('departamento.cargas.createMensual');
+    
+    // Gestión de modalidad de dictado (mensual/semestral)
+    Route::get('curso-modalidad-dictado', 'Web\CursoModalidadDictadoController@index')->name('curso-modalidad-dictado.index');
+    Route::get('curso-modalidad-dictado/curriculas', 'Web\CursoModalidadDictadoController@getCurriculas')->name('curso-modalidad-dictado.curriculas');
+    Route::get('curso-modalidad-dictado/cursos', 'Web\CursoModalidadDictadoController@getCursos')->name('curso-modalidad-dictado.cursos');
+    Route::post('curso-modalidad-dictado/guardar', 'Web\CursoModalidadDictadoController@guardarModalidad')->name('curso-modalidad-dictado.guardar');
+    
     //TODO - Antigua carga, obsolencia planeada
     Route::resource('departamento.carga', 'Web\Departamento\CargaController');
     Route::resource('departamento.integracion', 'Web\Departamento\IntegracionController');

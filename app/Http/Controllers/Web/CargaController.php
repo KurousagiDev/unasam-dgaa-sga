@@ -6,7 +6,7 @@ use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\DepartamentoAcademico;
 use App\Escuela;
-use App\Models\Maestros\Semestre;
+use App\Semestre;
 use App\Trabajador;
 use DB;
 use PDF;
@@ -53,6 +53,8 @@ class CargaController extends Controller
         $escuelas = Escuela::select('nombre', 'abreviatura', 'escuela_id')->where('activo', 1)->get();
         return view('app.cargas.create', compact('escuelas', 'departamento', 'semestre', 'clases'));
     }
+
+
 
     public function create_print($departamento, Request $request)
     {
