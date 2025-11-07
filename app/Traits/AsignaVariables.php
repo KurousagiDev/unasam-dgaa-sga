@@ -112,9 +112,22 @@ trait AsignaVariables
                 $valor = encode($value);
                 array_set($array, $key, $valor);
             }
-            $items->push($array);
+            $items->push($this->arrayToObject($array));
         }
-        return collect(json_decode(json_encode($items)));
+        return $items;
+    }
+
+    private function arrayToObject($array)
+    {
+        if (!is_array($array)) {
+            return $array;
+        }
+        
+        $obj = new \stdClass();
+        foreach ($array as $key => $value) {
+            $obj->{$key} = is_array($value) ? $this->arrayToObject($value) : $value;
+        }
+        return $obj;
     }
 
     public function convierteModeloAObjeto($collection)

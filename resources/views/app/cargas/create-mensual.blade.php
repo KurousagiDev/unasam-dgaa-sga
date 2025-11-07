@@ -5,14 +5,13 @@
 @section('title')
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="#">Departamento</a></li>
-            <li class="breadcrumb-item"><a href="#">{{ $departamento->nombre }}</a></li>
+            <li class="breadcrumb-item"><a href="#">Administración</a></li>
             <li class="breadcrumb-item active" aria-current="page">Carga Mensual</li>
         </ol>
     </nav>
     <h1 class="page-title mb-0 mt-2">Registro de Carga Mensual</h1>
     <p class="lead">
-        Registre la carga académica mensual del departamento de {{ $departamento->nombre }}
+        Registre la carga académica mensual por departamento
     </p>
 @endsection
 
@@ -27,7 +26,7 @@
                     <div class="row g-3 mb-4">
                         <div class="col-12 col-md-6">
                             <label for="semestre" class="form-label">Semestre</label>
-                            <select class="form-select" v-model="filtros.semestre" @change="cargarCursos">
+                            <select class="form-select" v-model="filtros.semestre" @change="limpiarCursos">
                                 <option value="">Seleccionar semestre</option>
                                 <option v-for="semestre in semestres" :key="semestre.Semestre" :value="semestre.Semestre">
                                     @{{ semestre.nombre || semestre.Semestre }}
@@ -37,7 +36,12 @@
                         
                         <div class="col-12 col-md-6">
                             <label for="departamento" class="form-label">Departamento</label>
-                            <input type="text" class="form-control" :value="departamento.nombre" disabled>
+                            <select class="form-select" v-model="filtros.departamento_id" @change="cargarCursos">
+                                <option value="">Seleccionar departamento</option>
+                                <option v-for="departamento in departamentos" :key="departamento.id" :value="departamento.id">
+                                    @{{ departamento.nombre }}
+                                </option>
+                            </select>
                         </div>
                     </div>
 
@@ -46,37 +50,56 @@
                         <button type="button" class="btn-close" @click="mensaje = null"></button>
                     </div>
 
-                    <div v-if="filtros.semestre && cursos.length > 0" class="mt-4">
+                    <div v-if="filtros.semestre && filtros.departamento_id && cursos.length > 0" class="mt-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="card-title mb-0">Cursos vinculados al departamento</h5>
+                            <h5 class="card-title mb-0">Cursos mensuales del departamento</h5>
                             <span class="badge bg-primary">@{{ cursos.length }} curso(s)</span>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="pli-information"></i>
+                            <strong>Nota:</strong> Solo se muestran los cursos configurados como mensuales para este departamento y semestre.
                         </div>
 
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover table-sm">
                                 <thead class="table-light">
                                     <tr>
-                                        <th style="width: 80px;">Código</th>
-                                        <th>Nombre del Curso</th>
-                                        <th class="text-center" style="width: 100px;">Escuela</th>
-                                        <th class="text-center" style="width: 100px;">Ciclo</th>
-                                        <th class="text-center" style="width: 120px;">Secciones</th>
+                                        <th style="width: 50px;">#</th>
+                                        <th>Curso</th>
+                                        <th class="text-center" style="width: 120px;">Escuela</th>
+                                        <th class="text-center" style="width: 80px;">Ciclo</th>
+                                        <th class="text-center" style="width: 100px;">Tipo</th>
                                         <th class="text-center" style="width: 120px;">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="curso in cursos" :key="curso.id">
-                                        <td>@{{ curso.codigo }}</td>
-                                        <td>@{{ curso.nombre }}</td>
-                                        <td class="text-center">@{{ curso.escuela }}</td>
-                                        <td class="text-center">@{{ curso.ciclo }}</td>
-                                        <td class="text-center">
-                                            <span class="badge bg-info">@{{ curso.secciones }}</span>
+                                    <tr v-for="curso in cursos" :key="curso.curso?.id" :class="{'table-warning': curso.tiene_prioridad}">
+                                        <td class="text-center">@{{ curso.n }}</td>
+                                        <td>
+                                            <div>
+                                                <span>@{{ curso.curso?.nombre }}</span>
+                                                <span class="fw-bold text-primary ms-2">@{{ curso.curso?.codigo }}</span>
+                                            </div>
+                                            <small class="text-muted">Currícula: @{{ curso.curso?.curricula }}</small>
                                         </td>
                                         <td class="text-center">
-                                            <button @click="verDetalle(curso)" class="btn btn-sm btn-outline-primary">
-                                                <i class="pli-eye"></i> Ver
-                                            </button>
+                                            <span class="badge bg-secondary" :title="curso.curso?.escuela?.nombre">
+                                                @{{ curso.curso?.escuela?.abreviatura }}
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-info">@{{ curso.curso?.ciclo_romano || '-' }}</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge" :class="curso.curso?.tipo_curso === 'Obligatorio' ? 'bg-primary' : 'bg-warning'">
+                                                @{{ curso.curso?.tipo_curso }}
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <a :href="generarUrlGestion(curso)" class="btn btn-sm btn-outline-primary">
+                                                <i class="pli-calendar"></i> Gestionar
+                                            </a>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -84,14 +107,15 @@
                         </div>
                     </div>
 
-                    <div v-else-if="filtros.semestre && cursos.length === 0 && !cargando" class="text-center text-muted py-5">
+                    <div v-else-if="filtros.semestre && filtros.departamento_id && cursos.length === 0 && !cargando" class="text-center text-muted py-5">
                         <i class="pli-information fs-1"></i>
-                        <p class="mt-3">No se encontraron cursos vinculados para este semestre</p>
+                        <p class="mt-3">No se encontraron cursos mensuales para este departamento y semestre</p>
+                        <small class="text-muted">Configure primero los cursos como mensuales en el módulo de Modalidad de Dictado</small>
                     </div>
 
-                    <div v-else-if="!filtros.semestre" class="text-center text-muted py-5">
+                    <div v-else-if="!filtros.semestre || !filtros.departamento_id" class="text-center text-muted py-5">
                         <i class="pli-information fs-1"></i>
-                        <p class="mt-3">Seleccione un semestre para ver los cursos disponibles</p>
+                        <p class="mt-3">Seleccione un semestre y departamento para ver los cursos mensuales</p>
                     </div>
 
                     <div v-if="cargando" class="text-center py-5">
@@ -113,98 +137,65 @@ const { createApp } = Vue;
 createApp({
     data() {
         return {
-            departamento: {!! json_encode($departamento) !!},
+            departamentos: {!! json_encode($departamentos) !!},
             semestres: {!! json_encode($semestres) !!},
             cursos: [],
             filtros: {
                 semestre: '{{ $semestre }}',
-                departamento_id: {{ $departamento->id }}
+                departamento_id: ''
             },
             mensaje: null,
             cargando: false
         }
     },
     methods: {
+        limpiarCursos() {
+            this.cursos = [];
+            this.filtros.departamento_id = '';
+        },
+
         cargarCursos() {
-            if (!this.filtros.semestre) {
+            if (!this.filtros.semestre || !this.filtros.departamento_id) {
                 this.cursos = [];
                 return;
             }
 
             this.cargando = true;
             
-            // Mock de datos - se reemplazará con llamada real a API
-            setTimeout(() => {
-                this.cursos = this.generarCursosMock();
-                this.cargando = false;
-            }, 500);
-
-            // Cuando se implemente la API real, usar esto:
-            /*
-            axios.get('/api/departamento/' + this.filtros.departamento_id + '/cursos', {
+            axios.get('/departamento/cargas/mensual/cursos', {
                 params: { 
-                    semestre: this.filtros.semestre 
+                    semestre: this.filtros.semestre,
+                    departamento_id: this.filtros.departamento_id
                 }
             })
             .then(response => {
-                this.cursos = response.data;
-                this.cargando = false;
+                if (response.data.success) {
+                    this.cursos = response.data.data;
+                    console.log(this.cursos);
+                    if (this.cursos.length === 0) {
+                        this.mostrarMensaje('No se encontraron cursos mensuales configurados', 'info');
+                    }
+                } else {
+                    this.mostrarMensaje(response.data.message, 'danger');
+                }
             })
             .catch(error => {
-                this.mostrarMensaje('Error al cargar los cursos', 'danger');
+                this.mostrarMensaje('Error al cargar los cursos: ' + (error.response?.data?.message || error.message), 'danger');
+            })
+            .finally(() => {
                 this.cargando = false;
             });
-            */
         },
 
-        generarCursosMock() {
-            // Datos mock para demostración
-            return [
-                {
-                    id: 1,
-                    codigo: 'MAT101',
-                    nombre: 'Cálculo Diferencial',
-                    escuela: 'ING. SISTEMAS',
-                    ciclo: 'I',
-                    secciones: 3
-                },
-                {
-                    id: 2,
-                    codigo: 'MAT102',
-                    nombre: 'Álgebra Lineal',
-                    escuela: 'ING. SISTEMAS',
-                    ciclo: 'II',
-                    secciones: 2
-                },
-                {
-                    id: 3,
-                    codigo: 'FIS101',
-                    nombre: 'Física I',
-                    escuela: 'ING. CIVIL',
-                    ciclo: 'I',
-                    secciones: 4
-                },
-                {
-                    id: 4,
-                    codigo: 'MAT201',
-                    nombre: 'Cálculo Integral',
-                    escuela: 'ING. SISTEMAS',
-                    ciclo: 'II',
-                    secciones: 2
-                },
-                {
-                    id: 5,
-                    codigo: 'EST101',
-                    nombre: 'Estadística Aplicada',
-                    escuela: 'ECONOMÍA',
-                    ciclo: 'III',
-                    secciones: 3
-                }
-            ];
-        },
-
-        verDetalle(curso) {
-            this.mostrarMensaje('Funcionalidad de detalle en desarrollo. Curso: ' + curso.nombre, 'success');
+        generarUrlGestion(curso) {
+            // Generar la URL para gestionar la carga mensual del curso
+            console.log(curso);
+            const params = new URLSearchParams({
+                semestre: this.filtros.semestre,
+                curso_id: curso.curso?.id
+            });
+            
+            return '/departamento/cargas/mensual/gestionar?' + params.toString();
         },
 
         mostrarMensaje(texto, tipo) {
@@ -215,10 +206,7 @@ createApp({
         }
     },
     mounted() {
-        // Cargar cursos si hay semestre seleccionado
-        if (this.filtros.semestre) {
-            this.cargarCursos();
-        }
+        // No cargar automáticamente, esperar a que el usuario seleccione
     }
 }).mount('#app');
 </script>

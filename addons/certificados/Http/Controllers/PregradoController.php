@@ -118,7 +118,7 @@ class PregradoController extends Controller
         $certificado->nivel = 'pregrado';
         $certificado->anio = config('settings.anio');
         $certificado->cursos = count($cursos);
-         $certificado->save();
+        $certificado->save();
 
         $view = 'print';
         if ($request->has('con_horas')) {
@@ -127,6 +127,7 @@ class PregradoController extends Controller
 
         $pdf = PDF::loadView('certificados::app.pregrado.' . $view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
             ->setOption('margin-bottom', '5')->setPaper('A4');
+
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
 
         return $pdf->stream();

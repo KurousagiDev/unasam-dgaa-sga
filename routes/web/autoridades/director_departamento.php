@@ -29,8 +29,10 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('departamentos/{departamento}/trabajador_semestre', 'Web\Departamento\TrabajadorSemestreController@index');
 
     //Nueva carga a partir de 2023-1 - Migrado de Dev-Carga
+    Route::get('departamento/cargas/mensual/crear', 'Web\CursoModalidadDictadoController@createMensual')->name('departamento.cargas.createMensual');
+    Route::get('departamento/cargas/mensual/cursos', 'Web\CursoModalidadDictadoController@getCursosMensuales')->name('departamento.cargas.cursosMensuales');
+    Route::get('departamento/cargas/mensual/gestionar', 'Web\CursoModalidadDictadoController@gestionarCargaMensual')->name('departamento.cargas.gestionarMensual');
     Route::get('departamento/cargas/{departamento}/crear', 'Web\CargaController@create')->name('departamento.cargas.create');
-    Route::get('departamento/cargas/{departamento}/mensual/crear', 'Web\CursoModalidadDictadoController@createMensual')->name('departamento.cargas.createMensual');
     
     // Gestión de modalidad de dictado (mensual/semestral)
     Route::get('curso-modalidad-dictado', 'Web\CursoModalidadDictadoController@index')->name('curso-modalidad-dictado.index');

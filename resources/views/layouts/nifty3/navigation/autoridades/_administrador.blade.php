@@ -135,6 +135,15 @@
     </ul>
 </div>
 
+@if(user()->administrador())
+<div class="mainnav__categoriy py-3">
+    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Carga mensual</h6>
+    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
+        @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'curso_modalidad_dictado_index', 'url' => route('curso-modalidad-dictado.index'), 'icon' => 'pli-calendar-4', 'text' => 'Modalidad de dictado'])
+        @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_cargas_mensual_crear', 'url' => route('departamento.cargas.createMensual'), 'icon' => 'pli-add', 'text' => 'Crear carga mensual'])
+    </ul>
+</div>
+@endif
 
 <div class="mainnav__categoriy py-3">
     <h6 class="mainnav__caption mt-0 px-3 fw-bold">Administración</h6>
