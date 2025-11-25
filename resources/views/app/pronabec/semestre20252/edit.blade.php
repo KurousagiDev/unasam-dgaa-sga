@@ -76,6 +76,14 @@
                                         <label for="facultad" class="form-label">Facultad:</label>
                                         <input type="text" id="facultad" v-model="registro.facultad" class="form-control">
                                     </div>
+                                    <div class="mb-3">
+                                        <label for="sede" class="form-label">Sede:</label>
+                                        <select id="sede" name="sede" v-model="registro.sede" class="form-select">
+                                            <option value="">Seleccionar...</option>
+                                            <option value="SEDE HUARAZ">SEDE HUARAZ</option>
+                                            <option value="SEDE INDEPENDENCIA">SEDE INDEPENDENCIA</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -129,14 +137,18 @@
                                 <div class="card-body">
                                     <div class="mb-3">
                                         <label for="ciclo_20252" class="form-label">Ciclo 2025-2:</label>
-                                        <select id="ciclo_20252" v-model="registro.ciclo_20252" class="form-select">
+                                        <select id="ciclo_20252" name="ciclo_20252" v-model="registro.ciclo_20252" class="form-select">
                                             <option value="">Seleccionar...</option>
                                             <option v-for="n in 14" :key="n" :value="n">@{{ n }}</option>
                                         </select>
                                     </div>
                                     <div class="mb-3">
                                         <label for="ponderado_20252" class="form-label">Ponderado 2025-2:</label>
-                                        <input type="number" id="ponderado_20252" v-model="registro.ponderado_20252" class="form-control" min="0" step="0.01">
+                                        <input type="number" id="ponderado_20252" name="ponderado_20252" v-model="registro.ponderado_20252" class="form-control" min="0" step="0.01">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="duracion_semestres" class="form-label">Duración en Semestres:</label>
+                                        <input type="number" id="duracion_semestres" name="duracion_semestres" v-model="registro.duracion_semestres" class="form-control" min="0">
                                     </div>
                                 </div>
                             </div>
@@ -155,6 +167,11 @@
                                 <a href="{{ route('pronabec.semestre20252.index') }}" class="btn btn-outline-secondary">
                                     <i class="pli-close"></i> Cancelar
                                 </a>
+                                <button type="button" @click="eliminarRegistro" class="btn btn-danger" :disabled="eliminando">
+                                    <i class="pli-trash" v-if="!eliminando"></i>
+                                    <i class="pli-reload" v-else></i>
+                                    @{{ eliminando ? 'Eliminando...' : 'Eliminar' }}
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -178,7 +195,8 @@ createApp({
     data() {
         return {
             registro: {!! json_encode($semestre20252) !!},
-            guardando: false
+            guardando: false,
+            eliminando: false
         }
     },
     methods: {
@@ -238,6 +256,47 @@ createApp({
             })
             .finally(() => {
                 this.guardando = false;
+            });
+        },
+
+        eliminarRegistro() {
+            Swal.fire({
+                title: '¿Está seguro?',
+                text: 'Esta acción eliminará permanentemente el registro. Esta acción no se puede deshacer.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.eliminando = true;
+                    
+                    // Crear un formulario para enviar la petición DELETE
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = '{{ route("pronabec.semestre20252.destroy", $semestre20252->id) }}';
+                    
+                    // Agregar token CSRF
+                    const csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = '_token';
+                    csrfInput.value = '{{ csrf_token() }}';
+                    form.appendChild(csrfInput);
+                    
+                    // Agregar método spoofing para DELETE
+                    const methodInput = document.createElement('input');
+                    methodInput.type = 'hidden';
+                    methodInput.name = '_method';
+                    methodInput.value = 'DELETE';
+                    form.appendChild(methodInput);
+                    
+                    // Agregar al body y enviar
+                    document.body.appendChild(form);
+                    form.submit();
+                }
             });
         }
     }

@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Pronabec;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pronabec\Semestre20252;
+use App\Alumno;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class Semestre20252Controller extends Controller
 {
@@ -105,6 +107,14 @@ class Semestre20252Controller extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
+            'codigo' => 'required|string|max:255',
+            'dni' => 'required|string|max:255',
+            'alumno' => 'required|string|max:255',
+            'escuela' => 'required|string|max:255',
+            'facultad' => 'required|string|max:255',
+            'sede' => 'string|max:255',
+            'duracion' => 'string|max:255',
+            'duracion_semestres' => 'integer|min:0',
             'puesto_20251' => 'integer|min:0',
             'ciclo_20251' => 'integer|min:0',
             'ponderado_20251' => 'numeric|min:0',
@@ -124,7 +134,10 @@ class Semestre20252Controller extends Controller
                 ->withErrors(['error' => 'Ya existe un registro con este código o DNI.']);
         }
 
-        Semestre20252::create($request->all());
+        $registro = Semestre20252::create($request->all());
+
+        // Actualizar el campo pronabec en el modelo Alumno
+        $this->actualizarPronabecAlumno($request->codigo);
 
         return redirect()->route('pronabec.semestre20252.index')
             ->with('success', 'Registro creado exitosamente.');
@@ -176,8 +189,28 @@ class Semestre20252Controller extends Controller
 
         $semestre20252->update($request->all());
 
+        // Actualizar el campo pronabec en el modelo Alumno
+        $codigo = $request->codigo ?? $semestre20252->codigo;
+        $this->actualizarPronabecAlumno($codigo);
+
         return redirect()->route('pronabec.semestre20252.index')
             ->with('success', 'Registro actualizado exitosamente.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Semestre20252 $semestre20252)
+    {
+        try {
+            $semestre20252->delete();
+            
+            return redirect()->route('pronabec.semestre20252.index')
+                ->with('success', 'Registro eliminado exitosamente.');
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->withErrors(['error' => 'Error al eliminar el registro: ' . $e->getMessage()]);
+        }
     }
 
     /**
@@ -276,6 +309,11 @@ class Semestre20252Controller extends Controller
             }
 
             $registro->update($data);
+            
+            // Actualizar el campo pronabec en el modelo Alumno
+            $codigo = $request->codigo ?? $registro->codigo;
+            $this->actualizarPronabecAlumno($codigo);
+            
             $message = 'Registro actualizado exitosamente.';
         } else {
             // Crear nuevo registro
@@ -291,6 +329,10 @@ class Semestre20252Controller extends Controller
             }
 
             $registro = Semestre20252::create($data);
+            
+            // Actualizar el campo pronabec en el modelo Alumno
+            $this->actualizarPronabecAlumno($request->codigo);
+            
             $message = 'Registro creado exitosamente.';
         }
 
@@ -299,5 +341,56 @@ class Semestre20252Controller extends Controller
             'message' => $message,
             'data' => $registro
         ]);
+    }
+
+    /**
+     * Actualizar masivamente el campo pronabec en el modelo Alumno
+     * para todos los alumnos cuyo código esté en Semestre20252
+     */
+    public function actualizarPronabecMasivo()
+    {
+        try {
+            // Obtener todos los códigos únicos de Semestre20252
+            $codigos = Semestre20252::select('codigo')
+                ->distinct()
+                ->whereNotNull('codigo')
+                ->where('codigo', '!=', '')
+                ->pluck('codigo')
+                ->toArray();
+
+            if (empty($codigos)) {
+                return redirect()->route('pronabec.semestre20252.index')
+                    ->with('warning', 'No se encontraron códigos en Semestre20252 para actualizar.');
+            }
+
+            // Actualizar todos los alumnos cuyo código (campo Alumno) esté en la lista
+            $actualizados = Alumno::whereIn('Alumno', $codigos)
+                ->update(['pronabec' => 1]);
+
+            return redirect()->route('pronabec.semestre20252.index')
+                ->with('success', "Se actualizaron {$actualizados} registros de alumnos con pronabec = 1.");
+        } catch (\Exception $e) {
+            Log::error('Error al actualizar masivamente campo pronabec en Alumno: ' . $e->getMessage());
+            return redirect()->route('pronabec.semestre20252.index')
+                ->withErrors(['error' => 'Error al actualizar los registros: ' . $e->getMessage()]);
+        }
+    }
+
+    /**
+     * Actualizar el campo pronabec en el modelo Alumno
+     */
+    private function actualizarPronabecAlumno($codigo)
+    {
+        if (empty($codigo)) {
+            return;
+        }
+
+        try {
+            // Buscar el alumno por el campo Alumno usando el código
+            Alumno::where('Alumno', $codigo)->update(['pronabec' => 1]);
+        } catch (\Exception $e) {
+            // Log del error pero no interrumpir el flujo principal
+            Log::warning('Error al actualizar campo pronabec en Alumno: ' . $e->getMessage());
+        }
     }
 }

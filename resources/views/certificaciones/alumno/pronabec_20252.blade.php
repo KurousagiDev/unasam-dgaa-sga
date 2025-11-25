@@ -83,7 +83,7 @@
                 <h3 class="text-bold text-right data-label" style="font-size: 12px; color: #000;">Régimen de Estudios:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left data-value" style="font-size: 14px; color: #000; font-weight: bold;">{{ $resultado->duracion }}</h3>
+                <h3 class="text-left data-value" style="font-size: 14px; color: #000; font-weight: bold;">PRESENCIAL</h3>
             </div>
         </div>
 
@@ -92,7 +92,7 @@
                 <h3 class="text-bold text-right data-label" style="font-size: 12px; color: #000;">Total de Ciclos Académicos de la Carrera:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left data-value" style="font-size: 14px; color: #000; font-weight: bold;">{{ $resultado->duracion_semestres }} ciclos</h3>
+                <h3 class="text-left data-value" style="font-size: 14px; color: #000; font-weight: bold;">{{ $resultado->duracion_semestres ?? 10 }} ciclos</h3>
             </div>
         </div>
         <div class="row mar-top">

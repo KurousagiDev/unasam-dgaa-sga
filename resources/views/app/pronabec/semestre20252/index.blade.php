@@ -28,9 +28,19 @@
                         <div class="col-12">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h5 class="card-title mb-0">Filtros de búsqueda</h5>
-                                <button @click="agregarFila" class="btn btn-primary">
-                                    <i class="pli-add"></i> Agregar Registro
-                                </button>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ route('pronabec.semestre20252.create') }}" class="btn btn-primary">
+                                        <i class="pli-add"></i> Crear Nuevo Registro
+                                    </a>
+                                    <button @click="agregarFila" class="btn btn-outline-primary">
+                                        <i class="pli-add"></i> Agregar Fila
+                                    </button>
+                                    <button @click="actualizarPronabecMasivo" class="btn btn-warning" :disabled="actualizandoPronabec">
+                                        <i class="pli-reload" v-if="actualizandoPronabec"></i>
+                                        <i class="pli-check" v-else></i>
+                                        @{{ actualizandoPronabec ? 'Actualizando...' : 'Actualizar Pronabec Masivo' }}
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -211,7 +221,8 @@ createApp({
                 escuela: '',
                 facultad: ''
             },
-            mensaje: null
+            mensaje: null,
+            actualizandoPronabec: false
         }
     },
     methods: {
@@ -327,6 +338,37 @@ createApp({
 
         tieneFiltros() {
             return this.filtros.buscar || this.filtros.escuela || this.filtros.facultad;
+        },
+
+        actualizarPronabecMasivo() {
+            if (this.actualizandoPronabec) {
+                return;
+            }
+
+            if (!confirm('¿Está seguro de que desea actualizar masivamente el campo pronabec en todos los alumnos? Esta acción actualizará todos los alumnos cuyo código esté en Semestre20252.')) {
+                return;
+            }
+
+            this.actualizandoPronabec = true;
+
+            axios.post('{{ route("pronabec.semestre20252.actualizar-pronabec-masivo") }}')
+            .then(response => {
+                this.mostrarMensaje('Actualización masiva completada exitosamente', 'success');
+                // Recargar la página después de 2 segundos para mostrar el mensaje del servidor
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            })
+            .catch(error => {
+                let mensaje = 'Error al actualizar los registros';
+                if (error.response && error.response.data && error.response.data.message) {
+                    mensaje = error.response.data.message;
+                }
+                this.mostrarMensaje(mensaje, 'danger');
+            })
+            .finally(() => {
+                this.actualizandoPronabec = false;
+            });
         }
     },
     mounted() {
