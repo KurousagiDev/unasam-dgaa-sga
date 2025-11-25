@@ -53,7 +53,6 @@ class FotoController extends Controller
                 abort(403);
             }
         }
-
         Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('file')));
         Session::put('message', 'Foto subida');
         Foto::updateOrCreate(['alumno_id' => $alumno->alumno, 'semestre' => config('settings')->semestre], [

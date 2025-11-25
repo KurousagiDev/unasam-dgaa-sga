@@ -265,6 +265,7 @@ Route::group(['middleware' => ['web', 'administrador']], function () {
     // Rutas para gestión de Semestre 2025-2
     Route::get('pronabec/semestre20252/data', 'Pronabec\Semestre20252Controller@getData');
     Route::post('pronabec/semestre20252/save', 'Pronabec\Semestre20252Controller@saveRegistro');
+    Route::post('pronabec/semestre20252/actualizar-pronabec-masivo', 'Pronabec\Semestre20252Controller@actualizarPronabecMasivo')->name('pronabec.semestre20252.actualizar-pronabec-masivo');
     Route::resource('pronabec/semestre20252', 'Pronabec\Semestre20252Controller');
    });
 
