@@ -12,13 +12,17 @@
 use Illuminate\Support\Facades\Route;
 
 /**
- * Grupo de rutas para la gestión de certificados de pregrado y posgrado
- * Todas las rutas requieren autenticación de administrador
+ * Rutas para que el alumno gestione sus solicitudes de certificado
+ * Requieren autenticación de alumno o administrador
  */
+Route::group(['middleware' => ['auth:admin,alumno']], function () {
+   Route::get('alumno/{alumno}/solicitudes/cursos', 'Alumno\SolicitudController@cursos')->name('alumno.solicitudes.cursos');
+   Route::resource('alumno.solicitudes', 'Alumno\SolicitudController');
+});
+
 Route::group(['middleware' => ['auth:admin']], function () {
    // Rutas comentadas para futura implementación
-   // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController'); 
-   // Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
+   // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
 
    /**
     * Rutas para la gestión de alumnos y certificados de pregrado
@@ -63,7 +67,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
  * Todas las rutas requieren autenticación de administrador
  */
 Route::group(['middleware' => ['auth:admin']], function () {
-   /**
+   /** 
     * Rutas principales para la gestión de actas
     */
    Route::get('escuelas/actas', 'ActasController@index')->name('escuela.actas.index'); // Lista todas las actas

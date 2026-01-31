@@ -124,7 +124,7 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente', '
     Route::get('trabajador/{trabajador}/reiniciar', 'Inasistencia\TrabajadorController@reiniciar')->name('asistencia.trabajador.reiniciar');
    
    
-    Route::resource('trabajador.curso', 'Inasistencia\CursoController');
+   // Route::resource('trabajador.curso', 'Inasistencia\CursoController');
 
     Route::get('trabajador/{trabajador}/clase/{curso}/reprogramar', 'Inasistencia\ClaseController@regularizar')->name('asistencia.trabajador.clase.regularizar');
     Route::resource('trabajador.clase', 'Inasistencia\ClaseController');
@@ -151,7 +151,7 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente', '
     Route::get('s03/{curso}/ReporteS03', 'Inasistencia\S03Controller@mostrar')->name('asistencia.curso.s03.mostrar');
     Route::get('s03/{curso}', 'Inasistencia\S03Controller@ant_s03')->name('asistencia.curso.s03.ant_s03');
 
-    Route::resource('consolidado', 'Inasistencia\ConsolidadoController');
+   // Route::resource('consolidado', 'Inasistencia\ConsolidadoController');
     Route::resource('asistencia', 'Inasistencia\AsistenciaController');
 
 });
@@ -159,7 +159,7 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente', '
  * Rúbrica
  */
 Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], function () {
-    Route::resource('trabajador.rubrica', 'RubricaController');
+ //   Route::resource('trabajador.rubrica', 'RubricaController');
 });
 
 

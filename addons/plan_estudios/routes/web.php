@@ -44,7 +44,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
    Route::get('plan/{plan}/recursos', 'PlanesController@recursos')->name('plan.recursos');
    Route::get('plan/{plan}/coherencia', 'PlanesController@coherencia')->name('plan.coherencia');
    Route::get('plan/{plan}/valoracion', 'PlanesController@valoracion')->name('plan.valoracion');
-   /** Departamentos */
+   /** Departamentos 
    
    Route::get('departamento/{departamento}/cursos', 'Departamento\CursosController@index')->name('departamento.cursos.index');
    Route::get('departamento/{departamento}/cursos/create', 'Departamento\CursosController@create')->name('departamento.cursos.create');
@@ -53,10 +53,10 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
    Route::get('departamento/{departamento}/cursos/{curso}/edit', 'Departamento\CursosController@edit')->name('departamento.cursos.edit');
    Route::put('departamento/{departamento}/cursos/{curso}', 'Departamento\CursosController@update')->name('departamento.cursos.update');
    Route::delete('departamento/{departamento}/cursos/{curso}', 'Departamento\CursosController@destroy')->name('departamento.cursos.destroy');
-   
+ 
    Route::post('cursos/{curso}/observaciones_sumilla', 'Departamento\CursosController@guardarObservaciones')->name('cursos.observaciones_sumilla');
    Route::delete('observaciones_sumilla/{observacion}', 'Departamento\CursosController@eliminarObservacion')->name('observaciones_sumilla.delete');
-   
+     */
    /**Temporales**/
    Route::get('plan/{plan}/diagnostico', 'PlanesController@diagnostico')->name('plan.diagnostico');
    Route::get('plan/{plan}/areas_formacion', 'PlanesController@areasFormacion')->name('plan.areas_formacion');

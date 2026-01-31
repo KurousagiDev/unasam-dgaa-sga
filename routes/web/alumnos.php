@@ -70,8 +70,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
 
 
 
-    Route::resource('pregunta', 'Web\Misc\PreguntaController');
-    Route::resource('respuesta', 'Web\Alumno\RespuestaController');
+   // Route::resource('pregunta', 'Web\Misc\PreguntaController');
+    //Route::resource('respuesta', 'Web\Alumno\RespuestaController');
     /**
      * TODO
      * Refactor
@@ -118,17 +118,6 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
 Route::group(['prefix' => 'nivelacion', 'middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
     Route::resource('alumno.disponibilidad', 'Nivelacion\Escuela\DisponibilidadMatriculaController');
-});
-
-
-/**
- * Certificados
- */
-
-Route::group(['prefix' => 'certificaciones', 'middleware' => ['administrador']], function () {
-    // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
-    Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
-    Route::resource('solicitud.boletas', 'Certificados\Solicitud\BoletaController');
 });
 
 
