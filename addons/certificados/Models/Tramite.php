@@ -4,6 +4,7 @@ namespace Certificados\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Alumno;
+use App\Models\Sga\Constancia;
 
 /**
  * Modelo para la tabla certificados.tramites
@@ -45,6 +46,8 @@ class Tramite extends Model
         'esta_registrado',
         'esta_observado',
         'esta_anulado',
+        'consolidado_uuid',
+        'no_adeudo_biblioteca_uuid',
     ];
 
     protected $hidden = [
@@ -59,7 +62,7 @@ class Tramite extends Model
      */
     public function alumno()
     {
-        return $this->belongsTo(Alumno::class, 'alumno_id', 'Alumno');
+        return $this->belongsTo(Alumno::class, 'alumno_id', 'codigo');
     }
 
     /**
@@ -223,5 +226,123 @@ class Tramite extends Model
     public function estaAnulado()
     {
         return $this->esta_anulado;
+    }
+
+    /**
+     * Accessor: Obtiene el UUID del consolidado
+     * Si consolidado_url es un UUID, lo devuelve directamente
+     * Si es una ruta antigua, busca la constancia relacionada
+     * 
+     * @return string|null
+     */
+    public function getConsolidadoUuidAttribute()
+    {
+        if (empty($this->consolidado_url)) {
+            return null;
+        }
+
+        // Si consolidado_url parece ser un UUID (contiene guiones y es largo), devolverlo directamente
+        if (strlen($this->consolidado_url) > 30 && strpos($this->consolidado_url, '-') !== false) {
+            return $this->consolidado_url;
+        }
+
+        // Si es una ruta antigua, buscar la constancia relacionada
+        if ($this->alumno) {
+            $tipoConstancia = 'consolidado/' . $this->semestre;
+            $constancia = Constancia::where('tipo', $tipoConstancia)
+                ->where('receptor_id', $this->alumno->getId())
+                ->where('receptor_type', get_class($this->alumno))
+                ->orderBy('created_at', 'desc')
+                ->first();
+            
+            if ($constancia) {
+                return $constancia->uuid;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Obtiene la URL de verificación del consolidado
+     * 
+     * @return string|null
+     */
+    public function getConsolidadoVerificacionUrl()
+    {
+        $uuid = $this->consolidado_uuid;
+        if ($uuid) {
+            return config('app.url') . '/constancias/verificar/' . $uuid;
+        }
+        return null;
+    }
+
+    /**
+     * Verifica si el trámite tiene consolidado generado
+     * 
+     * @return bool
+     */
+    public function tieneConsolidado()
+    {
+        return !empty($this->consolidado_url);
+    }
+
+    /**
+     * Accessor: Obtiene el UUID de la constancia de no adeudo de biblioteca
+     * Si no_adeudo_biblioteca_url es un UUID, lo devuelve directamente
+     * Si es una ruta antigua, busca la constancia relacionada
+     * 
+     * @return string|null
+     */
+    public function getNoAdeudoBibliotecaUuidAttribute()
+    {
+        if (empty($this->no_adeudo_biblioteca_url)) {
+            return null;
+        }
+
+        // Si no_adeudo_biblioteca_url parece ser un UUID (contiene guiones y es largo), devolverlo directamente
+        if (strlen($this->no_adeudo_biblioteca_url) > 30 && strpos($this->no_adeudo_biblioteca_url, '-') !== false) {
+            return $this->no_adeudo_biblioteca_url;
+        }
+
+        // Si es una ruta antigua, buscar la constancia relacionada
+        if ($this->alumno) {
+            $tipoConstancia = 'no_adeudo_biblioteca/' . $this->semestre;
+            $constancia = Constancia::where('tipo', $tipoConstancia)
+                ->where('receptor_id', $this->alumno->getId())
+                ->where('receptor_type', get_class($this->alumno))
+                ->orderBy('created_at', 'desc')
+                ->first();
+            
+            if ($constancia) {
+                return $constancia->uuid;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Obtiene la URL de verificación de la constancia de no adeudo de biblioteca
+     * 
+     * @return string|null
+     */
+    public function getNoAdeudoBibliotecaVerificacionUrl()
+    {
+        $uuid = $this->no_adeudo_biblioteca_uuid;
+        if ($uuid) {
+            return config('app.url') . '/constancias/verificar/' . $uuid;
+        }
+        return null;
+    }
+
+    /**
+     * Verifica si el trámite tiene constancia de no adeudo de biblioteca generada
+     * 
+     * @return bool
+     */
+    public function tieneNoAdeudoBiblioteca()
+    {
+        return !empty($this->no_adeudo_biblioteca_url);
     }
 }

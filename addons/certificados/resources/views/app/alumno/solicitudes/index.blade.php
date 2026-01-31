@@ -235,10 +235,10 @@
                                     dense
                                     icon="download" 
                                     color="primary"
-                                    :href="'/storage/{{ $tramiteActual->consolidado_url }}'"
+                                    href="{{ $tramiteActual->getConsolidadoVerificacionUrl() }}"
                                     target="_blank"
                                 >
-                                    <q-tooltip>Descargar</q-tooltip>
+                                    <q-tooltip>Ver/Descargar</q-tooltip>
                                 </q-btn>
                             </q-item-section>
                             @endif
@@ -270,10 +270,10 @@
                                     dense
                                     icon="download" 
                                     color="primary"
-                                    :href="'/storage/{{ $tramiteActual->no_adeudo_biblioteca_url }}'"
+                                    href="{{ $tramiteActual->getNoAdeudoBibliotecaVerificacionUrl() }}"
                                     target="_blank"
                                 >
-                                    <q-tooltip>Descargar</q-tooltip>
+                                    <q-tooltip>Ver/Descargar</q-tooltip>
                                 </q-btn>
                             </q-item-section>
                             @endif
@@ -385,10 +385,10 @@
                                         dense
                                         icon="download" 
                                         color="primary"
-                                        :href="'/storage/{{ $tramiteCompletado->consolidado_url }}'"
+                                        href="{{ $tramiteCompletado->getConsolidadoVerificacionUrl() }}"
                                         target="_blank"
                                     >
-                                        <q-tooltip>Descargar</q-tooltip>
+                                        <q-tooltip>Ver/Descargar</q-tooltip>
                                     </q-btn>
                                 </q-item-section>
                                 @endif
@@ -420,10 +420,10 @@
                                         dense
                                         icon="download" 
                                         color="primary"
-                                        :href="'/storage/{{ $tramiteCompletado->no_adeudo_biblioteca_url }}'"
+                                        href="{{ $tramiteCompletado->getNoAdeudoBibliotecaVerificacionUrl() }}"
                                         target="_blank"
                                     >
-                                        <q-tooltip>Descargar</q-tooltip>
+                                        <q-tooltip>Ver/Descargar</q-tooltip>
                                     </q-btn>
                                 </q-item-section>
                                 @endif

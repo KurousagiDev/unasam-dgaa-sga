@@ -20,6 +20,20 @@ Route::group(['middleware' => ['auth:admin,alumno']], function () {
    Route::resource('alumno.solicitudes', 'Alumno\SolicitudController');
 });
 
+/**
+ * Rutas para que el Director de Escuela gestione consolidados
+ * Requieren autenticación de administrador
+ */
+Route::group(['middleware' => ['auth:admin']], function () {
+   Route::get('escuela/{escuela}/consolidados', 'Escuela\ConsolidadoController@index')->name('escuela.consolidados.index');
+   Route::get('escuela/{escuela}/consolidados/tramites', 'Escuela\ConsolidadoController@tramites')->name('escuela.consolidados.tramites');
+   Route::post('escuela/{escuela}/consolidados/{tramite}/generar', 'Escuela\ConsolidadoController@generar')->name('escuela.consolidados.generar');
+   
+   Route::get('escuela/{escuela}/biblioteca', 'Escuela\BibliotecaController@index')->name('escuela.biblioteca.index');
+   Route::get('escuela/{escuela}/biblioteca/tramites', 'Escuela\BibliotecaController@tramites')->name('escuela.biblioteca.tramites');
+   Route::post('escuela/{escuela}/biblioteca/{tramite}/generar', 'Escuela\BibliotecaController@generar')->name('escuela.biblioteca.generar');
+});
+
 Route::group(['middleware' => ['auth:admin']], function () {
    // Rutas comentadas para futura implementación
    // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
