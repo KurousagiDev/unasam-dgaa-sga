@@ -27,14 +27,14 @@ class SolicitudController extends Controller
      */
     public function index(Alumno $alumno)
     {
-        // Buscar trámite activo del semestre actual
+        // Buscar trámite activo del semestre actual (no emitido ni anulado)
         $tramiteActual = Tramite::where('alumno_id', $alumno->alumno)
             ->where('semestre', config('settings.semestre'))
             ->whereIn('estado', ['REGISTRADO', 'OBSERVADO'])
             ->with('cursos', 'versiones')
             ->first();
 
-        // Buscar último trámite completado (si no hay activo)
+        // Buscar último trámite emitido o completado (si no hay activo)
         $tramiteCompletado = null;
         if (!$tramiteActual) {
             $tramiteCompletado = Tramite::where('alumno_id', $alumno->alumno)

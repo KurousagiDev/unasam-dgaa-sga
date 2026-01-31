@@ -25,6 +25,7 @@ class Tramite extends Model
     const ESTADO_REGISTRADO = 'REGISTRADO';
     const ESTADO_OBSERVADO = 'OBSERVADO';
     const ESTADO_ANULADO = 'ANULADO';
+    const ESTADO_EMITIDO = 'EMITIDO';
 
     protected $fillable = [
         'alumno_id',
@@ -229,6 +230,28 @@ class Tramite extends Model
     }
 
     /**
+     * Accessor: Verifica si el trámite está anulado
+     * 
+     * @return bool
+     */
+    public function getEstaEmitidoAttribute()
+    {
+        return $this->estado === self::ESTADO_EMITIDO;
+    }
+
+    /**
+     * Método helper: Verifica si el trámite está anulado
+     * 
+     * @return bool
+     */
+    public function estaEmitido()
+    {
+        return $this->esta_emitido;
+    }
+
+    
+
+    /**
      * Accessor: Obtiene el UUID del consolidado
      * Si consolidado_url es un UUID, lo devuelve directamente
      * Si es una ruta antigua, busca la constancia relacionada
@@ -344,5 +367,32 @@ class Tramite extends Model
     public function tieneNoAdeudoBiblioteca()
     {
         return !empty($this->no_adeudo_biblioteca_url);
+    }
+
+    /**
+     * Obtiene la versión final del certificado (con todas las firmas - SG_FIRMADO)
+     * 
+     * @return \Certificados\Models\CertificadoVersion|null
+     */
+    public function getCertificadoFinal()
+    {
+        return \Certificados\Models\CertificadoVersion::where('tramite_id', $this->id)
+            ->where('etapa', \Certificados\Models\CertificadoVersion::ETAPA_SG_FIRMADO)
+            ->orderBy('fecha', 'desc')
+            ->first();
+    }
+
+    /**
+     * Obtiene la URL del certificado final para descarga
+     * 
+     * @return string|null
+     */
+    public function getCertificadoFinalUrl()
+    {
+        $version = $this->getCertificadoFinal();
+        if ($version && $version->documento_url) {
+            return url($version->documento_url);
+        }
+        return null;
     }
 }

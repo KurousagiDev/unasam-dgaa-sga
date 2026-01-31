@@ -37,6 +37,13 @@
                     @include('layouts.tutoria.menubar._list_item', ['title' => 'Consolidado de Notas', 'caption' => 'Emisión de consolidados - Director de Escuela', 'icon' => 'description', 'route' => route('certificados.escuela.consolidados.index', ['25'])])
                 
                     @include('layouts.tutoria.menubar._list_item', ['title' => 'Biblioteca', 'caption' => 'Emisión de no adeudo de biblioteca - Director de Escuela', 'icon' => 'description', 'route' => route('certificados.escuela.biblioteca.index', ['25'])])
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Listos para Certificado', 'caption' => 'Bandeja DRCA - Trámites listos para emisión', 'icon' => 'verified', 'route' => route('certificados.admin.listos_certificado.index')])
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Trámites Completos', 'caption' => 'Bandeja - Trámites con todas las firmas', 'icon' => 'check_circle', 'route' => route('certificados.admin.completos.index')])
+                    
+                    <q-item-label header>Firmas de Certificados</q-item-label>
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Bandeja DRCA', 'caption' => 'Firma de certificados - DRCA', 'icon' => 'edit', 'route' => route('certificados.admin.firmas.drca.index')])
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Bandeja OGA', 'caption' => 'Firma de certificados - OGA', 'icon' => 'edit', 'route' => route('certificados.admin.firmas.oga.index')])
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Bandeja Secretaría', 'caption' => 'Firma de certificados - Secretaría General', 'icon' => 'edit', 'route' => route('certificados.admin.firmas.sg.index')])
                 @endif
             @endif
             <q-item-label header>Acciones</q-item-label>

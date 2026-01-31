@@ -16,6 +16,7 @@ class CertificadoVersion extends Model
     public $timestamps = false;
 
     // Etapas del certificado
+    const ETAPA_SIN_FIRMAS = 'SIN_FIRMAS';
     const ETAPA_DRCA_FIRMADO = 'DRCA_FIRMADO';
     const ETAPA_OGA_FIRMADO = 'OGA_FIRMADO';
     const ETAPA_SG_FIRMADO = 'SG_FIRMADO';
@@ -30,6 +31,7 @@ class CertificadoVersion extends Model
     ];
 
     protected $appends = [
+        'es_sin_firmas',
         'es_drca',
         'es_oga',
         'es_sg',
@@ -55,6 +57,26 @@ class CertificadoVersion extends Model
     public function scopeEtapa($query, $etapa)
     {
         return $query->where('etapa', $etapa);
+    }
+
+    /**
+     * Accessor: Verifica si es la etapa sin firmas
+     *
+     * @return bool
+     */
+    public function getEsSinFirmasAttribute()
+    {
+        return $this->etapa === self::ETAPA_SIN_FIRMAS;
+    }
+
+    /**
+     * Método helper: Verifica si es la etapa sin firmas
+     *
+     * @return bool
+     */
+    public function esSinFirmas()
+    {
+        return $this->es_sin_firmas;
     }
 
     /**

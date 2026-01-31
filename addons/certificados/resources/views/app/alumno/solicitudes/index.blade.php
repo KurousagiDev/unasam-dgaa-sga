@@ -284,17 +284,28 @@
         </div>
 
     @elseif($tramiteCompletado)
-        {{-- Banner informativo --}}
+        {{-- Banner informativo según el estado --}}
+        @if($tramiteCompletado->estado === 'EMITIDO')
         <q-banner class="bg-green-1 text-green-9 q-mb-md" dense rounded>
             <template v-slot:avatar>
-                <q-icon name="check_circle" color="green"></q-icon>
+                <q-icon name="verified" color="green"></q-icon>
             </template>
-            <div class="text-weight-medium">Trámite completado exitosamente</div>
+            <div class="text-weight-medium">Certificado emitido y listo para descarga</div>
             <div class="text-caption">
-                Su certificado ha sido procesado y firmado por todas las instancias correspondientes.
-                Los documentos están disponibles para su descarga.
+                Su certificado ha sido procesado, firmado por todas las instancias correspondientes y está listo para descargar.
             </div>
         </q-banner>
+        @else
+        <q-banner class="bg-blue-1 text-blue-9 q-mb-md" dense rounded>
+            <template v-slot:avatar>
+                <q-icon name="info" color="blue"></q-icon>
+            </template>
+            <div class="text-weight-medium">Trámite en proceso</div>
+            <div class="text-caption">
+                Su trámite está siendo procesado. Recibirá notificaciones sobre el avance.
+            </div>
+        </q-banner>
+        @endif
 
         {{-- Hay un trámite completado --}}
         <div class="row q-col-gutter-md">
@@ -332,6 +343,17 @@
                                     <q-item-label>{{ $tramiteCompletado->fecha }}</q-item-label>
                                 </q-item-section>
                             </q-item>
+                            
+                            <q-item>
+                                <q-item-section>
+                                    <q-item-label caption>Estado</q-item-label>
+                                    <q-item-label>
+                                        <q-badge :color="'{{ $tramiteCompletado->estado === 'EMITIDO' ? 'green' : 'blue' }}'">
+                                            {{ $tramiteCompletado->estado }}
+                                        </q-badge>
+                                    </q-item-label>
+                                </q-item-section>
+                            </q-item>
                         </q-list>
                     </q-card-section>
 
@@ -359,6 +381,35 @@
                     
                     <q-card-section>
                         <q-list bordered separator>
+                            {{-- Certificado Final (solo si está EMITIDO) --}}
+                            @if($tramiteCompletado->estado === 'EMITIDO' && $tramiteCompletado->getCertificadoFinal())
+                            <q-item class="bg-green-1">
+                                <q-item-section avatar>
+                                    <q-icon name="verified" color="green" size="md"></q-icon>
+                                </q-item-section>
+                                <q-item-section>
+                                    <q-item-label class="text-weight-medium">Certificado de Estudios</q-item-label>
+                                    <q-item-label caption class="text-positive">
+                                        <q-icon name="check_circle" size="xs"></q-icon>
+                                        Listo para descargar
+                                    </q-item-label>
+                                </q-item-section>
+                                <q-item-section side>
+                                    <q-btn 
+                                        flat
+                                        round
+                                        dense
+                                        icon="download" 
+                                        color="green"
+                                        href="{{ $tramiteCompletado->getCertificadoFinalUrl() }}"
+                                        target="_blank"
+                                    >
+                                        <q-tooltip>Descargar certificado final</q-tooltip>
+                                    </q-btn>
+                                </q-item-section>
+                            </q-item>
+                            @endif
+
                             {{-- Consolidado de Notas --}}
                             <q-item>
                                 <q-item-section avatar>
