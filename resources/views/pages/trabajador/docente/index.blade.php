@@ -59,10 +59,10 @@
                                                 <a href="{{ route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download']) }}"
                                                    data-original-title="Descargar"
                                                    class="add-tooltip btn btn-xs btn-default btn-hover-mint btn-icon fa fa-download"></a>
-                                               {{-- <a href="{{ route('trabajador.docente.copy', [$ficha->trabajador, $ficha]) }}"
+                                                <a href="{{ route('trabajador.docente.copy', [$ficha->trabajador, $ficha]) }}"
                                                    data-original-title="Copiar"
                                                    class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-copy"></a>
-                                                --}}
+                                                
                                             </div>
                                             @if ($ficha->semestre == config('settings')->semestre)
                                                 <div class="btn-group">

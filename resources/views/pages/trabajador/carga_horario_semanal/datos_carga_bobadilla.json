@@ -1,0 +1,57 @@
+{
+    "docente_nombre": "BOBADILLA CHAVEZ RICHARD EDWARD",
+    "docente_id": "BOBADILLA",
+    "departamento": "MEDICINA HUMANA",
+    "carga": [
+        {
+            "numero": "01",
+            "curso": "Embriología y Genética",
+            "creditos": "5",
+            "ciclo": "I",
+            "escuela": "MEDICINA HUMANA",
+            "seccion": "A",
+            "grupos": []
+        },
+        {
+            "numero": "02",
+            "curso": "Integración Básica",
+            "creditos": "4",
+            "ciclo": "I",
+            "escuela": "MEDICINA HUMANA",
+            "seccion": "A",
+            "grupos": []
+        },
+        {
+            "numero": "03",
+            "curso": "Histología Humana",
+            "creditos": "6",
+            "ciclo": "I",
+            "escuela": "MEDICINA HUMANA",
+            "seccion": "A",
+            "grupos": []
+        },
+        {
+            "numero": "04",
+            "curso": "Anatomía Humana",
+            "creditos": "8",
+            "ciclo": "I",
+            "escuela": "MEDICINA HUMANA",
+            "seccion": "A",
+            "grupos": []
+        }
+    ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

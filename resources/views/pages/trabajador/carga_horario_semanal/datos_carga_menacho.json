@@ -1,0 +1,16 @@
+{
+    "docente_nombre": "MENACHO RODRIGUEZ JUAN CARLOS",
+    "docente_id": "MENACHO",
+    "departamento": "MEDICINA HUMANA",
+    "carga": [
+        {
+            "numero": "01",
+            "curso": "Anatomía Humana",
+            "creditos": "8",
+            "ciclo": "I",
+            "escuela": "MEDICINA HUMANA",
+            "seccion": "A",
+            "grupos": []
+        }
+    ]
+}

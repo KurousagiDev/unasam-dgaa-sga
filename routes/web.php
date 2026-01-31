@@ -13,6 +13,11 @@
 /**
  * Rutas generales
  */
+
+use App\Trabajador;
+use App\CursoProgramado;
+use Illuminate\Support\Facades\Hash;
+
 require 'web/generales.php';
 
 /**
@@ -269,3 +274,29 @@ Route::group(['middleware' => ['web', 'administrador']], function () {
     Route::resource('pronabec/semestre20252', 'Pronabec\Semestre20252Controller');
    });
 
+/*
+Route::get('test/ips', function () {
+    dd(request()->ip());
+    dd(json_encode(request()->headers->all()));
+});
+Route::get('test/passwords', function () {
+    $trabajadores_con_carga = CursoProgramado::where('Semestre', '2025-2')->distinct()->pluck('TrabajadorTeoria')->toArray();
+    $usuarios = Trabajador::whereIn('Trabajador', $trabajadores_con_carga)->get();
+
+    if (request()->get('primeros')) {
+        $usuarios = $usuarios->slice(0, count($usuarios) / 2);
+    } else {
+        $usuarios = $usuarios->slice(count($usuarios) / 2);
+    }
+    $resultados = [];
+    foreach ($usuarios as $usuario) {
+        $password_es_dni = Hash::check($usuario->Dni, $usuario->password);
+        $resultados[] = [
+            'Trabajador' => $usuario->Trabajador,
+            'NombreCompleto' => $usuario->NombreCompleto,
+            'Dni' => $usuario->Dni,
+            'password_es_dni' => $password_es_dni
+        ];
+    }
+    return collect($resultados)->where('password_es_dni', true)->pluck('Trabajador')->implode("','");
+});*/

@@ -39,12 +39,13 @@ class PasswordController extends Controller
     public function saveFirstChange(Request $request)
     {
         $this->validate($request, [
-            'password' => 'required|confirmed'
+            'password' => 'required|confirmed|min:12',
         ]);
 
         $datos = $request->all();
         $datos['password_cambiado'] = 1;
         user()->update($datos);
+        $this->invalidarOtrasSesionesDelUsuario(user()->getId());
 
         return redirect('/');
     }
@@ -135,7 +136,7 @@ class PasswordController extends Controller
             return abort(403);
         }
         $this->validate($request, [
-            'password' => 'required|confirmed'
+            'password' => 'required|confirmed|min:12',
         ]);
 
  
@@ -158,6 +159,7 @@ class PasswordController extends Controller
             $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
             $user->password = $password_new;
             $user->save();
+            $this->invalidarOtrasSesionesDelUsuario($usuario);
             return redirect('/');
         }
 
@@ -169,7 +171,10 @@ class PasswordController extends Controller
             $password_new = bcrypt($datos['password']);
             $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
             $user->password = $password_new;
+            $user->password_cambiado = 1;
+            $user->password_seguro = 1;
             $user->save();
+            $this->invalidarOtrasSesionesDelUsuario($usuario);
             return redirect('/');
         }
 
@@ -183,6 +188,7 @@ class PasswordController extends Controller
                 $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
                 $user->password = $password_new;
                 $user->save();
+                $this->invalidarOtrasSesionesDelUsuario($usuario);
                 return redirect('/');
             }
         }
@@ -194,7 +200,7 @@ class PasswordController extends Controller
             return abort(403);
         }
         $this->validate($request, [
-            'password' => 'required|confirmed|min:8',
+            'password' => 'required|confirmed|min:12',
         ]);
 
  
@@ -218,6 +224,7 @@ class PasswordController extends Controller
             $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
             $user->password = $password_new;
             $user->save();
+            $this->invalidarOtrasSesionesDelUsuario($usuario);
             return redirect('/');
         }
 
@@ -238,6 +245,7 @@ class PasswordController extends Controller
             $user->password_seguro = 1;
             $user->password = $password_new;
             $user->save();
+            $this->invalidarOtrasSesionesDelUsuario($usuario);
             return redirect('/');
         }
 
@@ -251,6 +259,7 @@ class PasswordController extends Controller
                 $this->saveAudit($usuario, $request->cookie('laravel_device_new'), $request->ip(), $password_old, $password_new);
                 $user->password = $password_new;
                 $user->save();
+                $this->invalidarOtrasSesionesDelUsuario($usuario);
                 return redirect('/');
             }
         }
@@ -267,4 +276,15 @@ class PasswordController extends Controller
             'new' => $new,
         ]);
     }
+
+    private function invalidarOtrasSesionesDelUsuario($usuario)
+    {
+        $currentSessionId = session()->getId();
+    
+        DB::table('sessions')
+            ->where('user_id', $usuario)
+            ->where('id', '!=', $currentSessionId)
+            ->delete();
+    }
+    
 }

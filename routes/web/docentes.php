@@ -9,6 +9,15 @@
  * Rutas accesibles para docentes y administradores solamente
  */
 
+ 
+Route::group(['middleware' => ['auth:admin,docente']], function () {
+    Route::get('trabajador/{trabajador}/confirmar-correo', 'TrabajadorController@confirmarCorreo')->name('trabajador.confirmar.correo');
+    Route::patch('trabajador/{trabajador}/confirmar-correo', 'TrabajadorController@confirmarCorreoPost')->name('trabajador.confirmar.correo.post');
+    Route::get('trabajador/{trabajador}/confirmar-correo/codigo', 'TrabajadorController@confirmarCorreoCodigo')->name('trabajador.confirmar.correo.codigo');
+    Route::post('trabajador/{trabajador}/confirmar-correo/codigo', 'TrabajadorController@confirmarCorreoCodigoPost')->name('trabajador.confirmar.correo.codigo.post');
+
+    Route::get('trabajador/{trabajador}/password-inseguro', 'TrabajadorController@passwordInseguro')->name('trabajador.password.inseguro');
+});
 /**
  * Legajos docentes
  */
@@ -26,6 +35,12 @@ Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], func
     Route::get('trabajador/{trabajador}/horario/{semestre}/{semestre_fin}', 'ReporteDocenteController@horarioRango')->name('trabajador.horarioRango.show');
     Route::get('trabajador/{trabajador}/carga/all', 'ReporteDocenteController@cargaAll')->name('trabajador.carga.show_all');
     Route::get('trabajador/{trabajador}/carga/{semestre}', 'ReporteDocenteController@carga')->name('trabajador.carga.show');
+    Route::get('reporte-prueba/carga-horario-semanal/{semestre}', 'ReporteDocenteController@cargaHorarioSemanal')->name('reporte.prueba.carga.horario.semanal');
+    Route::get('reporte-prueba/carga-horario-semanal-menacho/{semestre}', 'ReporteDocenteController@cargaHorarioSemanalMenacho')->name('reporte.prueba.carga.horario.semanal.menacho');
+    Route::get('reporte-prueba/carga-horario-semanal-norabuena/{semestre}', 'ReporteDocenteController@cargaHorarioSemanalNorabuena')->name('reporte.prueba.carga.horario.semanal.norabuena');
+    Route::get('reporte-prueba/carga-horario-semanal-bobadilla/{semestre}', 'ReporteDocenteController@cargaHorarioSemanalBobadilla')->name('reporte.prueba.carga.horario.semanal.bobadilla');
+    Route::get('reporte-prueba/carga-horario-semanal-pajuelo/{semestre}', 'ReporteDocenteController@cargaHorarioSemanalPajuelo')->name('reporte.prueba.carga.horario.semanal.pajuelo');
+    Route::get('reporte-prueba/carga-horario-semanal-delacruz/{semestre}', 'ReporteDocenteController@cargaHorarioSemanalDeLaCruz')->name('reporte.prueba.carga.horario.semanal.delacruz');
     Route::get('trabajador/{trabajador}/carpeta/{semestre}', 'TrabajadorController@carpeta')->name('trabajador.carpeta.show');
 
 });

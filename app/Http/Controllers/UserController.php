@@ -60,6 +60,7 @@ class UserController extends Controller
         ]);
         $datos = $request->all();
         $datos['user_id'] = user()->getName();
+        $datos['password'] = bcrypt($datos['password']);
 
         $usuario = User::create($datos);
         $usuario->roles()->sync($request->get('role') ?: []);

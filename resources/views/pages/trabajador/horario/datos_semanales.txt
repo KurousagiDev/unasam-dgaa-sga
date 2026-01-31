@@ -1,0 +1,120 @@
+HORARIOS SEMANALES - DATOS DE PRUEBA
+=====================================
+
+SEMANA 1
+--------
+
+Lunes, 8am-10am, Anatomía Humana (T), S 301, Dr. Norabuena
+Lunes, 10am-12am, Embriología y Genética (T), S 301, Dr. Bobadilla
+Lunes, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Norabuena, Dr. Menacho, Dra. Pajuelo
+
+Martes, 8am-10am, Embriología y Genética (P), S 504, Grupo I, Dr. Bobadilla
+Martes, 10am-12am, Histología Humana (T), S 301, Dr. Norabuena
+Martes, 2pm-4pm, Embriología y Genética (P), S 504, Grupo II (Contrato A1)
+Martes, 4pm-6pm, Integración Básica (P), S 301, Dr. Bobadilla
+Martes, 6pm-8pm, Inglés Médico II (T), S 301, Educación
+
+Miércoles, 8am-10am, Anatomía Humana (T), S 301, Dr. Menacho
+Miércoles, 10am-12m, Histología Humana (P), S 504, Grupo I (Contrato A1)
+Miércoles, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Menacho, Dr. Norabuena, Dra. De la Cruz
+Miércoles, 6pm-8pm, Inglés Médico II (P), S 301, Educación
+
+Jueves, 10am-12am, Histología Humana (T), S 301, Dr. Norabuena
+Jueves, 2pm-4pm, Histología Humana (P), S 504, Grupo II (Dr. Bobadilla), Grupo III (Dra. Soto)
+Jueves, 4pm-6pm, Integración Básica (P), S 301, Dr. Bobadilla
+Jueves, 6pm-8pm, Embriología y Genética (P), S 504, Grupo III (Contrato A1)
+
+Viernes, 8am-10am, Anatomía Humana (T), S 301, Dra. Pajuelo
+Viernes, 10am-12m, Histología Humana (P), S 504, Grupo I (Contrato A1)
+Viernes, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Bobadilla, Dra. Pajuelo, Dr. De la Cruz
+Viernes, 6pm-8pm, Histología Humana (P), S 504, Grupo II (Dr. Bobadilla), Grupo III (Dra. Soto)
+
+
+SEMANA 2
+--------
+
+Lunes, 8am-10am, Anatomía Humana (T), S 301, Dra. De la Cruz
+Lunes, 10am-12m, Embriología y Genética (T), S 301, Dr. Bobadilla
+Lunes, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Norabuena, Dr. Menacho, Dra. Pajuelo
+
+Martes, 8am-10am, Embriología y Genética (P), S 504, Grupo I, Dr. Bobadilla
+Martes, 10am-12m, Histología Humana (T), S 301, Dr. Norabuena
+Martes, 2pm-4pm, Embriología y Genética (P), S 504, Grupo II, Contrato A1
+Martes, 4pm-6pm, Integración Básica (P), S 301, Dr. Bobadilla
+Martes, 6pm-8pm, Inglés Médico II (T), S 301, Educación
+
+Miércoles, 8am-10am, Anatomía Humana (T), S 301, Dr. Norabuena
+Miércoles, 10am-12m, Histología Humana (P), S 504, Grupo I (Contrato A1)
+Miércoles, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Menacho, Dr. Norabuena, Dra. De la Cruz
+Miércoles, 6pm-8pm, Inglés Médico II (P), S 301, Educación
+
+Jueves, 10am-12m, Histología Humana (T), S 301, Dr. Norabuena
+Jueves, 2pm-4pm, Histología Humana (P), S 504, Grupo II (Dr. Bobadilla), Grupo III (Dra. Soto)
+Jueves, 4pm-6pm, Integración Básica (P), S 301, Dr. Bobadilla
+Jueves, 6pm-8pm, Embriología y Genética (P), S 504, Grupo III, Contrato A1
+
+Viernes, 8am-10am, Anatomía Humana (T), S 301, Dr. Menacho
+Viernes, 10am-12m, Histología Humana (P), S 504, Grupo I (Contrato A1)
+Viernes, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Bobadilla, Dra. Pajuelo, Dr. De la Cruz
+Viernes, 6pm-8pm, Histología Humana (P), S 504, Grupo II (Dr. Bobadilla), Grupo III (Dra. Soto)
+
+
+SEMANA 3
+--------
+
+Lunes, 8am-10am, Anatomía Humana (T), S 301, Dra. Pajuelo
+Lunes, 10am-12am, Embriología y Genética (T), S 301, Dr. Bobadilla
+Lunes, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Norabuena, Dr. Menacho, Dra. Pajuelo
+
+Martes, 8am-10am, Embriología y Genética (P), S 504, Grupo I, Dr. Bobadilla
+Martes, 10am-12am, Histología Humana (T), S 301, Dr. Norabuena
+Martes, 2pm-4pm, Embriología y Genética (P), S 504, Grupo II, Contrato A1
+Martes, 4pm-6pm, Integración Básica (P), S 301, Dr. Bobadilla
+Martes, 6pm-8pm, Inglés Médico II (T), S 301, Educación
+
+Miércoles, 8am-10am, Anatomía Humana (T), S 301, Dra. De la Cruz
+Miércoles, 10am-12am, Histología Humana (P), S 504, Grupo I (Contrato A1)
+Miércoles, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Menacho, Dr. Norabuena, Dra. De la Cruz
+Miércoles, 6pm-8pm, Inglés Médico II (P), S 301, Educación
+
+Jueves, 10am-12am, Histología Humana (T), S 301, Dr. Norabuena
+Jueves, 2pm-4pm, Histología Humana (P), S 504, Grupo II (Dr. Bobadilla), Grupo III (Dra. Soto)
+Jueves, 4pm-6pm, Integración Básica (P), S 301, Dr. Bobadilla
+Jueves, 6pm-8pm, Embriología y Genética (P), S 504, Grupo III, Contrato A1
+
+Viernes, 8am-10am, Anatomía Humana (T), S 301, Dr. Norabuena
+Viernes, 10am-12am, Histología Humana (P), S 504, Grupo I (Contrato A1)
+Viernes, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Bobadilla, Dra. Pajuelo, Dr. De la Cruz
+Viernes, 6pm-8pm, Histología Humana (P), S 504, Grupo II (Dr. Bobadilla), Grupo III (Dra. Soto)
+
+
+SEMANA 4
+--------
+
+Lunes, 8am-10am, Anatomía Humana (T), S 301, Dr. Menacho
+Lunes, 10am-12m, Embriología y Genética (T), S 301, Dr. Bobadilla
+Lunes, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Norabuena, Dr. Menacho, Dra. Pajuelo
+
+Martes, 8am-10am, Embriología y Genética (P), S 504, Grupo I, Dr. Bobadilla
+Martes, 10am-12m, Histología Humana (T), S 301, Dr. Norabuena
+Martes, 2pm-4pm, Embriología y Genética (P), S 504, Grupo II, Contrato A1
+Martes, 4pm-6pm, Integración Básica (P), S 301, Dr. Bobadilla
+Martes, 6pm-8pm, Inglés Médico II (P), S 301, Educación
+
+Miércoles, 8am-10am, Anatomía Humana (T), S 301, Dra. Pajuelo
+Miércoles, 10am-12m, Histología Humana (P), S 504, Grupo I (Contrato A1)
+Miércoles, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Menacho, Dr. Norabuena, Dra. De la CruzLunes, 6pm-8pm, Inglés Médico II (T), S 301, Educación
+Lunes, 6pm-8pm, Inglés Médico II (T), S 301, Educación
+
+Jueves, 10am-12m, Histología Humana (T), S 301, Dr. Norabuena
+Jueves, 2pm-4pm, Histología Humana (P), S 504, Grupo II (Dr. Bobadilla), Grupo III (Dra. Soto)
+Jueves, 4pm-6pm, Integración Básica (P), S 301, Dr. Bobadilla
+Jueves, 6pm-8pm, Embriología y Genética (P), S 504, Grupo III, Contrato A1
+
+Viernes, 8am-10am, Anatomía Humana (T), S 301, Dra. De la Cruz
+Viernes, 10am-12m, Histología Humana (P), S 504, Grupo I (Contrato A1)
+Viernes, 2pm-6pm, Anatomía Humana (P), S 702, Dr. Bobadilla, Dra. Pajuelo, Dr. De la Cruz
+Viernes, 6pm-8pm, Histología Humana (P), S 504, Grupo II (Dr. Bobadilla), Grupo III (Dra. Soto)
+
+
+

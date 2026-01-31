@@ -8,6 +8,7 @@ use App\Nota;
 use App\Rendimiento;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use App\Acta;
 
 use App\Http\Requests;
 
@@ -98,10 +99,15 @@ class FormulaController extends Controller
      */
     public function store(Request $request)
     {
+        $tiene_acta = Acta::where('curso_programado_id', $request->get('curso_programado_id'))->where('aprobado', 1)->first();
+        if ($tiene_acta) {
+            return response(['message' => 'No se puede modificar la fórmula porque ya tiene una acta aprobada'], 403);
+        }
         $curso = CursoProgramado::findOrFail($request->get('curso_programado_id'));
         if ($curso->Semestre != config('settings')->semestre) {
       //      return response(['message' => 'No puede modificar esta formula'], 403);
         }
+        //return response(['message' => 'El periodo de ingreso de fórmulas ha finalizado'], 403);
         $this->validate($request, [
             'variables.*.peso' => 'required',
             'variables.*.variable' => 'required',
@@ -183,6 +189,10 @@ class FormulaController extends Controller
      */
     public function edit($id)
     {
+        $tiene_acta = Acta::where('curso_programado_id', $id)->where('aprobado', 1)->first();
+        if ($tiene_acta) {
+           abort(403, 'No se puede modificar la fórmula porque ya tiene una acta aprobada');
+        }
         $curso = CursoProgramado::select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
             'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->findOrFail($id);
         if (guard() == 'docente') {
@@ -226,6 +236,11 @@ class FormulaController extends Controller
      */
     public function update(Request $request, Formula $formula)
     {
+        $tiene_acta = Acta::where('curso_programado_id', $formula->curso_programado_id)->where('aprobado', 1)->first();
+        if ($tiene_acta) {
+            return response(['message' => 'No se puede modificar la fórmula porque ya tiene una acta aprobada'], 403);
+        }
+      //  return response(['message' => 'El periodo de ingreso de fórmulas ha finalizado'], 403);
         $formula->update($request->get('variable'));
 
         return response([
@@ -235,6 +250,11 @@ class FormulaController extends Controller
 
     public function guardarCriterio(Request $request, $id)
     {
+        $tiene_acta = Acta::where('curso_programado_id', $id)->where('aprobado', 1)->first();
+        if ($tiene_acta) {
+            return response(['message' => 'No se puede modificar la fórmula porque ya tiene una acta aprobada'], 403);
+        }
+      //  return response(['message' => 'El periodo de ingreso de fórmulas ha finalizado'], 403);
         $variable = $request->get('variable');
         $curso = CursoProgramado::findOrFail($id);
         if (guard() == 'docente') {

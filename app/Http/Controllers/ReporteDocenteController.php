@@ -25,6 +25,22 @@ class ReporteDocenteController extends Controller
     public function horario(Trabajador $trabajador, Semestre $semestre)
     {
 
+        if ($trabajador->Trabajador == 'MLJ246' || $trabajador->Trabajador == 'MLJ247') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.menacho', $semestre);
+        }
+        if ($trabajador->Trabajador == 'NPR289' || $trabajador->Trabajador == 'NPR289') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.norabuena', $semestre);
+        }
+        if ($trabajador->Trabajador == 'BCRE01' || $trabajador->Trabajador == 'BCRE01') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.bobadilla', $semestre);
+        }
+        if ($trabajador->Trabajador == 'PVM453' || $trabajador->Trabajador == 'PVM454') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.pajuelo', $semestre);
+        }
+        if ($trabajador->Trabajador == 'DLCDL2' || $trabajador->Trabajador == 'DLCDL3') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.delacruz', $semestre);
+        }
+
         IngresoHorario::create([
             'perfil_id' => $trabajador->getId(),
             'perfil_type' => get_class($trabajador),
@@ -43,6 +59,260 @@ class ReporteDocenteController extends Controller
 
 
         return PDF::loadView('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'))->stream('Horario - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
+    }
+
+    public function horarioSemanal(Trabajador $trabajador, Semestre $semestre)
+    {
+        IngresoHorario::create([
+            'perfil_id' => $trabajador->getId(),
+            'perfil_type' => get_class($trabajador),
+            'ingresante_id' => user()->getId(),
+            'ingresante_type' => get_class(user()),
+            'correcto' => 1
+        ]);
+
+        $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre));
+        $horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($trabajador->Trabajador, $semestre->Semestre));
+
+        // Organizar horarios por semana (4 semanas)
+        // Por ahora, todas las semanas muestran los mismos horarios
+        // En el futuro se puede filtrar por fecha real de cada semana
+        $semanas = [];
+        for ($semana = 1; $semana <= 4; $semana++) {
+            $semanas[$semana] = $horarios; // Mismo horario para todas las semanas por ahora
+        }
+
+        return PDF::loadView('pages.trabajador.horario.show_semanal', compact('trabajador', 'cabecera', 'horarios', 'semestre', 'semanas'))
+            ->stream('Horario Semanal - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
+    }
+
+    public function cargaHorarioSemanal(Semestre $semestre)
+    {
+        // USAR SOLO DATOS DE PRUEBA - NO CONSULTAR BASE DE DATOS
+        
+        // Cargar datos de carga de prueba desde JSON
+        $cargaPrueba = $this->cargarDatosCargaPrueba();
+        $cargas = $this->convertirCargaPruebaAFormato($cargaPrueba);
+        
+        // Cargar datos semanales desde el archivo CSV
+        $datosSemanales = $this->cargarDatosSemanales();
+        
+        // No consultar BD - usar datos vacíos para horarios y cabecera
+        $horarios = [];
+        $cabecera = collect();
+        
+        // Usar datos del docente desde el JSON de prueba
+        $docenteNombre = $cargaPrueba['docente_nombre'] ?? 'Docente de Prueba';
+        $docenteId = $cargaPrueba['docente_id'] ?? '01';
+        $departamento = $cargaPrueba['departamento'] ?? '';
+
+        return PDF::loadView('pages.trabajador.carga_horario_semanal.show', compact('cargas', 'semestre', 'horarios', 'cabecera', 'datosSemanales', 'docenteNombre', 'docenteId', 'departamento'))
+            ->stream('Carga y Horario Semanal - ' . $semestre->Semestre . ' - ' . $docenteNombre . '.pdf');
+    }
+
+    public function cargaHorarioSemanalMenacho(Semestre $semestre)
+    {
+        // USAR SOLO DATOS DE PRUEBA - NO CONSULTAR BASE DE DATOS
+        // Reporte específico para Dr. Menacho con vista dedicada
+        
+        return PDF::loadView('pages.trabajador.carga_horario_semanal.show_menacho', compact('semestre'))
+            ->stream('Carga y Horario Semanal - ' . $semestre->Semestre . ' - Dr. Menacho.pdf');
+    }
+
+    public function cargaHorarioSemanalNorabuena(Semestre $semestre)
+    {
+        // USAR SOLO DATOS DE PRUEBA - NO CONSULTAR BASE DE DATOS
+        // Reporte específico para Dr. Norabuena con vista dedicada
+        
+        return PDF::loadView('pages.trabajador.carga_horario_semanal.show_norabuena', compact('semestre'))
+            ->stream('Carga y Horario Semanal - ' . $semestre->Semestre . ' - Dr. Norabuena.pdf');
+    }
+
+    public function cargaHorarioSemanalBobadilla(Semestre $semestre)
+    {
+        // USAR SOLO DATOS DE PRUEBA - NO CONSULTAR BASE DE DATOS
+        // Reporte específico para Dr. Bobadilla con vista dedicada
+        
+        return PDF::loadView('pages.trabajador.carga_horario_semanal.show_bobadilla', compact('semestre'))
+            ->stream('Carga y Horario Semanal - ' . $semestre->Semestre . ' - Dr. Bobadilla.pdf');
+    }
+
+    public function cargaHorarioSemanalPajuelo(Semestre $semestre)
+    {
+        // USAR SOLO DATOS DE PRUEBA - NO CONSULTAR BASE DE DATOS
+        // Reporte específico para Dra. Pajuelo con vista dedicada
+        
+        return PDF::loadView('pages.trabajador.carga_horario_semanal.show_pajuelo', compact('semestre'))
+            ->stream('Carga y Horario Semanal - ' . $semestre->Semestre . ' - Dra. Pajuelo.pdf');
+    }
+
+    public function cargaHorarioSemanalDeLaCruz(Semestre $semestre)
+    {
+        // USAR SOLO DATOS DE PRUEBA - NO CONSULTAR BASE DE DATOS
+        // Reporte específico para Dra. De la Cruz con vista dedicada
+        
+        return PDF::loadView('pages.trabajador.carga_horario_semanal.show_delacruz', compact('semestre'))
+            ->stream('Carga y Horario Semanal - ' . $semestre->Semestre . ' - Dra. De la Cruz.pdf');
+    }
+
+    /**
+     * Carga los datos de prueba de la carga del docente desde JSON
+     */
+    private function cargarDatosCargaPrueba($archivoNombre = 'datos_carga_prueba.json')
+    {
+        $archivo = resource_path('views/pages/trabajador/carga_horario_semanal/' . $archivoNombre);
+        
+        if (file_exists($archivo)) {
+            $contenido = file_get_contents($archivo);
+            return json_decode($contenido, true);
+        }
+        
+        return null;
+    }
+
+    /**
+     * Convierte los datos de prueba al formato esperado por la vista
+     */
+    private function convertirCargaPruebaAFormato($cargaPrueba)
+    {
+        if (!$cargaPrueba || !isset($cargaPrueba['carga'])) {
+            return collect();
+        }
+        
+        // Colores específicos proporcionados
+        $colores = [
+            '#FFFF99',
+            '#CCFFFF',
+            '#0099FF',
+            '#CC99FF',
+            '#FF99FF',
+            '#66CC99',
+            '#FF3366',
+            '#9966FF',
+            '#00CCFF',
+            '#33CC99',
+            '#FF6699'
+        ];
+        
+        $cargas = collect();
+        $colorIndex = 0;
+        
+        foreach ($cargaPrueba['carga'] as $cursoData) {
+            $cursos = collect();
+            
+            foreach ($cursoData['grupos'] as $grupoData) {
+                $ht = ($grupoData['ht'] !== '' && $grupoData['ht'] !== null) ? (int)$grupoData['ht'] : null;
+                $hp = ($grupoData['hp'] !== '' && $grupoData['hp'] !== null) ? (int)$grupoData['hp'] : null;
+                $total = ($grupoData['total'] !== '' && $grupoData['total'] !== null) ? (int)$grupoData['total'] : 0;
+                
+                $curso = (object) [
+                    'curso' => $cursoData['numero'],
+                    'nombre' => $cursoData['curso'],
+                    'numerocreditos' => $cursoData['creditos'],
+                    'ciclo' => $cursoData['ciclo'],
+                    'escuelita' => $cursoData['escuela'],
+                    'seccion' => $cursoData['seccion'],
+                    'grupo' => ($grupoData['grupo'] && $grupoData['grupo'] !== '') ? $grupoData['grupo'] : '--',
+                    'horasteoria' => $ht,
+                    'horaspractica' => $hp,
+                    'horasreales' => $hp, // HP se usa como horas reales
+                ];
+                $cursos->push($curso);
+            }
+            
+            $codigoColor = isset($colores[$colorIndex]) ? $colores[$colorIndex] : '#FFFFFF';
+            
+            $cargas->push((object) [
+                'cursos' => $cursos,
+                'color' => $colorIndex + 1,
+                'codigo_color' => $codigoColor
+            ]);
+            
+            $colorIndex++;
+        }
+        
+        return $cargas;
+    }
+    
+    /**
+     * Obtiene el color de un curso por su nombre
+     */
+    private function obtenerColorPorCurso($nombreCurso, $cargas)
+    {
+        // Mapeo de cursos a colores usando los mismos colores de la carga
+        $coloresCursos = [
+            'Embriología y Genética' => '#FFFF99',
+            'Fisiopatología Humana' => '#CCFFFF',
+            'HISTOLOGÍA HUMANA' => '#0099FF',
+            'Anatomía Humana' => '#CC99FF',
+            'Histología Humana' => '#FF99FF',
+            'Integración Básica' => '#66CC99',
+            'Inglés Médico II' => '#FF3366',
+        ];
+        
+        // Primero intentar buscar por nombre exacto
+        foreach ($coloresCursos as $curso => $color) {
+            if (stripos($nombreCurso, $curso) !== false) {
+                return $color;
+            }
+        }
+        
+        // Si no se encuentra, buscar en las cargas para usar el mismo color
+        foreach ($cargas as $carga) {
+            foreach ($carga->cursos as $curso) {
+                if (stripos($nombreCurso, $curso->nombre) !== false) {
+                    return $carga->codigo_color;
+                }
+            }
+        }
+        
+        return '#FFFFFF'; // Blanco por defecto
+    }
+
+    /**
+     * Carga los datos semanales desde el archivo CSV
+     */
+    private function cargarDatosSemanales($archivoNombre = 'datos_semanales.csv')
+    {
+        // Si el archivo está en la carpeta de carga_horario_semanal, usarlo, sino en horario
+        $archivo1 = resource_path('views/pages/trabajador/carga_horario_semanal/' . $archivoNombre);
+        $archivo2 = resource_path('views/pages/trabajador/horario/' . $archivoNombre);
+        
+        $archivo = file_exists($archivo1) ? $archivo1 : $archivo2;
+        $datos = [];
+        
+        if (file_exists($archivo)) {
+            $handle = fopen($archivo, 'r');
+            if ($handle !== false) {
+                $header = fgetcsv($handle); // Leer encabezados
+                
+                while (($row = fgetcsv($handle)) !== false) {
+                    if (count($row) >= 6) {
+                        $datos[] = [
+                            'semana' => trim($row[0]),
+                            'dia' => trim($row[1]),
+                            'hora' => trim($row[2]),
+                            'curso' => trim($row[3]),
+                            'aula' => trim($row[4]),
+                            'docente' => trim($row[5])
+                        ];
+                    }
+                }
+                fclose($handle);
+            }
+        }
+        
+        // Organizar por semana
+        $semanas = [];
+        foreach ($datos as $dato) {
+            $semana = (int)$dato['semana'];
+            if (!isset($semanas[$semana])) {
+                $semanas[$semana] = [];
+            }
+            $semanas[$semana][] = $dato;
+        }
+        
+        return $semanas;
     }
 
     public function horarioRango(Trabajador $trabajador, Semestre $semestre, Semestre $semestre_fin)
@@ -106,6 +376,23 @@ class ReporteDocenteController extends Controller
         if (!config('settings.ver_cargas')) {
             abort(403, 'Suspendido temporalmente.');
         }
+
+        if ($trabajador->Trabajador == 'MLJ246' || $trabajador->Trabajador == 'MLJ247') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.menacho', $semestre);
+        }
+        if ($trabajador->Trabajador == 'NPR289' || $trabajador->Trabajador == 'NPR289') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.norabuena', $semestre);
+        }
+        if ($trabajador->Trabajador == 'BCRE01' || $trabajador->Trabajador == 'BCRE01') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.bobadilla', $semestre);
+        }
+        if ($trabajador->Trabajador == 'PVM453' || $trabajador->Trabajador == 'PVM454') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.pajuelo', $semestre);
+        }
+        if ($trabajador->Trabajador == 'DLCDL2' || $trabajador->Trabajador == 'DLCDL3') {
+            return redirect()->route('reporte.prueba.carga.horario.semanal.delacruz', $semestre);
+        }
+
         //$carga = DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico, $semestre->Semestre, 'C', $trabajador->Trabajador, 'N'));
         $cargas = collect(
             DB::connection('sqlsrv')->select(

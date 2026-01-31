@@ -53,6 +53,7 @@
                                     <th>Docente</th>
                                     <th>Semana</th>
                                     <th>Fecha</th>
+                                    <th>Curso</th>
                                     <th>Ambiente</th>
                                     <th>Usuario</th>
                                     <th>Tipo</th>
@@ -62,6 +63,7 @@
                                     <th>Docente <br>Presente</th>
                                     <th>Docente <br>Suplantado</th>
                                     <th>Otra <br>Ocurrencia</th>
+
                                     <!--th>Clase <br>Recuperada</!--th!-->
                                     <!--th>Clase <br>Suspendida</!--th!-->
                                 </tr>
@@ -72,6 +74,7 @@
                                         <td>{{$supervision->docente}}</td>
                                         <td>{{$supervision->semana}}</td>
                                         <td>{{$supervision->fecha}}</td>
+                                        <td>{{$supervision->nombre_curso}}</td>
                                         <td>{{$supervision->ambiente_id}}</td>
                                         <td>{{$supervision->usuario}}</td>
                                         <td>{{$supervision->tipo_clases_programadas}}</td>

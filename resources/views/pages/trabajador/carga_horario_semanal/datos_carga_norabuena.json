@@ -1,0 +1,64 @@
+{
+    "docente_nombre": "NORABUENA PENADILLO RAFAEL MARCOS",
+    "docente_id": "NORABUENA",
+    "departamento": "MEDICINA HUMANA",
+    "carga": [
+        {
+            "numero": "01",
+            "curso": "Anatomía Humana",
+            "creditos": "8",
+            "ciclo": "I",
+            "escuela": "MEDICINA HUMANA",
+            "seccion": "A",
+            "grupos": [
+                {
+                    "grupo": "I",
+                    "ht": "2",
+                    "hp": "4",
+                    "total": "6"
+                },
+                {
+                    "grupo": "II",
+                    "ht": "2",
+                    "hp": "3",
+                    "total": "5"
+                },
+                {
+                    "grupo": "III",
+                    "ht": "2",
+                    "hp": "3",
+                    "total": "5"
+                }
+            ]
+        },
+        {
+            "numero": "02",
+            "curso": "Histología Humana",
+            "creditos": "6",
+            "ciclo": "I",
+            "escuela": "MEDICINA HUMANA",
+            "seccion": "A",
+            "grupos": [
+                {
+                    "grupo": "I",
+                    "ht": "2",
+                    "hp": "",
+                    "total": "2"
+                },
+                {
+                    "grupo": "II",
+                    "ht": "2",
+                    "hp": "",
+                    "total": "2"
+                },
+                {
+                    "grupo": "III",
+                    "ht": "2",
+                    "hp": "",
+                    "total": "2"
+                }
+            ]
+        }
+    ]
+}
+

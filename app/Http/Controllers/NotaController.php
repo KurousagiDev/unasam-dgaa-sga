@@ -16,6 +16,7 @@ use App\Trabajador;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use DB;
+use Illuminate\Support\Facades\Mail;
 
 use App\Http\Requests;
 use Webpatser\Uuid\Uuid;
@@ -205,11 +206,6 @@ class NotaController extends Controller
 
         if ($request->has('restore')) {
             $this->restoreNotasEliminadas($curso_programado);
-        } else {
-            $this->repairSecciones($curso_programado);
-            if (!$curso_programado->correcto) {
-                $this->reparaAlumnos($curso_programado);
-            }
         }
 
         if (guard() == 'docente') {
@@ -362,9 +358,48 @@ class NotaController extends Controller
 
         $vars = Formula::where('curso_programado_id', $curso)->get();
 
+
+        if (!request()->cookie('laravel_device_new') || request()->cookie('laravel_device_new') == 'Not set' || request()->cookie('laravel_device_new') == 'Not set2'){
+            abort(403, 'No puede modificar las notas desde este dispositivo. Salga del sistema y vuelva a ingresar.');
+        }
+
         $ids = $this->updateNotas($request, $vars, $curso);
 
         $this->updateFechaModificacionFormulas($ids);
+
+        $this->queueNotasEmail($curso);
+    }
+
+    public function queueNotasEmail($curso)
+    {
+        $data = [
+            'curso_programado_id' => $curso,
+            'usuario_id' => user()->getId(),
+            'usuario_type' => get_class(user()),
+            'fecha' => Carbon::now()->toDateTimeString(),
+            'created_at' => Carbon::now()->toDateTimeString(),
+            'ip' => request()->ip(),
+            'device' => request()->cookie('laravel_device_new') ?: 'Desconocido'
+        ];
+        $nota_ingresada = DB::connection('sqlsrv')->table('audit.notas_ingresadas')->insert($data);
+
+        $curso_programado = CursoProgramado::find($curso);
+        $trabajador = Trabajador::where('Trabajador', $curso_programado->TrabajadorTeoria)->first();
+        $email = $trabajador->email_verificado;
+        $curso = $curso_programado->datoscurso;
+        if (!$email) {
+            return;
+        }
+        Mail::send('mail.docentes.cambio_notas', [
+            'data' => $data,
+            'logo_url' => url('/images/logo_frase.png'),
+            'curso' => $curso,
+            'trabajador' => $trabajador,
+            'curso_programado' => $curso_programado,
+        ], function ($message) use ($email) {
+            $message->from(env('MAIL_FROM_ADDRESS'), 'Oficina General de Estudios UNASAM');
+            $message->to($email)->subject('Cambio de notas');
+        });
     }
 
     /**

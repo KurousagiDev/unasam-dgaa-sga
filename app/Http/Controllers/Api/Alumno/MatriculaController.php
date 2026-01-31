@@ -254,6 +254,16 @@ class MatriculaController extends Controller
             'adicional' => 0
         ]);
 
+        $rendimiento = Rendimiento::where('Alumno', $alumno->getId())
+        ->where('Semestre', $semestre)
+        ->where('Curricula', $request->get('curricula'))
+        ->where('Escuela', $request->get('escuela'))
+        ->where('Curso', $request->get('curso'))
+        ->where('Seccion', explode('-', $request->get('seccion'))[0] ?: '1')
+        ->where('Grupo', explode('-', $request->get('seccion'))[1] ?: '1')
+        ->where('TipoAprobado', 'M')
+        ->first();
+
         return response([
             'rendimiento' => [
                 'seccion' => $rendimiento->Seccion . '-' . $rendimiento->Grupo,
@@ -475,7 +485,7 @@ class MatriculaController extends Controller
         $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
         $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
 
-        return $ciclo_maximo->ciclo_id;
+        return $ciclo_maximo?$ciclo_maximo->ciclo_id:3;
     }
 
     private function obtenPromediosAnteriores(Alumno $alumno, $semestre)

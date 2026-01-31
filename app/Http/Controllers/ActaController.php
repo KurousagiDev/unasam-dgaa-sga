@@ -129,6 +129,7 @@ class ActaController extends Controller
             if (date('Y-m-d') > '2025-03-03') {
                 //return response(['message' => 'Proceso de validación finalizada'], 403);
             }
+
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -187,7 +188,6 @@ class ActaController extends Controller
                // return response(['message' => 'Proceso de validación finalizada'], 403);
             }
 
-           // return response(['message' => 'Proceso de validación finalizada'], 401);
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -251,6 +251,16 @@ class ActaController extends Controller
                 'usuario_aprueba' => user()->getName(),
                 //'usuario_aprueba' => 'Autocorregido por el sistema',
                 'codigo' => $codigo
+            ]);
+
+            DB::connection('sqlsrv')->table('audit.actas_validadas')->insert([
+                'curso_programado_id' => $curso_programado->CursoProgramado,
+                'user_id' => user()->getId(),
+                'user_type' => get_class(user()),
+                'fecha' => Carbon::now()->toDateTimeString(),
+                'accion' => 'validada',
+                'device' => request()->cookie('laravel_device_new') ?: 'Not set Acta',
+                'ip' => request()->ip(),
             ]);
 
             foreach (array_collapse($request->get('notas')) as $alumno) {
@@ -358,6 +368,15 @@ class ActaController extends Controller
     public function destroy($id)
     {
         if (user()->administrador()) {
+            DB::connection('sqlsrv')->table('audit.actas_validadas')->insert([
+                'curso_programado_id' => $id,
+                'user_id' => user()->getId(),
+                'user_type' => get_class(user()),
+                'fecha' => Carbon::now()->toDateTimeString(),
+                'accion' => 'eliminada',
+                'device' => request()->cookie('laravel_device_new') ?: 'Not set Acta',
+                'ip' => request()->ip(),
+            ]);
             $acta = Acta::findOrFail($id);
             $acta->detalles()->delete();
             $acta->delete();

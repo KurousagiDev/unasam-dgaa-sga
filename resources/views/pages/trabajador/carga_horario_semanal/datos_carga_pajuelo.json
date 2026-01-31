@@ -1,0 +1,30 @@
+{
+    "docente_nombre": "PAJUELO RODRIGUEZ MARIA ELENA",
+    "docente_id": "PAJUELO",
+    "departamento": "MEDICINA HUMANA",
+    "carga": [
+        {
+            "numero": "01",
+            "curso": "Anatomía Humana",
+            "creditos": "8",
+            "ciclo": "I",
+            "escuela": "MEDICINA HUMANA",
+            "seccion": "A",
+            "grupos": []
+        }
+    ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -105,6 +105,7 @@ class TrabajadorFormulaController extends Controller
             abort(403);
         }
 
+        return response(['message' => 'El periodo de ingreso de fórmulas ha finalizado'], 403);
         $this->validate($request, [
             'variables.*.peso' => 'required',
             'variables.*.variable' => 'required',
@@ -227,6 +228,7 @@ class TrabajadorFormulaController extends Controller
         if(user()->esConsultas()){
             abort(403);
         }
+        return response(['message' => 'El periodo de ingreso de fórmulas ha finalizado'], 403);
 
         $variable = $request->get('variable');
         $curso = CursoProgramado::findOrFail($id);

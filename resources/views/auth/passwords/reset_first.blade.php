@@ -55,7 +55,7 @@
                     return this.password_confirmation == this.password;
                 },
                 passwords_muy_cortos: function() {
-                    return (this.password.length < 8 || this.password_confirmation.length < 8) && 
+                    return (this.password.length < 12 || this.password_confirmation.length < 12) && 
                         this.password_confirmation != '' && this.password != '';
                 }
             }

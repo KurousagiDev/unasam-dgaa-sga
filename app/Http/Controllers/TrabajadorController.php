@@ -2,17 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\CursoProgramado;
-use App\Departamento;
-use App\DepartamentoAcademico;
 use App\Models\Sga\Inscripcion;
 use App\Semestre;
 use App\Silabo;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
-use DB;
+use Illuminate\Support\Facades\DB;
 use App\Http\Requests\TrabajadorRequest as Request;
-
+use App\DocenteConfirmacionCorreo;
+use Illuminate\Support\Str;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Hash;
 use App\Http\Requests;
 
 class TrabajadorController extends Controller
@@ -133,14 +134,21 @@ class TrabajadorController extends Controller
         if (!config('settings.ver_cargas')) {
             abort(403, 'Suspendido temporalmente.');
         }
-        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array(
-            '01',
-            $trabajador->DepartamentoAcademico,
-            config('settings')->semestre,
-            'C',
-            $trabajador->Trabajador,
-            'N'
-        )
+        if (guard() != 'admin') {
+            if (!$trabajador->email_verificado) {
+                return redirect()->route('trabajador.confirmar.correo', $trabajador)->withError('No tiene acceso a este sistema');
+            }
+        }
+        $cursos = collect(DB::connection('sqlsrv')->select(
+            'spIT_CAReporteCarga ?,?,?,?,?,?',
+            array(
+                '01',
+                $trabajador->DepartamentoAcademico,
+                config('settings')->semestre,
+                'C',
+                $trabajador->Trabajador,
+                'N'
+            )
         ))->groupBy('curso');
 
         $cursos = $this->asignarColores($cursos);
@@ -255,7 +263,6 @@ class TrabajadorController extends Controller
         return response([
             'message' => 'Modificado correctamente'
         ], 200);
-
     }
 
     /**
@@ -302,5 +309,100 @@ class TrabajadorController extends Controller
             return $silabo->tiene_silabo = !!$silabo->silabo;
         });
         return view('app.trabajador.carpeta', compact('trabajador', 'semestre', 'silabos'));
+    }
+
+    public function passwordInseguro(Trabajador $trabajador)
+    {
+
+
+        return view('pages.trabajador.password_inseguro', compact('trabajador'));
+    }
+
+
+    public function confirmarCorreo(Trabajador $trabajador)
+    {
+
+        if ($trabajador->email_verificado) {
+            return redirect()->route('trabajador.show', $trabajador)->withSuccess('Correo confirmado correctamente');
+        }
+
+        return view('pages.trabajador.confirmar_correo', compact('trabajador'));
+    }
+
+    public function confirmarCorreoPost(Request $request, Trabajador $trabajador)
+    {
+        $this->validate($request, [
+            'email' => 'required|email|confirmed',
+        ]);
+        $trabajador->update([
+            'email' => $request->get('email')
+        ]);
+
+        $codigo = Str::random(6);
+
+        $docenteConfirmacionCorreo = DocenteConfirmacionCorreo::create([
+            'docente_id' => $trabajador->Trabajador,
+            'email' => $request->get('email'),
+            'codigo' => Hash::make($codigo),
+            'valido_hasta' => Carbon::now()->addMinutes(20)
+        ]);
+
+        $docente = $docenteConfirmacionCorreo->docente;
+        $nombre = $docente ? $docente->NombreCompleto : 'Docente';
+        $minutos = $docenteConfirmacionCorreo->valido_hasta
+            ? Carbon::now()->diffInMinutes($docenteConfirmacionCorreo->valido_hasta, false)
+            : 20;
+
+        Mail::send('mail.docentes.confirmar_correo', [
+            'nombre' => $nombre,
+            'codigo' => $codigo,
+            'minutos' => max($minutos, 0),
+            'logo_url' => url('/images/logo_frase.png'),
+        ], function ($message) use ($request) {
+            $message->from(env('MAIL_FROM_ADDRESS'), 'Oficina General de Estudios UNASAM');
+            $message->to($request->get('email'))->subject('Código de confirmación');
+        });
+
+        return redirect()->route('trabajador.confirmar.correo.codigo', $trabajador)->withSuccess('Correo de confirmación enviado correctamente, verifique su correo para continuar con el ingreso al sistema');
+    }
+
+    /** Muestra la vista para ingresar el código de confirmación */
+    public function confirmarCorreoCodigo(Request $request, Trabajador $trabajador)
+    {
+        if ($trabajador->email_verificado) {
+            return redirect()->route('trabajador.show', $trabajador)->withSuccess('Correo confirmado correctamente');
+        }
+        return view('pages.trabajador.confirmar_correo_codigo', compact('trabajador'));
+    }
+    public function confirmarCorreoCodigoPost(Request $request, Trabajador $trabajador)
+    {
+
+        $this->validate($request, [
+            'codigo' => 'required|string|min:6',
+        ]);
+
+        if ($trabajador->email_verificado) {
+            return redirect()->route('trabajador.show', $trabajador)->withSuccess('Correo confirmado correctamente');
+        }
+
+        $codigo = $request->get('codigo');
+
+        $docenteConfirmacionCorreo = DocenteConfirmacionCorreo::where('docente_id', $trabajador->Trabajador)
+            ->where('valido_hasta', '>', Carbon::now())
+            ->where('confirmado', false)
+            ->orderBy('created_at', 'desc')
+            ->first();
+        if (!Hash::check($codigo, $docenteConfirmacionCorreo->codigo)) {
+        //    return back()->withError('Código de confirmación inválido');
+        }
+
+        $trabajador->update([
+            'email_verificado' => $docenteConfirmacionCorreo->email
+        ]);
+        $docenteConfirmacionCorreo->update([
+            'confirmado' => true
+        ]);
+
+        return redirect()->route('trabajador.show', $trabajador)->withSuccess('Correo confirmado correctamente');
     }
 }

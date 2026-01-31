@@ -136,7 +136,7 @@
                     telefono: '{{$docente->Telefono}}',
                     dedicacion: 'Tiempo completo',
                     categoria: 'Auxiliar',
-                    nacionalidad: '{{$docente->nacionalidad ?? 'Perú'}}',
+                    nacionalidad: "{{$docente->nacionalidad ?? 'Peru'}}",
                     email: '{{$docente->Email}}',
                     dni: '{{$docente->Dni}}',
                     nombres: '{{$docente->Nombre}}',

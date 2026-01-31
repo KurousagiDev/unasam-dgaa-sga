@@ -8,12 +8,12 @@
         </div>
         <div class="row" style="margin-top: 50px">
             <div class="col-xs-12 text-center">
-                <h3>CERTIFICADO DE ESTUDIOS N° C2025 - {{sprintf('%04d',$numero)}}</h3>
+                <h3>CERTIFICADO DE ESTUDIOS N° C2026 - {{sprintf('%04d',$numero)}}</h3>
             </div>
         </div>
         <div class="row" style="margin-top: 10px">
             <div class="col-xs-8">
-                <p>La Oficina General de Estudios CERTIFICA:</p>
+                <p>La Oficinal General de Gestión Académica CERTIFICA:</p>
                 <p>Que, don (a): <b>{{$alumno->NombreCompleto}}</b><br>
                 Alumno (a) de la facultad de: <b>{{$alumno->escuela->facultad->nombre}}</b><br>
                     Escuela profesional: <b>{{$alumno->escuela->nombre}}</b></p>
@@ -125,12 +125,12 @@
         </div>
         <div class="row" style="margin-top: 55px">
             <div class="col-xs-5 text-center" style="border-top: 1px solid">
-                Dr. Alberto Martín Medina Villacorta
-                <br> <span class="signature-subtitle">Director General de la Oficina General de Estudios</span>
+                Mag. Walter Junior Medina López
+                <br> <span class="signature-subtitle">Director General de la Oficinal General de Gestión Académica</span>
             </div>
             <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
                 Ms. Erick Giovanny Flores Chacón
-                <br> <span class="signature-subtitle">Jefe de la Oficina General de Estudios</span>
+                <br> <span class="signature-subtitle">Jefe de la Oficinal General de Gestión Académica</span>
             </div-->
             <div class="col-xs-2 text-center">
                 <h4>V°B°</h4>
@@ -158,7 +158,7 @@
                     </div>
                     <div class="col-xs-6 mar-no pad-no text-center">
                         <div style="border-top: 1px solid">
-                            Mag. Nélida Rosario Broncano Osorio
+                            Mag. Yosselyn Angélica Flores Montalvo
                             <br> <span class="signature-subtitle">Secretaria General de la UNASAM</span>
                         </div>
                     </div>

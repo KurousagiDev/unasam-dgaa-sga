@@ -160,8 +160,13 @@ class Horario2Controller extends Controller
         }
 
         if ($sin_errores) {
+
+            $semestre = Semestre::find(config('settings.semestre'));
+            $es_nivelacion = $semestre->tipo_id == 2;
+            $procedure = $es_nivelacion ? 'sga.kw_escuela_horario_store_nivelacion' : 'sga.kw_escuela_horario_store';
+            
             try {
-                $resultado = DB::connection('sqlsrv')->select("EXEC sga.kw_escuela_horario_store ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", [
+                $resultado = DB::connection('sqlsrv')->select("EXEC $procedure ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?", [
                     $sede, $escuela->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
                     , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id,
                     0, user()->getId(), get_class(user()), user()->administrador()?1:0]);

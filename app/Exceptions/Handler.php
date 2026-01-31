@@ -38,6 +38,9 @@ class Handler extends ExceptionHandler
            // Log::error($e->getMessage());  // Log the message
            // Log::error($e->getTraceAsString());  // Log the stack trace
     
+           /*if(user()->administrador()) {
+            dd($e);
+           }*/
             // Call parent report method
             parent::report($e);
         } catch (Exception $ex) {
@@ -64,6 +67,7 @@ class Handler extends ExceptionHandler
         }
 
 */
+
         //  if (config('app')['debug']) {
         return parent::render($request, $e);
         //  }

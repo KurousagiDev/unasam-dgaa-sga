@@ -18,13 +18,13 @@ use App\Http\Controllers\Controller;
 class PosgradoController extends Controller
 {
     /**
-     * Obtiene todos los certificados de posgrado del año 2025
+     * Obtiene todos los certificados de posgrado del año 2026
      * 
      * @return \Illuminate\View\View Vista que muestra la lista de certificados
      */
     public function getAll()
     {
-        $certificados = Certificado::where('tipo','posgrado_2025')->latest()->get();
+        $certificados = Certificado::where('tipo','posgrado_2026')->latest()->get();
         return view('certificados::app.posgrado.all', compact('certificados'));
     }
 
@@ -100,7 +100,7 @@ class PosgradoController extends Controller
      */
     public function show(Alumno $alumno)
     {
-        $numero = Certificado::where('tipo', 'posgrado_2025')->max('numero') + 1;
+        $numero = Certificado::where('tipo', 'posgrado_2026')->max('numero') + 1;
 
         $notas = collect(DB::connection('posgrado')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
 
@@ -159,7 +159,7 @@ class PosgradoController extends Controller
         $certificado->alumno_id = $alumno->id;
         $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
         $certificado->numero = $numero;
-        $certificado->tipo = 'posgrado_2025';
+        $certificado->tipo = 'posgrado_2026';
         $certificado->nivel = 'posgrado';
         $certificado->anio = config('settings.anio');
         $certificado->cursos = $cursos->count();

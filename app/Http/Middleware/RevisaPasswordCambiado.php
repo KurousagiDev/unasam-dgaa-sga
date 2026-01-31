@@ -18,6 +18,11 @@ class RevisaPasswordCambiado
 
         if (guard() == 'docente') {
             // Revisar si el password no ha sido cambiado
+            
+            if (!user()->password_seguro){
+                return redirect()->route('trabajador.password.inseguro', [user()->getId()]);
+            }
+
             if (!user()->password_cambiado) {
                 return redirect()->route('auth.password.reset_user_new', [user()->getId()]);
             }

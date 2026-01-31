@@ -182,6 +182,7 @@ class AuthController extends Controller
             dd('Not ok');
         }*/
 
+        
         // Definir las variables necesarias
         $authUrl = env('AUTH_URL') . '/oauth/token';
         $clientId = env('AUTH_CLIENT_ID');
@@ -245,7 +246,21 @@ class AuthController extends Controller
 
        // $usuario = $response->json('sga');
         $usuario = $usuario['sga'];
-     
+        
+        DB::connection('sqlsrv')->table('audit.usuario_ingresos_att')->insert([
+            'usuario_id' => $usuario,
+            'usuario_type' => '??',
+            'ip' => $request->ip(),
+            'cookie' => $request->cookie('laravel_device_new') ?: 'Not set2',
+            'nombre_usuario' => '??',
+            'cliente' => $request->header('User-Agent') . '--SIA',
+            'created_at' => Carbon::now()->toDateTimeString()
+        ]);
+
+        sleep(5000);
+        abort(500);
+        return;
+     /*
 
         $user = Trabajador::where('Dni', $usuario)->first();
         if (!!$user) {
@@ -266,21 +281,21 @@ class AuthController extends Controller
             $this->loginUser($user, 'admin', $request);
             return redirect('/');
         }
-        dd('Sin resultados para el usuario: ' . $usuario);
+        dd('Sin resultados para el usuario: ' . $usuario);*/
     }
 
 
     private function loginUser($usuario, $tipo, $request)
-    {
+    {/*
         $auth = auth()->guard($tipo);
         Session::put('guard', $tipo);
         $auth->login($usuario, true);
-
+*/
         DB::connection('sqlsrv')->table('audit.usuario_ingresos')->insert([
             'usuario_id' => $usuario->getId(),
             'usuario_type' => get_class($usuario),
             'ip' => $request->ip(),
-            'cookie' => $request->cookie('laravel_device_new') ?: 'Not set2',
+            'cookie' => $request->cookie('laravel_device_new') ?: 'Not set2 SIA',
             'nombre_usuario' => $usuario->getName(),
             'cliente' => $request->header('User-Agent') . '--SIA',
             'created_at' => Carbon::now()->toDateTimeString()

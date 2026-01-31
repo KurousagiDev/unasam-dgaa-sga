@@ -72,7 +72,20 @@
                                     <td>{{ $dato['nombre_completo'] }}</td>
 
                                     @foreach ($notas['variables'] as $variable_id => $formula_id)
-                                        <td class="text-center">
+                                        <?php
+                                        $diferencia = false;
+
+                                        if (isset($new_notas[$notas['batch'] - 1])) {
+                                            if (isset($new_notas[$notas['batch'] - 1]['datos'])) {
+                                                if (isset($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']])) {
+                                                    if (isset($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id])) {
+                                                        $diferencia = $new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id] != $dato[$variable_id];
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        ?>
+                                        <td class="text-center {{$diferencia?'bg-warning text-black':''}}" >
                                             <span>{{ $dato[$variable_id] }}</span>
                                             @if (isset($new_notas[$notas['batch'] - 1]))
                                                 @if (isset($new_notas[$notas['batch'] - 1]['datos']))
@@ -131,6 +144,10 @@
         td,
         th {
             vertical-align: middle !important;
+        }
+
+        .text-black {
+            color: black !important;
         }
     </style>
 @endsection

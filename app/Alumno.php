@@ -336,6 +336,9 @@ class Alumno extends Authenticatable
         if ($this->Semestre == '2025-0') {
             $costo_matricula = 30;
         }
+        if ($this->Semestre == '2026-0') {
+            $costo_matricula = 40;
+        }
 
         return $costo_matricula;
     }
@@ -354,6 +357,9 @@ class Alumno extends Authenticatable
         }
         if ($semestre == '2025-0') {
             $costo_matricula = 30;
+        }
+        if ($semestre == '2026-0') {
+            $costo_matricula = 40;
         }
 
         return $costo_matricula;
@@ -376,7 +382,7 @@ class Alumno extends Authenticatable
 
     public function getSemestresEstudiadosAttribute()
     {
-        return $this->rendimientos()->join('Semestre', 'Semestre.Semestre', '=', 'Rendimiento.Semestre')
+        return Rendimiento::join('Semestre', 'Semestre.Semestre', '=', 'Rendimiento.Semestre')
             ->join('Curso', function ($join) {
                 $join->on('Curso.Escuela', '=', 'Rendimiento.Escuela');
                 $join->on('Curso.Curricula', '=', 'Rendimiento.Curricula');
@@ -389,6 +395,7 @@ class Alumno extends Authenticatable
                 DB::raw('COUNT(DISTINCT Rendimiento.Curso) as cursos, SUM(Rendimiento.Promedio * Curso.NumeroCreditos) as promedio, SUM(Curso.NumeroCreditos) AS creditos')
             )
             ->whereIn('Rendimiento.TipoAprobado', ['M', 'E'])
+            ->where('Rendimiento.Alumno', $this->alumno)
             ->groupBy('Semestre.orden', 'Rendimiento.Semestre', 'Rendimiento.Semestre')
             ->orderBy('Semestre.orden', 'desc')
             ->get();

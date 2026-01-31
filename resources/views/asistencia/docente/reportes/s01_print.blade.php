@@ -57,16 +57,30 @@
                 <th class="bg-gray-dark text-center">Día</th>
                 <th class="bg-gray-dark text-center">Hora</th>
             </tr>
-            @foreach($cronogramas as $cronograma)
+            @foreach ($cronogramas as $cronograma)
+            @if (!!$cronograma && $cronograma->clases->count() > 0 && $cronograma->clases->first())
+                <?php
+                $clase = $cronograma->clases->first();
+                ?>
+                @if ($clase)
                 <tr>
-                    <td class="text-center">{{$cronograma->tipo_sesion=='T'?'Teoría':($cronograma->tipo_sesion=='P'?'Práctica':'Teoría-Práctica')}}</td>
-                    <td colspan="2" class="text-center" width="25%">{{Carbon::parse($cronograma->clases->first()->fecha_fin)->diffInHours(Carbon::parse($cronograma->clases->first()->fecha_inicio))}}</td>
-                    <td colspan="2" class="text-center" width="25%">{{$cronograma->clases->first()->ambiente}}</td>
-                    <td class="text-center">{{Carbon::parse($cronograma->clases->first()->fecha_inicio)->format('l')}}</td>
-                    <td class="text-center">{{Carbon::parse($cronograma->clases->first()->fecha_inicio)->format('h:i A')}}
-                        - {{Carbon::parse($cronograma->clases->first()->fecha_fin)->format('h:i A')}}</td>
+                    <td class="text-center">
+                        {{ $cronograma->tipo_sesion == 'T' ? 'Teoría' : ($cronograma->tipo_sesion == 'P' ? 'Práctica' : 'Teoría-Práctica') }}</td>
+                    <td class="text-center" colspan="2"
+                        width="25%">
+                        {{ Carbon::parse($clase->fecha_fin)->diffInHours(Carbon::parse($clase->fecha_inicio)) }}
+                    </td>
+                    <td class="text-center" colspan="2"
+                        width="25%">{{ $clase->ambiente }}</td>
+                    <td class="text-center">
+                        <?php setLocale(LC_TIME, 'es_ES.utf8'); Carbon::setLocale('es_ES.utf8'); echo ucfirst(Carbon::parse($clase->fecha_inicio)->formatLocalized('%A'));?>
+                    </td>
+                    <td class="text-center">{{ Carbon::parse($clase->fecha_inicio)->format('h:i A') }}
+                        - {{ Carbon::parse($clase->fecha_fin)->format('h:i A') }}</td>
                 </tr>
-            @endforeach
+                @endif
+            @endif
+        @endforeach
             </thead>
         </table>
         <table class="table table-bordered table-condensed" style="font-size: 11px">

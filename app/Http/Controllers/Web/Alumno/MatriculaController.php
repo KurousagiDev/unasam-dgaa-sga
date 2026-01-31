@@ -193,7 +193,7 @@ class MatriculaController extends Controller
 
         $semestre = Semestre::findOrFail($semestre);
 
-        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre->Semestre]);
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show_con_convalidacion_desaprobados ?, ?', [$alumno->codigo, $semestre->Semestre]);
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
 
         $retiros = $alumno->retiros_materia()->get();

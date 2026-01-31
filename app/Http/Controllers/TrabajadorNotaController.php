@@ -314,7 +314,6 @@ class TrabajadorNotaController extends Controller
      */
     public function update(Trabajador $trabajador, Request $request, $curso)
     {
-
         $cursoProgramado = CursoProgramado::find($curso);
         if (guard() == 'docente') {
             if ($cursoProgramado->TrabajadorTeoria != user()->getId()) {
@@ -329,9 +328,17 @@ class TrabajadorNotaController extends Controller
 
         $vars = Formula::where('curso_programado_id', $curso)->get();
 
+        if (!request()->cookie('laravel_device_new') || request()->cookie('laravel_device_new') == 'Not set' || request()->cookie('laravel_device_new') == 'Not set2'){
+            abort(403, 'No puede modificar las notas desde este dispositivo. Salga del sistema y vuelva a ingresar.');
+        }
+
+
         $ids = $this->updateNotas($request, $vars, $curso);
 
         $this->updateFechaModificacionFormulas($ids);
+
+        $controller = new NotaController();
+        $controller->queueNotasEmail($curso);
     }
 
     /**
@@ -522,7 +529,6 @@ class TrabajadorNotaController extends Controller
             if ($var->modificado == 0) {
                 Formula::where('id', $var->id)->update([
                     'modificado' => true,
-                    // 'modificable_hasta' => Carbon::parse(Nota::where('formula_id', $var->id)->max('updated_at'))->addDays(2)->toDateTimeString()
                 ]);
             }
         }

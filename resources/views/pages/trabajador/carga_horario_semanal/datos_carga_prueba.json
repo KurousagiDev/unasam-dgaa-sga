@@ -1,0 +1,83 @@
+{
+    "docente_id": "01",
+    "docente_nombre": "01 docente Categoría A1",
+    "categoria": "A1",
+    "contrato": "A1",
+    "departamento": "",
+    "carga": [
+        {
+            "numero": 1,
+            "curso": "Embriología y Genética",
+            "creditos": 3,
+            "ciclo": "II",
+            "escuela": "Medicina Humana",
+            "seccion": "1",
+            "grupos": [
+                {
+                    "grupo": "1",
+                    "ht": "",
+                    "hp": "",
+                    "total": 0
+                },
+                {
+                    "grupo": "2",
+                    "ht": "",
+                    "hp": 2,
+                    "total": 2
+                },
+                {
+                    "grupo": "3",
+                    "ht": "",
+                    "hp": 2,
+                    "total": 2
+                }
+            ]
+        },
+        {
+            "numero": 2,
+            "curso": "Fisiopatología Humana",
+            "creditos": 3,
+            "ciclo": "II",
+            "escuela": "Enfermería",
+            "seccion": "1",
+            "grupos": [
+                {
+                    "grupo": "1",
+                    "ht": 2,
+                    "hp": 2,
+                    "total": 2
+                },
+                {
+                    "grupo": "",
+                    "ht": "",
+                    "hp": 2,
+                    "total": 2
+                }
+            ]
+        },
+        {
+            "numero": 3,
+            "curso": "HISTOLOGÍA HUMANA",
+            "creditos": 6,
+            "ciclo": "II",
+            "escuela": "MEDICINA HUMANA",
+            "seccion": "1",
+            "grupos": [
+                {
+                    "grupo": "1",
+                    "ht": "",
+                    "hp": "",
+                    "total": 0
+                },
+                {
+                    "grupo": "2",
+                    "ht": "",
+                    "hp": 4,
+                    "total": 4
+                }
+            ]
+        }
+    ],
+    "total_horas": 12
+}
+

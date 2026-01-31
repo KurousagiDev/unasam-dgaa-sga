@@ -190,7 +190,8 @@
                         docente_ubicado: 1,
                         otra_ocurrencia: 0,
                         docente_suplantado: 0,
-                        nombre_monitor: ''
+                        nombre_monitor: '',
+                        observaciones: ''
                     }
                 },
                 editando: []

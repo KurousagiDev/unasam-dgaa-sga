@@ -22,7 +22,8 @@ class Trabajador extends Authenticatable
 
     protected $fillable = [
         'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado', 'FechaNacimiento', 'FechaIngreso',
-        'Trabajador', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombre', 'NombreCompleto', 'Observaciones', 'Activo', 'DepartamentoAcademico','correo_institucional','sexo', 'password_cambiado'
+        'Trabajador', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombre', 'NombreCompleto', 'Observaciones', 'Activo', 'DepartamentoAcademico','correo_institucional','sexo', 'password_cambiado','password_seguro',
+        'email_verificado'
     ];
 
     protected $hidden = [
@@ -34,13 +35,20 @@ class Trabajador extends Authenticatable
         'CargoAdministrativo' => 'string',
         'Condicion' => 'string',
         'Categoria' => 'string',
-        'Grado' => 'string'
+        'Grado' => 'string',
+        'password_seguro' => 'boolean',
     ];
 
 
     public function getHorasMaximasAttribute()
     {
-        return $this->Condicion == '01' ? 5 : 6;
+        $multiplicador = 1;
+        $semestre = Semestre::find(config('settings.semestre'));
+        $es_nivelacion = $semestre->tipo_id == 2;
+        if ($es_nivelacion) {
+            $multiplicador = 3;
+        }
+        return $this->Condicion == '01' ? 5 * $multiplicador : 6 * $multiplicador;
     }
 
     public function getFechanacimientoAttribute($value)

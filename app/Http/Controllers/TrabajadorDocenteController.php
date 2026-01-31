@@ -181,7 +181,7 @@ class TrabajadorDocenteController extends Controller
     }
     public function copy(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
-        abort(403, 'No disponible');
+      //  abort(403, 'No disponible');
         if (!Docente::tieneficha($trabajador)->get()->isEmpty()) {
             Session::flash('message', 'Ya existe una ficha de datos registrada para este semestre');
             Session::flash('type', 'warning');
@@ -189,8 +189,17 @@ class TrabajadorDocenteController extends Controller
         }
 
        // $trabajador->FechaNacimiento = Carbon::parse($trabajador->FechaNacimiento);
-        return view('pages.trabajador.docente.copy')->withDocente($docente->load('grados'))
-            ->withTrabajador($trabajador);
+        return view('pages.trabajador.docente.copy')->withDocente($docente->load([
+            'grados', 
+            'idiomas', 
+            'experienciasDocente', 
+            'experienciasNoDocente', 
+            'afiliaciones', 
+            'honores', 
+            'responsabilidadesSociales', 
+            'publicaciones', 
+            'desarrollosProfesionales'
+        ]))->withTrabajador($trabajador);
     }
 
     /**

@@ -14,7 +14,7 @@ class MailtestController extends Controller
     public function send()
     {
         Mail::send('mail.welcome_message', [], function ($message) {
-            $message->from('ogeunasamoficial@gmail.com', 'Oficina General de Estudios UNASAM');
+            $message->from(env('MAIL_FROM_ADDRESS'), 'Oficina General de Estudios UNASAM');
 
             $message->to('jorgecarbajulca@gmail.com')->subject('Bienvenido(a) al ciclo 2016-1');
         });
