@@ -11,7 +11,8 @@ class Configuracion extends Model
     protected $fillable = [
         'actas',
         'numero_maximo_cursos', 'permitir_adelantar_cursos', 'matricula', 'monto_matricula', 'pedir_ficha', 'semestre',
-        'prematricula', 'intencion_matricula', 'vouchers', 'evaluacion_academica', 'retiro_materias', 'retiro_materias_riesgo', 'ver_carga', 'actas_validables', 'puede_matricular'
+        'prematricula', 'intencion_matricula', 'vouchers', 'evaluacion_academica', 'retiro_materias', 'retiro_materias_riesgo', 'ver_carga', 'actas_validables', 'puede_matricular',
+        'fecha_acta'
     ];
 
 

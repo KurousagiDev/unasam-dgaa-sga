@@ -42,8 +42,8 @@
                 <p><strong>Currícula: </strong>{{ $alumno->Curricula }}</p>
             </div>
             <div class="col-xs-4 text-right">
-                <p><strong>Fecha de matrícula: </strong>{{ $cursos->first()->fecha_creacion }}
-                    <br> {{ $cursos->first()->usuario_creacion }}
+                <p><strong>Fecha de matrícula: </strong>{{ $cursos->first() ? $cursos->first()->fecha_creacion : '' }}
+                    <br> {{ $cursos->first() ? $cursos->first()->usuario_creacion : '' }}
                 </p>
             </div>
         </div>

@@ -120,6 +120,16 @@
                                        data-labelauty="No permitir|Permitir" value="1" {{ $configuracion->vouchers ? 'checked' : '' }}>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="fecha_acta" class="control-label">Fecha acta: </label>
+                                    <input type="date" class="form-control" id="fecha_acta"
+                                           name="fecha_acta" value="{{ $configuracion->fecha_acta }}"
+                                           placeholder="Fecha del acta">
+                                </div>
+                            </div>
+                        </div>
 
                         <!-- Configuración Académica -->
                         <div class="row">

@@ -80,12 +80,15 @@
             'icon' => 'pli-sort-numeric-down',
             'text' => 'Ingresar notas',
         ])
+        {{--
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'plan_estudios_revision',
             'url' => route('plan_estudios.departamento.cursos.index', user()->DepartamentoAcademico),
             'icon' => 'pli-book-pen',
             'text' => 'Revisión de sumillas',
         ])
+        NO EXISTE?
+        --}}
     </ul>
 </div>
 @endif

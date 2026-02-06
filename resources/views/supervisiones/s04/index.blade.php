@@ -63,7 +63,7 @@
                                     <th>Docente <br>Presente</th>
                                     <th>Docente <br>Suplantado</th>
                                     <th>Otra <br>Ocurrencia</th>
-
+                                    <th>Observaciones</th>
                                     <!--th>Clase <br>Recuperada</!--th!-->
                                     <!--th>Clase <br>Suspendida</!--th!-->
                                 </tr>
@@ -84,6 +84,7 @@
                                         <td>{{$supervision->docente_ubicado?'Sí':'No'}}</td>
                                         <td>{{$supervision->docente_suplantado?'Sí':'No'}}</td>
                                         <td>{{$supervision->otra_ocurrencia?'Sí':'No'}}</td>
+                                        <td>{{$supervision->observaciones}}</td>
                                         <!--td>{{$supervision->clases_suspendidas?'Sí':'No'}}</!--td!-->
                                         <!--td>{{$supervision->clases_suspendidas?'Sí':'No'}}</!--td!-->
                                     </tr>

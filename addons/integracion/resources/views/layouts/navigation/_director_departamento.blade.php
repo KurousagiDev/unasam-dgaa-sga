@@ -26,9 +26,9 @@
 'icon' => 'ti-ruler-pencil', 'text' => 'Resumen S04', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_create', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
 'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.departamento.cursos.index',  user()->departamentos()->first()), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true])
-
-
+{{--@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.departamento.cursos.index',  user()->departamentos()->first()), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true])
+NO EXISTE?
+--}}
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'cursos_adaptacion_no_presencial_index', 'url' => route('departamento.analisis_no_presencial', [user()->departamentos->first()]),'icon' => 'ti-file', 'text' => '2. Alcances de la adaptación', 'is_title' => true])
