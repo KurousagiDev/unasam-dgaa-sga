@@ -13,6 +13,8 @@ Route::group(['middleware' => ['administrador']], function () {
 
     Route::get('/apertura/semestre', 'AperturaSemestreController@semestre');
     Route::resource('trabajador.horario_disponible', 'Web\Trabajador\HorariosDisponiblesController');
+
+    Route::get('test/qr-code', 'TestController@qrCodeTest');
 });
 
 Route::group(['middleware' => ['administrador'], 'prefix' => 'indicadores'], function () {
@@ -66,5 +68,4 @@ Route::patch('facultad/{facultad}/docentes/{semestre}', 'Web\Facultad\DocentesCo
 
 Route::get('reportes/rci', 'Reportes\RciController@index');
 Route::post('reportes/rci', 'Reportes\RciController@printRci')->name('reportes.rci');
-
 

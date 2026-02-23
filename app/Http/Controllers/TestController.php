@@ -16,7 +16,7 @@ use DB;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
-
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class TestController extends Controller
 {
@@ -133,5 +133,11 @@ class TestController extends Controller
         $string = str_replace(' ', '-', $string); // Replaces all spaces with hyphens.
 
         return preg_replace('/[^A-Za-z0-9\-]/', '', $string); // Removes special chars.
+    }
+
+    public function qrCodeTest()
+    {
+        $qrCode =QrCode::format('svg')->size(200)->generate('text');
+        return $qrCode;
     }
 }

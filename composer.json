@@ -23,7 +23,8 @@
         "webpatser/laravel-uuid": "^2.2",
         "milon/barcode": "5.2",
         "codedge/laravel-fpdf": "^1.5",
-        "rospdf/pdf-php": "^0.12.67"
+        "rospdf/pdf-php": "^0.12.67",
+        "pragmarx/google2fa": "^8.0"
     },
     "require-dev": {
         "fzaninotto/faker": "~1.4",
@@ -84,5 +85,11 @@
         "allow-plugins": {
             "kylekatarnls/update-helper": true
         }
+    },
+    "repositories": [
+    {
+        "type": "composer",
+        "url": "https://repo.packagist.org"
     }
+]
 }

@@ -31,7 +31,6 @@ class Kernel extends HttpKernel
         'web' => [
             \App\Http\Middleware\EncryptCookies::class,
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
-
             \App\Http\Middleware\VerifyCsrfToken::class,
             \App\Http\Middleware\AttachAuthToSession::class,
         ],

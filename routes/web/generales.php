@@ -18,6 +18,20 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('login', ['as' => 'auth.login2', 'uses' => 'Auth\AuthController@showLoginForm']);
     Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@login']);
     Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\AuthController@logout']);
+
+    // Challenge (después de login)
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::get('/2fa/challenge', 'TwoFactorController@showChallenge');
+    Route::post('/2fa/challenge', 'TwoFactorController@verifyChallenge');
+});
+
+// Setup (pantalla para activar 2FA)
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::get('/security/2fa', 'TwoFactorSetupController@showSetup');
+    Route::post('/security/2fa/enable', 'TwoFactorSetupController@enable');
+    Route::post('/security/2fa/disable', 'TwoFactorSetupController@disable');
+});
+
 });
 
 
