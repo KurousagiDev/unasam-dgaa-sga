@@ -119,4 +119,10 @@ class StatusController extends Controller
 
         return compact('sesiones');
     }
+    public function destroy($sesion)
+    {
+        $sesion = Sesiones::find($sesion);
+        $sesion->delete();
+        return response()->json(['message' => 'Sesión real eliminada correctamente']);
+    }
 }

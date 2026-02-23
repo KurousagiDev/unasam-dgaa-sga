@@ -247,13 +247,16 @@
                     </div>
                     <div id="demo-rgt-tab-3" class="tab-pane fade">
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-md-8">
                                 <h3>Cursos No integrados</h3>
+                            </div>
+                            <div class="col-md-4 text-right">
+                                <button class="btn btn-primary" onclick="exportToExcelNoIntegrados()">Exportar a Excel</button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 table-responsive">
-                                <table class="table table-bordered table-condensed" style="font-size: 11px">
+                                <table class="table table-bordered table-condensed" style="font-size: 11px" id="tabla_no_integrados">
                                     <thead>
                                         <tr>
                                             <th>Escuela</th>
@@ -308,6 +311,11 @@
                 '</body> ' +
                 '</html>'
             window.location.href = location + window.btoa(excelTemplate);
+        }
+
+        function exportToExcelNoIntegrados() {
+            // Datatable to Excel
+            $('#tabla_no_integrados').DataTable();
         }
     </script>
 @endsection

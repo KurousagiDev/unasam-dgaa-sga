@@ -76,6 +76,12 @@
         'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
         'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
 @endif
+@if(user()->escuelas()->count()>0)
+        {{--Formato S05--}} 
+        @include('layout.sidebar._sidebar_item', [ 'id' => 'departamento_s05_index', 'url' => route('supervision.escuela.s05.index', user()->escuelas->first()), 'text' => 'Resumen S05', 'is_title' => true, ])
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s05_create', 'url' => route('supervision.escuela.s05.create', user()->escuelas->first()), 'text' => 'Supervisión S05', 'is_title' => true])
+
+@endif
 <li class="list-divider"></li>
 <li class="list-header">Asistencia</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_asistencia_show', 'url' => route('departamento.asistencia.show',[user()->departamentos()->first(),config('settings.semestre')]),

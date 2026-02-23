@@ -85,7 +85,9 @@
                             @elseif(user()->esDirectorEscuela())
                                 @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
                             @elseif(user()->esDirectorDepartamento())
-                                @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_departamento_cursos_index', 'url' => route('plan_estudios.departamento.cursos.index', user()->departamentos()->first()), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true])
+                            {{--NO EXISTE?
+                            @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_departamento_cursos_index', 'url' => route('plan_estudios.departamento.cursos.index', user()->departamentos()->first()), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true])
+                            --}}    
 
                             @elseif(user()->esPlanesEstudios())
                                 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])

@@ -143,19 +143,6 @@
                     <small class="text-muted">Declaración de actividades semestrales (40 horas)</small>
                 </div>
             </a>
-        {{-- Listas de alumnos --}}
-        <a href="/trabajador/{{ $trabajador->Trabajador }}/alumnos"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
-                    <i class="ti-check-box"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Listas de alumnos</p>
-                <small class="text-muted">Relación de alumnos matriculados en mis cursos</small>
-            </div>
-        </a>
         {{-- Reporte de asistencia --}}
         <a href="{{ route('asistencia.trabajador.show', $trabajador->Trabajador) }}"
            class="list-group-item" target="_blank">

@@ -119,7 +119,7 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente', '
     /** Diagnóstico de errores*/
     Route::get('trabajador/{trabajador}/status', 'Inasistencia\StatusController@index')->name('asistencia.trabajador.status.index');
     Route::get('trabajador/status/{carga}', 'Inasistencia\StatusController@show')->name('asistencia.trabajador.status.show');
-
+    Route::delete('trabajador/status/{sesion}', 'Inasistencia\StatusController@destroy')->name('asistencia.trabajador.status.destroy');
     Route::get('trabajador/{trabajador}/reparar', 'Inasistencia\TrabajadorController@reparar')->name('asistencia.trabajador.reparar');
     Route::get('trabajador/{trabajador}/reiniciar', 'Inasistencia\TrabajadorController@reiniciar')->name('asistencia.trabajador.reiniciar');
    

@@ -52,14 +52,15 @@
 
 
 <li class="list-header">Supervisión</li>
-
+{{--
 @include('layout.sidebar._sidebar_item', [
     'id' => 'plan_estudios_plan_index',
     'url' => route('plan_estudios.departamento.cursos.index', user()->departamentos->first()),
     'icon' => 'pli-book',
     'text' => 'Revisión de sumillas',
     'is_title' => true,
-])
+    ])
+    --}}
 
 
 {{-- Formato S04 --}}

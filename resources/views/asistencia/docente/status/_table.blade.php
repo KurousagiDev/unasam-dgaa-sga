@@ -22,7 +22,12 @@
         <template v-if="!!sesion.sesion_real">
             <td class="text-center"
                 :class="sesion.sesion_real.numero_sesion == sesion.numero_sesion ? '' : 'text-danger'">
-                @{{ sesion.sesion_real.numero_sesion }}</td>
+                @{{ sesion.sesion_real.numero_sesion }}
+                <br>
+                <button class="btn btn-outline-danger btn-sm" @click="eliminarSesionReal(sesion.sesion_real.id)">
+                    <i class="psi-trash"></i>
+                </button>
+            </td>
             <td class="text-center"
                 :class="sesion.sesion_real.fecha_inicio == sesion.fecha_inicio ? '' : 'text-danger'">
                 @{{ sesion.sesion_real.dia_nombre }}

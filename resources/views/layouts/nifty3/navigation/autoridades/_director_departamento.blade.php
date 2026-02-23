@@ -46,7 +46,7 @@
             'icon' => 'pli-check',
             'text' => 'Cumplimiento SGA',
         ])
-        {{-- Revisión de sumillas --}}
+        {{-- Revisión de sumillas 
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'plan_estudios_plan_index',
             'url' => route(
@@ -54,7 +54,7 @@
                 user()->departamentos()->first()),
             'icon' => 'pli-book',
             'text' => 'Revisión de sumillas'
-        ]) </ul>
+        ])--}} </ul>
 </div>
 
 

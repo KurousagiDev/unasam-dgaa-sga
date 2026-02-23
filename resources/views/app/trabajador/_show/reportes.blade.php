@@ -85,6 +85,20 @@
                 </div>
             </a>
         @endif
+        
+        {{-- Listas de alumnos --}}
+        <a :href="'/trabajador/{{ $trabajador->Trabajador }}/alumnos?semestre='+semestre"
+            class="list-group-item" target="_blank">
+             <div class="media-left pos-rel">   
+                 <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                     <i class="ti-check-box"></i>
+                 </div>
+             </div>
+             <div class="media-body">
+                 <p class="mar-no">Listas de alumnos</p>
+                 <small class="text-muted">Relación de alumnos matriculados en mis cursos</small>
+             </div>
+         </a>
         {{--Reporte de asistencia--}}
         {{-- href="{{route('asistencia.trabajador.reporte.index', [$trabajador->Trabajador, 'semestre' => '2019-0'])}}--}}
         <a :href="'/asistencia/trabajador/{{$trabajador->Trabajador}}/reporte?semestre='+semestre"

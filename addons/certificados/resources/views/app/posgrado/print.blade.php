@@ -101,7 +101,7 @@
         <div class="row" style="margin-top: 55px">
             <div class="col-xs-5 text-center" style="border-top: 1px solid">
                 Mag. Walter Junior Medina López
-                <br> <span class="signature-subtitle">Director General de la Oficinal General de Gestión Académica</span>
+                <br> <span class="signature-subtitle">Director de la Dirección General de Asuntos Académicos</span>
             </div>
             <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
                 Ms. Erick Giovanny Flores Chacón

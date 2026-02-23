@@ -6,7 +6,7 @@
         <ol class="breadcrumb mb-0">
             <li class="breadcrumb-item"><a href="#">Docentes</a></li>
             <li class="breadcrumb-item"><a
-                    href="{{ route('trabajador.show', $trabajador) }}">{{ $trabajador->NombreCompleto }}</a></li>
+                   href="{{ route('trabajador.show', $trabajador) }}">{{ $trabajador->NombreCompleto }}</a></li>
             <li class="breadcrumb-item active" aria-current="page">Asistencia</li>
         </ol>
     </nav>
@@ -93,8 +93,25 @@
                             sesion.loading = false;
                             sesion.loaded = true;
                         })
-                        .catch(error => {
-                        });
+                        .catch(error => {});
+                },
+                eliminarSesionReal(id) {
+                    Swal.fire({
+                        title: "¿Está seguro de que desea eliminar la sesión real seleccionada?",
+                        text: "Esta operación no puede ser revertida",
+                        icon: "warning",
+                        showCancelButton: true,
+                        confirmButtonText: "Sí, eliminar",
+                        cancelButtonText: "Cancelar"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            axios.delete('/asistencia/trabajador/status/' + id)
+                                .then(response => {
+                                 //   window.location.reload();
+                                })
+                                .catch(error => {});
+                        }
+                    });
                 }
             }
         }).mount("#content")
