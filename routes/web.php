@@ -300,3 +300,17 @@ Route::get('test/passwords', function () {
     }
     return collect($resultados)->where('password_es_dni', true)->pluck('Trabajador')->implode("','");
 });*/
+
+
+Route::group(['middleware' => ['web', 'administrador']], function () {
+    Route::get('medicina/marcar-cursos', 'Web\Medicina\MarcarCursosController@index');
+    Route::post('medicina/marcar-cursos/toggle', 'Web\Medicina\MarcarCursosController@toggle')->name('medicina.cursos.toggle');
+
+    Route::get('medicina/carga', 'Web\Medicina\CargaController@index')->name('medicina.carga.index');
+    Route::post('medicina/carga/secciones', 'Web\Medicina\CargaController@storeSeccion')->name('medicina.carga.secciones.store');
+    Route::post('medicina/carga/secciones/docentes', 'Web\Medicina\CargaController@storeSeccionDocente')->name('medicina.carga.secciones.docentes.store');
+    Route::patch('medicina/carga/secciones/docentes/{id}/principal', 'Web\Medicina\CargaController@updateSeccionDocentePrincipal')->name('medicina.carga.secciones.docentes.principal');
+    Route::patch('medicina/carga/secciones/docentes/{id}', 'Web\Medicina\CargaController@updateSeccionDocente')->name('medicina.carga.secciones.docentes.update');
+    Route::delete('medicina/carga/secciones/docentes/{id}', 'Web\Medicina\CargaController@destroySeccionDocente')->name('medicina.carga.secciones.docentes.destroy');
+
+});

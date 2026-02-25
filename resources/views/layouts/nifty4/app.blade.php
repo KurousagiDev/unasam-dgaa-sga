@@ -18,7 +18,11 @@
     <link rel="stylesheet" href="/vendor/nifty4/css/nifty.min.css">
     <link rel="stylesheet" href="/vendor/nifty4/premium/icon-sets/solid-icons/premium-solid-icons.min.css">
     <link rel="stylesheet" href="/vendor/nifty4/premium/icon-sets/line-icons/premium-line-icons.min.css">
-
+    <style>
+        th, td {
+            vertical-align: middle !important;
+        }
+    </style>
 </head>
 
 <body>
