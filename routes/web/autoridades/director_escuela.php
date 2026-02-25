@@ -55,7 +55,7 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::get('escuela/{escuela}/constancia_no_presencial', 'Web\Escuela\AnalisisNoPresencialController@constancia');
     Route::post('escuela/{escuela}/constancia_no_presencial', 'Web\Escuela\AnalisisNoPresencialController@subirConstancia');
 
-
+    Route::get('escuela/prediccion/prematricula', 'Web\Escuela\PrediccionPrematriculaController@index')->name('escuela.prediccion_prematricula.index');
 
 
     Route::get('escuelas/bi', 'EscuelaController@bi');
