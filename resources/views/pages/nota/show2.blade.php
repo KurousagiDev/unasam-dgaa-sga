@@ -30,7 +30,8 @@
                     <div class="col-xs-3">
                         <p class="text-center"><strong>Fecha y hora: </strong>{{Carbon::now()}}</p>
                     </div>
-                    <div class="col-xs-3">
+                    <div class="col-xs-3" style="color: white;">
+                        <p class="text-center">{{user()->getId()}}</p>
                     </div>
                     <div class="col-xs-3">
                         <p class="text-center"><strong>Semestre: </strong>{{$curso_programado->Semestre}}</p>

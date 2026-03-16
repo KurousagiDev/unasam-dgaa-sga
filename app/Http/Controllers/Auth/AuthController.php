@@ -68,14 +68,6 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
-        // Implementar throttling custom
-        $key = $this->throttleKey($request);
-        
-        if ($this->hasTooManyLoginAttempts($request)) {
-            $this->fireLockoutEvent($request);
-       //     return $this->sendLockoutResponse($request);
-        }
-
         if ($request->get('tipoUsuario') == 1) {
             $auth = auth()->guard('alumno');
             Session::put('guard', 'alumno');
@@ -93,29 +85,30 @@ class AuthController extends Controller
             Session::put('guard', 'admin');
             $usuario = User::where('activo', 1)->where('username', $request->get('usuario'))->first();
         }
+    
+        if (is_null($usuario)) {
+             Session::flash('message', 'Error. No se encontró el usuario.');
+             return redirect('login');
+         }
 
-        
+        if ($this->hasTooManyLoginAttempts($request, $usuario)) {
+            $this->fireLockoutEvent($request, $usuario);
+            return $this->sendLockoutResponse($request, $usuario);
+        }
+
         Session::flash('usuario', $request->get('usuario'));
         Session::flash('tipoUsuario', $request->get('tipoUsuario'));
-        
-        if (is_null($usuario)) {
-            $this->incrementLoginAttempts($request);
-            Session::flash('message', 'Error. No se encontró el usuario.');
-            return redirect('login');
-        }
+    
         if (!Hash::check($request->get('password'), $usuario->getPassword())) {
-            $this->incrementLoginAttempts($request);
-            // El hash coincide con el valor en texto plano
+            $this->incrementLoginAttempts($request, $usuario);
             Session::flash('message', 'Error. Credenciales incorrectas.');
             return redirect('login');
         }
-        
-        // Login exitoso - limpiar intentos
-        $this->clearLoginAttempts($request);
+
+        $this->clearLoginAttempts($request, $usuario);
         
         if (!is_null($usuario)) {
             $auth->login($usuario, $request->get('remember') == 1);
-
             DB::connection('sqlsrv')->table('audit.usuario_ingresos')->insert([
                 'usuario_id' => $usuario->getId(),
                 'usuario_type' => get_class($usuario),
@@ -125,11 +118,10 @@ class AuthController extends Controller
                 'cliente' => $request->header('User-Agent'),
                 'created_at' => Carbon::now()->toDateTimeString()
             ]);
-
             return redirect('/');
         }
         
-        $this->incrementLoginAttempts($request);
+        $this->incrementLoginAttempts($request, $usuario);
         Session::flash('message', 'Error. No se pudo iniciar sesión.');
 
         return redirect('login');
@@ -308,9 +300,9 @@ class AuthController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return string
      */
-    protected function throttleKey(Request $request)
+    protected function throttleKey(Request $request, $usuario)
     {
-        return strtolower($request->input('usuario')).'|'.$request->ip();
+        return strtolower($usuario->getId()).'|'.$request->ip();
     }
 
     /**
@@ -319,9 +311,9 @@ class AuthController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return bool
      */
-    protected function hasTooManyLoginAttempts(Request $request)
+    protected function hasTooManyLoginAttempts(Request $request, $usuario)
     {
-        return Cache::has($this->throttleKey($request));
+        return Cache::has($this->throttleKey($request, $usuario));
     }
 
     /**
@@ -330,9 +322,9 @@ class AuthController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return void
      */
-    protected function incrementLoginAttempts(Request $request)
+    protected function incrementLoginAttempts(Request $request, $usuario)
     {
-        $key = $this->throttleKey($request);
+        $key = $this->throttleKey($request, $usuario);
         $attempts = Cache::get($key, 0) + 1;
         
         if ($attempts >= 5) {
@@ -350,9 +342,9 @@ class AuthController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return void
      */
-    protected function clearLoginAttempts(Request $request)
+    protected function clearLoginAttempts(Request $request, $usuario)
     {
-        Cache::forget($this->throttleKey($request));
+        Cache::forget($this->throttleKey($request, $usuario));
     }
 
     /**
@@ -361,12 +353,12 @@ class AuthController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return void
      */
-    protected function fireLockoutEvent(Request $request)
+    protected function fireLockoutEvent(Request $request, $usuario)
     {
         // Opcional: registrar evento de bloqueo
         \Log::warning('Usuario bloqueado por demasiados intentos de login: ', [
             'ip' => $request->ip(),
-            'usuario' => $request->input('usuario'),
+            'usuario' => $usuario->getId(),
             'tiempo' => Carbon::now()->toDateTimeString()
         ]);
     }
@@ -377,9 +369,9 @@ class AuthController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    protected function sendLockoutResponse(Request $request)
+    protected function sendLockoutResponse(Request $request, $usuario)
     {
-        $seconds = Cache::get($this->throttleKey($request), 0) >= 5 ? 900 : 300; // 15 min o 5 min
+        $seconds = Cache::get($this->throttleKey($request, $usuario), 0) >= 5 ? 900 : 300; // 15 min o 5 min
         
         Session::flash('message', 'Demasiados intentos de login fallidos. Intente nuevamente en ' . ($seconds / 60) . ' minutos.');
         

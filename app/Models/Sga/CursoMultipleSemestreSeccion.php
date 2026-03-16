@@ -43,4 +43,12 @@ class CursoMultipleSemestreSeccion extends Model
     {
         return $this->hasMany(CursoMultipleSemestreGrupo::class, 'cursos_multiples_semestre_seccion_id', 'id');
     }
+
+    /**
+     * Slots de horario (teoría) de esta sección.
+     */
+    public function horariosSeccion()
+    {
+        return $this->hasMany(HorarioSeccion::class, 'cursos_multiples_semestre_seccion_id', 'id');
+    }
 }

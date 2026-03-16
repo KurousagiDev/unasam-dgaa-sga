@@ -468,4 +468,15 @@ class Trabajador extends Authenticatable
         }
         return compact('url', 'tags', 'auto', 'url_default', 'url_old');
     }
+
+    
+    public function isTwoFactorEnabled()
+    {
+        return $this->false;
+    }
+
+    public function isTwoFactorRequired()
+    {
+        return $this->false;
+    }
 }

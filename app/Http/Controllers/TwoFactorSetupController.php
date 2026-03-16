@@ -95,7 +95,7 @@ class TwoFactorSetupController extends Controller
 
     private function currentUser()
     {
-        $guard = session('2fa_guard');
+        $guard = guard();
         return $guard ? Auth::guard($guard)->user() : Auth::user();
     }
 }

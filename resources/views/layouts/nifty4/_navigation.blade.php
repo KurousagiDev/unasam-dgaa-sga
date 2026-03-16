@@ -61,89 +61,37 @@
 
             @if (guard() == 'admin')
                 <div class="mainnav__categoriy py-3">
-                    <h6 class="mainnav__caption mt-0 px-3 fw-bold">General</h6>
-                    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
-
-                        @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'dashboard',
-                            'url' => route('comunidades-campesinas.dashboard'),
-                            'icon' => 'pli-dashboard',
-                            'text' => 'Dashboard',
-                        ])
-
-                    </ul>
-                </div>
-
-                <div class="mainnav__categoriy py-3">
-                    <h6 class="mainnav__caption mt-0 px-3 fw-bold">General</h6>
+                    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Medicina</h6>
                     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
                         @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'ingresantes_index',
-                            'url' => route('comunidades-campesinas.escuelas.ingresantes'),
-                            'icon' => 'pli-door',
-                            'text' => 'Ingresantes',
+                            'id' => 'medicina_marcar_cursos',
+                            'url' => url('medicina/marcar-cursos'),
+                            'icon' => 'pli-check',
+                            'text' => 'Marcar Cursos',
                         ])
                         @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'distribucion_geografica',
-                            'url' => route('comunidades-campesinas.escuelas.distribucion-geografica'),
-                            'icon' => 'pli-map',
-                            'text' => 'Distribución Geográfica',
+                            'id' => 'medicina_carga',
+                            'url' => route('medicina.carga.index'),
+                            'icon' => 'pli-calendar',
+                            'text' => 'Carga',
                         ])
                         @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'rendimiento_academico',
-                            'url' => route('comunidades-campesinas.escuelas.rendimiento-academico'),
-                            'icon' => 'pli-bar-chart',
-                            'text' => 'Rendimiento Académico',
+                            'id' => 'medicina_horario',
+                            'url' => route('medicina.horario.index'),
+                            'icon' => 'pli-clock',
+                            'text' => 'Horario',
                         ])
                         @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'alertas_academicas',
-                            'url' => route('comunidades-campesinas.escuelas.alertas-academicas'),
-                            'icon' => 'pli-warning-window',
-                            'text' => 'Alertas Académicas',
-                        ])
-                    </ul>
-                </div>
-
-                <div class="mainnav__categoriy py-3">
-                    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Seguimiento Individual</h6>
-                    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
-
-                        @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'busqueda_estudiantes',
-                            'url' => route('comunidades-campesinas.alumnos.index'),
-                            'icon' => 'pli-magnifi-glass',
-                            'text' => 'Búsqueda de Estudiantes',
-                        ])
-
-                    </ul>
-                </div>
-
-                <div class="mainnav__categoriy py-3">
-                    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Alertas</h6>
-                    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
-                        @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'ppa_critico',
-                            'url' => route('comunidades-campesinas.alertas.ppa-critico'),
-                            'icon' => 'pli-warning-window',
-                            'text' => 'PPS Crítico',
+                            'id' => 'medicina_formulas',
+                            'url' => route('medicina.formulas.index'),
+                            'icon' => 'pli-calculator',
+                            'text' => 'Fórmulas',
                         ])
                         @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'sin_matricula',
-                            'url' => route('comunidades-campesinas.alertas.sin-matricula'),
-                            'icon' => 'pli-close',
-                            'text' => 'Sin Matrícula',
-                        ])
-                        @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'bajo_avance',
-                            'url' => route('comunidades-campesinas.alertas.bajo-avance'),
-                            'icon' => 'pli-go-bottom',
-                            'text' => 'Bajo Avance',
-                        ])
-                        @include('layouts.nifty3.navigation._sidebar_item', [
-                            'id' => 'perdida_cursos',
-                            'url' => route('comunidades-campesinas.alertas.perdida-cursos'),
-                            'icon' => 'pli-remove',
-                            'text' => 'Pérdida de Cursos',
+                            'id' => 'medicina_resumen',
+                            'url' => route('medicina.resumen.index'),
+                            'icon' => 'pli-file',
+                            'text' => 'Resumen',
                         ])
                     </ul>
                 </div>

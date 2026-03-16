@@ -36,11 +36,11 @@ class AsistenciaDocenteController extends Controller
             abort(400, 'Faltan parámetros semestre y codigo');
         }
 
-        $cursosProgramados = CursoProgramado::where('Trabajador', $codigo)
+        $cursosProgramados = CursoProgramado::where('TrabajadorTeoria', $codigo)
             ->where('Semestre', $semestre)
             ->where('tipo', '!=', 'H')
             ->get();
-
+        
         $auditoria = [];
         foreach ($cursosProgramados as $cursoProgramado) {
             $datoscurso = $cursoProgramado->datoscurso;

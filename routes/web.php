@@ -307,10 +307,26 @@ Route::group(['middleware' => ['web', 'administrador']], function () {
     Route::post('medicina/marcar-cursos/toggle', 'Web\Medicina\MarcarCursosController@toggle')->name('medicina.cursos.toggle');
 
     Route::get('medicina/carga', 'Web\Medicina\CargaController@index')->name('medicina.carga.index');
+    Route::get('medicina/carga/resumen-pdf', 'Web\Medicina\CargaController@resumenPdf')->name('medicina.carga.resumen.pdf');
     Route::post('medicina/carga/secciones', 'Web\Medicina\CargaController@storeSeccion')->name('medicina.carga.secciones.store');
     Route::post('medicina/carga/secciones/docentes', 'Web\Medicina\CargaController@storeSeccionDocente')->name('medicina.carga.secciones.docentes.store');
     Route::patch('medicina/carga/secciones/docentes/{id}/principal', 'Web\Medicina\CargaController@updateSeccionDocentePrincipal')->name('medicina.carga.secciones.docentes.principal');
     Route::patch('medicina/carga/secciones/docentes/{id}', 'Web\Medicina\CargaController@updateSeccionDocente')->name('medicina.carga.secciones.docentes.update');
     Route::delete('medicina/carga/secciones/docentes/{id}', 'Web\Medicina\CargaController@destroySeccionDocente')->name('medicina.carga.secciones.docentes.destroy');
 
+    Route::post('medicina/carga/grupos', 'Web\Medicina\CargaController@storeGrupo')->name('medicina.carga.grupos.store');
+    Route::post('medicina/carga/grupos/docentes', 'Web\Medicina\CargaController@storeGrupoDocente')->name('medicina.carga.grupos.docentes.store');
+    Route::patch('medicina/carga/grupos/docentes/{id}', 'Web\Medicina\CargaController@updateGrupoDocente')->name('medicina.carga.grupos.docentes.update');
+    Route::delete('medicina/carga/grupos/docentes/{id}', 'Web\Medicina\CargaController@destroyGrupoDocente')->name('medicina.carga.grupos.docentes.destroy');
+    Route::delete('medicina/carga/grupos/{id}', 'Web\Medicina\CargaController@destroyGrupo')->name('medicina.carga.grupos.destroy');
+
+
+    Route::get('medicina/horario', 'Web\Medicina\HorarioController@index')->name('medicina.horario.index');
+    Route::post('medicina/horario/store', 'Web\Medicina\HorarioController@store')->name('medicina.horario.store');
+    Route::delete('medicina/horario/destroy', 'Web\Medicina\HorarioController@destroy')->name('medicina.horario.destroy');
+
+    Route::get('medicina/formulas', 'Web\Medicina\FormulasController@index')->name('medicina.formulas.index');
+    Route::get('medicina/resumen', 'Web\Medicina\ResumenController@index')->name('medicina.resumen.index');
+    Route::get('medicina/resumen/docente/{trabajador}', 'Web\Medicina\ResumenController@reporte')->name('medicina.resumen.reporte');
+    Route::get('medicina/resumen/docente/{trabajador}/pdf', 'Web\Medicina\ResumenController@reportePdf')->name('medicina.resumen.reporte.pdf');
 });

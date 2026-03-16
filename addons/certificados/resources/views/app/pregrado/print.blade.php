@@ -13,7 +13,7 @@
         </div>
         <div class="row" style="margin-top: 10px">
             <div class="col-xs-8">
-                <p>La Oficinal General de Gestión Académica CERTIFICA:</p>
+                <p>La Dirección General de Asuntos Académicos CERTIFICA:</p>
                 <p>Que, don (a): <b>{{$alumno->NombreCompleto}}</b><br>
                 Alumno (a) de la facultad de: <b>{{$alumno->escuela->facultad->nombre}}</b><br>
                     Escuela profesional: <b>{{$alumno->escuela->nombre}}</b></p>

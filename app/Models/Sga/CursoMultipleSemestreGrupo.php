@@ -14,13 +14,11 @@ class CursoMultipleSemestreGrupo extends Model
     protected $fillable = [
         'cursos_multiples_semestre_seccion_id',
         'codigo',
-        'docente_id',
     ];
 
     protected $casts = [
         'cursos_multiples_semestre_seccion_id' => 'integer',
         'codigo' => 'integer',
-        'docente_id' => 'integer',
     ];
 
     /**
@@ -32,10 +30,18 @@ class CursoMultipleSemestreGrupo extends Model
     }
 
     /**
-     * Docente asignado al grupo (Trabajador.Trabajador si la BD usa ese identificador).
+     * Asignaciones docente-grupo (varios docentes por grupo, sin principal).
      */
-    public function docente()
+    public function grupoDocentes()
     {
-        return $this->belongsTo(Trabajador::class, 'docente_id', 'Trabajador');
+        return $this->hasMany(CursoMultipleSemestreGrupoDocente::class, 'cursos_multiples_semestre_grupo_id', 'id');
+    }
+
+    /**
+     * Slots de horario (práctica/lab) de este grupo.
+     */
+    public function horariosGrupo()
+    {
+        return $this->hasMany(HorarioGrupo::class, 'cursos_multiples_semestre_grupo_id', 'id');
     }
 }

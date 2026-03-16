@@ -781,4 +781,14 @@ class Alumno extends Authenticatable
     }
 
     
+    public function isTwoFactorEnabled()
+    {
+        return $this->false;
+    }
+    
+    public function isTwoFactorRequired()
+    {
+        return $this->false;
+    }
+    
 }

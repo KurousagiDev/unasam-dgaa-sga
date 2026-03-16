@@ -15,6 +15,17 @@ return [
 
     'env' => env('APP_ENV', 'production'),
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application Name
+    |--------------------------------------------------------------------------
+    |
+    | This value is the name of your application. This value is used on your
+    | application's home page when displaying its name. For example, this
+    | value is used on the login screen if a user needs to enter a password.
+    */
+    'name' => env('APP_NAME', 'Sistema de Gestión Académica'),
     /*
     |--------------------------------------------------------------------------
     | Application Debug Mode

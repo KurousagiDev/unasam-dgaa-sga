@@ -5,11 +5,10 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb bg-transparent p-0">
                 <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none">Inicio</a></li>
-                <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Medicina</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Carga</li>
+                <li class="breadcrumb-item active" aria-current="page">Carga para cursos con múltiples docentes</li>
             </ol>
         </nav>
-        <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Carga - Medicina</h1>
+        <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Carga para cursos con múltiples docentes</h1>
         <p class="lead">Seleccione departamento académico y semestre.</p>
     </div>
 @endsection
@@ -52,7 +51,10 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-12 col-lg-6 text-end">
+                            <div class="col-12 col-lg-6 text-end d-flex align-items-center justify-content-end gap-1 flex-wrap">
+                                <a href="{{ route('medicina.carga.resumen.pdf', ['departamento' => $departamento, 'semestre' => $semestre]) }}" target="_blank" class="btn btn-outline-danger btn-sm" title="Resumen en PDF (todos los cursos)">
+                                    <i class="pli-file"></i> Resumen PDF
+                                </a>
                                 <a href="{{ url('medicina/marcar-cursos') }}?departamento={{ $departamento }}&semestre={{ urlencode($semestre) }}"
                                    class="btn btn-outline-primary btn-sm">
                                     <i class="pli-add"></i> Marcar cursos con múltiples docentes
@@ -156,34 +158,34 @@
                                 </template>
                             </div>
                             <div class="col-12 col-lg-6">
-                                <h6 class="text-uppercase text-muted small mb-2">Grupos de práctica</h6>
-                                <div class="border rounded p-2 mb-2">
-                                    <div class="d-flex align-items-start justify-content-between gap-2">
-                                        <div>
-                                            <span class="badge bg-secondary me-1">G1</span> Laboratorio A
-                                            <div class="small mt-1"><i class="pli-user"></i> Docente: Dr. Ejemplo</div>
-                                            <a href="#" class="small">Cambiar</a>
+                                <h6 class="text-uppercase text-muted small mb-2">Grupos de práctica (máx 4 docentes por grupo)</h6>
+                                <template v-if="seccionActual(curso)">
+                                    <div class="border rounded p-2 mb-2" v-for="grupo in (seccionActual(curso).grupos || [])" :key="grupo.id">
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <span class="badge bg-dark text-white me-1">G@{{ grupo.codigo }}</span>
+                                            <div class="d-flex align-items-center gap-1">
+                                                <button type="button" class="btn btn-link btn-sm p-0" title="Agregar docente" @click="abrirModalAgregarDocenteGrupo(grupo, curso)" :disabled="(grupo.docentes || []).length >= 4 || guardandoDocenteGrupo !== null"><i class="pli-add"></i></button>
+                                                <button type="button" class="btn btn-link btn-sm text-danger p-0" title="Eliminar grupo" :disabled="guardandoEliminarGrupo === grupo.id" @click="eliminarGrupo(grupo, curso)"><i class="pli-trash"></i></button>
+                                            </div>
                                         </div>
-                                        <div class="d-flex align-items-center gap-1">
-                                            <span class="small text-muted"><i class="pli-alarm"></i> Horario Práctico</span>
-                                            <button type="button" class="btn btn-link btn-sm text-danger p-0"><i class="pli-trash"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="border rounded p-2 mb-2 border-warning">
-                                    <div class="d-flex align-items-start justify-content-between gap-2">
-                                        <div>
-                                            <span class="badge bg-secondary me-1">G2</span> Laboratorio B
-                                            <div class="small mt-1 text-warning"><i class="pli-warning"></i> Sin docente asignado</div>
-                                            <button type="button" class="btn btn-sm btn-outline-primary mt-1">Asignar Docente</button>
-                                        </div>
-                                        <div class="d-flex align-items-center gap-1">
-                                            <span class="small text-muted"><i class="pli-alarm"></i> Horario Práctico</span>
-                                            <button type="button" class="btn btn-link btn-sm text-danger p-0"><i class="pli-trash"></i></button>
+                                        <div class="small">
+                                            <template v-if="(grupo.docentes || []).length">
+                                                <div class="d-flex align-items-center justify-content-between py-1" v-for="(doc, di) in (grupo.docentes || [])" :key="doc.id || doc.docente_id || di">
+                                                    <span><i class="pli-user"></i> @{{ doc.docente_nombre || 'Sin asignar' }}</span>
+                                                    <div class="d-flex align-items-center gap-1">
+                                                        <button type="button" class="btn btn-link btn-sm p-0" title="Editar" @click="abrirModalEditarDocenteGrupo(doc, grupo, curso)"><i class="pli-pencil"></i></button>
+                                                        <button type="button" class="btn btn-link btn-sm text-danger p-0" title="Quitar" :disabled="guardandoEliminarDocenteGrupo === doc.id" @click="eliminarDocenteGrupo(doc, grupo, curso)"><i class="pli-cross"></i></button>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                            <div v-else class="text-muted">Sin docentes asignados</div>
                                         </div>
                                     </div>
-                                </div>
-                                <a href="#" class="small"><i class="pli-add"></i> Agregar grupo</a>
+                                    <button type="button" class="btn btn-outline-primary btn-sm w-100" @click="abrirModalNuevoGrupo(curso)" :disabled="guardandoGrupo !== null"><i class="pli-add"></i> Agregar grupo</button>
+                                </template>
+                                <template v-else>
+                                    <p class="small text-muted">Seleccione una sección.</p>
+                                </template>
                             </div>
                         </div>
                     </div>
@@ -282,6 +284,97 @@
                 </div>
             </div>
         </div>
+
+        {{-- Modal Nuevo grupo --}}
+        <div class="modal fade" id="modalNuevoGrupo" tabindex="-1" aria-labelledby="modalNuevoGrupoLabel" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalNuevoGrupoLabel">Nuevo grupo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="text-muted small mb-3" v-if="cursoParaGrupo">Sección S@{{ seccionParaGrupo ? seccionParaGrupo.codigo : '' }} — @{{ cursoParaGrupo.Curso }} @{{ cursoParaGrupo.Nombre }}</p>
+                        <div class="mb-3">
+                            <label for="modalGrupoCodigo" class="form-label">Código del grupo <span class="text-danger">*</span></label>
+                            <input type="number" id="modalGrupoCodigo" class="form-control" v-model.number="modalGrupo.codigo" placeholder="Ej. 1, 2, 3" min="1" step="1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="modalGrupoDocente" class="form-label">Docente <span class="text-danger">*</span></label>
+                            <select id="modalGrupoDocente" class="form-select" v-model="modalGrupo.docente_id" required>
+                                <option value="">Seleccione un docente</option>
+                                <option v-for="d in docentes" :key="idDocente(d)" :value="idDocente(d)">@{{ d.NombreCompleto || d.Nombre || idDocente(d) }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary" @click="enviarNuevoGrupo" :disabled="!codigoGrupoValido || !docenteGrupoValido || guardandoGrupo">
+                            <span v-if="guardandoGrupo">Guardando...</span>
+                            <span v-else>Crear grupo</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Modal Agregar docente a grupo --}}
+        <div class="modal fade" id="modalAgregarDocenteGrupo" tabindex="-1" aria-labelledby="modalAgregarDocenteGrupoLabel" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalAgregarDocenteGrupoLabel">Agregar docente al grupo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="text-muted small mb-3" v-if="cursoParaDocenteGrupo">Grupo G@{{ grupoParaDocente ? grupoParaDocente.codigo : '' }} — @{{ cursoParaDocenteGrupo.Curso }} @{{ cursoParaDocenteGrupo.Nombre }}</p>
+                        <div class="mb-3">
+                            <label for="modalDocenteGrupoId" class="form-label">Docente <span class="text-danger">*</span></label>
+                            <select id="modalDocenteGrupoId" class="form-select" v-model="modalDocenteGrupoId">
+                                <option value="">Seleccione un docente</option>
+                                <option v-for="d in docentesDisponiblesParaGrupo" :key="idDocente(d)" :value="idDocente(d)">@{{ d.NombreCompleto || d.Nombre || idDocente(d) }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary" @click="enviarAgregarDocenteGrupo" :disabled="!modalDocenteGrupoId || guardandoDocenteGrupo">
+                            <span v-if="guardandoDocenteGrupo">Guardando...</span>
+                            <span v-else>Agregar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Modal Editar docente de grupo --}}
+        <div class="modal fade" id="modalEditarDocenteGrupo" tabindex="-1" aria-labelledby="modalEditarDocenteGrupoLabel" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalEditarDocenteGrupoLabel">Editar docente del grupo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="text-muted small mb-3" v-if="cursoParaEditarDocenteGrupo">Grupo G@{{ grupoParaEditarDocente ? grupoParaEditarDocente.codigo : '' }} — @{{ cursoParaEditarDocenteGrupo.Curso }} @{{ cursoParaEditarDocenteGrupo.Nombre }}</p>
+                        <div class="mb-3">
+                            <label for="modalEditarDocenteGrupoId" class="form-label">Docente <span class="text-danger">*</span></label>
+                            <select id="modalEditarDocenteGrupoId" class="form-select" v-model="modalEditarDocenteGrupoId">
+                                <option value="">Seleccione un docente</option>
+                                <option v-for="d in docentesDisponiblesParaEditarGrupo" :key="idDocente(d)" :value="idDocente(d)">@{{ d.NombreCompleto || d.Nombre || idDocente(d) }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary" @click="enviarEditarDocenteGrupo" :disabled="!modalEditarDocenteGrupoId || guardandoEditarDocenteGrupo">
+                            <span v-if="guardandoEditarDocenteGrupo">Guardando...</span>
+                            <span v-else>Guardar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 
@@ -313,7 +406,25 @@
                     urlStoreSeccion: '{{ route("medicina.carga.secciones.store") }}',
                     urlStoreSeccionDocente: '{{ route("medicina.carga.secciones.docentes.store") }}',
                     urlBaseDocentes: '{{ url("medicina/carga/secciones/docentes") }}',
-                    csrfToken: '{{ csrf_token() }}'
+                    urlStoreGrupo: '{{ route("medicina.carga.grupos.store") }}',
+                    urlStoreGrupoDocente: '{{ route("medicina.carga.grupos.docentes.store") }}',
+                    urlBaseGruposDocentes: '{{ url("medicina/carga/grupos/docentes") }}',
+                    urlBaseGrupos: '{{ url("medicina/carga/grupos") }}',
+                    csrfToken: '{{ csrf_token() }}',
+                    guardandoGrupo: null,
+                    guardandoDocenteGrupo: null,
+                    guardandoEditarDocenteGrupo: false,
+                    guardandoEliminarDocenteGrupo: null,
+                    guardandoEliminarGrupo: null,
+                    cursoParaGrupo: null,
+                    cursoParaDocenteGrupo: null,
+                    cursoParaEditarDocenteGrupo: null,
+                    grupoParaDocente: null,
+                    grupoParaEditarDocente: null,
+                    docParaEditarGrupo: null,
+                    modalGrupo: { codigo: null, docente_id: '' },
+                    modalDocenteGrupoId: '',
+                    modalEditarDocenteGrupoId: ''
                 };
             },
             methods: {
@@ -560,9 +671,241 @@
                         self.guardandoEditar = false;
                         alert('Error de conexión.');
                     });
+                },
+                abrirModalNuevoGrupo(curso) {
+                    this.cursoParaGrupo = curso;
+                    this.modalGrupo = { codigo: null, docente_id: '' };
+                    var self = this;
+                    this.$nextTick(function() {
+                        var modalEl = document.getElementById('modalNuevoGrupo');
+                        if (modalEl && typeof bootstrap !== 'undefined') {
+                            var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                            modal.show();
+                        }
+                    });
+                },
+                enviarNuevoGrupo() {
+                    var curso = this.cursoParaGrupo;
+                    var seccion = this.seccionActual(curso);
+                    if (!curso || !seccion) return;
+                    var codigo = parseInt(this.modalGrupo.codigo, 10);
+                    var docenteId = String(this.modalGrupo.docente_id || '').trim();
+                    if (isNaN(codigo) || codigo < 1 || !docenteId) return;
+                    this.guardandoGrupo = true;
+                    var self = this;
+                    fetch(this.urlStoreGrupo, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': this.csrfToken },
+                        body: JSON.stringify({
+                            cursos_multiples_semestre_seccion_id: seccion.id,
+                            codigo: codigo,
+                            docente_id: docenteId
+                        })
+                    })
+                    .then(function(r) { return r.json().then(function(data) { return { ok: r.ok, data: data }; }); })
+                    .then(function(result) {
+                        self.guardandoGrupo = null;
+                        if (result.ok) {
+                            seccion.grupos = seccion.grupos || [];
+                            seccion.grupos.push(result.data);
+                            var modalEl = document.getElementById('modalNuevoGrupo');
+                            if (modalEl && typeof bootstrap !== 'undefined') {
+                                var modal = bootstrap.Modal.getInstance(modalEl);
+                                if (modal) modal.hide();
+                            }
+                            self.modalGrupo = { codigo: null, docente_id: '' };
+                            self.cursoParaGrupo = null;
+                        } else {
+                            alert(result.data.message || 'Error al crear el grupo.');
+                        }
+                    })
+                    .catch(function() { self.guardandoGrupo = null; alert('Error de conexión.'); });
+                },
+                abrirModalAgregarDocenteGrupo(grupo, curso) {
+                    this.cursoParaDocenteGrupo = curso;
+                    this.grupoParaDocente = grupo;
+                    this.modalDocenteGrupoId = '';
+                    var self = this;
+                    this.$nextTick(function() {
+                        var modalEl = document.getElementById('modalAgregarDocenteGrupo');
+                        if (modalEl && typeof bootstrap !== 'undefined') {
+                            var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                            modal.show();
+                        }
+                    });
+                },
+                enviarAgregarDocenteGrupo() {
+                    var grupo = this.grupoParaDocente;
+                    var curso = this.cursoParaDocenteGrupo;
+                    if (!grupo || !curso) return;
+                    var docenteId = String(this.modalDocenteGrupoId || '').trim();
+                    if (!docenteId) return;
+                    this.guardandoDocenteGrupo = true;
+                    var self = this;
+                    fetch(this.urlStoreGrupoDocente, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': this.csrfToken },
+                        body: JSON.stringify({ cursos_multiples_semestre_grupo_id: grupo.id, docente_id: docenteId })
+                    })
+                    .then(function(r) { return r.json().then(function(data) { return { ok: r.ok, data: data }; }); })
+                    .then(function(result) {
+                        self.guardandoDocenteGrupo = null;
+                        if (result.ok) {
+                            grupo.docentes = grupo.docentes || [];
+                            grupo.docentes.push(result.data);
+                            var modalEl = document.getElementById('modalAgregarDocenteGrupo');
+                            if (modalEl && typeof bootstrap !== 'undefined') {
+                                var modal = bootstrap.Modal.getInstance(modalEl);
+                                if (modal) modal.hide();
+                            }
+                            self.modalDocenteGrupoId = '';
+                            self.grupoParaDocente = null;
+                            self.cursoParaDocenteGrupo = null;
+                        } else {
+                            alert(result.data.message || 'Error al agregar docente.');
+                        }
+                    })
+                    .catch(function() { self.guardandoDocenteGrupo = null; alert('Error de conexión.'); });
+                },
+                abrirModalEditarDocenteGrupo(doc, grupo, curso) {
+                    this.cursoParaEditarDocenteGrupo = curso;
+                    this.grupoParaEditarDocente = grupo;
+                    this.docParaEditarGrupo = doc;
+                    this.modalEditarDocenteGrupoId = doc.docente_id != null ? String(doc.docente_id) : '';
+                    var self = this;
+                    this.$nextTick(function() {
+                        var modalEl = document.getElementById('modalEditarDocenteGrupo');
+                        if (modalEl && typeof bootstrap !== 'undefined') {
+                            var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                            modal.show();
+                        }
+                    });
+                },
+                enviarEditarDocenteGrupo() {
+                    var doc = this.docParaEditarGrupo;
+                    var grupo = this.grupoParaEditarDocente;
+                    var curso = this.cursoParaEditarDocenteGrupo;
+                    if (!doc || !doc.id || !grupo || !curso) return;
+                    var docenteId = String(this.modalEditarDocenteGrupoId || '').trim();
+                    if (!docenteId) return;
+                    this.guardandoEditarDocenteGrupo = true;
+                    var self = this;
+                    var url = this.urlBaseGruposDocentes + '/' + doc.id;
+                    fetch(url, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': this.csrfToken },
+                        body: JSON.stringify({ docente_id: docenteId })
+                    })
+                    .then(function(r) { return r.json().then(function(data) { return { ok: r.ok, data: data }; }); })
+                    .then(function(result) {
+                        self.guardandoEditarDocenteGrupo = false;
+                        if (result.ok) {
+                            doc.docente_id = result.data.docente_id;
+                            doc.docente_nombre = result.data.docente_nombre;
+                            var modalEl = document.getElementById('modalEditarDocenteGrupo');
+                            if (modalEl && typeof bootstrap !== 'undefined') {
+                                var modal = bootstrap.Modal.getInstance(modalEl);
+                                if (modal) modal.hide();
+                            }
+                            self.cursoParaEditarDocenteGrupo = null;
+                            self.grupoParaEditarDocente = null;
+                            self.docParaEditarGrupo = null;
+                            self.modalEditarDocenteGrupoId = '';
+                        } else {
+                            alert(result.data.message || 'Error al actualizar docente.');
+                        }
+                    })
+                    .catch(function() { self.guardandoEditarDocenteGrupo = false; alert('Error de conexión.'); });
+                },
+                eliminarDocenteGrupo(doc, grupo, curso) {
+                    if (!doc.id) return;
+                    if (!confirm('¿Quitar a este docente del grupo?')) return;
+                    this.guardandoEliminarDocenteGrupo = doc.id;
+                    var self = this;
+                    var url = this.urlBaseGruposDocentes + '/' + doc.id;
+                    fetch(url, {
+                        method: 'DELETE',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': this.csrfToken }
+                    })
+                    .then(function(r) { return r.json().then(function(data) { return { ok: r.ok, data: data }; }); })
+                    .then(function(result) {
+                        self.guardandoEliminarDocenteGrupo = null;
+                        if (result.ok) {
+                            grupo.docentes = (grupo.docentes || []).filter(function(d) { return d.id !== doc.id; });
+                        } else {
+                            alert(result.data.message || 'Error al quitar docente.');
+                        }
+                    })
+                    .catch(function() { self.guardandoEliminarDocenteGrupo = null; alert('Error de conexión.'); });
+                },
+                eliminarGrupo(grupo, curso) {
+                    if (!grupo.id) return;
+                    if (!confirm('¿Eliminar este grupo y todas sus asignaciones?')) return;
+                    var seccion = this.seccionActual(curso);
+                    if (!seccion) return;
+                    this.guardandoEliminarGrupo = grupo.id;
+                    var self = this;
+                    var url = this.urlBaseGrupos + '/' + grupo.id;
+                    fetch(url, {
+                        method: 'DELETE',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': this.csrfToken }
+                    })
+                    .then(function(r) { return r.json().then(function(data) { return { ok: r.ok, data: data }; }); })
+                    .then(function(result) {
+                        self.guardandoEliminarGrupo = null;
+                        if (result.ok) {
+                            seccion.grupos = (seccion.grupos || []).filter(function(g) { return g.id !== grupo.id; });
+                        } else {
+                            alert(result.data.message || 'Error al eliminar grupo.');
+                        }
+                    })
+                    .catch(function() { self.guardandoEliminarGrupo = null; alert('Error de conexión.'); });
                 }
             },
             computed: {
+                codigoGrupoValido() {
+                    var c = this.modalGrupo.codigo;
+                    if (c === null || c === '' || c === undefined) return false;
+                    var n = parseInt(c, 10);
+                    return !isNaN(n) && n >= 1;
+                },
+                docenteGrupoValido() {
+                    var d = this.modalGrupo.docente_id;
+                    if (d === undefined || d === null) return false;
+                    return String(d).trim() !== '';
+                },
+                seccionParaGrupo() {
+                    return this.cursoParaGrupo ? this.seccionActual(this.cursoParaGrupo) : null;
+                },
+                docentesDisponiblesParaGrupo() {
+                    var grupo = this.grupoParaDocente;
+                    if (!grupo || !this.docentes.length) return this.docentes;
+                    var idsAsignados = {};
+                    var list = (grupo.docentes || []);
+                    for (var i = 0; i < list.length; i++) {
+                        if (list[i].docente_id != null) idsAsignados[String(list[i].docente_id)] = true;
+                    }
+                    return this.docentes.filter(function(d) {
+                        var id = this.idDocente(d);
+                        return id && !idsAsignados[id];
+                    }.bind(this));
+                },
+                docentesDisponiblesParaEditarGrupo() {
+                    var grupo = this.grupoParaEditarDocente;
+                    var doc = this.docParaEditarGrupo;
+                    if (!this.docentes.length) return this.docentes;
+                    var idsAsignados = {};
+                    var list = (grupo && grupo.docentes) ? grupo.docentes : [];
+                    for (var i = 0; i < list.length; i++) {
+                        if (list[i].docente_id != null && list[i].id !== (doc && doc.id)) {
+                            idsAsignados[String(list[i].docente_id)] = true;
+                        }
+                    }
+                    return this.docentes.filter(function(d) {
+                        var id = this.idDocente(d);
+                        return id && !idsAsignados[id];
+                    }.bind(this));
+                },
                 seccionParaEditarDocente() {
                     return this.cursoParaEditarDocente ? this.seccionActual(this.cursoParaEditarDocente) : null;
                 },

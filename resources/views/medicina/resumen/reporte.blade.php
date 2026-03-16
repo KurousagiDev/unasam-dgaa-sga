@@ -1,0 +1,172 @@
+@extends('layouts.nifty4.app')
+
+@section('header')
+    <div class="content__wrap py-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-transparent p-0">
+                <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('medicina.carga.index') }}" class="text-decoration-none">Medicina - Carga</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('medicina.resumen.index') }}" class="text-decoration-none">Resumen</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Reporte por docente</li>
+            </ol>
+        </nav>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div>
+                <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Reporte por docente</h1>
+                <p class="lead mb-0">{{ $docente->NombreCompleto ?? $docente->Trabajador }} <span class="text-muted">({{ $docente->Trabajador }})</span></p>
+            </div>
+            <a href="{{ route('medicina.resumen.reporte.pdf', $docente->Trabajador) }}" target="_blank" class="btn btn-danger btn-sm mt-3" title="Abrir reporte en PDF">
+                <i class="pli-file"></i> Descargar PDF
+            </a>
+        </div>
+    </div>
+@endsection
+
+@section('content')
+    {{-- Cabecera de carga (basada en pages/trabajador/carga/show.blade.php) --}}
+    <div class="card border shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row align-items-center mb-3">
+                <div class="col-auto">
+                    <img src="{{ asset('images/logo_frase_md.png') }}" width="350" height="90" alt="Unasam" class="img-fluid">
+                </div>
+                <div class="col text-end">
+                    <h5 class="mb-0">Vicerrectorado académico</h5>
+                    <small class="text-muted">Oficina General de Estudios</small>
+                </div>
+            </div>
+            <hr>
+            <div class="row mb-2">
+                <div class="col-md-8">
+                    <h4 class="mb-0">Carga académica <small class="text-muted">{{ $semestre }}</small></h4>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <span class="text-muted">{{ \Carbon\Carbon::now()->format('d/m/Y H:i') }}</span><br>
+                    <span class="small">{{ user()->getId() }}</span>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <div class="col-12">
+                    <h5>{{ $docente->NombreCompleto ?? $docente->Trabajador }} <small class="text-muted">{{ $docente->Trabajador }}</small></h5>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-12">
+                    <p class="mb-0"><strong>Departamento académico:</strong> {{ $docente->departamento ? $docente->departamento->nombre : '—' }}</p>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-condensed mb-0">
+                    <thead>
+                        <tr class="table-light">
+                            <th colspan="11" class="py-2">
+                                Carga académica
+                                <span class="float-end">AÑO Y SEMESTRE ACADÉMICO: {{ $semestre }}</span>
+                            </th>
+                        </tr>
+                        <tr class="table-light">
+                            <th width="3%">N°</th>
+                            <th width="5%"></th>
+                            <th>Cursos asignados</th>
+                            <th width="5%">Ciclo</th>
+                            <th>Escuela</th>
+                            <th width="4%">Cred.</th>
+                            <th width="5%">Sec.</th>
+                            <th width="4%">Grup.</th>
+                            <th width="4%">HT</th>
+                            <th width="6%">HP</th>
+                            <th width="4%">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($cargas as $carga)
+                            <tr>
+                                <td>{{ $carga->numero }}</td>
+                                <td>{{ $carga->curso }}</td>
+                                <td>{{ $carga->nombre }}</td>
+                                <td class="text-center">{{ $carga->ciclo }}</td>
+                                <td>{{ $carga->escuelita }}</td>
+                                <td class="text-center">{{ $carga->numerocreditos }}</td>
+                                <td class="text-center">{{ $carga->seccion }}</td>
+                                <td class="text-center">{{ $carga->grupo }}</td>
+                                <td class="text-center">{{ $carga->horasteoria }}</td>
+                                <td class="text-center">{{ $carga->horaspractica }}@if($carga->horasreales != $carga->horaspractica) ({{ $carga->horasreales }})@endif</td>
+                                <td class="text-center">{{ $carga->total }}</td>
+                            </tr>
+                        @endforeach
+                        <tr class="table-light fw-bold">
+                            <td colspan="10" class="text-end">Total de horas asignadas:</td>
+                            <td class="text-center">{{ $totalHoras }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {{-- Horario por semana (3 semanas aleatorias, rangos según HT/HP) --}}
+    @if(!empty($semanasHorario) && !empty($horariosPorSemana))
+        @foreach ($semanasHorario as $numSemana)
+            @php
+                $slotsSemana = $horariosPorSemana[$numSemana] ?? [];
+                $grid = [];
+                foreach ($slotsSemana as $s) {
+                    $grid[$s['hora']][$s['dia']] = $s;
+                }
+            @endphp
+            <div class="card border shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="m-0">Horario — Semana {{ $numSemana }}</h5>
+                </div>
+                <div class="card-body p-2 overflow-auto">
+                    <table class="table table-bordered table-sm mb-0">
+                        <thead>
+                            <tr class="table-light">
+                                <th class="text-center" style="width: 4rem;">Hora</th>
+                                @foreach ($diasNombres as $d)
+                                    <th class="text-center">{{ $d }}</th>
+                                @endforeach
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($horasRango as $hora)
+                                <tr>
+                                    <td class="text-end text-muted small pe-2">{{ str_pad((string)$hora, 2, '0', STR_PAD_LEFT) }}:00</td>
+                                    @foreach (range(0, count($diasNombres) - 1) as $dia)
+                                        <td class="p-1 small">
+                                            @if(isset($grid[$hora][$dia]))
+                                                @php $s = $grid[$hora][$dia]; @endphp
+                                                <div style="background-color: {{ $s['color'] ?? '#f8f9fa' }}; color: #000;" class="p-2 rounded">
+                                                    <span class="d-block fw-semibold">{{ $s['nombre'] }} ({{ $s['tipo'] }})</span>
+                                                    <span class="small" title="Ambiente">{{ $s['ambiente'] ?? '—' }}</span>
+                                                </div>
+                                            @else
+                                                —
+                                            @endif
+                                        </td>
+                                    @endforeach
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                    <p class="small text-muted mt-2 mb-0">
+                        <span class="badge bg-primary">T</span> Teoría &nbsp; <span class="badge bg-success">P</span> Práctica
+                    </p>
+                    @if(!empty($cursoColores) && !empty($cargas))
+                        <p class="small mt-2 mb-0"><strong>Cursos:</strong>
+                            @foreach ($cargas as $carga)
+                                <span style="background-color: {{ $cursoColores[$carga->curso] ?? '#f8f9fa' }}; color: #000;" class="badge border border-dark ms-1">{{ $carga->nombre }}</span>
+                            @endforeach
+                        </p>
+                    @endif
+                </div>
+            </div>
+        @endforeach
+    @endif
+@endsection
+
+@section('css')
+    <style>
+        .table-bordered td, .table-bordered th { border-color: #7f7f7f !important; }
+    </style>
+@endsection

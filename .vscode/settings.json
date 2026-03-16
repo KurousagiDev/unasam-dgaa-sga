@@ -12,5 +12,8 @@
     "intelephense.diagnostics.undefinedConstants": true,
     "intelephense.diagnostics.typeErrors": true,
     "intelephense.diagnostics.undefinedVariables": true,
-    "intelephense.diagnostics.unexpectedTokens": true
+    "intelephense.diagnostics.unexpectedTokens": true,
+    "remote.SSH.remotePlatform": {
+        "BairesDevLaptop": "windows"
+    }
 }

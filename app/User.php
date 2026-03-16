@@ -41,7 +41,9 @@ class User extends Authenticatable
         'id' => 'string',
         'nivel' => 'integer',
         'puede_llenar_carga' => 'boolean',
-        'puede_llenar_horarios' => 'boolean'
+        'puede_llenar_horarios' => 'boolean',
+        'two_factor_enabled' => 'boolean',
+        'two_factor_required' => 'boolean',
     ];
 
     /**
@@ -467,5 +469,14 @@ class User extends Authenticatable
     public function getPassword()
     {
         return $this->password;
+    }
+
+    public function isTwoFactorEnabled()
+    {
+        return $this->two_factor_enabled && !empty($this->two_factor_secret);
+    }
+    public function isTwoFactorRequired()
+    {
+        return $this->two_factor_required;
     }
 }
