@@ -1,41 +1,42 @@
 <template>
     <div v-if="indice == 0 && (horario.disponible || (!horario.disponible && mostrar))" class="btn-group">
-        <button class="btn btn-bordered-info btn-hover-warning btn-xs mar-5-all btn-labeled fa fa-plus" data-trigger="hover"
+        <button class="btn btn-bordered-info btn-hover-warning btn-xs mar-5-all btn-labeled" data-trigger="hover"
                 data-toggle="popover" :data-content="texto_cruces" data-html="true"
                 v-if="!estaOcupado() && !cargando && horario.alumnos" @click="agregarHorario()">
-            {{horario.alumnos}} cruce(s)
+            <i class="pli-add"></i> {{horario.alumnos}} cruce(s)
         </button>
-        <button class="btn btn-info btn-xs btn-icon mar-5-all btn-icon fa fa-plus" data-trigger="hover"
+        <button class="btn btn-info btn-xs btn-icon mar-5-all" data-trigger="hover"
                 data-toggle="popover" :data-content="texto_cruces" data-html="true"
                 v-if="!estaOcupado() && !cargando && !horario.alumnos" @click="agregarHorario()">
+            <i class="pli-add"></i>
         </button>
-        <button class="add-tooltip btn btn-danger btn-bordered-danger btn-xs btn-labeled fa fa-remove alineado-medio btn-hover-danger"
+        <button class="btn btn-danger btn-bordered-danger btn-xs btn-labeled alineado-medio btn-hover-danger"
                 data-trigger="hover" :id="'btn_ocupado_'+horario.hora"
                 data-toggle="popover" title="Ocupado en:"
                 :data-content="datosOcupado()" style="font-size: 10px"
                 v-if="estaOcupado() && !cargando"
                 @click="eliminarHorario()"
                 data-html="true">
-            Ocupado
+            <i class="pli-remove"></i> Ocupado
         </button>
-        
         <button class="btn btn-bordered-info btn-hover-info btn-xs alineado-medio" data-trigger="hover"
                 data-toggle="popover" :data-content="texto_cruces" data-html="true" style="font-size: 10px"
                 v-if="estaOcupado() && !cargando && admin" @click="agregarHorario()">
-                <i class="fa fa-plus"></i>
+            <i class="pli-add"></i>
         </button>
-        <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
+        <i v-if="cargando" class="pli-refresh pli-spin alineado-medio text-muted" style="font-size: 1.5rem;"></i>
     </div>
     <div v-if="indice != 0 && (horario.disponible || (!horario.disponible && mostrar))" class="btn-group">
-        <button class="add-tooltip btn btn-danger btn-bordered-danger btn-xs btn-icon fa fa-remove alineado-medio btn-hover-danger"
+        <button class="btn btn-danger btn-bordered-danger btn-xs btn-icon alineado-medio btn-hover-danger"
                 data-trigger="hover" :id="'btn_ocupado_'+horario.hora"
                 data-toggle="popover" title="Ocupado en:"
                 :data-content="datosOcupado()" style="font-size: 10px"
                 v-if="estaOcupado() && !cargando"
                 @click="eliminarHorario()"
                 data-html="true">
+            <i class="pli-remove"></i>
         </button>
-        <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
+        <i v-if="cargando" class="pli-refresh pli-spin alineado-medio text-muted" style="font-size: 1.5rem;"></i>
     </div>
 </template>
 <style>
@@ -43,11 +44,15 @@
         position: relative;
         top: 5px;
     }
-
     .mar-5-all {
         margin: 5px;
     }
-
+    @keyframes pli-spin {
+        to { transform: rotate(360deg); }
+    }
+    .pli-spin {
+        animation: pli-spin 0.8s linear infinite;
+    }
 </style>
 <script>
     export default{

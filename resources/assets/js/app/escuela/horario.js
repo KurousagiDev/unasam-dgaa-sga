@@ -28,11 +28,12 @@ new Vue({
     components: { horario },
     created: function() {
         this.$nextTick(function() {
-            $("#lista_cursos").niftyOverlay();
-            $("#panel_horario_curso").niftyOverlay();
-            $("#lista_ambientes").niftyOverlay();
+            // niftyOverlay no disponible en la nueva versión; comentado
+            // $("#lista_cursos").niftyOverlay();
+            // $("#panel_horario_curso").niftyOverlay();
+            // $("#lista_ambientes").niftyOverlay();
             this.mostrar_todo = $("#mostrar_todo").val() == 1;
-            $("#tabla_horarios").niftyOverlay();
+            // $("#tabla_horarios").niftyOverlay();
         });
         this.escuela = JSON.parse($("#escuela_datos").val());
         this.$http.get('/api/semestres').then(function(response) {
@@ -61,7 +62,8 @@ new Vue({
             }).then(function(response) {
                 this.cursos = response.data.cursos;
                 Vue.nextTick(function() {
-                    $('.nano').nanoScroller();
+                    // nanoScroller no disponible; se usa overflow-auto en el contenedor
+                    // $('.nano').nanoScroller();
                 });
             });
         },
@@ -71,12 +73,14 @@ new Vue({
             }).then(function(response) {
                 this.ambientes = response.data;
                 Vue.nextTick(function() {
-                    $('.nano').nanoScroller();
+                    // nanoScroller no disponible; se usa overflow-auto en el contenedor
+                    // $('.nano').nanoScroller();
                 });
             });
         },
         seleccionarCurso: function(curso) {
-            $("#lista_cursos").niftyOverlay('show');
+            // niftyOverlay no disponible; opcional: mostrar spinner con estado loading
+            // $("#lista_cursos").niftyOverlay('show');
             this.$http.get('/api/horario/curso/' + curso.codigo, {
                 curricula: curso.curricula,
                 semestre: this.semestre,
@@ -92,10 +96,10 @@ new Vue({
                     $(".labelauty").labelauty();
                     $('[data-toggle="tooltip"]').tooltip();
                 });
-                $("#lista_cursos").niftyOverlay('hide');
+                // $("#lista_cursos").niftyOverlay('hide');
             }).catch(function(response) {
                 swal('Error', response.data.msg, 'error');
-                $("#lista_cursos").niftyOverlay('hide');
+                // $("#lista_cursos").niftyOverlay('hide');
             });
         },
         seleccionaAmbiente: function(ambiente) {
@@ -106,8 +110,8 @@ new Vue({
             this.selecciones.ambiente = ambiente;
         },
         fetchHorarios: function() {
-            $("#tabla_horarios").niftyOverlay('show');
-
+            // niftyOverlay no disponible
+            // $("#tabla_horarios").niftyOverlay('show');
             this.$http.post('/api/escuela/' + this.escuela.id + '/horario/' + this.semestre + '/all', {
                 seccion: this.selecciones.seccion,
                 ambiente: this.selecciones.ambiente
@@ -115,13 +119,13 @@ new Vue({
                 this.horarios = response.data.horarios;
                 this.horario_curso = response.data.horario_programado;
                 this.lista_horas_visible = true;
-                $("#tabla_horarios").niftyOverlay('hide');
+                // $("#tabla_horarios").niftyOverlay('hide');
                 this.$nextTick(function() {
                     $('[data-toggle="popover"]').popover();
                 });
             }).catch(function() {
-                $("#tabla_horarios").niftyOverlay('hide');
-                $("#lista_cursos").niftyOverlay('hide');
+                // $("#tabla_horarios").niftyOverlay('hide');
+                // $("#lista_cursos").niftyOverlay('hide');
             });
         },
     },
