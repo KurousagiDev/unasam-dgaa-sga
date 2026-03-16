@@ -77,11 +77,11 @@
                         <td>
                             @if($curso->solicitado)
                                 <div class="label label-success">
-                                    <i class="fa fa-check"></i> Solicitado
+                                    <i class="pli-check"></i> Solicitado
                                 </div>
                             @else
                                 <div class="label label-danger">
-                                    <i class="fa fa-remove"></i> No solicitado
+                                    <i class="pli-remove"></i> No solicitado
                                 </div>
                             @endif
                         </td>

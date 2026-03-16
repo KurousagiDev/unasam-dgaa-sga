@@ -1,73 +1,72 @@
-@extends('layout.principal')
+@extends('layouts.nifty3.app')
 
-{{-- Titulo --}}
-@section('pagetitle', 'Solicitar apertura de cursos - ' . $escuela->nombre)
+@section('pagetitle', 'Solicitud de apertura de cursos - ' . $escuela->nombre)
 
-@section('title')
-    <h1 class="page-header text-overflow">
-        Solicitud de apertura de cursos - {{ $escuela->nombre }}
-        <small>{{ $semestre }}</small>
-    </h1>
+@section('breadcrumb')
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ url('/escuela') }}" class="text-decoration-none">{{ $escuela->nombre }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Solicitud de apertura de cursos — {{ $semestre }}</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Solicitud de apertura de cursos</h1>
+    <p class="lead">{{ $escuela->nombre }} — Semestre {{ $semestre }}{{ isset($curricula) && $curricula ? ' — ' . $curricula : '' }}</p>
 @endsection
-{{-- Contenido --}}
+
 @section('content')
+    <style>
+        td { vertical-align: middle !important; }
+        .curso-cell-compact { max-width: 14rem; line-height: 1.25; }
+    </style>
     <div class="row" id="app">
-        <div class="col-md-12">
-            <div class="panel panel-bordered-primary" id="panel_cursos" data-target="#panel_cursos">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Solicitar apertura de cursos
-                        <small>{{ $escuela->nombre }}</small>
-                    </h3>
+        <div class="col-12">
+            <div class="card border">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Solicitar apertura de cursos — {{ $escuela->nombre }}</h5>
                 </div>
-                <div class="panel-body">
-                    <input type="hidden" id="ruta_api_requerimiento"
-                           value="{{ route('api.escuela.requerimientos.index', $escuela->id) }}">
-                    <input type="hidden" id="ruta_web_requerimiento"
-                           value="{{ route('escuela.requerimientos.index', $escuela->id) }}">
+                <div class="card-body">
+                    <input type="hidden" id="ruta_api_requerimiento" value="{{ route('api.escuela.requerimientos.index', $escuela->id) }}">
+                    <input type="hidden" id="ruta_web_requerimiento" value="{{ route('escuela.requerimientos.index', $escuela->id) }}">
                     <input type="hidden" id="semestre_actual" value="{{ $semestre }}">
-                    <div class="row">
+                    <div class="row g-2 align-items-end">
                         <div class="col-md-4">
-                            <label class="text-bold">Escuela</label>
-                            <select class="form-control" name="escuela_id" id="escuela_id" v-model="escuela_id">
+                            <label for="escuela_id" class="form-label fw-bold">Escuela</label>
+                            <select class="form-select" name="escuela_id" id="escuela_id" v-model="escuela_id">
                                 @foreach ($escuelas as $e)
                                     <option value="{{ $e->escuela_id }}">{{ $e->nombre }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label class="text-bold">Semestre</label>
-                            <select class="form-control" name="semestre" id="semestre"
-                                    v-model="semestre_id">
+                            <label for="semestre" class="form-label fw-bold">Semestre</label>
+                            <select class="form-select" name="semestre" id="semestre" v-model="semestre_id">
                                 @foreach ($semestres as $s)
                                     <option value="{{ $s->Semestre }}">{{ $s->Semestre }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label class="text-bold">Currícula</label>
-                            <select class="form-control" name="curricula" id="curricula"
-                                    v-model="curricula_id">
+                            <label for="curricula" class="form-label fw-bold">Currícula</label>
+                            <select class="form-select" name="curricula" id="curricula" v-model="curricula_id">
                                 @foreach ($curriculas as $c)
                                     <option value="{{ $c->Curricula }}">{{ $c->Curricula }}{{ $c->Vigente ? ' - Vigente' : '' }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label>&nbsp;</label><br>
                             <a :href="'/escuela/' + escuela_id + '/requerimientos?semestre=' + semestre_id + '&curricula=' + curricula_id"
-                               class="btn btn-default">Seleccionar
-                            </a>
+                               class="btn btn-secondary">Seleccionar</a>
                         </div>
-                        <div class="col-md-2 text-right pull-right">
-                            <label>&nbsp;</label><br>
-                            <a class="btn btn-labeled btn-primary fa fa-print "
-                               href="{{ route('escuela.requerimientos.index', [$escuela->id, 'pdf' => true, 'semestre' => $semestre]) }}">Imprimir</a>
+                        <div class="col-md-2 text-end">
+                            <a class="btn btn-primary btn-sm" href="{{ route('escuela.requerimientos.index', [$escuela->id, 'pdf' => true, 'semestre' => $semestre]) }}">
+                                <i class="pli-printer"></i> Imprimir
+                            </a>
                         </div>
                         @if (user()->administrador())
                             <div class="col-md-2">
-                                <label>Mostrar no requeribles</label><br>
-                                <select class="form-control" name="semestre" id="semestre"
-                                        v-model="dictable">
+                                <label for="dictable" class="form-label">Mostrar no requeribles</label>
+                                <select class="form-select" name="dictable" id="dictable" v-model="dictable">
                                     <option :value="true">No</option>
                                     <option :value="false">Sí</option>
                                 </select>
@@ -75,73 +74,54 @@
                         @endif
                     </div>
                     <hr>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h4>Cursos</h4>
+                    <div class="row mb-2">
+                        <div class="col-12">
+                            <h5 class="fw-normal">Cursos</h5>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12 table-responsive">
-                            <table id="tabla_cruces" style="font-size: 11px; width: 100%"
-                                   class="table table-condensed table-bordered">
+                        <div class="col-12 table-responsive">
+                            <table id="tabla_cruces" class="table table-sm table-bordered table-striped" style="font-size: 11px; width: 100%">
                                 <thead>
                                     <tr>
-                                        <th width="3%">N°</th>
-                                        <th>Código</th>
-                                        <th width="3%">Cur.</th>
-                                        <th>Curso</th>
-                                        <th width="3%" style="white-space: nowrap">Cic</th>
-                                        <th width="3%" style="white-space: nowrap">Cred</th>
-                                        <th width="3%" style="white-space: nowrap">T</th>
-                                        <th width="3%" style="white-space: nowrap">HT</th>
-                                        <th width="3%" style="white-space: nowrap">HP</th>
-                                        <th>Departamento <br> Académico</th>
-                                        {{-- }} <th>Matri.</th> --}}
-                                        <th>Prematriculados</th>
-                                        <th>Solicitar</th>
-                                        <th width="3%">Crítico</th>
+                                        <th class="text-center">N</th>
+                                        <th class="text-nowrap">Código / Cur. / Curso</th>
+                                        <th class="text-center text-nowrap">Ciclo</th>
+                                        <th class="text-center text-nowrap">Créd.</th>
+                                        <th class="text-center text-nowrap">T</th>
+                                        <th class="text-center text-nowrap">HT</th>
+                                        <th class="text-center text-nowrap">HP</th>
+                                        <th>Departamento</th>
+                                        <th class="text-center">Prematric.</th>
+                                        <th class="text-center">Solicitar</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr v-for="(key, curso) in cursos" v-if="curso.dictable == dictable">
-                                        <td>
-                                            @{{ key + 1 }}
+                                    <tr v-for="(curso, key) in cursosFiltrados" :key="key">
+                                        <td class="align-middle text-center">@{{ key + 1 }}</td>
+                                        <td class="align-middle">
+                                            <div class="d-flex flex-column gap-0 lh-sm curso-cell-compact">
+                                                <a :href="ruta_web + '/{{ $semestre }}?curso=' + curso.codigo + '&curricula=' + curso.curricula" class="fw-bold text-dark text-decoration-none">@{{ curso.curso }}</a>
+                                                <span class="text-muted small">@{{ curso.curricula }}</span>
+                                                <span class="text-muted" style="font-size: 0.7rem">@{{ curso.codigo }}</span>
+                                            </div>
                                         </td>
-                                        <td>@{{ curso.codigo }}</td>
-                                        <td>@{{ curso.curricula }}</td>
-                                        <td>
-                                            <a :href="ruta_web + '/{{ $semestre }}?curso=' + curso.codigo + '&curricula=' + curso.curricula">
-                                                @{{ curso.curso }}
-                                            </a>
-                                        </td>
-                                        <td class="text-center">@{{ curso.ciclo }}</td>
-                                        <td class="text-center">@{{ curso.creditos }}</td>
-                                        <td class="text-center">@{{ curso.tipo_curso }}</td>
-                                        <td class="text-center">@{{ curso.horas_teoria }}</td>
-                                        <td class="text-center">@{{ curso.horas_practica }}@{{ curso.horas_reales == curso.horas_practica ? '' : ('(' + curso.horas_reales + ')') }}</td>
-                                        <td>@{{ curso.departamento }}</td>
-                                        {{-- }}  <td class="text-center">@{{ curso.alumnos_con_pago }}</td> --}}
-                                        <td class="text-center">@{{ curso.alumnos }}</td>
-                                        <td v-if="!curso.critico || (curso.critico && criticosDictables)">
-                                            <button v-if="curso.solicitado" class="btn btn-xs btn-success"
-                                                    @click="eliminarSolicitud(curso)">
-                                                <i class=" fa fa-check"></i> Solicitado
-                                            </button>
-                                            <button v-else class="btn btn-xs btn-bordered-danger bord-no"
-                                                    @click="solicitarCurso(curso)">
-                                                <i class=" fa fa-edit"></i> No solicitado
-                                            </button>
-                                        </td>
-                                        <!--td class="text-center"
-                                                v-if="!curso.critico || (curso.critico && criticosDictables)">
-                                                <span class="label label-danger" v-if="curso.critico">Crítico</span>
-                                            </td>
-                                            <td v-if="curso.critico && !criticosDictables" colspan="2">
-                                                <div class="label label-default">Debe programar los cursos no críticos primero
-                                                </div>
-                                            </td-->
-                                        <td class="text-center">
-                                            <span class="label label-danger" v-if="curso.critico">Crítico</span>
+                                        <td class="align-middle text-center">@{{ curso.ciclo }}</td>
+                                        <td class="align-middle text-center">@{{ curso.creditos }}</td>
+                                        <td class="align-middle text-center">@{{ curso.tipo_curso }}</td>
+                                        <td class="align-middle text-center">@{{ curso.horas_teoria }}</td>
+                                        <td class="align-middle text-center">@{{ curso.horas_practica }}@{{ curso.horas_reales == curso.horas_practica ? '' : ('(' + curso.horas_reales + ')') }}</td>
+                                        <td class="align-middle">@{{ curso.departamento }}</td>
+                                        <td class="align-middle text-center">@{{ curso.alumnos }}</td>
+                                        <td class="align-middle text-center">
+                                            <template v-if="!curso.critico || (curso.critico && criticosDictables)">
+                                                <button v-if="curso.solicitado" class="btn btn-sm btn-success" @click="eliminarSolicitud(curso)">
+                                                    <i class="pli-check"></i> Solicitado
+                                                </button>
+                                                <button v-else class="btn btn-sm btn-outline-danger" @click="solicitarCurso(curso)">
+                                                    <i class="pli-edit"></i> No solicitado
+                                                </button>
+                                            </template>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -153,123 +133,83 @@
         </div>
     </div>
 @endsection
-@section('containerclass', 'aside-bright')
-@section('aside')
-    <p class="pad-hor mar-top text-semibold text-main">
-        <span class="pull-right badge badge-warning">{{ $escuelas->count() }}</span>Escuelas
-    </p>
-    <!--Family-->
-    <div class="list-group bg-trans">
-        @foreach ($escuelas->sortBy('nombre') as $e)
-            <a href="{{ route('escuela.requerimientos.index', [$e, 'semestre' => $semestre]) }}"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <img class="img-circle img-xs" src="{{ asset('images/square.png') }}" alt="{{ $e->nombre }}">
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">{{ $e->nombre }}</p>
-                    <small class="text-muted">{{ $e->facultad->nombre }}</small>
-                </div>
-            </a>
-        @endforeach
-    </div>
-@endsection
-{{-- Custom Imports --}}
-@section('css')
-@endsection
+
 @section('js')
-    <script src="{{ asset('/js/plugins/lodash.js') }}"></script>
+    <script src="{{ asset('js/plugins/lodash.js') }}"></script>
     <script>
-        new Vue({
-            el: "#app",
-            data: {
-                cursos: [],
-                ruta_api: '',
-                ruta_web: '',
-                semestre_actual: '',
-                escuela_id: '{{ $escuela->escuela_id }}',
-                semestre_id: '{{ $semestre }}',
-                curricula_id: '{{ $curricula }}',
-                dictable: true,
-                porcentaje_minimo_dictable: -1
-            },
-            created: function() {
-                $("#panel_cursos").niftyOverlay();
-                this.ruta_api = $("#ruta_api_requerimiento").val();
-                this.ruta_web = $("#ruta_web_requerimiento").val();
-                this.semestre_actual = $("#semestre_actual").val();
-            },
-            ready: function() {
-                this.obtenerCursos();
-            },
-            methods: {
-                obtenerCursos: function() {
-                    $("#panel_cursos").niftyOverlay('show');
+        (function() {
+            const token = document.head.querySelector('meta[name="csrf-token"]');
+            if (token) axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
+            axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
-                    this.$http.get(this.ruta_api, {
-                        semestre: this.semestre_actual,
-                        curricula: this.curricula_id
-                    }).then(function(response) {
-                        this.cursos = response.data.cursos;
-                        $("#panel_cursos").niftyOverlay('hide');
-                        this.$nextTick(function() {
-                            // $("#tabla_cruces").DataTable();
+            Vue.createApp({
+                data() {
+                    return {
+                        cursos: [],
+                        ruta_api: '',
+                        ruta_web: '',
+                        semestre_actual: '',
+                        escuela_id: '{{ $escuela->escuela_id }}',
+                        semestre_id: '{{ $semestre }}',
+                        curricula_id: '{{ $curricula }}',
+                        dictable: true,
+                        porcentaje_minimo_dictable: -1
+                    };
+                },
+                mounted() {
+                    this.ruta_api = document.getElementById('ruta_api_requerimiento').value;
+                    this.ruta_web = document.getElementById('ruta_web_requerimiento').value;
+                    this.semestre_actual = document.getElementById('semestre_actual').value;
+                    this.obtenerCursos();
+                },
+                methods: {
+                    obtenerCursos() {
+                        const vm = this;
+                        axios.get(this.ruta_api, {
+                            params: { semestre: this.semestre_actual, curricula: this.curricula_id }
+                        }).then(function(response) {
+                            vm.cursos = response.data.cursos;
+                        }).catch(function(response) {
+                            if (typeof swal !== 'undefined') swal('Error', response.data && response.data.mensaje ? response.data.mensaje : 'Error', 'error');
                         });
-                    }).catch(function(response) {
-                        swal('Error', response.data ? response.data.mensaje : '', 'error');
-                        $("#panel_cursos").niftyOverlay('hide');
-                    });
+                    },
+                    solicitarCurso(curso) {
+                        const vm = this;
+                        axios.post(this.ruta_api, {
+                            id: curso.curso_id,
+                            semestre: this.semestre_actual
+                        }).then(function(response) {
+                            curso.solicitado = response.data.solicitado;
+                            curso.requerimiento_id = response.data.requerimiento.id;
+                        }).catch(function(response) {
+                            if (typeof swal !== 'undefined') swal('Error', response.data && response.data.mensaje ? response.data.mensaje : 'Proceso de requerimientos terminado', 'error');
+                        });
+                    },
+                    eliminarSolicitud(curso) {
+                        const vm = this;
+                        axios.delete(this.ruta_api + '/' + curso.requerimiento_id).then(function(response) {
+                            curso.solicitado = response.data.solicitado;
+                        }).catch(function(response) {
+                            if (typeof swal !== 'undefined') swal('Error', response.data && response.data.mensaje ? response.data.mensaje : 'Error', 'error');
+                        });
+                    }
                 },
-                solicitarCurso: function(curso) {
-                    $("#panel_cursos").niftyOverlay('show');
-
-                    this.$http.post(this.ruta_api, {
-                        id: curso.curso_id,
-                        semestre: this.semestre_actual
-                    }).then(function(response) {
-                        curso.solicitado = response.data.solicitado;
-                        curso.requerimiento_id = response.data.requerimiento.id;
-                        $("#panel_cursos").niftyOverlay('hide');
-                    }).catch(function(response) {
-                        swal('Error', response.data ? response.data.mensaje : 'Proceso de requerimientos terminado', 'error');
-                        $("#panel_cursos").niftyOverlay('hide');
-                    });
-                },
-                eliminarSolicitud: function(curso) {
-                    $("#panel_cursos").niftyOverlay('show');
-
-                    this.$http.delete(this.ruta_api + '/' + curso.requerimiento_id).then(function(response) {
-                        curso.solicitado = response.data.solicitado;
-                        $("#panel_cursos").niftyOverlay('hide');
-                    }).catch(function(response) {
-                        swal('Error', response.data.mensaje, 'error');
-                        $("#panel_cursos").niftyOverlay('hide');
-                    });
+                computed: {
+                    cursosFiltrados() {
+                        return this.cursos.filter(function(c) { return c.dictable === this.dictable; }.bind(this));
+                    },
+                    criticosProgramados() {
+                        const noCriticos = this.cursos.filter(function(c) { return !c.critico && c.dictable === true; });
+                        const noCriticosSolicitados = this.cursos.filter(function(c) { return !c.critico && c.solicitado && c.dictable === true; });
+                        if (noCriticos.length === 0) return 0;
+                        return 100 * (noCriticosSolicitados.length / noCriticos.length);
+                    },
+                    criticosDictables() {
+                        return true;
+                        // return this.criticosProgramados > this.porcentaje_minimo_dictable;
+                    }
                 }
-            },
-            computed: {
-                criticosProgramados() {
-                    let numero_cursos_no_criticos = 0;
-                    let cursos_no_criticos_solicitados = 0;
-                    let self = this;
-
-                    numero_cursos_no_criticos = _.filter(self.cursos, {
-                        'critico': false,
-                        'dictable': true
-                    });
-                    cursos_no_criticos_solicitados = _.filter(self.cursos, {
-                        'critico': false,
-                        'solicitado': true,
-                        'dictable': true
-                    });
-
-                    return 100 * (cursos_no_criticos_solicitados.length / numero_cursos_no_criticos.length);
-                },
-                criticosDictables() {
-                    return true;
-                    return this.criticosProgramados > this.porcentaje_minimo_dictable;
-                }
-            }
-        });
+            }).mount('#app');
+        })();
     </script>
 @endsection

@@ -1,44 +1,50 @@
-@extends('layout.principal')
-@section('title')
-    <h1 class="page-header text-overflow">Asignar Carga Docente</h1>
-    <p1 class="text-light">{{ $departamento->nombre }}</p1>
+@extends('layouts.nifty3.app')
+
+@section('pagetitle', 'Asignar carga docente - ' . $departamento->nombre)
+
+@section('breadcrumb')
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ url('/departamento') }}" class="text-decoration-none">Departamento</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Asignar carga docente — {{ $departamento->nombre }}</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Asignar carga docente</h1>
+    <p class="lead">{{ $departamento->nombre }} — Semestre {{ $semestre }}</p>
 @endsection
+
 @section('content')
+    <style>
+        td { vertical-align: middle !important; }
+        .label, .badge { font-size: 12px !important; }
+    </style>
     <div class="row" id="app">
-        <div class="col-md-12">
-            <div class="panel panel-bordered-primary">
-                <div class="panel-heading">
-                    <div class="panel-control">
-                        <input type="hidden"
-                               value="{{ route('departamento.carga.imprimir', [$departamento, 'semestre' => $semestre]) }}"
-                               id="route-imprimir">
-                    </div>
-                    <h3 class="panel-title">Listado de cursos en su departamento académico</h3>
+        <div class="col-12">
+            <input type="hidden" id="route-imprimir" value="{{ route('departamento.carga.imprimir', [$departamento, 'semestre' => $semestre]) }}">
+            <div class="card border">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Listado de cursos en su departamento académico</h5>
                 </div>
-                <div class="panel-body" id="panel_carga" data-target="#panel_carga">
+                <div class="card-body" id="panel_carga">
                     @include('app.cargas.create.filtros')
                     <div class="row">
-                        <div class="col-12">
-                            @{{ escuela }}</div>
-                    </div>
-                    <div class="row">
                         <div class="col-md-12 table-responsive">
-                            <table class="table table-hover table-condensed table-bordered" id="table_teoria"
-                                   style="width: 100%; font-size: 11px">
+                            <table class="table table-hover table-sm table-bordered" id="table_teoria" style="width: 100%; font-size: 11px">
                                 <thead>
                                     <tr>
-                                        <th style="padding: 15px 10px;">N°</th>
-                                        <th style="padding: 15px 10px;">Curso</th>
-                                        <th style="padding: 15px 10px;">HT</th>
-                                        <th style="padding: 15px 10px;">HP</th>
-                                        <th style="padding: 15px 10px;">Cred.</th>
-                                        <th style="padding: 15px 10px;">Matri</th>
-                                        <th style="padding: 15px 10px;">Ingres.</th>
-                                        <th style="padding: 15px 10px;">T</th>
-                                        <th style="padding: 15px 10px;">Secciones (T)</th>
-                                        <th style="padding: 15px 10px;">I</th>
-                                        <th style="padding: 15px 10px;">Grupos (P)</th>
-                                        <th style="padding: 15px 10px;">P</th>
+                                        <th class="p-2">N°</th>
+                                        <th class="p-2">Curso</th>
+                                        <th class="p-2 text-center">HT</th>
+                                        <th class="p-2 text-center">HP</th>
+                                        <th class="p-2 text-center">Cred.</th>
+                                        <th class="p-2 text-center">Matri</th>
+                                        <th class="p-2 text-center">Ingres.</th>
+                                        <th class="p-2">T</th>
+                                        <th class="p-2">Secciones (T)</th>
+                                        <th class="p-2 text-center">I</th>
+                                        <th class="p-2">Grupos (P)</th>
+                                        <th class="p-2">P</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -57,379 +63,328 @@
         @include('app.cargas.create.modal_integrar_seccion')
     </div>
 @endsection
+
 @section('css')
-    <style>
-        td {
-            vertical-align: middle !important;
-        }
-
-        .label {
-            font-size: 12px !important;
-        }
-
-        .modal-backdrop {
-            z-index: 9999;
-        }
-
-        .modal-dialog {
-            z-index: 10000;
-        }
-
-        .modal {
-            text-align: center;
-            z-index: 9998;
-        }
-    </style>
     <link rel="stylesheet" href="{{ asset('css/plugins/select2.css') }}">
 @endsection
+
 @section('js')
     <script src="{{ asset('js/plugins/lodash.js') }}"></script>
     <script src="{{ asset('js/plugins/select2.js') }}"></script>
     <script>
-        new Vue({
-            el: "#app",
-            data: {
-                departamento: '{{ $departamento->id }}',
-                cursos: [],
-                docentes: [],
-                docentes_agregar: [],
-                docentes_agregar_grupo: [],
-                secciones_modificar: [],
-                grupos_modificar: [],
-                grupo_modificar: [],
-                seccion_modificar: {},
-                agregandoGrupoNuevo: false,
-                docente: {},
-                docente_actas: {},
-                escuela: '',
-                curso: {},
-                cursos_con_carga: false,
-                capacidad: 50,
-                modalSeccion: false,
-                secciones: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-                grupos: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-                seccion: {
-                    Trabajador: '',
-                    TrabajadorTeoria: '',
-                    Seccion: 1,
-                    Capacidad: 50,
-                    Dirigido: false
-                },
-                grupo: {
-                    Trabajador: '',
-                    Grupo: 1,
-                    Capacidad: 50
-                },
-                semestre: '{{ $semestre }}',
-                escuela_integrar: 25,
-                curso_seleccionado: {},
-                integrados: {
-                    cursos: [],
-                    disponibles: [],
-                    total_padre: 0
-                }
-            },
-            ready: function() {
+        (function() {
+            const token = document.head.querySelector('meta[name="csrf-token"]');
+            if (token) axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
+            axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
-                $("#panel_carga").niftyOverlay();
-                $("#modal_agregar_seccion").niftyOverlay();
-                $("#modal_modificar_seccion").niftyOverlay();
-                $("#modal_modificar_grupo").niftyOverlay();
-                $("#modal_integrar").niftyOverlay();
-
-                this.obtenerCursosDocentes();
-            },
-            methods: {
-                obtenerCursosDocentes: function() {
-                    $("#panel_carga").niftyOverlay('show');
-                    this.$http.get('/api/departamento/cargas/{{ $departamento->id }}/crear', {
-                        semestre: '{{ $semestre }}'
-                    }).then(function(response) {
-                        this.cursos = response.data.cursos;
-                        this.docentes = response.data.docentes;
-                        $("#panel_carga").niftyOverlay('hide');
-                        Vue.nextTick(function() {
-                            $('[data-toggle="tooltip"]').tooltip();
-                        });
-                    }).catch(function(response) {
-                        swal('Error', response.data.msg, 'error');
-                        $("#panel_carga").niftyOverlay('hide');
-                    });
-                },
-                /** Secciones **/
-                agregarSeccion: function(curso) {
-                    $("#agregar_seccion_modal").modal('show');
-                    let secciones = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-                    let diferencia = _.map(curso.secciones, function(seccion) {
-                        return parseInt(seccion.seccion);
-                    });
-                    this.secciones = _.difference(secciones, diferencia);
-                    this.seccion.Seccion = this.secciones[0];
-                    this.seccion.Capacidad = 40;
-                    this.curso = curso;
-                },
-                guardarSeccion: function() {
-                    $("#modal_agregar_seccion").niftyOverlay('show');
-                    this.$http.post('/api/departamento/cargas/{{ $departamento->id }}', {
-                        tipo: 'T',
-                        datos: this.seccion,
-                        curso_id: this.curso.id,
-                        semestre: this.semestre,
-                    }).then(function(response) {
-                        this.curso.secciones = response.data.secciones;
-
-                        $("#agregar_seccion_modal").modal('hide');
-                        $("#modal_agregar_seccion").niftyOverlay('hide');
-                    }).catch(function(response) {
-                        $("#modal_agregar_seccion").niftyOverlay('hide');
-                        swal('Error', 'No se pudo guardar', 'error');
-                    });
-                },
-                modificarSeccion: function(seccion, curso) {
-                    
-                    this.$http.get('/api/departamento/cargas/' + seccion.curso_programado_id + '/editar', {
-                        tipo: 'T'
-                    }).then(function(response) {
-                        this.seccion = seccion;
-                        this.seccion_modificar = seccion;
-                        this.secciones_modificar = curso.secciones;
-                        this.curso = curso;
-
-                        this.seccion.Trabajador = response.data.seccion.Trabajador;
-                        this.seccion.TrabajadorTeoria = response.data.seccion.TrabajadorTeoria;
-                        this.seccion.Seccion = response.data.seccion.Seccion;
-                        this.seccion.Capacidad = response.data.seccion.Capacidad;
-                        this.seccion.Dirigido = response.data.seccion.Dirigido;
-
-                        this.secciones = response.data.secciones;
-
-                        $("#modificar_seccion_modal").modal('show');
-                    });
-                },
-                actualizarSeccion: function() {
-                    $("#modal_modificar_seccion").niftyOverlay('show');
-                    this.$http.patch('/api/departamento/cargas/' + this.seccion_modificar.curso_programado_id, {
-                        tipo: 'T',
-                        datos: this.seccion,
-                        semestre: this.semestre
-                    }).then(function(response) {
-                        this.curso.secciones = response.data.secciones;
-                        $("#modificar_seccion_modal").modal('hide');
-                        $("#modal_modificar_seccion").niftyOverlay('hide');
-                    }).catch(function(response) {
-                        $("#modal_modificar_seccion").niftyOverlay('hide');
-                        //console.log(response);
-                        swal('Error', response.data.mensaje, 'error');
-                    });
-                },
-                eliminarSeccion: function() {
-                    console.log(this.seccion_modificar);
-                    $("#modal_modificar_seccion").niftyOverlay('show');
-                    this.$http.delete('/api/departamento/cargas/' + this.seccion_modificar.curso_programado_id, {
-                        tipo: 'T'
-                    }).then(function(response) {
-                        this.secciones_modificar.$remove(this.seccion_modificar);
-                        $("#modificar_seccion_modal").modal('hide');
-                        $("#modal_modificar_seccion").niftyOverlay('hide');
-                        swal('Completado', response.data.msg, 'success');
-                    }).catch(function(response) {
-                        $("#modal_modificar_seccion").niftyOverlay('hide');
-                        swal('Error', response.data.mensaje, 'error');
-                    });
-                },
-                /** Fin Secciones **/
-                /** Grupos **/
-                agregarGrupo: function(seccion, curso) {
-                    $("#agregar_grupo_modal").modal('show');
-                    let grupos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-                    let diferencia = _.map(seccion.grupos, function(curso) {
-                        return parseInt(curso.grupo);
-                    });
-                    this.grupos = _.difference(grupos, diferencia);
-                    this.grupo.Grupo = this.grupos[0];
-                    this.grupo.Seccion = seccion.seccion;
-                    this.grupo.Capacidad = 40;
-                    this.curso = curso;
-                },
-                guardarGrupo: function() {
-                    $("#modal_agregar_grupo").niftyOverlay('show');
-                    this.$http.post('/api/departamento/cargas/{{ $departamento->id }}', {
-                        tipo: 'P',
-                        datos: this.grupo,
-                        curso_id: this.curso.id,
-                        semestre: this.semestre
-                    }).then(function(response) {
-                        this.curso.secciones = response.data.secciones;
-                        $("#agregar_grupo_modal").modal('hide');
-                        $("#modal_agregar_grupo").niftyOverlay('hide');
-                    }).catch(function(response) {
-                        $("#modal_agregar_grupo").niftyOverlay('hide');
-                        swal('Error', 'No se pudo guardar', 'error');
-                    });
-                },
-                modificarGrupo: function(grupo, seccion, curso) {
-                    this.$http.get('/api/departamento/cargas/' + grupo.curso_programado_grupo_id + '/editar', {
-                        tipo: 'P'
-                    }).then(function(response) {
-                        this.grupo_modificar = grupo;
-                        this.grupos_modificar = seccion.grupos;
-                        this.curso = curso;
-
-                        this.grupo = response.data.grupo;
-                        this.grupos = response.data.grupos;
-                        $("#modificar_grupo_modal").modal('show');
-                    });
-                },
-
-                actualizarSeccion: function() {
-                    $("#modal_modificar_seccion").niftyOverlay('show');
-                    this.$http.patch('/api/departamento/cargas/' + this.seccion_modificar.curso_programado_id, {
-                        tipo: 'T',
-                        datos: this.seccion,
-                        semestre: this.semestre
-                    }).then(function(response) {
-                        this.curso.secciones = response.data.secciones;
-                        $("#modificar_seccion_modal").modal('hide');
-                        $("#modal_modificar_seccion").niftyOverlay('hide');
-                    }).catch(function(response) {
-                        $("#modal_modificar_seccion").niftyOverlay('hide');
-                        swal('Error', response.data.mensaje, 'error');
-                    });
-                },
-                actualizarGrupo: function() {
-                    $("#modal_modificar_grupo").niftyOverlay('show');
-                    this.$http.patch('/api/departamento/cargas/' + this.grupo_modificar.curso_programado_grupo_id, {
-                        tipo: 'P',
-                        datos: this.grupo,
-                        semestre: this.semestre
-                    }).then(function(response) {
-                        this.curso.secciones = response.data.secciones;
-                        $("#modificar_grupo_modal").modal('hide');
-                        $("#modal_modificar_grupo").niftyOverlay('hide');
-                    }).catch(function(response) {
-                        $("#modal_modificar_grupo").niftyOverlay('hide');
-                        swal('Error', response.data.mensaje, 'error');
-                    });
-                },
-                eliminarGrupo: function() {
-                    $("#modal_modificar_grupo").niftyOverlay('show');
-                    this.$http.delete('/api/departamento/cargas/' + this.grupo_modificar.curso_programado_grupo_id, {
-                        tipo: 'P'
-                    }).then(function(response) {
-                        this.grupos_modificar.$remove(this.grupo_modificar);
-                        $("#modificar_grupo_modal").modal('hide');
-                        $("#modal_modificar_grupo").niftyOverlay('hide');
-                        swal('Completado', response.data.msg, 'success');
-                    }).catch(function(response) {
-                        $("#modal_modificar_grupo").niftyOverlay('hide');
-                        swal('Error', response.data.mensaje, 'error');
-                    });
-                },
-                /** Fin Grupos **/
-                /** Integraciones **/
-                integrarSeccion: function(seccion, curso, mostrar) {
-               // console.log(seccion);
-                    this.$http.get('/api/departamento/cargas/integrar/' + seccion.curso_programado_id, {
-                        tipo: 'T'
-                    }).then(function(response) {
-                        this.seccion = seccion;
-                        this.curso_seleccionado = curso;
-                        this.integrados.cursos = response.data.integrados;
-                        this.integrados.total_padre = response.data.carga.alumnos_count;
-                        if (mostrar) {
-                            $("#modal_integrar_seccion").modal('show');
-                        }
-                    });
-                },
-                seleccionarEscuelaIntegrar: function(seccion) {
-                    $("#modal_integrar").niftyOverlay('show');
-                    this.$http.get('/api/departamento/cargas/integrar/' + seccion.curso_programado_id + '/escuelas', {
-                        escuela: this.escuela_integrar
-                    }).then(function(response) {
-                        $("#modal_integrar").niftyOverlay('hide');
-                        this.integrados.disponibles = response.data.para_integrar;
-                    }).catch(function(response) {
-                        $("#modal_integrar").niftyOverlay('hide');
-                        swal('Error', 'Compruebe su conexiÃ³n a internet', 'error');
-                    });
-                },
-                agregarIntegracion: function(curso, seccion) {
-                    var self = this;
-                    $("#modal_integrar").niftyOverlay('show');
-                    this.$http.post('/api/departamento/cargas/integrar/' + seccion.curso_programado_id, {
-                        curso: curso
-                    }).then(function(response) {
-                        $("#modal_integrar").niftyOverlay('hide');
-                        Vue.nextTick(function() {
-                            self.integrarSeccion(seccion, curso, false);
-                            self.seleccionarEscuelaIntegrar(seccion);
-                        });
-                        if (response.data.mensaje) {
-                            self.notify('info', '', response.data.mensaje);
-                        }
-                    }).catch(function(response) {
-                        $("#modal_integrar").niftyOverlay('hide');
-                        swal('Error', 'Compruebe su conexión a internet', 'error');
-                    });
-                },
-                eliminarIntegracion: function(integrado, seccion) {
-                    var self = this;
-                    $("#modal_integrar").niftyOverlay('show');
-                    this.$http.delete('/api/departamento/cargas/integrar/' + integrado.integracion_id).then(function(response) {
-                        $("#modal_integrar").niftyOverlay('hide');
-                        Vue.nextTick(function() {
-                            self.integrarSeccion(seccion, integrado, false);
-                            self.seleccionarEscuelaIntegrar(seccion);
-                        });
-                        if (response.data.mensaje) {
-                            self.notify('info', '', response.data.mensaje);
-                        }
-                    }).catch(function(response) {
-                        $("#modal_integrar").niftyOverlay('hide');
-                        swal('Error', 'Compruebe su conexiÃ³n a internet', 'error');
-                    });
-                },
-                convertirEntero: function(numero) {
-                    return parseInt(numero);
-                },
-                obtenerLongitud: function(curso) {
-                    var cont = 0;
-                    for (var i in curso.secciones) {
-                        var seccion = curso.secciones[i];
-                        for (var j in seccion.grupos) {
-                            cont++;
-                        }
-                    }
-                    return cont == 0 ? 1 : cont;
-                },
-                random: function() {
-                    return Math.floor(Math.random() * 200);
-                },
-                es_madre: function() {
-                    let ran = this.random();
-                    return ran === 1;
-                },
-            },
-            computed: {
-                ruta_imprimir: function() {
-                    var ruta = $("#route-imprimir").val();
-                    if (this.cursos_con_carga) {
-                        ruta = ruta + "&con_alumnos=1";
-                    }
-                    ruta = ruta + "&escuela_id=" + this.escuela;
-                    return ruta;
-                }
-            },
-            watch: {
-                cursos: {
-                    handler: function() {
-                        Vue.nextTick(function() {
-                            $('[data-toggle="tooltip"]').tooltip();
-                        });
-                    },
-                    deep: true
+            function modalShow(id) {
+                const el = document.getElementById(id);
+                if (el && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                    bootstrap.Modal.getOrCreateInstance(el).show();
                 }
             }
-        });
+            function modalHide(id) {
+                const el = document.getElementById(id);
+                if (el && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                    const inst = bootstrap.Modal.getInstance(el);
+                    if (inst) inst.hide();
+                }
+            }
+
+            Vue.createApp({
+                data() {
+                    return {
+                        departamento: '{{ $departamento->id }}',
+                        cursos: [],
+                        docentes: [],
+                        docentes_agregar: [],
+                        docentes_agregar_grupo: [],
+                        secciones_modificar: [],
+                        grupos_modificar: [],
+                        grupo_modificar: [],
+                        seccion_modificar: {},
+                        agregandoGrupoNuevo: false,
+                        docente: {},
+                        docente_actas: {},
+                        escuela: '',
+                        curso: {},
+                        cursos_con_carga: false,
+                        capacidad: 50,
+                        modalSeccion: false,
+                        secciones: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+                        grupos: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+                        seccion: {
+                            Trabajador: '',
+                            TrabajadorTeoria: '',
+                            Seccion: 1,
+                            Capacidad: 50,
+                            Dirigido: false
+                        },
+                        grupo: {
+                            Trabajador: '',
+                            Grupo: 1,
+                            Capacidad: 50
+                        },
+                        semestre: '{{ $semestre }}',
+                        escuela_integrar: 25,
+                        curso_seleccionado: {},
+                        integrados: { cursos: [], disponibles: [], total_padre: 0 }
+                    };
+                },
+                mounted() {
+                    this.obtenerCursosDocentes();
+                },
+                methods: {
+                    obtenerCursosDocentes() {
+                        const vm = this;
+                        axios.get('/api/departamento/cargas/{{ $departamento->id }}/crear', { params: { semestre: this.semestre } })
+                            .then(function(response) {
+                                vm.cursos = response.data.cursos;
+                                vm.docentes = response.data.docentes;
+                                vm.$nextTick(function() {
+                                    if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+                                        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(node) {
+                                            new bootstrap.Tooltip(node);
+                                        });
+                                    }
+                                });
+                            })
+                            .catch(function(response) {
+                                if (typeof swal !== 'undefined') swal('Error', response.data && response.data.msg ? response.data.msg : 'Error', 'error');
+                            });
+                    },
+                    agregarSeccion(curso) {
+                        const secciones = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+                        const diferencia = (curso.secciones || []).map(function(s) { return parseInt(s.seccion, 10); });
+                        this.secciones = _.difference(secciones, diferencia);
+                        this.seccion.Seccion = this.secciones[0] || 1;
+                        this.seccion.Capacidad = 40;
+                        this.curso = curso;
+                        modalShow('agregar_seccion_modal');
+                    },
+                    guardarSeccion() {
+                        const vm = this;
+                        axios.post('/api/departamento/cargas/{{ $departamento->id }}', {
+                            tipo: 'T',
+                            datos: this.seccion,
+                            curso_id: this.curso.id,
+                            semestre: this.semestre
+                        }).then(function(response) {
+                            vm.curso.secciones = response.data.secciones;
+                            modalHide('agregar_seccion_modal');
+                        }).catch(function(response) {
+                            if (typeof swal !== 'undefined') swal('Error', 'No se pudo guardar', 'error');
+                        });
+                    },
+                    modificarSeccion(seccion, curso) {
+                        const vm = this;
+                        axios.get('/api/departamento/cargas/' + seccion.curso_programado_id + '/editar', { params: { tipo: 'T' } })
+                            .then(function(response) {
+                                vm.seccion = seccion;
+                                vm.seccion_modificar = seccion;
+                                vm.secciones_modificar = curso.secciones;
+                                vm.curso = curso;
+                                vm.seccion.Trabajador = response.data.seccion.Trabajador;
+                                vm.seccion.TrabajadorTeoria = response.data.seccion.TrabajadorTeoria;
+                                vm.seccion.Seccion = response.data.seccion.Seccion;
+                                vm.seccion.Capacidad = response.data.seccion.Capacidad;
+                                vm.seccion.Dirigido = response.data.seccion.Dirigido;
+                                vm.secciones = response.data.secciones;
+                                modalShow('modificar_seccion_modal');
+                            });
+                    },
+                    actualizarSeccion() {
+                        const vm = this;
+                        axios.patch('/api/departamento/cargas/' + this.seccion_modificar.curso_programado_id, {
+                            tipo: 'T',
+                            datos: this.seccion,
+                            semestre: this.semestre
+                        }).then(function(response) {
+                            vm.curso.secciones = response.data.secciones;
+                            modalHide('modificar_seccion_modal');
+                        }).catch(function(response) {
+                            if (typeof swal !== 'undefined') swal('Error', response.data && response.data.mensaje ? response.data.mensaje : 'Error', 'error');
+                        });
+                    },
+                    eliminarSeccion() {
+                        const vm = this;
+                        axios.delete('/api/departamento/cargas/' + this.seccion_modificar.curso_programado_id, { params: { tipo: 'T' } })
+                            .then(function(response) {
+                                const idx = vm.secciones_modificar.indexOf(vm.seccion_modificar);
+                                if (idx !== -1) vm.secciones_modificar.splice(idx, 1);
+                                modalHide('modificar_seccion_modal');
+                                if (typeof swal !== 'undefined') swal('Completado', response.data.msg, 'success');
+                            })
+                            .catch(function(response) {
+                                if (typeof swal !== 'undefined') swal('Error', response.data && response.data.mensaje ? response.data.mensaje : 'Error', 'error');
+                            });
+                    },
+                    agregarGrupo(seccion, curso) {
+                        const grupos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+                        const diferencia = (seccion.grupos || []).map(function(g) { return parseInt(g.grupo, 10); });
+                        this.grupos = _.difference(grupos, diferencia);
+                        this.grupo.Grupo = this.grupos[0] || 1;
+                        this.grupo.Seccion = seccion.seccion;
+                        this.grupo.Capacidad = 40;
+                        this.curso = curso;
+                        modalShow('agregar_grupo_modal');
+                    },
+                    guardarGrupo() {
+                        const vm = this;
+                        axios.post('/api/departamento/cargas/{{ $departamento->id }}', {
+                            tipo: 'P',
+                            datos: this.grupo,
+                            curso_id: this.curso.id,
+                            semestre: this.semestre
+                        }).then(function(response) {
+                            vm.curso.secciones = response.data.secciones;
+                            modalHide('agregar_grupo_modal');
+                        }).catch(function(response) {
+                            if (typeof swal !== 'undefined') swal('Error', 'No se pudo guardar', 'error');
+                        });
+                    },
+                    modificarGrupo(grupo, seccion, curso) {
+                        const vm = this;
+                        axios.get('/api/departamento/cargas/' + grupo.curso_programado_grupo_id + '/editar', { params: { tipo: 'P' } })
+                            .then(function(response) {
+                                vm.grupo_modificar = grupo;
+                                vm.grupos_modificar = seccion.grupos;
+                                vm.curso = curso;
+                                vm.grupo = response.data.grupo;
+                                vm.grupos = response.data.grupos;
+                                modalShow('modificar_grupo_modal');
+                            });
+                    },
+                    actualizarGrupo() {
+                        const vm = this;
+                        axios.patch('/api/departamento/cargas/' + this.grupo_modificar.curso_programado_grupo_id, {
+                            tipo: 'P',
+                            datos: this.grupo,
+                            semestre: this.semestre
+                        }).then(function(response) {
+                            vm.curso.secciones = response.data.secciones;
+                            modalHide('modificar_grupo_modal');
+                        }).catch(function(response) {
+                            if (typeof swal !== 'undefined') swal('Error', response.data && response.data.mensaje ? response.data.mensaje : 'Error', 'error');
+                        });
+                    },
+                    eliminarGrupo() {
+                        const vm = this;
+                        axios.delete('/api/departamento/cargas/' + this.grupo_modificar.curso_programado_grupo_id, { params: { tipo: 'P' } })
+                            .then(function(response) {
+                                const idx = vm.grupos_modificar.indexOf(vm.grupo_modificar);
+                                if (idx !== -1) vm.grupos_modificar.splice(idx, 1);
+                                modalHide('modificar_grupo_modal');
+                                if (typeof swal !== 'undefined') swal('Completado', response.data.msg, 'success');
+                            })
+                            .catch(function(response) {
+                                if (typeof swal !== 'undefined') swal('Error', response.data && response.data.mensaje ? response.data.mensaje : 'Error', 'error');
+                            });
+                    },
+                    integrarSeccion(seccion, curso, mostrar) {
+                        const vm = this;
+                        axios.get('/api/departamento/cargas/integrar/' + seccion.curso_programado_id, { params: { tipo: 'T' } })
+                            .then(function(response) {
+                                vm.seccion = seccion;
+                                vm.curso_seleccionado = curso;
+                                vm.integrados.cursos = response.data.integrados;
+                                vm.integrados.total_padre = response.data.carga && response.data.carga.alumnos_count ? response.data.carga.alumnos_count : 0;
+                                if (mostrar) modalShow('modal_integrar_seccion');
+                            });
+                    },
+                    seleccionarEscuelaIntegrar(seccion) {
+                        const vm = this;
+                        axios.get('/api/departamento/cargas/integrar/' + seccion.curso_programado_id + '/escuelas', { params: { escuela: this.escuela_integrar } })
+                            .then(function(response) {
+                                vm.integrados.disponibles = response.data.para_integrar;
+                            })
+                            .catch(function(response) {
+                                if (typeof swal !== 'undefined') swal('Error', 'Compruebe su conexión a internet', 'error');
+                            });
+                    },
+                    agregarIntegracion(curso, seccion) {
+                        const vm = this;
+                        axios.post('/api/departamento/cargas/integrar/' + seccion.curso_programado_id, { curso: curso })
+                            .then(function(response) {
+                                vm.$nextTick(function() {
+                                    vm.integrarSeccion(seccion, curso, false);
+                                    vm.seleccionarEscuelaIntegrar(seccion);
+                                });
+                                if (response.data.mensaje && typeof vm.notify === 'function') vm.notify('info', '', response.data.mensaje);
+                            })
+                            .catch(function(response) {
+                                if (typeof swal !== 'undefined') swal('Error', 'Compruebe su conexión a internet', 'error');
+                            });
+                    },
+                    eliminarIntegracion(integrado, seccion) {
+                        const vm = this;
+                        axios.delete('/api/departamento/cargas/integrar/' + integrado.integracion_id)
+                            .then(function(response) {
+                                vm.$nextTick(function() {
+                                    vm.integrarSeccion(seccion, integrado, false);
+                                    vm.seleccionarEscuelaIntegrar(seccion);
+                                });
+                                if (response.data.mensaje && typeof vm.notify === 'function') vm.notify('info', '', response.data.mensaje);
+                            })
+                            .catch(function(response) {
+                                if (typeof swal !== 'undefined') swal('Error', 'Compruebe su conexión a internet', 'error');
+                            });
+                    },
+                    convertirEntero(numero) {
+                        return parseInt(numero, 10);
+                    },
+                    obtenerLongitud(curso) {
+                        let cont = 0;
+                        for (let i in (curso.secciones || [])) {
+                            const g = (curso.secciones[i].grupos || []).length;
+                            cont += g || 1;
+                        }
+                        return cont === 0 ? 1 : cont;
+                    },
+                    random() {
+                        return Math.floor(Math.random() * 200);
+                    },
+                    es_madre() {
+                        return this.random() === 1;
+                    }
+                },
+                computed: {
+                    cursosFiltrados() {
+                        if (!this.escuela) return this.cursos;
+                        return this.cursos.filter(function(c) {
+                            const id = (c.escuela && c.escuela.id) || c.escuela_id || '';
+                            return String(id) === String(this.escuela);
+                        }.bind(this));
+                    },
+                    ruta_imprimir() {
+                        const el = document.getElementById('route-imprimir');
+                        let ruta = el ? el.value : '';
+                        if (this.cursos_con_carga) ruta += '&con_alumnos=1';
+                        ruta += '&escuela_id=' + (this.escuela || '');
+                        return ruta;
+                    }
+                },
+                watch: {
+                    cursos: {
+                        handler() {
+                            const vm = this;
+                            this.$nextTick(function() {
+                                if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+                                    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(node) {
+                                        new bootstrap.Tooltip(node);
+                                    });
+                                }
+                            });
+                        },
+                        deep: true
+                    }
+                }
+            }).mount('#app');
+        })();
     </script>
+    <style>
+        .modal-backdrop {
+            z-index: 98;
+        }
+    </style>   
 @endsection

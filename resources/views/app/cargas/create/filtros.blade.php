@@ -1,60 +1,43 @@
-<div class="row">
+<div class="row g-2 align-items-end mb-3">
     <div class="col-md-4">
-        <div class="form-group">
-            <label for="escuela" class="control-label text-bold">Cambiar departamento
-                académico</label>
-            <select v-model="departamento" id="departamento" class="form-control">
-                @foreach (user()->departamentos()->orderBy('nombre')->get() as $dep)
-                    <option value="{{ $dep->id }}">{{ $dep->nombre }}</option>
-                @endforeach
-            </select>
-        </div>
+        <label for="departamento" class="form-label fw-bold">Cambiar departamento académico</label>
+        <select v-model="departamento" id="departamento" class="form-select">
+            @foreach (user()->departamentos()->orderBy('nombre')->get() as $dep)
+                <option value="{{ $dep->id }}">{{ $dep->nombre }}</option>
+            @endforeach
+        </select>
     </div>
     <div class="col-md-4">
-        <label class="control-label text-bold">&nbsp;</label><br>
-
-        <a type="submit"
-           :href="'/departamento/cargas/' + departamento + '/crear?semestre={{ $semestre }}'"
-           class="btn btn-bordered-primary btn-hover-primary btn-rounded">
-            <i class="ti-check"> </i> Seleccionar
+        <a :href="'/departamento/cargas/' + departamento + '/crear?semestre={{ $semestre }}'" class="btn btn-primary">
+            <i class="ti-check"></i> Seleccionar
         </a>
     </div>
 </div>
 <hr>
-<div class="row">
+<div class="row g-2 align-items-end mb-3">
     <div class="col-md-4">
-        <div class="form-group">
-            <label for="escuela" class="control-label text-bold">Escuela</label>
-            <select v-model="escuela" id="escuela" class="form-control" name="escuela_id">
-                <option value="" selected>Todas las escuelas</option>
-                @foreach ($escuelas as $escuela)
-                    <option value="{{ $escuela->escuela_id }}">{{ $escuela->nombre }}</option>
-                @endforeach
-            </select>
-        </div>
+        <label for="escuela" class="form-label fw-bold">Escuela</label>
+        <select v-model="escuela" id="escuela" class="form-select" name="escuela_id">
+            <option value="" selected>Todas las escuelas</option>
+            @foreach ($escuelas as $esc)
+                <option value="{{ $esc->escuela_id }}">{{ $esc->nombre }}</option>
+            @endforeach
+        </select>
     </div>
     <div class="col-md-4">
-        <label class="control-label text-bold">Filtro de docentes:</label>
-
-        <div class="checkbox">
-            <input id="cursos_con_carga" class="magic-checkbox" type="checkbox"
-                   v-model="cursos_con_carga">
-            <label for="cursos_con_carga">Ver solo los cursos con alumnos</label>
+        <div class="form-check">
+            <input id="cursos_con_carga" class="form-check-input" type="checkbox" v-model="cursos_con_carga">
+            <label class="form-check-label fw-bold" for="cursos_con_carga">Ver solo los cursos con alumnos</label>
         </div>
     </div>
     <div class="col-md-2">
-        <label>&nbsp;</label><br>
-        <a :href="ruta_imprimir"
-           target="_blank"
-           class="btn btn-primary btn-labeled fa fa-print">
-            Imprimir
+        <a :href="ruta_imprimir" target="_blank" class="btn btn-primary btn-sm">
+            <i class="pli-printer"></i> Imprimir
         </a>
     </div>
     <div class="col-md-2">
-        <label>&nbsp;</label><br>
-        <button @click="obtenerCursosDocentes()"
-                class="btn btn-primary btn-labeled fa fa-refresh">
-            Recargar
+        <button type="button" class="btn btn-outline-primary btn-sm" @click="obtenerCursosDocentes">
+            <i class="pli-refresh"></i> Recargar
         </button>
     </div>
 </div>

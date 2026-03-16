@@ -38,7 +38,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $casts = [
-        'id' => 'string',
+        'id' => 'integer',
         'nivel' => 'integer',
         'puede_llenar_carga' => 'boolean',
         'puede_llenar_horarios' => 'boolean',

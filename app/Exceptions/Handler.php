@@ -68,7 +68,14 @@ class Handler extends ExceptionHandler
         }
 
 */
-
+if ($e instanceof AuthorizationException) {
+    if ($request->ajax() || $request->wantsJson()) {
+        return response()->json([
+            'error' => 'No autorizado',
+            'message' => $e->getMessage()
+        ], 403);
+    }
+}
         //  if (config('app')['debug']) {
         return parent::render($request, $e);
         //  }

@@ -12,8 +12,8 @@
                     <div class="panel panel-bordered-primary">
                         <div class="panel-heading">
                             <div class="panel-control">
-                                <button @click="toggleMostrar()" class="btn btn-default btn-labeled fa fa-search">
-                                Mostrar</button>
+                                <button @click="toggleMostrar()" class="btn btn-default btn-labeled">
+                                <i class="pli-data-search"></i> Mostrar</button>
                                 <span v-if="mostrar_horarios" class="label label-success">Viendo horarios</span>
                                 <span v-if="!mostrar_horarios" class="label label-danger">Horarios ocultos</span>
                             </div>
@@ -102,13 +102,13 @@
                                                       v-if="horario.horario_ambiente[index].lunes != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].lunes.substring(7)">Ocupado</span>
                                             </div>
-                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                            <button class="add-tooltip btn btn-primary btn-icon"
                                                     v-on:click="programaHora(horario, cuerpo.numeroloco)"
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].lunes == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].lunes == '#FFFFFF'
                                             && cuerpo.lunes.substring(7) == ''"
-                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco))">
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco))"><i class="pli-add"></i>
                                             </button>
                                             <div v-if="horario.horario_nuevos.length>0">
                                                 <span class="label label-mint" v-if="horario.horario_nuevos[index] ==  1">ASDASD</span>
@@ -125,12 +125,12 @@
                                                       v-if="horario.horario_ambiente[index].martes != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].martes.substring(7)">Ocupado</span>
                                             </div>
-                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                            <button class="add-tooltip btn btn-primary btn-icon"
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].martes == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].martes == '#FFFFFF'
                                             && cuerpo.martes.substring(7) == ''"
-                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 15)">
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 15)"><i class="pli-add"></i>
                                             </button>
 
                                         </td>
@@ -145,12 +145,12 @@
                                                       v-if="horario.horario_ambiente[index].miercoles != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].miercoles.substring(7)">Ocupado</span>
                                             </div>
-                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                            <button class="add-tooltip btn btn-primary btn-icon"
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].miercoles == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].miercoles == '#FFFFFF'
                                             && cuerpo.miercoles.substring(7) == ''"
-                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 30)">
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 30)"><i class="pli-add"></i>
                                             </button>
                                         </td>
                                         <td width="12.5%" class="text-center"
@@ -164,12 +164,12 @@
                                                       v-if="horario.horario_ambiente[index].jueves != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].jueves.substring(7)">Ocupado</span>
                                             </div>
-                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                            <button class="add-tooltip btn btn-primary btn-icon"
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].jueves == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].jueves == '#FFFFFF'
                                             && cuerpo.jueves.substring(7) == ''"
-                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 45)"></button>
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 45)"><i class="pli-add"></i></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.viernes.substring(0,7)">@{{cuerpo.viernes.substring(7) }}
@@ -182,12 +182,12 @@
                                                       v-if="horario.horario_ambiente[index].viernes != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].viernes.substring(7)">Ocupado</span>
                                             </div>
-                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                            <button class="add-tooltip btn btn-primary btn-icon"
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].viernes == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].viernes == '#FFFFFF'
                                             && cuerpo.viernes.substring(7) == ''"
-                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 60)"></button>
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 60)"><i class="pli-add"></i></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.sabado.substring(0,7)">@{{cuerpo.sabado.substring(7) }}
@@ -200,12 +200,12 @@
                                                       v-if="horario.horario_ambiente[index].sabado != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].sabado.substring(7)">Ocupado</span>
                                             </div>
-                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                            <button class="add-tooltip btn btn-primary btn-icon"
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].sabado == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].sabado == '#FFFFFF'
                                             && cuerpo.sabado.substring(7) == ''"
-                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 75)"></button>
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 75)"><i class="pli-add"></i></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.domingo.substring(0,7)">@{{cuerpo.domingo.substring(7) }}
@@ -218,12 +218,12 @@
                                                       v-if="horario.horario_ambiente[index].domingo != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].domingo.substring(7)">Ocupado</span>
                                             </div>
-                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                            <button class="add-tooltip btn btn-primary btn-icon"
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].domingo == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].domingo == '#FFFFFF'
                                             && cuerpo.domingo.substring(7) == ''"
-                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 90)"></button>
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 90)"><i class="pli-add"></i></button>
                                         </td>
                                     </tr>
                                     </tbody>

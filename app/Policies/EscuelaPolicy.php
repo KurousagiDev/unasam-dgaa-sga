@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Escuela;
 use App\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
+use Symfony\Component\HttpFoundation\Response;
 
 class EscuelaPolicy
 {
@@ -192,7 +193,7 @@ class EscuelaPolicy
             $semestre = config('settings.semestre');
         }
         if ($semestre !== semestre_actual() && $semestre !== semestre_adelanto()) {
-            return abort(403, 'Es de otro semestre');
+            return false;
         }
         if (guard() === 'admin') {
             $no_validado = $escuela->validaciones_curso_semestre()->where('semestre_id', $semestre)->get()->isEmpty();

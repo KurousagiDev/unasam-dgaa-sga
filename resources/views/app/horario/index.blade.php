@@ -1,198 +1,170 @@
-@extends('layout.principal')
+@extends('layouts.nifty3.app')
 
-{{--Titulo--}}
-@section('pagetitle','Programación de horarios - ' . $escuela->nombre)
+@section('pagetitle', 'Programación de horarios - ' . $escuela->nombre)
 
-{{--Contenido--}}
+@section('breadcrumb')
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ url('/escuela') }}" class="text-decoration-none">{{ $escuela->nombre }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Programación de horarios</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Programación de horarios</h1>
+    <p class="lead">{{ $escuela->nombre }} — Semestre {{ $semestre }}</p>
+@endsection
+
 @section('content')
-    <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-bordered-primary" id="app">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Proceso de elaboración de los horarios
-                        <small>{{$escuela->nombre}}</small>
-                        <input type="hidden" id="semestres" value="{{$semestres}}">
-                        <input type="hidden" id="semestre" value="{{$semestre}}">
-                    </h3>
+    <div class="row" id="app">
+        <div class="col-12">
+            <input type="hidden" id="semestres" value="{{ $semestres }}">
+            <input type="hidden" id="semestre_hidden" value="{{ $semestre }}">
+            <div class="card border">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Proceso de elaboración de los horarios — {{ $escuela->nombre }}</h5>
                 </div>
-                <div class="collapse-in panel-overlay-wrap">
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <h4>Semestre</h4>
-                                <select v-model="semestre" id="semestre" class="form-control">
-                                    <option :value="semestre.Semestre"
-                                            v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
-                                </select>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="semestre" class="form-label fw-bold">Semestre</label>
+                            <select v-model="semestre" id="semestre" class="form-select">
+                                <option :value="s.Semestre" v-for="s in semestres" :key="s.Semestre">@{{ s.Semestre }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    @unless(user()->esConsultas())
+                        <div class="row mb-3">
+                            <h5 class="fw-bold">Programación de horarios</h5>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <h6 class="fw-bold">Programar los horarios</h6>
+                                <p class="text-muted small mb-0">
+                                    Para comenzar con el proceso de programación de horarios, haga click en el siguiente botón.
+                                    En este módulo podrá comenzar a seleccionar sus cursos y ambientes, y realizar su programación de horarios.
+                                </p>
+                            </div>
+                            @if(user()->administrador())
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold">Generar digitalmente los horarios</h6>
+                                    <p class="text-muted small mb-0">
+                                        O puede generar digitalmente sus horarios, el sistema buscará la mejor distribución respetando las reglas de la directiva de implementación del semestre.
+                                        Este horario opcional <strong>es una propuesta</strong> que usted podrá modificar o aceptar según sea su preferencia.
+                                    </p>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6 text-center">
+                                <a :href="'/escuela/{{ $escuela->id }}/horario/' + semestre + '/edit'" target="_blank" class="btn btn-primary">
+                                    Programar horarios
+                                </a>
+                            </div>
+                            @if(user()->administrador())
+                                <div class="col-md-6 text-center">
+                                    <a href="{{ url('/escuela/' . $escuela->id . '/generador') }}" target="_blank" class="btn btn-outline-primary">
+                                        Generar horarios digitalmente
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
+                        <hr>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h5 class="fw-bold">Validación de horarios</h5>
+                                <p class="text-muted small mb-2">
+                                    Una vez haya completado con la programación de horarios, debe validar las inconsistencias, cruces de horarios y distribución semanal de los horarios de su escuela.
+                                    Para realizar este proceso, haga click en el botón Validar Horarios a continuación.
+                                </p>
                             </div>
                         </div>
-                        @unless(user()->esConsultas())
-                            <div class="row">
-                                <h4>Programación de horarios</h4>
+                        <div class="row mb-3">
+                            <div class="col-md-4 offset-md-1 text-center">
+                                <a :href="'/escuela/{{ $escuela->id }}/validacion_horario'" target="_blank" class="btn btn-primary w-100">
+                                    Validar horarios
+                                </a>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <h5>Programar los horarios</h5>
-
-                                    <p>
-                                        Para comenzar con el proceso de programación de horarios, haga click en el
-                                        siguiente
-                                        botón. En este módulo podrá comenzar a seleccionar sus cursos y ambientes, y
-                                        realizar
-                                        su programación de horarios.</p>
-
-                                </div>
-                                @if(user()->administrador())
-                                    <div class="col-md-6">
-                                        <h5>Generar digitalmente los horarios</h5>
-
-                                        <p>O puede generar digitalmente sus horarios, el sistema buscará la mejor
-                                            distribución
-                                            respetando las reglas de la directiva de implementación del semestre. Este
-                                            horario
-                                            opcional <b>es una propuesta</b> que usted podrá modificar o aceptar según
-                                            sea
-                                            su
-                                            preferencia.</p>
-
-                                    </div>
-                                @endif
+                        </div>
+                        <hr>
+                    @endunless
+                    @if(user()->administrador())
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h5 class="fw-bold">Inconsistencias de horarios</h5>
+                                <p class="text-muted small mb-2">Aquí puede ver las inconsistencias que se han presentado en la generación de sus horarios.</p>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6 text-center">
-                                    <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/edit'"
-                                       target="_blank"
-                                       class="btn btn-hover-primary btn-bordered-primary btn-rounded">
-                                        PROGRAMAR HORARIOS
-                                    </a>
-                                </div>
-                                @if(user()->administrador())
-                                    <div class="col-md-6 text-center">
-                                        <a :href="'/escuela/{{$escuela->id}}/generador'"
-                                           target="_blank"
-                                           class="btn btn-hover-primary btn-bordered-primary btn-rounded">
-                                            GENERAR HORARIOS DIGITALMENTE
-                                        </a>
-                                    </div>
-                                @endif
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-4 offset-md-1 text-center">
+                                <a :href="'/escuela/{{ $escuela->id }}/horario/inconsistencias'" target="_blank" class="btn btn-outline-primary w-100">
+                                    Ver inconsistencias
+                                </a>
                             </div>
-                            <hr>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <h4>Validación de horarios</h4>
+                        </div>
+                        <hr>
+                    @endif
 
-                                    <p>Una vez haya completado con la programación de horarios, debe validar las
-                                        inconsistencias, cruces de horarios y distribución semanal de los horarios de su
-                                        escuela. Para realizar este proceso, haga click en el botón Validar Horarios a
-                                        continuación.</p>
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="fw-bold">Reportes de horarios</h5>
+                            <h6 class="fw-normal mt-2">Por ciclo</h6>
+                            <div class="row mb-2">
+                                <div class="col-md-4">
+                                    <label for="curricula" class="form-label">Currícula</label>
+                                    <select name="curricula" id="curricula" v-model="curricula" class="form-select">
+                                        @foreach($curriculas as $c)
+                                            <option value="{{ $c }}">{{ $c }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-4 col-md-offset-1 text-center">
-                                    <a :href="'/escuela/{{$escuela->id}}/validacion_horario'"
-                                       target="_blank"
-                                       class="btn btn-hover-primary btn-bordered-primary btn-block btn-rounded">
-                                        VALIDAR HORARIOS
-                                    </a>
-                                </div>
-                            </div>
-                            <hr>
-                        @endunless
-                        @if(user()->administrador())
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <h4>Inconsistencias de horarios</h4>
-
-                                    <p>Aquí puede ver las inconsistencias que se han presentado en la generación de sus horarios.</p>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-4 col-md-offset-1 text-center">
-                                    <a :href="'/escuela/{{$escuela->id}}/horario/inconsistencias'"
-                                       target="_blank"
-                                       class="btn btn-hover-primary btn-bordered-primary btn-block btn-rounded">
-                                        VER INCONSISTENCIAS
-                                    </a>
-                                </div>
-                            </div>
-                            <hr>
-                        @endif
-
-                        <div class="row">
-                            <div class="col-md-12">
-                                <h3>Reportes de horarios</h3>
-                                <h4>Por ciclo</h4>
-
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <select name="ambiente" id="ambiente" v-model="curricula"
-                                                    class="form-control">
-                                                @foreach($curriculas as $curricula)
-                                                    <option value="{{$curricula}}" selected>{{$curricula}}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <ul class="pagination mar-no">
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <nav>
+                                        <ul class="pagination pagination-sm flex-wrap mb-0">
                                             @foreach ($ciclos as $ciclo)
-                                                <li>
-                                                    <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?curricula='+curricula+'&ciclo={{trim($ciclo->Ciclo)}}'"
-                                                       target="_blank">
-                                                        {{trim($ciclo->Ciclo)}}
+                                                <li class="page-item">
+                                                    <a class="page-link" :href="'/escuela/{{ $escuela->id }}/horario/' + semestre + '?curricula=' + curricula + '&ciclo={{ trim($ciclo->Ciclo) }}'" target="_blank">
+                                                        {{ trim($ciclo->Ciclo) }}
                                                     </a>
                                                 </li>
                                             @endforeach
-                                            <li>
-                                                <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?curricula='+curricula+'&ciclo=All'"
-                                                   target="_blank">
+                                            <li class="page-item">
+                                                <a class="page-link" :href="'/escuela/{{ $escuela->id }}/horario/' + semestre + '?curricula=' + curricula + '&ciclo=All'" target="_blank">
                                                     Todos
                                                 </a>
                                             </li>
                                         </ul>
+                                    </nav>
+                                </div>
+                            </div>
+
+                            <div id="seccion_semestres">
+                                <h6 class="fw-normal mt-3">Por ambiente</h6>
+                                <div class="row mb-2 align-items-end">
+                                    <div class="col-md-4">
+                                        <label for="ambiente" class="form-label">Ambiente</label>
+                                        <select name="ambiente" id="ambiente" v-model="ambiente" class="form-select">
+                                            <option :value="a.codigo" v-for="a in ambientes" :key="a.codigo">@{{ a.codigo }} — @{{ a.nombre }}</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <a :href="'/ambiente/' + ambiente + '/horario/' + semestre" target="_blank" class="btn btn-outline-primary">Consultar</a>
                                     </div>
                                 </div>
-
-                                <div data-target="#seccion_semestres" id="seccion_semestres">
-                                    <h4>Por ambiente</h4>
-
-                                    {{--  <div class="row">
-                                          <input type="radio" data-labelauty="" class="labelauty">
-                                      </div>--}}
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <select name="ambiente" id="ambiente" v-model="ambiente"
-                                                    class="form-control">
-                                                <option :value="ambiente.codigo"
-                                                        v-for="ambiente in ambientes">@{{ ambiente.codigo }}
-                                                    , @{{ ambiente.nombre }}</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <a :href="'/ambiente/'+ambiente+'/horario/'+semestre" target="_blank"
-                                               class="btn btn-hover-primary btn-bordered-primary">Consultar</a>
-                                        </div>
+                                <h6 class="fw-normal mt-3">Por docente</h6>
+                                <div class="row mb-2 align-items-end">
+                                    <div class="col-md-4">
+                                        <label for="docente" class="form-label">Docente</label>
+                                        <select name="docente" id="docente" v-model="docente" class="form-select">
+                                            <option value="0" disabled>Seleccione un docente...</option>
+                                            @foreach($docentes as $doc)
+                                                <option value="{{ $doc->Trabajador }}">{{ encode($doc->NombreCompleto) }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                    <h4>Por docente</h4>
-
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <select name="docente" id="docente" v-model="docente" class="form-control">
-                                                <option value="0" disabled>Seleccione un docente...</option>
-                                                @foreach($docentes as $docente)
-                                                    <option value="{{ $docente->Trabajador }}">
-                                                        {{ encode($docente->NombreCompleto) }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <a target="_blank" :href="'/trabajador/'+docente+'/horario/'+semestre"
-                                               class="btn btn-hover-primary btn-bordered-primary">Consultar</a>
-                                        </div>
+                                    <div class="col-md-4">
+                                        <a :href="'/trabajador/' + docente + '/horario/' + semestre" target="_blank" class="btn btn-outline-primary">Consultar</a>
                                     </div>
                                 </div>
                             </div>
@@ -202,57 +174,81 @@
             </div>
         </div>
     </div>
+@endsection
 
-@endsection
-@section('containerclass','aside-bright  aside-in')
-@section('aside')
-    <p class="pad-hor mar-top text-semibold text-main">
-        <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
-    </p>
-    <!--Family-->
-    <div class="list-group bg-trans">
-        @foreach($escuelas as $esc)
-            <a href="{{route('escuela.horario.index', $esc)}}" class="list-group-item">
-                <div class="media-left pos-rel">
-                    <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$esc->nombre}}">
+@section('sidebar')
+    <aside class="sidebar">
+        <div class="sidebar__inner scrollable-content">
+            <div class="sidebar__wrap">
+                <h5 class="d-flex align-items-center px-3">
+                    Escuelas
+                    <span class="badge bg-primary ms-2">{{ $escuelas->count() }}</span>
+                </h5>
+                <div class="list-group list-group-borderless">
+                    @foreach($escuelas->sortBy('nombre') as $esc)
+                        <a href="{{ route('escuela.horario.index', [$esc]) }}" class="list-group-item list-group-item-action d-flex align-items-start mb-2">
+                            <div class="flex-shrink-0">
+                                <div class="img-sm bg-primary ratio ratio-1x1 text-white rounded-circle m-1 p-3">
+                                    <div class="d-flex align-items-center justify-content-center psi-building fs-5"></div>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="h6 d-block mb-0 text-decoration-none text-truncate">{{ $esc->nombre }}</div>
+                                <small class="text-muted">{{ $esc->facultad->nombre ?? '' }}</small>
+                            </div>
+                        </a>
+                    @endforeach
                 </div>
-                <div class="media-body">
-                    <p class="mar-no">{{$esc->nombre}}</p>
-                    <small class="text-muted">{{$esc->facultad->nombre}}</small>
-                </div>
-            </a>
-        @endforeach
-    </div>
+            </div>
+        </div>
+    </aside>
 @endsection
-{{--Custom Imports--}}
-@section('css')
-@endsection
+
 @section('js')
+
+<script>
+    document.getElementById("content_header").classList.add('class', 'rounded-0');
+    document.getElementById("content_header").classList.remove('class', 'overlapping');
+    document.getElementById("root").classList.add('class', 'sb--pinned');
+    //document.getElementById("root").classList.add('class', 'sb--unite');
+</script>
     <script>
-        new Vue({
-            el: '#app',
-            data: {
-                semestre: '',
-                semestres: [],
-                ambientes: [],
-                ambiente: '',
-                ambientes_cargados: false,
-                docente: 0
-            },
-            ready: function () {
-                this.cargarSemestres("#seccion_semestres");
+        (function() {
+            const token = document.head.querySelector('meta[name="csrf-token"]');
+            if (token) axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
+            axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
-                this.$http.get('/api/escuela/' + {{$escuela->id}} +'/ambientes', {
-                    semestre: semestre
-                }).then(function (response) {
-                    this.ambientes = response.data;
-                    this.ambiente = this.ambientes[0].codigo;
+            Vue.createApp({
+                data() {
+                    return {
+                        semestre: '{{ $semestre }}',
+                        semestres: [],
+                        curricula: '{{ $curriculas->first() ?? '' }}',
+                        ambientes: [],
+                        ambiente: '',
+                        docente: 0
+                    };
+                },
+                mounted() {
+                    const semestresEl = document.getElementById('semestres');
+                    if (semestresEl && semestresEl.value) {
+                        try {
+                            this.semestres = JSON.parse(semestresEl.value);
+                            if (this.semestres.length && !this.semestre) this.semestre = this.semestres[0].Semestre;
+                        } catch (e) {}
+                    }
+                    const semestreEl = document.getElementById('semestre_hidden');
+                    if (semestreEl) this.semestre = semestreEl.value || this.semestre;
 
-
-                    this.ambientes_cargados = true;
-                    $("#seccion_semestres").niftyOverlay('hide');
-                });
-            }
-        });
+                    const vm = this;
+                    axios.get('/api/escuela/{{ $escuela->id }}/ambientes', { params: { semestre: this.semestre } })
+                        .then(function(response) {
+                            vm.ambientes = response.data || [];
+                            if (vm.ambientes.length) vm.ambiente = vm.ambientes[0].codigo;
+                        })
+                        .catch(function() { vm.ambientes = []; });
+                }
+            }).mount('#app');
+        })();
     </script>
 @endsection

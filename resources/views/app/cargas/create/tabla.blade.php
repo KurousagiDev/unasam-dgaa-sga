@@ -1,89 +1,67 @@
-<template v-for="(index, curso) in cursos | filterBy escuela in 'escuela.id'">
-    <template v-if="index != 0" v-for="(index2, seccion) in curso.secciones">
-        <tr v-for="(index3, grupo) in seccion.grupos">
-            <td class="text-thin text-center" {!! $clases->curso_filas !!}>
-                <h5 class="mar-no" style="font-size: 12px">
+<template v-for="(curso, index) in cursosFiltrados">
+    <template v-for="(seccion, index2) in curso.secciones">
+        <tr v-for="(grupo, index3) in seccion.grupos">
+            <td class="text-center" {!! $clases->curso_filas !!}>
+                <span class="d-block" style="font-size: 12px">
                     @{{ index + 1 }} <br>
-                    <small class="text-muted">@{{ curso.escuela.abreviatura }}</small>
-                </h5>
+                    <small class="text-muted">@{{ curso.escuela && curso.escuela.abreviatura ? curso.escuela.abreviatura : '' }}</small>
+                </span>
             </td>
-            <td class="text-bold row" style="padding: 5px 5px;" {!! $clases->curso_filas !!}>
-                <div class="col-xs-12 pad-no">
-                    @{{ curso.nombre }}
-                </div>
-                <div class="col-xs-6 pad-no text-thin"> @{{ curso.curricula }} - @{{ curso.codigo }}</div>
-                <div class="col-xs-6 pad-no text-right">
-                    <div class="badge badge-info" v-if="curso.tiene_prioridad"> Currícula vigente </div>
-                    <div class="badge badge-default"> @{{ curso.ciclo_romano }} </div>
+            <td class="fw-bold" style="padding: 5px;" {!! $clases->curso_filas !!}>
+                <div class="d-block">@{{ curso.nombre }}</div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1">
+                    <span class="text-muted small">@{{ curso.curricula }} — @{{ curso.codigo }}</span>
+                    <span class="badge bg-info" v-if="curso.tiene_prioridad">Currícula vigente</span>
+                    <span class="badge bg-secondary">@{{ curso.ciclo_romano }}</span>
                 </div>
             </td>
             <td class="text-center" {!! $clases->curso_filas !!}>@{{ curso.horas_teoria }}</td>
             <td class="text-center" {!! $clases->curso_filas !!}>
-                @{{ curso.horas_practica }}@{{ (curso.horas_reales == curso.horas_practica || curso.horas_reales == null)? '' : ('(' + (curso.horas_reales) + ')') }}
+                @{{ curso.horas_practica }}@{{ (curso.horas_reales == curso.horas_practica || curso.horas_reales == null) ? '' : ('(' + curso.horas_reales + ')') }}
             </td>
             <td class="text-center" {!! $clases->curso_filas !!}>@{{ curso.creditos }}</td>
             <td {!! $clases->curso_filas !!} class="text-center">
-                <div class="text-danger" data-original-title="Sin alumnos" data-toggle="tooltip" v-if="curso.alumnos == 0">@{{ curso.alumnos }}</div>
-                <div class="text-danger" data-original-title="Sin secciones programadas" data-toggle="tooltip" v-if="curso.alumnos != 0 && curso.secciones.length == 0">@{{ curso.alumnos }}</div>
-                <template v-if="curso.alumnos != 0 && curso.secciones.length != 0">
-                    <div class="text-success text-bold" data-original-title="Suficientes secciones programadas" data-toggle="tooltip"
-                         v-if="curso.alumnos <= curso.secciones.length * 40"> @{{ curso.alumnos }} </div>
-                    <div class="text-warning text-bold" data-original-title="No hay suficientes secciones programadas" data-toggle="tooltip"
-                         v-if="curso.alumnos > curso.secciones.length * 40">@{{ curso.alumnos }}</div>
-                </template>
-
+                <span class="text-danger" data-bs-title="Sin alumnos" data-bs-toggle="tooltip" v-if="curso.alumnos == 0">@{{ curso.alumnos }}</span>
+                <span class="text-danger" data-bs-title="Sin secciones programadas" data-bs-toggle="tooltip" v-else-if="curso.secciones.length == 0">@{{ curso.alumnos }}</span>
+                <span class="text-success fw-bold" data-bs-title="Suficientes secciones programadas" data-bs-toggle="tooltip" v-else-if="curso.alumnos <= curso.secciones.length * 40">@{{ curso.alumnos }}</span>
+                <span class="text-warning fw-bold" data-bs-title="No hay suficientes secciones programadas" data-bs-toggle="tooltip" v-else>@{{ curso.alumnos }}</span>
             </td>
-            <td class="text-center text-bold" {!! $clases->curso_filas !!}>
-                @{{curso.ingresantes}}
-            </td>
+            <td class="text-center fw-bold" {!! $clases->curso_filas !!}>@{{ curso.ingresantes }}</td>
             <td {!! $clases->curso_filas !!}>
-                <button class="btn btn-hover-primary btn-default btn-xs btn-icon add-tooltip"
-                        data-original-title="Agregar sección" data-toggle="tooltip"
-                        @click="agregarSeccion(curso)">
-                    <i class="fa fa-plus"></i>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-title="Agregar sección" data-bs-toggle="tooltip" @click="agregarSeccion(curso)">
+                    <i class="pli-add"></i>
                 </button>
             </td>
-            <td {!! $clases->seccion_filas !!} class="row">
-                <div v-if="!!seccion.curso_programado_id" class="col-xs-12 pad-no">
-                    <a href="#" class="text-semibold btn-link"
-                       @click.prevent="modificarSeccion(seccion, curso)">
-                        (@{{ seccion.seccion }}) @{{ seccion.nombre_docente ? seccion.nombre_docente : ' -- Sin docente -- ' }}
+            <td {!! $clases->seccion_filas !!}>
+                <div v-if="!!seccion.curso_programado_id">
+                    <a href="#" class="text-decoration-none fw-semibold" @click.prevent="modificarSeccion(seccion, curso)">
+                        (@{{ seccion.seccion }}) @{{ seccion.nombre_docente ? seccion.nombre_docente : '— Sin docente —' }}
                     </a>
-
-                    <span style="float: right" class="text-thin">@{{ seccion.alumnos }}</span>
+                    <span class="float-end text-muted">@{{ seccion.alumnos }}</span>
                 </div>
-                <div v-if="!!seccion.curso_programado_id && seccion.tipo != 'N'" class="col-xs-6 pad-no text-thin" style="margin-top: 5px">
-                    <div class="label label-default" style="font-size: 10px !important"
-                         data-original-title="Curso integrado (Hijo)" data-toggle="tooltip" v-if="seccion.tipo == 'H'">Hijo</div>
-                    <template v-if="seccion.tipo == 'P'">
-                        <div class="label label-pink" style="font-size: 10px !important"
-                             data-original-title="Curso integrado (Madre)" data-toggle="tooltip" v-if="es_madre()">Madre</div>
-                        <div class="label label-info" style="font-size: 10px !important"
-                             data-original-title="Curso integrado (Padre)" data-toggle="tooltip" v-else>Padre</div>
-                    </template>
+                <div v-if="!!seccion.curso_programado_id && seccion.tipo != 'N'" class="mt-1">
+                    <span class="badge bg-secondary" style="font-size: 10px" data-bs-title="Curso integrado (Hijo)" data-bs-toggle="tooltip" v-if="seccion.tipo == 'H'">Hijo</span>
+                    <span class="badge bg-danger" style="font-size: 10px" data-bs-title="Curso integrado (Madre)" data-bs-toggle="tooltip" v-else-if="seccion.tipo == 'P' && es_madre()">Madre</span>
+                    <span class="badge bg-info" style="font-size: 10px" data-bs-title="Curso integrado (Padre)" data-bs-toggle="tooltip" v-else-if="seccion.tipo == 'P'">Padre</span>
                 </div>
             </td>
             <td {!! $clases->seccion_filas !!} class="text-center">
-                <button class="btn btn-default btn-hover-primary btn-circle btn-xs"
-                        data-original-title="Integrar" data-toggle="tooltip"
-                        v-on:click="integrarSeccion(seccion, curso, true)"
-                        v-if="seccion.tipo != 'H'">
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-circle" data-bs-title="Integrar" data-bs-toggle="tooltip"
+                        @click="integrarSeccion(seccion, curso, true)" v-if="seccion.tipo != 'H'">
                     <i class="psi-arrow-fork" style="font-size: 13px"></i>
                 </button>
             </td>
-            <td class="row">
-                <div class="col-xs-12 pad-no"  v-if="!!grupo.curso_programado_grupo_id">
-                    <a href="#" class="btn-link"
-                       @click="modificarGrupo(grupo, seccion, curso)">
-                        (@{{ grupo.grupo }}) @{{ grupo.nombre_docente ? grupo.nombre_docente : ' -- Sin docente -- ' }} </a>
-                    <span style="float: right" class="text-thin">@{{ grupo.alumnos }}</span>
+            <td>
+                <div v-if="!!grupo.curso_programado_grupo_id">
+                    <a href="#" class="text-decoration-none" @click.prevent="modificarGrupo(grupo, seccion, curso)">
+                        (@{{ grupo.grupo }}) @{{ grupo.nombre_docente ? grupo.nombre_docente : '— Sin docente —' }}
+                    </a>
+                    <span class="float-end text-muted">@{{ grupo.alumnos }}</span>
                 </div>
             </td>
             <td class="text-center" {!! $clases->seccion_filas !!}>
-                <button class="btn btn-hover-primary btn-default btn-xs btn-icon add-tooltip"
-                        data-original-title="Agregar grupo" data-toggle="tooltip"
-                        @click="agregarGrupo(seccion, curso)">
-                    <i class="fa fa-plus"></i>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-title="Agregar grupo" data-bs-toggle="tooltip" @click="agregarGrupo(seccion, curso)">
+                    <i class="pli-add"></i>
                 </button>
             </td>
         </tr>

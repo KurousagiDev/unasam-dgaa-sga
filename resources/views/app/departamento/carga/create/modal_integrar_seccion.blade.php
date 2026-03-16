@@ -1,13 +1,9 @@
-<div class="modal fade"  id="modal_integrar_seccion" role="dialog">
-    <div class="modal-dialog modal-lg" role="document" id="modal_integrar"
-         data-target="#modal_integrar">
+<div class="modal fade" id="modal_integrar_seccion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg" id="modal_integrar">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
-                            aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Integrar - @{{ curso_seleccionado.Nombre }}
-                    <small> Seccion: @{{ seccion.Seccion }}</small>
-                </h4>
+                <h5 class="modal-title">Integrar - @{{ curso_seleccionado.Nombre }} <small class="text-muted">Sección: @{{ seccion.Seccion }}</small></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -17,10 +13,10 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <table class="table table-bordered table-condensed" style="font-size: 11px">
+                        <table class="table table-bordered table-sm" style="font-size: 11px">
                             <thead>
                             <tr>
-                                <td colspan="8" class="bold" style="text-align: right">Total Padre</td>
+                                <td colspan="8" class="bold text-end">Total Padre</td>
                                 <td>@{{integrados.total_padre}}</td>
                                 <td></td>
                             </tr>
@@ -50,15 +46,13 @@
                                 <td>@{{cur.horasPracticai}}</td>
                                 <td>@{{cur.totalhijo}}</td>
                                 <td style="width:2px">
-                                    <button type="submit"
-                                            v-on:click="eliminarIntegracion(cur, seccion)"
-                                            name="btnEliminarIntegracion"
-                                            class="btn btn-hover-danger btn-xs"><i class="fa fa-remove"></i>
-                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" @click="eliminarIntegracion(cur, seccion)">
+                                                <i class="pli-remove"></i>
+                                            </button>
                                 </td>
                             </tr>
                             <tr>
-                                <td colspan="8" class="bold" style="text-align: right">Total</td>
+                                <td colspan="8" class="bold text-end">Total</td>
                                 <td>@{{ totalHorasIntegradas }}</td>
                                 <td></td>
                             </tr>
@@ -75,9 +69,8 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="escuela">Escuela: </label>
-                            <select v-model="escuela_integrar" class="form-control"
-                                    id="escuela_integrar">
+                            <label for="escuela_integrar" class="form-label">Escuela</label>
+                            <select v-model="escuela_integrar" class="form-select" id="escuela_integrar">
                                 @foreach($escuelas as $escuela)
                                     <option value="{{$escuela->escuela_id}}">{{$escuela->nombre}}</option>
                                 @endforeach
@@ -86,18 +79,16 @@
                     </div>
                     <div class="col-md-3">
                         <label>&nbsp;</label><br>
-                        <button v-on:click=seleccionarEscuelaIntegrar(seccion)
-                                class="btn btn-labeled btn-primary fa fa-send">Seleccionar
+                        <button type="button" class="btn btn-primary" @click="seleccionarEscuelaIntegrar(seccion)">
+                            <i class="pli-mail-send"></i> Seleccionar
                         </button>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="nano" v-if="integrados.disponibles.length > 0" style="height: 300px">
-                            <div class="nano-content">
-                                <div class="form-group">
-                                    <label for="escuela">Cursos: </label>
-                                    <table class="table table-bordered table-condensed" style="font-size:11px"
+                        <div class="overflow-auto" v-if="integrados.disponibles.length > 0" style="max-height: 300px">
+                                <label class="form-label">Cursos</label>
+                                    <table class="table table-bordered table-sm" style="font-size:11px"
                                            id="tabla_integrar">
                                         <thead>
                                         <tr>
@@ -125,16 +116,13 @@
                                             <td>@{{cur.horaspractica}}</td>
                                             <td>@{{cur.total}}</td>
                                             <td style="width:2px">
-                                                <button v-on:click="agregarIntegracion(cur, seccion)"
-                                                        name="btnIntegrar"
-                                                        class="btn btn-bordered-primary btn-hover-primary btn-xs"><i
-                                                            class="fa fa-plus"></i></button>
+                                                <button type="button" class="btn btn-sm btn-outline-primary" @click="agregarIntegracion(cur, seccion)">
+                                                <i class="pli-add"></i>
+                                            </button>
                                             </td>
                                         </tr>
                                         </tbody>
                                     </table>
-                                </div>
-                            </div>
                         </div>
                         <div v-else class="alert alert-info">
                             Seleccione una escuela y haga click en seleccionar para comenzar
@@ -143,11 +131,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <div class="row">
-                    <div class="col-md-12 text-right">
-                        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
-                    </div>
-                </div>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
             </div>
         </div>
     </div>

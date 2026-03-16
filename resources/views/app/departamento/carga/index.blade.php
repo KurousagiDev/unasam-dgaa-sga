@@ -1,48 +1,60 @@
-@extends('layout.principal')
-{{--Titulo--}}
-{{--Contenido--}}
+@extends('layouts.nifty3.app')
+
+@section('pagetitle', 'Carga académica por departamento')
+
+@section('breadcrumb')
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ url('/departamento') }}" class="text-decoration-none">Departamento</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Carga académica</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Carga académica por departamento</h1>
+    <p class="lead">Seleccione departamento académico y semestre para ver docentes con carga.</p>
+@endsection
+
 @section('content')
     <div class="row" id="app">
         <div class="col-md-4">
-            <div class="row">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Departamento Académico</h3>
+            <div class="row mb-3">
+                <div class="card border">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Departamento Académico</h5>
                     </div>
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-12 form-group">
-                                <label for="semestre" class="control-badge">Semestre: </label>
-                                <select v-select="semestre" class="form-control" id="semestre"
-                                        name="semestre"
-                                        v-model="semestre" style="font-size: 12px">
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="semestre" class="form-label">Semestre</label>
+                                <select class="form-select" id="semestre" name="semestre" v-model="semestre">
                                     <option value="0">Por favor seleccione el semestre...</option>
                                     @foreach($semestres as $semestre)
-                                        <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                                        <option value="{{ $semestre->Semestre }}">{{ $semestre->Semestre }}</option>
                                     @endforeach
                                 </select>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12 form-group">
-                                <label for="departamento" class="control-badge">Departamento</label>
-                                <select v-select="departamento" class="form-control" id="departamento"
-                                        name="departamento"
-                                        v-model="departamento" style="font-size: 12px">
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="departamento" class="form-label">Departamento</label>
+                                <select class="form-select" id="departamento" name="departamento" v-model="departamento">
                                     <option value="0">Por favor seleccione el departamento...</option>
                                     @foreach($departamentos as $departamento)
-                                        <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
+                                        <option value="{{ $departamento->id }}">{{ $departamento->nombre }}</option>
                                     @endforeach
                                 </select>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group pull-right">
-                                    <button class="btn btn-primary btn-labeled fa fa-hand-pointer-o"
+                            <div class="col-12">
+                                <div class="float-end">
+                                    <button type="button" class="btn btn-primary btn-labeled"
                                             id="btn_seleccionar"
-                                            v-on:click="fetchDocentes()" data-target="#panel_docentes, #panel_general"
-                                            data-toggle="panel-overlay">Seleccionar
+                                            :disabled="loading"
+                                            @click="fetchDocentes">
+                                        <i class="pli-hand" v-if="!loading"></i>
+                                        <span v-if="loading" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                                        Seleccionar
                                     </button>
                                 </div>
                             </div>
@@ -51,71 +63,60 @@
                 </div>
             </div>
             <div class="row">
-                <div class="panel panel-bordered-primary" id="panel_general">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Resumen</h3>
+                <div class="card border" id="panel_general">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Resumen</h5>
                     </div>
-                    <div class="panel-body">
+                    <div class="card-body">
                         <div class="row" v-if="docentes.length > 0">
-                            <div class="col-md-12">
-                                <p><b>Total de docentes: </b> @{{ docentes.length }}</p>
-
-                                <p><b>Docentes nombrados: </b> @{{ docentes_nombrados }}</p>
-
-                                <p><b>Docentes contratados: </b> @{{ docentes_contratados }}</p>
+                            <div class="col-12">
+                                <p class="mb-1"><b>Total de docentes: </b> @{{ docentes.length }}</p>
+                                <p class="mb-1"><b>Docentes nombrados: </b> @{{ docentes_nombrados }}</p>
+                                <p class="mb-1"><b>Docentes contratados: </b> @{{ docentes_contratados }}</p>
                             </div>
                         </div>
                         <div class="row" v-else>
-                            <div class="col-md-12">
-                                <div class="alert alert-info">
-                                    Debe seleccionar un departamento académico y hacer click en
-                                    <strong>Seleccionar.</strong>
+                            <div class="col-12">
+                                <div class="alert alert-info mb-0">
+                                    Debe seleccionar un departamento académico y hacer clic en <strong>Seleccionar.</strong>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Reportes Generales</h3>
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Reportes Generales</h5>
                     </div>
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="filtro" class="control-label text-bold">
-                                        Filtro
-                                    </label>
-                                    <select v-model="filtro" id="filtro" class="form-control">
-                                        <option value="1">Sólo Nombrados</option>
-                                        <option value="2">Sólo Contratados</option>
-                                        <option value="3">Sólo Jefes de práctica</option>
-                                        <option value="4">Todos</option>
-                                    </select>
-                                </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="filtro" class="form-label fw-bold">Filtro</label>
+                                <select v-model="filtro" id="filtro" class="form-select">
+                                    <option value="1">Sólo Nombrados</option>
+                                    <option value="2">Sólo Contratados</option>
+                                    <option value="3">Sólo Jefes de práctica</option>
+                                    <option value="4">Todos</option>
+                                </select>
                             </div>
                         </div>
-                        <div class="row mt-30">
-                            <div class="col-md-4">
-                                <a target="_blank"
-                                   :href="'/carga/'+departamento+'?semestre='+semestre+'&filtro='+filtro"
-                                   class="btn btn-mint btn-labeled fa fa-folder-open-o">
-                                    Cargas
+                        <div class="row g-2 mb-2">
+                            <div class="col-12 col-md-6">
+                                <a target="_blank" :href="'/carga/'+departamento+'?semestre='+semestre+'&filtro='+filtro"
+                                   class="btn btn-success w-100 btn-labeled">
+                                    <i class="pli-folder-open"></i> Cargas
                                 </a>
                             </div>
-                            <div class="col-md-4">
-                                <a target="_blank"
-                                   :href="'/departamento/'+departamento+'/horario/'+semestre+'?filtro='+filtro"
-                                   class="btn btn-danger btn-labeled fa fa-calendar">
-                                    Horarios
+                            <div class="col-12 col-md-6">
+                                <a target="_blank" :href="'/departamento/'+departamento+'/horario/'+semestre+'?filtro='+filtro"
+                                   class="btn btn-danger w-100 btn-labeled">
+                                    <i class="pli-calendar"></i> Horarios
                                 </a>
                             </div>
                         </div>
-                        <br>
                         <div class="row">
-                            <div class="col-md-4">
-                                <a target="_blank"
-                                   :href="'/departamento/'+departamento+'/horario/'+semestre+'?con_carga=1&pdf=1&filtro='+filtro"
-                                   class="btn btn-primary btn-labeled fa fa-calendar">
-                                    Carga y horarios
+                            <div class="col-12">
+                                <a target="_blank" :href="'/departamento/'+departamento+'/horario/'+semestre+'?con_carga=1&pdf=1&filtro='+filtro"
+                                   class="btn btn-primary w-100 btn-labeled">
+                                    <i class="pli-calendar"></i> Carga y horarios
                                 </a>
                             </div>
                         </div>
@@ -124,140 +125,141 @@
             </div>
         </div>
         <div class="col-md-8">
-            <div class="panel panel-bordered-primary" id="panel_docentes">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Docentes con carga</h3>
+            <div class="card border" id="panel_docentes">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Docentes con carga</h5>
                 </div>
-                <div class="panel-body">
+                <div class="card-body">
                     <div class="row" v-if="docentes.length > 0">
-                        <div class="col-md-12">
-                            <table class="table table-condensed table-hover">
-                                <thead>
-                                <tr>
-                                    <th>N°</th>
-                                    <th>Código</th>
-                                    <th width="5%">Cond.</th>
-                                    <th>Nombres y Apellidos</th>
-                                    <th width="5%"></th>
-                                    <th width="5%"></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr v-for="(index, docente) in docentes">
-                                    <td>@{{index+1}}</td>
-                                    <td>@{{ docente.codigo }}</td>
-                                    <td>
-                                        <div class="badge add-tooltip" data-toggle="tooltip" data-placement="right"
-                                             :data-original-title="'Categoria: ' + docente.categoria + ', Dedicación: ' + docente.dedicacion"
-                                             :style="'font-size: 9px; background-color: ' + docente.color_condicion ">
-                                            @{{ docente.condicion.substr(0,1) }}</div>
-                                    </td>
-                                    <td>@{{ docente.nombre }}</td>
-                                    <td>
-                                        <a :href="'/trabajador/' + docente.codigo + '/carga/'+ semestre" target="_blank"
-                                           title="Carga" data-toggle="tooltip" data-placement="top"
-                                           data-original-title="Ver carga"
-                                           class="btn btn-xs btn-icon btn-mint fa fa-folder-open-o"></a>
-                                    </td>
-                                    <td>
-                                        <a :href="'/trabajador/' + docente.codigo + '/horario/'+ semestre"
-                                           target="_blank"
-                                           title="Horario" data-toggle="tooltip" data-placement="top"
-                                           data-original-title="Ver horario"
-                                           class="btn btn-xs btn-icon btn-danger fa fa-calendar"></a>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
+                        <div class="col-12">
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>N°</th>
+                                            <th>Código</th>
+                                            <th width="5%">Cond.</th>
+                                            <th>Nombres y Apellidos</th>
+                                            <th width="5%"></th>
+                                            <th width="5%"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(docente, index) in docentes" :key="docente.codigo">
+                                            <td>@{{ index + 1 }}</td>
+                                            <td>@{{ docente.codigo }}</td>
+                                            <td>
+                                                <span class="badge"
+                                                      data-bs-toggle="tooltip" data-bs-placement="right"
+                                                      :data-bs-title="'Categoría: ' + docente.categoria + ', Dedicación: ' + docente.dedicacion"
+                                                      :style="'font-size: 9px; background-color: ' + docente.color_condicion">
+                                                    @{{ docente.condicion.substr(0,1) }}
+                                                </span>
+                                            </td>
+                                            <td>@{{ docente.nombre }}</td>
+                                            <td>
+                                                <a :href="'/trabajador/' + docente.codigo + '/carga/'+ semestre" target="_blank"
+                                                   class="btn btn-sm btn-icon btn-success"
+                                                   data-bs-toggle="tooltip" data-bs-placement="top" title="Ver carga">
+                                                    <i class="pli-folder-open"></i>
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <a :href="'/trabajador/' + docente.codigo + '/horario/'+ semestre" target="_blank"
+                                                   class="btn btn-sm btn-icon btn-danger"
+                                                   data-bs-toggle="tooltip" data-bs-placement="top" title="Ver horario">
+                                                    <i class="pli-calendar"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                     <div class="row" v-else>
-                        <div class="col-md-12">
-                            <div class="alert alert-info">
-                                Debe seleccionar un departamento académico y hacer click en
-                                <strong>Seleccionar.</strong>
+                        <div class="col-12">
+                            <div class="alert alert-info mb-0">
+                                Debe seleccionar un departamento académico y hacer clic en <strong>Seleccionar.</strong>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
     </div>
 @endsection
-{{--Custom Imports--}}
+
 @section('css')
     <style>
-        #page-title, .breadcrumb {
-            padding: 0;
-            margin: 0;
-        }
-
-        .text-center {
-            vertical-align: middle !important;
-        }
+        #page-title, .breadcrumb { padding: 0; margin: 0; }
+        .table td, .table th { vertical-align: middle !important; }
     </style>
-    <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/plugins/select2.css') }}">
 @endsection
+
 @section('js')
-    <script src="{{asset('js/plugins/lodash.js')}}"></script>
-    <script src="{{asset('js/plugins/select2.js')}}"></script>
+    <script src="{{ asset('js/plugins/lodash.js') }}"></script>
+    <script src="{{ asset('js/plugins/select2.js') }}"></script>
     <script>
-        new Vue({
-            el: "#app",
-            data: {
-                docentes: [],
-                departamento: 0,
-                semestre: '{{config('settings.semestre')}}',
-                filtro: 1
-            },
-            ready: function () {
-                $('#btn_seleccionar').niftyOverlay({
-                    title: 'Cargando...',
-                    desc: 'Por favor espere un momento.'
-                });
-                $('#btn_seleccionar').niftyOverlay('hide');
-                $('#btn_seleccionar').niftyOverlay('hide');
+        (function() {
+            const token = document.head.querySelector('meta[name="csrf-token"]');
+            if (token) axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
+            axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
-            },
-            methods: {
-                fetchDocentes: function () {
-                    $('#btn_seleccionar').niftyOverlay('show');
-
-                    this.$http.get('/api/departamento/' + this.departamento + '/carga', {
-                        semestre: this.semestre
-                    }).then(function (response) {
-                        this.docentes = response.data;
-                        $('#btn_seleccionar').niftyOverlay('hide');
-                        $('#btn_seleccionar').niftyOverlay('hide');
-                        this.$nextTick(function () {
-                            $('[data-toggle="tooltip"]').tooltip()
-                        });
-                    }).catch(function (response) {
-                        $('#btn_seleccionar').niftyOverlay('hide');
-                        $('#btn_seleccionar').niftyOverlay('hide');
-                        swal('Error', 'No se pudo cargar', 'error');
+            Vue.createApp({
+                data() {
+                    return {
+                        docentes: [],
+                        departamento: 0,
+                        semestre: '{{ config('settings.semestre') }}',
+                        filtro: 1,
+                        loading: false
+                    };
+                },
+                mounted() {
+                    const vm = this;
+                    vm.$nextTick(function() {
+                        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+                        if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+                            [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
+                        }
                     });
                 },
-                esNombrado: function (docente) {
-                    return docente.condicion == 'NOMBRADO';
+                methods: {
+                    fetchDocentes() {
+                        if (this.departamento === 0) return;
+                        this.loading = true;
+                        const vm = this;
+                        axios.get('/api/departamento/' + this.departamento + '/carga', { params: { semestre: this.semestre } })
+                            .then(function(response) {
+                                vm.docentes = response.data || [];
+                                vm.loading = false;
+                                vm.$nextTick(function() {
+                                    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+                                    if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+                                        [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
+                                    }
+                                });
+                            })
+                            .catch(function() {
+                                vm.loading = false;
+                                if (typeof Swal !== 'undefined') Swal.fire('Error', 'No se pudo cargar', 'error');
+                                else alert('No se pudo cargar');
+                            });
+                    }
                 },
-                esContratado: function (docente) {
-                    return docente.condicion == 'CONTRATADO';
+                computed: {
+                    docentes_nombrados() {
+                        const n = _.countBy(this.docentes, d => d.condicion === 'NOMBRADO');
+                        return n.true || 0;
+                    },
+                    docentes_contratados() {
+                        const n = _.countBy(this.docentes, d => d.condicion === 'CONTRATADO');
+                        return n.true || 0;
+                    }
                 }
-            },
-            computed: {
-                docentes_nombrados: function () {
-                    return _.countBy(this.docentes, function (docente) {
-                        return docente.condicion == 'NOMBRADO';
-                    }).true;
-                },
-                docentes_contratados: function () {
-                    return _.countBy(this.docentes, function (docente) {
-                        return docente.condicion == 'CONTRATADO';
-                    }).true;
-                }
-            }
-        });
+            }).mount('#app');
+        })();
     </script>
 @endsection
