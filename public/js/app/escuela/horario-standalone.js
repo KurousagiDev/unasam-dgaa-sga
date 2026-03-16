@@ -1,7 +1,7 @@
 /**
  * Módulo de programación de horarios (escuela).
  * Vue 3 + axios. Standalone, sin compilación.
- * Dependencias globales: Vue, axios. Opcional: jQuery ($) para labelauty/tooltip/popover.
+ * Dependencias globales: Vue, axios. Opcional: jQuery ($) para tooltip/popover.
  */
 (function (global) {
     'use strict';
@@ -26,19 +26,41 @@
         return !o || typeof o !== 'object' || Object.keys(o).length === 0;
     }
 
+    // Toasts Bootstrap 5 (sin Swal en este módulo)
+    function showToast(mensaje, tipo) {
+        tipo = tipo || 'info';
+        var container = document.getElementById('horario-toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'horario-toast-container';
+            container.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+            document.body.appendChild(container);
+        }
+        var bg = tipo === 'danger' ? 'bg-danger text-white' : (tipo === 'success' ? 'bg-success text-white' : 'bg-primary text-white');
+        var id = 'toast-' + Date.now();
+        var html = '<div id="' + id + '" class="toast align-items-center ' + bg + ' border-0" role="alert"><div class="d-flex"><div class="toast-body">' + (mensaje || 'Listo') + '</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>';
+        container.insertAdjacentHTML('beforeend', html);
+        var el = document.getElementById(id);
+        if (el && global.bootstrap && global.bootstrap.Toast) {
+            var t = new global.bootstrap.Toast(el, { delay: 3500 });
+            el.addEventListener('hidden.bs.toast', function () { el.remove(); });
+            t.show();
+        }
+    }
+
     // ----- Componente horario (celda de la grilla) -----
     var HorarioCelda = {
         template: [
-            '<div v-if="indice == 0 && (horario.disponible || (!horario.disponible && mostrar))" class="btn-group">',
-            '  <button class="btn btn-bordered-info btn-hover-warning btn-xs mar-5-all btn-labeled" data-trigger="hover" data-bs-toggle="popover" :data-bs-content="texto_cruces" data-bs-html="true" v-if="!estaOcupado() && !cargando && horario.alumnos" @click="agregarHorario()"><i class="pli-add"></i> {{ horario.alumnos }} cruce(s)</button>',
-            '  <button class="btn btn-info btn-xs btn-icon mar-5-all" data-trigger="hover" data-bs-toggle="popover" :data-bs-content="texto_cruces" data-bs-html="true" v-if="!estaOcupado() && !cargando && !horario.alumnos" @click="agregarHorario()"><i class="pli-add"></i></button>',
-            '  <button class="btn btn-danger btn-bordered-danger btn-xs btn-labeled alineado-medio btn-hover-danger" data-trigger="hover" :id="\'btn_ocupado_\'+horario.hora" data-bs-toggle="popover" title="Ocupado en:" :data-bs-content="datosOcupado()" style="font-size: 10px" v-if="estaOcupado() && !cargando" @click="eliminarHorario()" data-bs-html="true"><i class="pli-remove"></i> Ocupado</button>',
-            '  <button class="btn btn-bordered-info btn-hover-info btn-xs alineado-medio" data-trigger="hover" data-bs-toggle="popover" :data-bs-content="texto_cruces" data-bs-html="true" style="font-size: 10px" v-if="estaOcupado() && !cargando && admin" @click="agregarHorario()"><i class="pli-add"></i></button>',
-            '  <i v-if="cargando" class="pli-refresh pli-spin alineado-medio text-muted" style="font-size: 1.5rem;"></i>',
+            '<div v-if="indice == 0 && (horario.disponible || (!horario.disponible && mostrar))" class="horario-celda d-flex flex-wrap gap-1 align-items-center justify-content-center">',
+            '  <button class="btn btn-sm btn-info flex-grow-1 min-w-0" style="min-width:2.5rem" data-bs-toggle="popover" :data-bs-content="texto_cruces" data-bs-html="true" v-if="!estaOcupado() && !cargando && horario.alumnos" @click="agregarHorario()"><i class="pli-add"></i> {{ horario.alumnos }} cruce(s)</button>',
+            '  <button class="btn btn-sm btn-info py-1 px-2" data-bs-toggle="popover" :data-bs-content="texto_cruces" data-bs-html="true" v-if="!estaOcupado() && !cargando && !horario.alumnos" @click="agregarHorario()"><i class="pli-add"></i></button>',
+            '  <button class="btn btn-sm btn-danger flex-grow-1 min-w-0" style="min-width:2.5rem" :id="\'btn_ocupado_\'+horario.hora" data-bs-toggle="popover" title="Ocupado en:" :data-bs-content="datosOcupado()" v-if="estaOcupado() && !cargando" @click="eliminarHorario()" data-bs-html="true"><i class="pli-remove"></i> Ocupado</button>',
+            '  <button class="btn btn-sm btn-outline-info py-1 px-2" data-bs-toggle="popover" :data-bs-content="texto_cruces" data-bs-html="true" v-if="estaOcupado() && !cargando && admin" @click="agregarHorario()"><i class="pli-add"></i></button>',
+            '  <span v-if="cargando" class="pli-refresh pli-spin text-muted" style="font-size:1rem"></span>',
             '</div>',
-            '<div v-if="indice != 0 && (horario.disponible || (!horario.disponible && mostrar))" class="btn-group">',
-            '  <button class="btn btn-danger btn-bordered-danger btn-xs btn-icon alineado-medio btn-hover-danger" data-trigger="hover" :id="\'btn_ocupado_\'+horario.hora" data-bs-toggle="popover" title="Ocupado en:" :data-bs-content="datosOcupado()" style="font-size: 10px" v-if="estaOcupado() && !cargando" @click="eliminarHorario()" data-bs-html="true"><i class="pli-remove"></i></button>',
-            '  <i v-if="cargando" class="pli-refresh pli-spin alineado-medio text-muted" style="font-size: 1.5rem;"></i>',
+            '<div v-if="indice != 0 && (horario.disponible || (!horario.disponible && mostrar))" class="horario-celda d-flex flex-wrap gap-1 align-items-center justify-content-center">',
+            '  <button class="btn btn-sm btn-danger py-1 px-2" :id="\'btn_ocupado_\'+horario.hora" data-bs-toggle="popover" title="Ocupado en:" :data-bs-content="datosOcupado()" v-if="estaOcupado() && !cargando" @click="eliminarHorario()" data-bs-html="true"><i class="pli-remove"></i></button>',
+            '  <span v-if="cargando" class="pli-refresh pli-spin text-muted" style="font-size:1rem"></span>',
             '</div>'
         ].join(''),
         inject: ['onUpdateHoras'],
@@ -86,9 +108,8 @@
             datosOcupado: function () {
                 return '<h5>Ciclo: </h5>' + this.datosCiclo() + ' <hr> <h5>Docente: </h5> ' + this.datosDocente() + '<hr> <h5>Ambiente: </h5> ' + this.datosAmbiente();
             },
-            notify: function (tipo, msg, titulo) {
-                if (global.Swal && global.Swal.fire) global.Swal.fire(titulo || (tipo === 'danger' ? 'Error' : 'Info'), msg || '', tipo === 'danger' ? 'error' : 'info');
-                else if (msg) alert(msg);
+            notify: function (tipo, msg) {
+                showToast(msg || (tipo === 'danger' ? 'Error' : 'Listo'), tipo);
             },
             agregarHorario: function () {
                 var self = this;
@@ -98,7 +119,7 @@
                     .then(function (response) {
                         self.cargando = false;
                         if (self.onUpdateHoras) self.onUpdateHoras(response.data.horarios);
-                        self.notify('info', '', response.data.mensaje);
+                        showToast(response.data.mensaje || 'Listo', 'success');
                         if ($ && $.fn) { $('.popover').remove(); }
                         self.$nextTick(function () {
                             if ($ && $.fn.popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { new global.bootstrap.Popover(el); });
@@ -106,7 +127,7 @@
                     })
                     .catch(function (err) {
                         self.cargando = false;
-                        self.notify('info', (err.response && err.response.data && err.response.data.mensaje) || 'Error');
+                        showToast((err.response && err.response.data && err.response.data.mensaje) || 'Error', 'danger');
                     });
             },
             eliminarHorario: function () {
@@ -118,14 +139,14 @@
                 }).then(function (response) {
                     self.cargando = false;
                     if (self.onUpdateHoras) self.onUpdateHoras(response.data.horarios);
-                    self.notify('info', '', response.data.mensaje);
+                    showToast(response.data.mensaje || 'Listo', 'success');
                     if ($ && $.fn) $('.popover').remove();
                     self.$nextTick(function () {
-                        if ($ && global.bootstrap && global.bootstrap.Popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { new global.bootstrap.Popover(el); });
+                        if (global.bootstrap && global.bootstrap.Popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { new global.bootstrap.Popover(el); });
                     });
                 }).catch(function (err) {
                     self.cargando = false;
-                    self.notify('danger', (err.response && err.response.data && err.response.data.mensaje) || 'Error');
+                    showToast((err.response && err.response.data && err.response.data.mensaje) || 'Error', 'danger');
                 });
             }
         },
@@ -187,8 +208,7 @@
                     vm.fetchCursos(response.data.semestre_activo);
                 })
                 .catch(function () {
-                    if (global.Swal && global.Swal.fire) global.Swal.fire('Error', '', 'error');
-                    else alert('Error al cargar');
+                    showToast('Error al cargar', 'danger');
                 });
         },
         methods: {
@@ -217,14 +237,12 @@
                         vm.cursos.forEach(function (c) { c.seleccionado = false; });
                         curso.seleccionado = true;
                         vm.$nextTick(function () {
-                            if ($ && $.fn.labelauty) $('.labelauty').labelauty();
                             if (global.bootstrap && global.bootstrap.Tooltip) document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) { try { new global.bootstrap.Tooltip(el); } catch (e) {} });
                         });
                     })
                     .catch(function (err) {
                         var msg = (err.response && err.response.data && err.response.data.msg) ? err.response.data.msg : 'Error';
-                        if (global.Swal && global.Swal.fire) global.Swal.fire('Error', msg, 'error');
-                        else alert(msg);
+                        showToast(msg, 'danger');
                     });
             },
             seleccionaAmbiente: function (ambiente) {
@@ -254,7 +272,7 @@
                 }).then(function (response) {
                     vm.horario_curso = response.data.horarios || [];
                 }).catch(function (err) {
-                    if (global.Swal && global.Swal.fire) global.Swal.fire('Error', (err.response && err.response.data && err.response.data.msg) || 'Error', 'error');
+                    showToast((err.response && err.response.data && err.response.data.msg) || 'Error', 'danger');
                 });
             }
         },
@@ -285,9 +303,30 @@
                 if (!search) return list;
                 return list.filter(function (item) {
                     var a = (item.nombre || '').toString().toLowerCase();
-                    var b = (item?.codigo || '').toString().toLowerCase();
+                    var b = (item.codigo || '').toString().toLowerCase();
                     return a.indexOf(search) !== -1 || b.indexOf(search) !== -1;
                 });
+            },
+            // Franjas de 50 min desde 7:00, con recesos 9:30-10:00 y 17:00-17:30. rowOffset = índice para backend (horarios[rowOffset + 15*j]).
+            periodos: function () {
+                return [
+                    { tipo: 'slot', inicio: '7:00', fin: '7:50', rowOffset: 2 },
+                    { tipo: 'slot', inicio: '7:50', fin: '8:40', rowOffset: 3 },
+                    { tipo: 'slot', inicio: '8:40', fin: '9:30', rowOffset: 4 },
+                    { tipo: 'receso', inicio: '9:30', fin: '10:00' },
+                    { tipo: 'slot', inicio: '10:00', fin: '10:50', rowOffset: 5 },
+                    { tipo: 'slot', inicio: '10:50', fin: '11:40', rowOffset: 6 },
+                    { tipo: 'slot', inicio: '11:40', fin: '12:30', rowOffset: 7 },
+                    { tipo: 'receso', inicio: '12:30', fin: '14:30' },
+                    { tipo: 'slot', inicio: '14:30', fin: '15:20', rowOffset: 8 },
+                    { tipo: 'slot', inicio: '15:20', fin: '16:10', rowOffset: 9 },
+                    { tipo: 'slot', inicio: '16:10', fin: '17:00', rowOffset: 10 },
+                    { tipo: 'receso', inicio: '17:00', fin: '17:30' },
+                    { tipo: 'slot', inicio: '17:30', fin: '18:20', rowOffset: 11 },
+                    { tipo: 'slot', inicio: '18:20', fin: '19:10', rowOffset: 12 },
+                    { tipo: 'slot', inicio: '19:10', fin: '20:00', rowOffset: 13 },
+                    { tipo: 'slot', inicio: '20:00', fin: '20:50', rowOffset: 14 },
+                ];
             }
         },
         watch: {

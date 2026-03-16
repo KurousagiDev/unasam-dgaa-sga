@@ -38,15 +38,19 @@
                 <div class="card-body" v-if="curso">
                     <div class="row">
                         <div class="col-12 col-sm-6" v-for="(seccion, key) in secciones" :key="key">
-                            <div class="row">
-                                <h6 class="fw-bold">Sección @{{ key }}</h6>
-                            </div>
-                            <div v-for="grupo in seccion" :key="grupo.grupo"
-                                 :data-bs-title="grupo.integrado == 'H' ? 'No se puede programar, este grupo corresponde a un grupo HIJO.' : 'Seleccionar'"
-                                 :data-bs-toggle="grupo.integrado == 'H' ? 'tooltip' : null">
-                                <input type="radio" name="seccion" :id="'seccion' + key + grupo.grupo"
-                                       class="labelauty" v-model="selecciones.seccion" :value="grupo"
-                                       :data-labelauty="grupo.tipo + ' - ' + (grupo.tipo == 'P' ? grupo.grupo : '') + ' - ' + grupo.docente">
+                            <h6 class="fw-bold mb-2">Sección @{{ key }}</h6>
+                            <div class="btn-group flex-wrap" role="group">
+                                <template v-for="grupo in seccion" :key="grupo.grupo">
+                                    <input type="radio" class="btn-check" name="seccion" :id="'seccion' + key + grupo.grupo"
+                                           v-model="selecciones.seccion" :value="grupo" autocomplete="off"
+                                           :disabled="grupo.integrado == 'H'">
+                                    <label class="btn btn-outline-primary btn-sm mb-1"
+                                           :for="'seccion' + key + grupo.grupo"
+                                           :title="grupo.integrado == 'H' ? 'No se puede programar, este grupo corresponde a un grupo HIJO.' : 'Seleccionar'"
+                                           :class="{ 'disabled': grupo.integrado == 'H' }">
+                                        @{{ grupo.tipo }}@{{ grupo.tipo == 'P' ? ' - ' + grupo.grupo : '' }} - @{{ grupo.docente }}
+                                    </label>
+                                </template>
                             </div>
                         </div>
                     </div>
@@ -93,17 +97,14 @@
                                     </tr>
                                 </thead>
                                 <tbody v-show="selecciones.seccion.integrado != 'H'">
-                                    <tr v-for="i in 7" :key="'row-' + i">
-                                        @include('app.escuela.horario._edit.horario')
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-center" colspan="7">Cambio de turno</td>
-                                    </tr>
-                                    <tr v-for="i in 15" :key="'row2-' + i">
-                                        <template v-if="i >= 7">
-                                        @include('app.escuela.horario._edit.horario')
-                                        </template>
-                                    </tr>
+                                    <template v-for="(periodo, idx) in periodos" :key="'p-' + idx">
+                                        <tr v-if="periodo.tipo === 'receso'">
+                                            <td class="fw-bold text-center bg-light" colspan="7">Receso @{{ periodo.inicio }} - @{{ periodo.fin }}</td>
+                                        </tr>
+                                        <tr v-else>
+                                            @include('app.escuela.horario._edit.horario')
+                                        </tr>
+                                    </template>
                                 </tbody>
                                 <tbody v-show="selecciones.seccion.integrado == 'H'">
                                     <tr>
@@ -262,9 +263,10 @@
 
 @section('css')
     <style>
-        td { border-color: #7f7f7f !important; }
-        .alineado-medio { position: relative; top: 5px; }
-        .mar-5-all { margin: 5px; }
+        td { border-color: #7f7f7f !important; vertical-align: middle !important; }
+        .pad-no { padding: 0.25rem !important; }
+        .horario-celda { min-height: 2rem; padding: 0.15rem; width: 100%; }
+        .horario-celda .btn { font-size: 0.75rem; white-space: nowrap; }
         @keyframes pli-spin { to { transform: rotate(360deg); } }
         .pli-spin { animation: pli-spin 0.8s linear infinite; }
     </style>
