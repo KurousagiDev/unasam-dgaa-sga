@@ -202,6 +202,23 @@ class EscuelaPolicy
         return false;
     }
 
+    public function solicitar_requerimiento_materia(User $usuario, Escuela $escuela, $semestre = null)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings.semestre');
+        }
+        if ($semestre !== semestre_actual() && $semestre !== semestre_adelanto()) {
+            return false;
+        }
+        if (user()->id == 97) {
+            return false;
+        }
+        if (guard() === 'admin') {
+            return $usuario->escuelas->contains('id', $escuela->id) && config('settings.requerimiento_materia');
+        }
+        return false;
+    }
+
     public function before($user)
     {
         if ($user->administrador()) {

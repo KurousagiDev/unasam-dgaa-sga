@@ -31,6 +31,7 @@
 
                         <input type="hidden" id="ruta_api_requerimiento" value="{{ route('api.escuela.curso_semestre.index', $escuela->id) }}">
                         <input type="hidden" id="semestre_actual" value="{{ $semestre }}">
+                        <input type="hidden" id="administrador" value="{{ user()->administrador() ? '1' : '0' }}">
 
                         <div class="col-md-4">
                             <label for="escuela_id" class="form-label fw-normal">Escuela</label>
@@ -52,8 +53,8 @@
                             <a :href="'/escuela/' + escuela_id + '/virtuales?curricula=' + curricula_id"
                                class="btn btn-secondary">Seleccionar</a>
                         </div>
-                        <div class="col-md-2">
-                            <div class="form-check">
+                        <div class="col-md-2" >
+                            <div class="form-check" v-if="administrador">
                                 <input id="habilitar_solicitudes" class="form-check-input" type="checkbox" v-model="habilitar_solicitudes">
                                 <label class="form-check-label" for="habilitar_solicitudes">Habilitar solicitudes</label>
                             </div>
@@ -125,14 +126,17 @@
                                     </td>
                                     <td class="text-center"><b>@{{ curso.ingresantes }}</b></td>
                                     <td class="text-center">
-                                        <button :disabled="!habilitar_solicitudes && (curso.loading || validado)" v-if="curso.solicitado" class="btn btn-sm btn-success"
-                                                @click="eliminarSolicitud(curso)">
-                                            <i class="pli-check"></i> Ofertado
-                                        </button>
-                                        <button :disabled="!habilitar_solicitudes && (curso.loading || validado)" v-else class="btn btn-sm btn-outline-danger"
-                                                @click="solicitarCurso(curso)">
-                                            <i class="pli-edit"></i> No ofertado
-                                        </button>
+                                        <template v-if="curso.solicitable || (administrador && habilitar_solicitudes)">
+                                            <button :disabled="!habilitar_solicitudes && (curso.loading || validado)" v-if="curso.solicitado" class="btn btn-sm btn-success"
+                                                    @click="eliminarSolicitud(curso)">
+                                                <i class="pli-check"></i> Ofertado
+                                            </button>
+                                            <button :disabled="!habilitar_solicitudes && (curso.loading || validado)" v-else class="btn btn-sm btn-outline-danger"
+                                                    @click="solicitarCurso(curso)">
+                                                <i class="pli-edit"></i> No ofertado
+                                            </button>
+                                        </template>
+                                        <span v-else class="text-muted">—</span>
                                     </td>
                                     <!--td v-if="curso.formato.length == ''">Seleccione formato</td-->
                                 </tr>
@@ -161,6 +165,7 @@
                         ruta_api: '',
                         semestre_actual: '',
                         habilitar_solicitudes: false,
+                        administrador: false,
                         loading: false,
                         validado: false
                     };
@@ -168,6 +173,7 @@
                 mounted() {
                     this.ruta_api = document.getElementById('ruta_api_requerimiento').value;
                     this.semestre_actual = document.getElementById('semestre_actual').value;
+                    this.administrador = document.getElementById('administrador').value === '1';
                     this.obtenerDatos();
                 },
                 methods: {

@@ -5,10 +5,10 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb bg-transparent p-0">
                 <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none">Inicio</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Carga para cursos con múltiples docentes</li>
+                <li class="breadcrumb-item active" aria-current="page">Carga para cátedra compartida</li>
             </ol>
         </nav>
-        <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Carga para cursos con múltiples docentes</h1>
+        <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Carga para cátedra compartida</h1>
         <p class="lead">Seleccione departamento académico y semestre.</p>
     </div>
 @endsection
@@ -16,7 +16,7 @@
 @section('content')
     <div class="row" id="app">
         <div class="col-12">
-            <div class="card border-secondary mb-2 border-2">
+            <div class="card border-secondary mb-2 border">
                 <div class="card-header toolbar">
                     <div class="toolbar-start">
                         <h5 class="m-0">Filtros</h5>
@@ -57,7 +57,7 @@
                                 </a>
                                 <a href="{{ url('medicina/marcar-cursos') }}?departamento={{ $departamento }}&semestre={{ urlencode($semestre) }}"
                                    class="btn btn-outline-primary btn-sm">
-                                    <i class="pli-add"></i> Marcar cursos con múltiples docentes
+                                    <i class="pli-add"></i> Marcar cursos de cátedra compartida
                                 </a>
                             </div>
                         </div>
@@ -79,11 +79,11 @@
                     </div>
 
                     <div v-if="cursosFiltrados.length === 0" class="alert alert-info mb-0">
-                        No hay cursos con múltiples docentes para el departamento y semestre seleccionados.
+                        No hay cursos de cátedra compartida para el departamento y semestre seleccionados.
                     </div>
 
                     <div v-if="cursosFiltrados.length > 0" class="mt-2 text-muted small">
-                        Mostrando @{{ cursosFiltrados.length }} de @{{ cursos.length }} cursos con múltiples docentes
+                        Mostrando @{{ cursosFiltrados.length }} de @{{ cursos.length }} cursos de cátedra compartida
                     </div>
                     </div>
                 </div>
@@ -135,12 +135,12 @@
                                         <div class="d-flex align-items-center justify-content-between py-1">
                                             <div class="d-flex align-items-center gap-2">
                                                 <span class="rounded bg-dark text-white fw-bold px-2 py-1" style="min-width:2rem;text-align:center;">@{{ di + 1 }}</span>
-                                                <div><span class="fw-semibold">@{{ doc.docente_nombre || 'Sin asignar' }}</span><br><span class="small" :class="doc.es_principal ? 'text-primary' : 'text-muted'">@{{ doc.es_principal ? 'PRINCIPAL' : 'AUXILIAR' }}</span></div>
+                                                <div><span class="fw-semibold">@{{ doc.docente_nombre || 'Sin asignar' }}</span><br><span class="small" :class="doc.es_principal ? 'text-primary' : 'text-muted'">@{{ doc.es_principal ? 'TITULAR' : 'ASISTENTE' }}</span></div>
                                             </div>
                                             <div class="d-flex align-items-center gap-1">
-                                                <button v-if="!doc.es_principal" type="button" class="btn btn-outline-primary btn-xs" title="Marcar como principal" :disabled="guardandoPrincipal === doc.id" @click="setPrincipal(doc, curso)">
+                                                <button v-if="!doc.es_principal" type="button" class="btn btn-outline-primary btn-xs" title="Marcar como titular" :disabled="guardandoPrincipal === doc.id" @click="setPrincipal(doc, curso)">
                                                     <span v-if="guardandoPrincipal === doc.id">...</span>
-                                                    <span v-else>Principal</span>
+                                                    <span v-else>Titular</span>
                                                 </button>
                                                 <button type="button" class="btn btn-link btn-sm p-0" title="Editar" @click="abrirModalEditarDocente(doc, curso)"><i class="pli-pencil"></i></button>
                                                 <button v-if="!doc.es_principal" type="button" class="btn btn-link btn-sm text-danger p-0" title="Quitar" :disabled="guardandoEliminar === doc.id" @click="eliminarDocente(doc, curso)"><i class="pli-cross"></i></button>
@@ -579,7 +579,7 @@
                                 list[i].es_principal = (list[i].id === doc.id);
                             }
                         } else {
-                            alert(result.data.message || 'Error al marcar como principal.');
+                            alert(result.data.message || 'Error al marcar como titular.');
                         }
                     })
                     .catch(function() {

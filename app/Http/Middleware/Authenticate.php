@@ -47,9 +47,7 @@ class Authenticate
                 break;
             }
         }
-        if(!$user->id === 110 && !$user->id === 111 && !$user->id === 49) {
-            return abort(403);
-        }
+      
         if (
             $request->is('2fa/*') ||
             $request->is('logout') ||

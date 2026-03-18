@@ -16,9 +16,9 @@
 @section('content')
     <div class="row" id="app">
         <div class="col-12">
-            <div class="card mb-4 border">
+            <div class="card border mb-3">
                 <div class="card-body">
-                    <form id="form-filtros" action="{{ url('medicina/marcar-cursos') }}" method="GET" class="mb-4">
+                    <form id="form-filtros" action="{{ url('medicina/marcar-cursos') }}" method="GET" class="mb-2">
                         <div class="row g-3 align-items-end">
                             <div class="col-12 col-md-6 col-lg-3">
                                 <label for="departamento" class="form-label">Departamento académico</label>
@@ -43,7 +43,7 @@
                         </div>
                     </form>
 
-                    <div class="row mb-3 g-3">
+                    <div class="row g-3">
                         <div class="col-12 col-md-4">
                             <label for="filtro-escuela" class="form-label">Escuela</label>
                             <select id="filtro-escuela" class="form-select" v-model="filtroEscuela">
@@ -56,60 +56,78 @@
                             <input type="text" id="filtro-buscar" class="form-control" v-model="filtroBuscar"
                                    placeholder="Código, nombre...">
                         </div>
-                    </div>
-
-                    <div v-if="cursosFiltrados.length === 0" class="alert alert-info mb-0">
-                        No hay cursos que coincidan con el criterio de búsqueda.
-                    </div>
-
-                    <div v-else class="table-responsive">
-                        <table class="table table-striped table-sm">
-                            <thead>
-                                <tr>
-                                    <th style="width: 38%">Curso</th>
-                                    <th style="width: 22%">Escuela</th>
-                                    <th style="width: 8%">Ciclo</th>
-                                    <th style="width: 8%">Créditos</th>
-                                    <th style="width: 15%">Currícula</th>
-                                    <th style="width: 12%" class="text-end">Acción</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr v-for="(curso, index) in cursosFiltrados" :key="idCurso(curso) || curso.Curso || index"
-                                :class="estaSeleccionado(idCurso(curso)) ? 'table-success' : ''">
-                                    <td>
-                                        <span class="fw-semibold text-primary">@{{ curso.Curso }}</span>
-                                        <br>
-                                        <span class="text-lead">@{{ curso.Nombre }}</span>
-                                    </td>
-                                    <td class="text-body">@{{ curso.nombre_escuela || curso.Escuela }}</td>
-                                    <td>@{{ curso.Ciclo }}</td>
-                                    <td>@{{ curso.NumeroCreditos }}</td>
-                                    <td>@{{ curso.Curricula }}</td>
-                                    <td class="text-end align-middle">
-                                        <button type="button"
-                                                class="btn btn-sm"
-                                                :class="estaSeleccionado(idCurso(curso)) ? 'btn-success' : 'btn-outline-secondary'"
-                                                :disabled="togglingId === idCurso(curso)"
-                                                @click="toggleSeleccion(curso)">
-                                            <span v-if="togglingId === idCurso(curso)" class="spinner-border spinner-border-sm" role="status"></span>
-                                            <template v-else>
-                                                <i class="pli-check" v-if="estaSeleccionado(idCurso(curso))"></i>
-                                                <i class="pli-add" v-else></i>
-                                                @{{ estaSeleccionado(idCurso(curso)) ? ' Quitar' : ' Marcar' }}
-                                            </template>
-                                        </button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div v-if="cursosFiltrados.length > 0" class="mt-2 text-muted small">
-                        Mostrando @{{ cursosFiltrados.length }} de @{{ cursos.length }} cursos
+                        
+                        <div class="col-12 col-md-4 d-flex align-items-end">
+                            <div class="form-check">
+                                <input type="checkbox" id="solo-seleccionados" class="form-check-input" v-model="soloSeleccionados">
+                                <label for="solo-seleccionados" class="form-check-label">Solo ver cursos seleccionados</label>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="col-12">
+            
+
+            <div v-if="escuelasParaMostrar.length === 0" class="alert alert-info mb-0">
+                No hay cursos que coincidan con el criterio de búsqueda.
+            </div>
+
+            <template v-else>
+                <div v-for="escuela in escuelasParaMostrar" :key="escuela.value" class="card mb-4 border">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">@{{ escuela.label }}</h5>
+                        <span class="badge bg-secondary">@{{ escuela.cursos.length }} curso(s)</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div v-if="escuela.cursos.length === 0" class="p-3 alert alert-light mb-0">
+                            No hay cursos que coincidan con la búsqueda en esta escuela.
+                        </div>
+                        <div v-else class="p-3">
+                            <div class="row g-3 align-items-stretch">
+                                <div v-for="grupo in escuela.ciclos" :key="grupo.ciclo" class="col-12 col-md-6 col-lg-4 d-flex flex-column">
+                                    <section class="d-flex flex-column flex-grow-1 min-h-0 border rounded p-2" style="height: 320px;">
+                                        <h6 class="text-muted text-uppercase fw-semibold mb-2 pb-1 border-bottom flex-shrink-0">@{{ grupo.label }}</h6>
+                                        <div class="flex-grow-1 min-h-0 overflow-auto">
+                                        <ul class="list-group list-group-flush">
+                                            <li v-for="(curso, index) in grupo.cursos" :key="idCurso(curso) || curso.Curso || index"
+                                                class="list-group-item d-flex justify-content-between align-items-center gap-2 py-1 px-2"
+                                                :class="estaSeleccionado(idCurso(curso)) ? 'list-group-item-success' : ''">
+                                                <div class="flex-grow-1 min-w-0">
+                                                    <span class="fw-semibold text-body-emphasis">@{{ curso.Nombre }}</span>
+                                                    <br>
+                                                    <span class="text-body text-primary">@{{ curso.Curso }}</span>
+                                                    <div class="small text-muted mt-1">
+                                                        @{{ curso.NumeroCreditos }} créditos
+                                                        <span v-if="curso.Curricula"> · @{{ curso.Curricula }}</span>
+                                                    </div>
+                                                </div>
+                                                <button type="button"
+                                                        class="btn btn-sm flex-shrink-0"
+                                                        :class="estaSeleccionado(idCurso(curso)) ? 'btn-success' : 'btn-outline-secondary'"
+                                                        :disabled="togglingId === idCurso(curso)"
+                                                        @click="toggleSeleccion(curso)">
+                                                    <span v-if="togglingId === idCurso(curso)" class="spinner-border spinner-border-sm" role="status"></span>
+                                                    <template v-else>
+                                                        <i class="pli-check" v-if="estaSeleccionado(idCurso(curso))"></i>
+                                                        <i class="pli-add" v-else></i>
+                                                        @{{ estaSeleccionado(idCurso(curso)) ? ' Quitar' : ' Marcar' }}
+                                                    </template>
+                                                </button>
+                                            </li>
+                                        </ul>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-muted small">
+                    Mostrando @{{ totalCursosVisibles }} curso(s) en @{{ escuelasParaMostrar.length }} escuela(s)
+                </div>
+            </template>
         </div>
     </div>
 @endsection
@@ -128,6 +146,7 @@
                     semestre: {!! json_encode($semestre) !!},
                     filtroEscuela: '',
                     filtroBuscar: '',
+                    soloSeleccionados: false,
                     togglingId: null
                 };
             },
@@ -177,26 +196,49 @@
                     }
                     return list.sort((a, b) => (a.label || '').localeCompare(b.label || ''));
                 },
-                cursosFiltrados() {
-                    let list = this.cursos.slice();
-                    if (this.filtroEscuela) {
-                        list = list.filter(c => String(c.Escuela) === this.filtroEscuela);
-                    }
-                    if (this.filtroBuscar.trim()) {
-                        const term = this.filtroBuscar.trim().toLowerCase();
-                        list = list.filter(c => {
-                            const nombre = (c.Nombre || '').toString().toLowerCase();
-                            const codigo = (c.Curso || '').toString().toLowerCase();
-                            return nombre.includes(term) || codigo.includes(term);
+                escuelasParaMostrar() {
+                    const opciones = this.opcionesEscuelas;
+                    const escuelasAMostrar = this.filtroEscuela
+                        ? opciones.filter(o => o.value === this.filtroEscuela)
+                        : opciones;
+                    const term = this.filtroBuscar.trim().toLowerCase();
+                    return escuelasAMostrar.map(opt => {
+                        let cursos = this.cursos.filter(c => String(c.Escuela) === opt.value);
+                        if (this.soloSeleccionados) {
+                            cursos = cursos.filter(c => this.estaSeleccionado(this.idCurso(c)));
+                        }
+                        if (term) {
+                            cursos = cursos.filter(c => {
+                                const nombre = (c.Nombre || '').toString().toLowerCase();
+                                const codigo = (c.Curso || '').toString().toLowerCase();
+                                return nombre.includes(term) || codigo.includes(term);
+                            });
+                        }
+                        cursos = cursos.slice().sort((a, b) => {
+                            const aSel = this.estaSeleccionado(this.idCurso(a));
+                            const bSel = this.estaSeleccionado(this.idCurso(b));
+                            if (aSel !== bSel) return aSel ? -1 : 1;
+                            return 0;
                         });
-                    }
-                    list.sort((a, b) => {
-                        const aSel = this.estaSeleccionado(this.idCurso(a));
-                        const bSel = this.estaSeleccionado(this.idCurso(b));
-                        if (aSel !== bSel) return aSel ? -1 : 1;
-                        return 0;
-                    });
-                    return list;
+                        const porCiclo = {};
+                        for (const c of cursos) {
+                            const k = c.Ciclo != null ? String(c.Ciclo).trim() : '';
+                            const key = k || '—';
+                            if (!porCiclo[key]) porCiclo[key] = [];
+                            porCiclo[key].push(c);
+                        }
+                        const ciclos = Object.entries(porCiclo)
+                            .map(([valor, lista]) => ({
+                                ciclo: valor,
+                                label: valor === '—' ? 'Sin ciclo' : `Ciclo ${valor}`,
+                                cursos: lista
+                            }))
+                            .sort((a, b) => (a.ciclo === '—' ? 1 : b.ciclo === '—' ? -1 : String(a.ciclo).localeCompare(b.ciclo, undefined, { numeric: true })));
+                        return { value: opt.value, label: opt.label, cursos, ciclos };
+                    }).filter(e => e.cursos.length > 0);
+                },
+                totalCursosVisibles() {
+                    return this.escuelasParaMostrar.reduce((n, e) => n + e.cursos.length, 0);
                 }
             }
         }).mount('#app');

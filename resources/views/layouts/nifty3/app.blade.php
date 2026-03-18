@@ -49,6 +49,22 @@
             max-width: 100vw
         }
         */
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .mainnav .nav-link.standout {
+            background: linear-gradient(135deg, #4b0082, #50c878, #1c1c1c);
+            background-size: 300% 300%;
+            animation: gradientAnimation 10s ease infinite;
+            color: #fff !important;
+            font-weight: 600;
+            margin: 0 5px;
+            padding-left: 13px;
+            padding-right: 13px;
+            border-radius: 6px;
+        }
     </style>
     @yield('css')
 
@@ -201,7 +217,7 @@
             });
         </script>
     @endif
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>    
     @yield('js')
 
 

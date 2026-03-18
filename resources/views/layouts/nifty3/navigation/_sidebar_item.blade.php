@@ -1,6 +1,7 @@
 <li class="nav-item">
     <a id="{{ $id }}" href="{{ $url }}" class="nav-link mininav-toggle 
     {{ ends_with(request()->url(), $url) ? 'active' : '' }}
+    {{ isset($active) && $active ? 'standout' : '' }}
     {{ isset($class) ? $class : '' }}" target="{{ isset($target) ? $target : '' }}">
         @if (isset($icon))
             <i class="{{ $icon }} fs-5 me-2"></i>

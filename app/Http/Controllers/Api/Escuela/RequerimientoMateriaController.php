@@ -63,14 +63,10 @@ class RequerimientoMateriaController extends Controller
      */
     public function store(Escuela $escuela, Request $request)
     {
-        if (!user()->administrador()) {
-           // $mensaje = 'El periodo de solicitudes ha terminado';
-           // return response(compact('mensaje'), 403);
-        }
-        if (user()->id == 97) {
-            $mensaje = 'No se pueden hacer cambios';
-            return response(compact('mensaje'), 403);
-        }
+
+        $semestre = $this->inicializarSemestre($request);
+        $this->authorizeForUser(user(), 'solicitar_requerimiento_materia', [$escuela, $semestre]);
+
 
         $curso = Curso::where('id', $request->get('id'))->firstOrFail();
         if ($escuela->escuela_id != $curso->Escuela) {
@@ -143,12 +139,8 @@ class RequerimientoMateriaController extends Controller
      */
     public function destroy(Escuela $escuela, $requerimiento, Request $request)
     {
-        if (!user()->administrador()) {
-
-           // $mensaje = 'El periodo de solicitudes ha terminado';
-          //  return response(compact('mensaje'), 403);
-
-        }
+        $semestre = $this->inicializarSemestre($request);
+        $this->authorizeForUser(user(), 'solicitar_requerimiento_materia', [$escuela, $semestre]);
 
         $requerimiento = RequerimientoMateria::findOrFail($requerimiento);
         if ($escuela->escuela_id != $requerimiento->curso->Escuela) {
