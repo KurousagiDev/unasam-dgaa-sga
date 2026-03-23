@@ -37,6 +37,9 @@ class Trabajador extends Authenticatable
         'Categoria' => 'string',
         'Grado' => 'string',
         'password_seguro' => 'boolean',
+        'two_factor_required' => 'boolean',
+        'two_factor_enabled' => 'boolean',
+        'two_factor_secret' => 'string',
     ];
 
 
@@ -472,11 +475,11 @@ class Trabajador extends Authenticatable
     
     public function isTwoFactorEnabled()
     {
-        return $this->false;
+        return $this->two_factor_enabled && !empty($this->two_factor_secret);
     }
 
     public function isTwoFactorRequired()
     {
-        return $this->false;
+        return $this->two_factor_required;
     }
 }

@@ -21,7 +21,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 /**
  * Legajos docentes
  */
-Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado', '2fa']], function () {
     Route::resource('trabajador.notificaciones', 'Trabajador\NotificacionesController');
 
     Route::get('trabajador/{trabajador}/docente/{docente}/copy', 'TrabajadorDocenteController@copy')->name('trabajador.docente.copy');
@@ -48,7 +48,7 @@ Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], func
 /**
  * Encuestas
  */
-Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado', '2fa']], function () {
     Route::get('trabajador/{trabajador}/encuesta/{semestre}/imprimir', 'ReporteDocenteController@encuestaPrint')->name('trabajador.encuesta.print');
     Route::get('trabajador/{trabajador}/encuesta/{semestre}', 'ReporteDocenteController@encuestaIndex')->name('trabajador.encuesta.index');
     Route::post('trabajador/{trabajador}/encuesta', 'ReporteDocenteController@encuestaShow')->name('trabajador.encuesta.show');
@@ -58,7 +58,7 @@ Route::group(['middleware' => ['auth:admin,docente', 'password_cambiado']], func
 /**
  * Silabos, fórmulas y Notas
  */
-Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta', 'password_cambiado']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta', 'password_cambiado', '2fa']], function () {
     /**
      * Silabos
      */

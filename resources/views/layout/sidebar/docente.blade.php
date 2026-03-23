@@ -101,11 +101,16 @@
     </a>
 </li>
 <li class="list-divider"></li>
+<li class="list-header">Seguridad</li>
 
-{{--
-<li class="list-header">Procesos</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/actualizacion_datos/create', 'icon' => 'pli-check','text' => 'Actualización de datos', 'is_title' => true, 'new' => true])
---}}
+<li id="2fa_registrar">
+    <a href="{{ route('2fa.register-device') }}">
+        <i class="fa fa-shield"></i>
+        <span class="menu-title">
+              Autenticación 2FA
+           </span>
+    </a>
+</li>
 
 
 <li class="list-divider"></li>

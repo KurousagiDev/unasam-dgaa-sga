@@ -19,8 +19,18 @@ Route::group(['middleware' => ['web']], function () {
     Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@login']);
     Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\AuthController@logout']);
 
+    // Nuevas rutas 2fa
+    Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
+        Route::get('/2fa/registrar', 'TwoFactorController@registerDevice')->name('2fa.register-device');
+        Route::post('/2fa/registrar/dispositivo', 'TwoFactorController@storeTrustedDevice')->name('2fa.register-device.store');
+        Route::post('/2fa/registrar/activar', 'TwoFactorSetupController@enable')->name('2fa.register-device.enable');
+        Route::post('/2fa/registrar/desactivar', 'TwoFactorSetupController@disable')->name('2fa.register-device.disable');
+        Route::delete('/2fa/dispositivos/{id}', 'TwoFactorController@revokeDevice')->name('2fa.devices.revoke');
+        Route::delete('/2fa/dispositivos', 'TwoFactorController@revokeAllDevices')->name('2fa.devices.revoke-all');
+    });
+
     // Challenge (después de login)
-    Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
         Route::get('/2fa/challenge', 'TwoFactorController@showChallenge');
         Route::post('/2fa/challenge', 'TwoFactorController@verifyChallenge');
     });

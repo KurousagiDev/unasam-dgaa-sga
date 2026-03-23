@@ -12,7 +12,7 @@
     <q-toolbar-title class="text-right">
         {{ $semestre }}
     </q-toolbar-title>
-    <q-btn icon="print" flat dense @click="exportaExcel(tutorados, 'Alumnos')"></q-btn>
+    <q-btn icon="print" flat dense @click="exportarAlumnosExcel()"></q-btn>
 @endsection
 @section('content')
     <div class="row justify-left relative-position">
@@ -143,6 +143,32 @@
                 this.obtenerAlumnos();
             },
             methods: {
+                exportarAlumnosExcel: function () {
+                    const tutoradosFormateados = this.formateaTutoradosParaExcel(this.tutorados);
+                    this.exportaExcel(tutoradosFormateados, 'Alumnos');
+                },
+                formateaTutoradosParaExcel: function (tutorados) {
+                    // json_to_sheet no "aplana" objetos anidados; por eso normalizamos antes de exportar.
+                    return (tutorados || []).map((row) => {
+                        const alumno = row && row.alumno ? row.alumno : {};
+                        const tutor = row && row.tutor ? row.tutor : {};
+                        const docente = tutor && tutor.docente ? tutor.docente : {};
+
+                        const tieneFicha = row && typeof row.tiene_ficha !== 'undefined' ? row.tiene_ficha : false;
+                        const seguimientos = row && typeof row.seguimientos !== 'undefined' ? row.seguimientos : 0;
+                        const informes = row && typeof row.informes !== 'undefined' ? row.informes : 0;
+
+                        return {
+                            codigo: alumno.codigo || '',
+                            nombre_completo: alumno.nombre_completo || '',
+                            tutor: docente.nombre_completo || '',
+                            ficha: tieneFicha ? 'TIENE FICHA' : 'NO TIENE FICHA',
+                            seguimientos: seguimientos,
+                            informes: informes,
+                            constancia: seguimientos > 0 ? 'EMITIDA' : ''
+                        };
+                    });
+                },
                 obtenerAlumnos: function() {
                     this.loading = true;
                     this.$http.get($("#ruta_index").val(), {

@@ -17,6 +17,7 @@
 use App\Trabajador;
 use App\CursoProgramado;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Route;
 
 require 'web/generales.php';
 
@@ -55,7 +56,7 @@ require 'web/reportes.php';
 
 
 
-Route::group(['middleware' => ['web', 'auth:admin,docente', 'password_cambiado']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,docente', 'password_cambiado', '2fa']], function () {
     Route::resource('trabajador', 'TrabajadorController');
 });
 Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
@@ -324,6 +325,11 @@ Route::group(['middleware' => ['web', 'administrador']], function () {
     Route::get('medicina/horario', 'Web\Medicina\HorarioController@index')->name('medicina.horario.index');
     Route::post('medicina/horario/store', 'Web\Medicina\HorarioController@store')->name('medicina.horario.store');
     Route::delete('medicina/horario/destroy', 'Web\Medicina\HorarioController@destroy')->name('medicina.horario.destroy');
+
+    Route::get('medicina/horario-calendario', 'Web\Medicina\HorarioCalendarioController@index')->name('medicina.horario.calendario.index');
+    Route::post('medicina/horario-calendario/store', 'Web\Medicina\HorarioCalendarioController@store')->name('medicina.horario.calendario.store');
+    Route::post('medicina/horario-calendario/copy-week', 'Web\Medicina\HorarioCalendarioController@copyWeek')->name('medicina.horario.calendario.copy-week');
+    Route::delete('medicina/horario-calendario/destroy', 'Web\Medicina\HorarioCalendarioController@destroy')->name('medicina.horario.calendario.destroy');
 
     Route::get('medicina/formulas', 'Web\Medicina\FormulasController@index')->name('medicina.formulas.index');
     Route::get('medicina/resumen', 'Web\Medicina\ResumenController@index')->name('medicina.resumen.index');

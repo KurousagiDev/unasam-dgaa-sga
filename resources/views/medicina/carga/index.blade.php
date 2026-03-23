@@ -99,6 +99,16 @@
                                 <h5 class="m-0 fw-bold">@{{ curso.Nombre }}</h5>
                                 <span class="text-muted small"><i class="pli-information"></i> @{{ curso.NumeroCreditos }} Créd.</span>
                                 <span class="text-muted small"><i class="pli-book"></i> Ciclo @{{ curso.Ciclo }}</span>
+                                <template v-if="(curso.secciones || []).length">
+                                    <span class="rounded bg-success bg-opacity-25 text-success px-2 py-1 small fw-semibold border border-success border-opacity-50">
+                                        @{{ (curso.secciones || []).length }} sección(es)
+                                        <span class="text-body-secondary ms-1">·</span>
+                                        <span v-for="(s, i) in (curso.secciones || [])" :key="s.id || i" class="ms-1">
+                                            S@{{ s.codigo }}: @{{ (s.docentes || []).length }}<span v-if="i < (curso.secciones || []).length - 1">,</span>
+                                        </span>
+                                        doc.
+                                    </span>
+                                </template>
                             </div>
                         </div>
                         <div class="toolbar-end">
@@ -140,7 +150,7 @@
                                             <div class="d-flex align-items-center gap-1">
                                                 <button v-if="!doc.es_principal" type="button" class="btn btn-outline-primary btn-xs" title="Marcar como titular" :disabled="guardandoPrincipal === doc.id" @click="setPrincipal(doc, curso)">
                                                     <span v-if="guardandoPrincipal === doc.id">...</span>
-                                                    <span v-else>Titular</span>
+                                                    <span v-else>Marcar como titular</span>
                                                 </button>
                                                 <button type="button" class="btn btn-link btn-sm p-0" title="Editar" @click="abrirModalEditarDocente(doc, curso)"><i class="pli-pencil"></i></button>
                                                 <button v-if="!doc.es_principal" type="button" class="btn btn-link btn-sm text-danger p-0" title="Quitar" :disabled="guardandoEliminar === doc.id" @click="eliminarDocente(doc, curso)"><i class="pli-cross"></i></button>

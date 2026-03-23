@@ -11,8 +11,25 @@ class TwoFactorSetupController extends Controller
 {
     public function showSetup()
     {
+        $data = $this->getSetupViewData();
+        if (!$data) {
+            return redirect('/home');
+        }
+
+        return view('security.2fa_setup', $data);
+    }
+
+    /**
+     * Datos compartidos entre la vista legacy /2fa/security y el centro 2FA /2fa/registrar.
+     *
+     * @return array|null
+     */
+    public function getSetupViewData()
+    {
         $user = $this->currentUser();
-        if (!$user) return redirect('/home');
+        if (!$user) {
+            return null;
+        }
 
         $google2fa = new Google2FA();
 
@@ -27,17 +44,29 @@ class TwoFactorSetupController extends Controller
             }
         }
 
-        $issuer = config('app.name', 'MiSistema');
-        $emailOrId = property_exists($user, 'email') && $user->email ? $user->email : ('user-'.$user->id);
+       // $issuer = config('app.name', 'MiSistema');
+        $issuer = 'SGA UNASAM - '. $user->getUsername();
+        $emailOrId = $this->twoFactorAccountLabel($user);
 
         $qrUrl = $google2fa->getQRCodeUrl($issuer, $emailOrId, $secret);
 
-        return view('security.2fa_setup', [
+        return [
             'user' => $user,
             'enabled' => !empty($user->two_factor_enabled),
             'qrUrl' => $qrUrl,
-            'secret' => $secret, // por si quieres mostrarlo como fallback manual
-        ]);
+            'secret' => $secret,
+        ];
+    }
+
+    private function twoFactorAccountLabel($user)
+    {
+        foreach (['email', 'Email', 'correo_institucional'] as $field) {
+            if (isset($user->{$field}) && $user->{$field}) {
+                return $user->{$field};
+            }
+        }
+
+        return 'user-'.$user->getId();
     }
 
     public function enable(Request $request)

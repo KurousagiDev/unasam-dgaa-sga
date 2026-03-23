@@ -47,7 +47,18 @@ class Authenticate
                 break;
             }
         }
+        if ($user->getId() != 'NSJ015' && $user->getId() != 'WJML01')
+        {
+            abort(403);
+        }
       
+
+        return $next($request);
+    }
+
+    private function use2FA($request, $user, $next)
+    {
+        
         if (
             $request->is('2fa/*') ||
             $request->is('logout') ||
@@ -57,7 +68,7 @@ class Authenticate
         }
     
         if ($user->isTwoFactorRequired() && !$user->isTwoFactorEnabled()) { 
-            return redirect('/2fa/security');
+            return redirect('/2fa/registrar');
         }
 
         // 3) Gate 2FA (solo si el modelo tiene 2FA habilitado)
@@ -84,7 +95,5 @@ class Authenticate
                 return redirect('/2fa/challenge');
             }
         }
-
-        return $next($request);
     }
 }

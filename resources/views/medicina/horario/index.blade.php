@@ -139,8 +139,16 @@
                             <li><strong>Créditos:</strong> @{{ curso.NumeroCreditos ?? '—' }}</li>
                         </ul>
 
+
+                        {{-- Ambiente --}}
+                        <h6 class="text-uppercase text-muted small mb-2">Ambiente</h6>
+                        <select class="form-select form-select-sm mb-4" v-model="ambiente">
+                            <option value="">-- Seleccione ambiente --</option>
+                            <option v-for="a in ambientes" :key="a.Ambiente" :value="a.Ambiente">@{{ a.Ambiente }}</option>
+                        </select>
+                        
                         {{-- Asignar horario a --}}
-                        <h6 class="text-uppercase text-muted small mb-2">Asignar horario a</h6>
+                        <h6 class="text-uppercase text-muted small mb-1">Asignar horario a</h6>
                         <p class="small text-muted mb-2">Seleccione el docente (sección o grupo) al que se le asignará el horario.</p>
                         <template v-if="opcionesDocente.length">
                             <select class="form-select form-select-sm mb-2" v-model="docenteAsignacion">
@@ -195,13 +203,6 @@
                                 <label class="btn btn-outline-primary btn-sm" :for="'semana_' + num">@{{ num }}</label>
                             </template>
                         </div>
-
-                        {{-- Ambiente --}}
-                        <h6 class="text-uppercase text-muted small mb-2">Ambiente</h6>
-                        <select class="form-select form-select-sm" v-model="ambiente">
-                            <option value="">-- Seleccione ambiente --</option>
-                            <option v-for="a in ambientes" :key="a.Ambiente" :value="a.Ambiente">@{{ a.Ambiente }}</option>
-                        </select>
                     </div>
                 </div>
             </div>

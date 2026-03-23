@@ -116,6 +116,18 @@ class PreMatriculaController extends Controller
             'adicional' => 0
         ]);
 
+        
+
+        $rendimiento = Rendimiento::where('Alumno', $alumno->getId())
+        ->where('Semestre', $semestre)
+        ->where('Curricula', $request->get('curricula'))
+        ->where('Escuela', $request->get('escuela'))
+        ->where('Curso', $request->get('curso'))
+        ->where('Seccion', explode('-', $request->get('seccion'))[0] ?: '1')
+        ->where('Grupo', explode('-', $request->get('seccion'))[1] ?: '1')
+        ->where('TipoAprobado', 'M')
+        ->first();
+
         return response([
             'rendimiento' => [
                 'seccion' => $rendimiento->Seccion . '-' . $rendimiento->Grupo,

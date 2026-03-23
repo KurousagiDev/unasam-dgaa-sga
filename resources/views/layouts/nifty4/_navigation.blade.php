@@ -82,6 +82,12 @@
                             'text' => 'Horario',
                         ])
                         @include('layouts.nifty3.navigation._sidebar_item', [
+                            'id' => 'medicina_horario_calendario',
+                            'url' => route('medicina.horario.calendario.index'),
+                            'icon' => 'pli-calendar',
+                            'text' => 'Horario (Calendario)',
+                        ])
+                        @include('layouts.nifty3.navigation._sidebar_item', [
                             'id' => 'medicina_formulas',
                             'url' => route('medicina.formulas.index'),
                             'icon' => 'pli-calculator',

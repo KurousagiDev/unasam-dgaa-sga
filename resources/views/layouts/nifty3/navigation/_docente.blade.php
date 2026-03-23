@@ -15,6 +15,17 @@
         ])
     </ul>
 </div>
+<div class="mainnav__categoriy pt-3">
+    <h6 class="mainnav__caption mt-0 px-3 fw-bold">Seguridad</h6>
+    <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
+        @include('layouts.nifty3.navigation._sidebar_item', [
+            'id' => '2fa_registrar',
+            'url' => route('2fa.register-device'),
+            'icon' => 'pli-shield',
+            'text' => 'Autenticación 2FA',
+        ])
+    </ul>
+</div>
 
 <div class="mainnav__categoriy py-3">
     <h6 class="mainnav__caption mt-0 px-3 fw-bold">Docente</h6>
@@ -28,13 +39,13 @@
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'trabajador_carga',
             'url' => route('trabajador.carga.show', [user(), config('settings')->semestre]),
-            'icon' => 'pli-list',
+            'icon' => 'pli-book',
             'text' => 'Carga académica',
         ])
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'trabajador_alumnos',
             'url' => route('trabajador.alumnos.index', [user()]),
-            'icon' => 'pli-user-group',
+            'icon' => 'pli-students',
             'text' => 'Lista de alumnos',
         ])
     </ul>
@@ -47,13 +58,13 @@
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'ficha_create',
             'url' => route('trabajador.docente.create', user()),
-            'icon' => 'pli-plus',
+            'icon' => 'pli-add',
             'text' => 'Registrar nueva',
         ])
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'ficha_index',
             'url' => route('trabajador.docente.index', user()),
-            'icon' => 'pli-search',
+            'icon' => 'pli-notepad',
             'text' => 'Ver fichas',
         ])
     </ul>
@@ -77,7 +88,7 @@
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'nota_index',
             'url' => route('nota.index'),
-            'icon' => 'pli-sort-numeric-down',
+            'icon' => 'pli-pen-2',
             'text' => 'Ingresar notas',
         ])
         {{--
@@ -99,7 +110,7 @@
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'docente_asistencia',
             'url' => route('asistencia.trabajador.show', user()->Trabajador),
-            'icon' => 'pli-check-box',
+            'icon' => 'pli-check-2',
             'text' => 'Registro de asistencia',
         ])
         @include('layouts.nifty3.navigation._sidebar_item', [
@@ -116,7 +127,7 @@
     <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
         <li class="nav-item has-sub">
             <a href="#" id="evaluaciones_menu" class="mininav-toggle nav-link collapsed">
-                <i class="pli-layout-accordion-list fs-5 me-2"></i>
+                <i class="pli-spell-check fs-5 me-2"></i>
                 <span class="nav-label ms-1">Evaluaciones</span>
             </a>
             <ul class="mininav-content nav collapse">

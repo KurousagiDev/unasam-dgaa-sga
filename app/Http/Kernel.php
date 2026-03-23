@@ -86,6 +86,7 @@ class Kernel extends HttpKernel
         'horario_habilitado' => Middleware\Escuela\RevisaHorarioHabilitado::class,
         'matricula_habilitada' => Middleware\Escuela\RevisaMatriculaHabilitada::class,
         'password_cambiado' => Middleware\RevisaPasswordCambiado::class,
+        '2fa' => Middleware\RequiresTwoFactor::class,
         /** Controles generales */
         'alumno_datos_actualizados' => Middleware\PideActualizarDatosAlumno::class,
         /*
