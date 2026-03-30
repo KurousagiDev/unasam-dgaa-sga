@@ -65,7 +65,7 @@ class HorarioController extends Controller
 
 
         if (guard() == 'alumno') {
-            abort(403, 'El proceso de ingreso de horarios aun no ha terminado');
+           // abort(403, 'El proceso de ingreso de horarios aun no ha terminado');
 
 
             if ($alumno->escuela->horario()) {

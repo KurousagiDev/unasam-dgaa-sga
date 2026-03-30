@@ -197,16 +197,16 @@ class MatriculaController extends Controller
          * Revisa si la capacidad esta cumplida
          */
 
-        $carga_completa = $this->revisaCapacidadGrupo($alumno, $request, $semestre);
+        list($carga_completa, $capacidad) = $this->revisaCapacidadGrupo($alumno, $request, $semestre);
 
         if ($carga_completa == 0 && !$sin_restricciones_capacidad) {
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Cupos',
-                'detalle' => $request->get('curso') . '-' . decode('No se puede matricular a este curso, su capacidad esta completa')
+                'detalle' => $request->get('curso') . '-' . decode('No se puede matricular a este curso, su capacidad esta completa') . ' - ' . $capacidad
             ]);
             return response([
-                'message' => 'No se puede matricular a este curso, su capacidad esta completa'
+                'message' => 'No se puede matricular a este curso, su capacidad esta completa. ' . $capacidad
             ], 403);
         }
 
@@ -528,9 +528,10 @@ class MatriculaController extends Controller
             '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre,
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
         ]);
-
-        $carga_completa = $carga_completa ? $carga_completa->permitido : 0;
-        return $carga_completa;
+        $permitido = $carga_completa ? $carga_completa->permitido : 0;
+        $capacidad = $carga_completa ? $carga_completa->capacidad : 0;
+        
+        return [$permitido, $capacidad];
     }
 
     /**

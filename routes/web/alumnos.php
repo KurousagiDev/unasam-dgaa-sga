@@ -59,6 +59,13 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
     Route::patch('vouchers/{voucher}', 'Web\Alumno\VoucherController@update');
 
 
+    /** Convalidación */
+    Route::get('alumno/{alumno}/convalidar', 'Web\Alumno\ConvalidacionController@create')->name('alumno.convalidar.create');   
+    Route::get('alumno/{alumno}/convalidar/prevision', 'Web\Alumno\ConvalidacionController@prevision')->name('alumno.convalidar.prevision');
+    Route::post('alumno/{alumno}/convalidar/cambiar-curricula', 'Web\Alumno\ConvalidacionController@cambiarCurricula')->name('alumno.convalidar.cambiar_curricula');
+    Route::post('alumno/{alumno}/convalidar/ejecutar', 'Web\Alumno\ConvalidacionController@ejecutar')->name('alumno.convalidar.ejecutar');
+  
+
     Route::resource('alumno.asistencias', 'Web\Alumno\AsistenciasController');
 
     Route::resource('alumno.cuadro_meritos', 'Web\Alumno\CuadroMeritosController');
@@ -94,7 +101,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_datos_actualizados', 'cambio_curricula']], function () {
 
-    /**  Matrícula y Prematrícula */
+  /**  Matrícula y Prematrícula */
     Route::get('alumno/{alumno}/matricula/eliminadas', 'Web\Alumno\MatriculaController@verEliminadas')->name('alumno.matricula.eliminadas');
     Route::get('alumno/{alumno}/matricula/crear', 'Web\Alumno\MatriculaController@create2');
     Route::resource('alumno.matricula', 'Web\Alumno\MatriculaController');

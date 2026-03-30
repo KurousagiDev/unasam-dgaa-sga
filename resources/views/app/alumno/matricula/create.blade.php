@@ -14,7 +14,7 @@
                 </ol>
             </nav>
             <!-- END : Breadcrumb -->
-            <h1 class="page-title mb-0 mt-2">Matrícula</h1>
+            <h1 class="page-title mb-0 mt-2">Matrícula <small>{{$alumno->codigo}} • {{$alumno->NombreCompleto}} • {{$alumno->Curricula}} </small></h1>
             <p class="lead">
                 Registre sus cursos en el proceso de matrícula.
             </p>

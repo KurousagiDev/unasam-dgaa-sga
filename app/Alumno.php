@@ -456,25 +456,11 @@ class Alumno extends Authenticatable
 
 
         /** TEMPORAL */
-
-        if ($this->alumno == '221.2504.009'){
+/*
+        if ($this->alumno == '171.1205.006'){
             $creditos_posibles = 26;
         }
-        if (in_array($this->alumno, ['211.1006.026', '221.1007.019', '221.1007.002'])){
-            $creditos_posibles = 25;
-            $condicion = 'Regular';
-            $color = 'success';
-        }
-        if (in_array($this->alumno, ['191.1106.014'])){
-            $creditos_posibles = 28;
-            $condicion = 'Regular';
-            $color = 'success';
-        }
-
-        if($resumen->ciclo_actual_id == 7 && $this->Escuela == '10' && $this->Curricula == 'A7' && $condicion == 'Regular'){
-            $creditos_posibles = 25;
-        }
-        
+       */
         $resumen->color = $color;
         $resumen->condicion_academica = $condicion;
         $resumen->creditos_posibles = $creditos_posibles;

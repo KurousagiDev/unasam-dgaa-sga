@@ -64,9 +64,8 @@ class CambioCurriculaController extends Controller
         $alumno->save();
 
         // Si el alumno tiene los créditos necesarios, se cambia la curricula
-        DB::connection('sqlsrv')->insert('EXEC spIT_CAConvalidarEquivalenciaGrupo ?, ?, ?', [
+        DB::connection('sqlsrv')->select('EXEC sga.usako_alumno_convalidacion_cambio_curricula ?, ?', [
             $alumno->alumno, 
-            $alumno->Escuela, 
             $curricula_nueva->Curricula
         ]);
 

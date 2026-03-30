@@ -22,8 +22,8 @@ class CurriculaController extends Controller
             $alumno->update([
                 'Curricula' => $curricula_vigente->Curricula
             ]);
-            DB::connection('sqlsrv')->query('EXEC spIT_CAConvalidarEquivalenciaGrupo ?,?,?', [
-                $alumno->alumno, $alumno->Escuela, $alumno->Curricula
+            DB::connection('sqlsrv')->select('EXEC sga.usako_alumno_convalidacion_cambio_curricula ?,?', [
+                $alumno->alumno, $alumno->Curricula
             ]);
             return response([
                 'mensaje' => 'Completado'

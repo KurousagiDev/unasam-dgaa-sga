@@ -361,22 +361,6 @@ class ReporteDocenteController extends Controller
             abort(403, 'Suspendido temporalmente.');
         }
 
-        if ($trabajador->Trabajador == 'MLJ246' || $trabajador->Trabajador == 'MLJ247') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.menacho', $semestre);
-        }
-        if ($trabajador->Trabajador == 'NPR289' || $trabajador->Trabajador == 'NPR289') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.norabuena', $semestre);
-        }
-        if ($trabajador->Trabajador == 'BCRE01' || $trabajador->Trabajador == 'BCRE01') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.bobadilla', $semestre);
-        }
-        if ($trabajador->Trabajador == 'PVM453' || $trabajador->Trabajador == 'PVM454') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.pajuelo', $semestre);
-        }
-        if ($trabajador->Trabajador == 'DLCDL2' || $trabajador->Trabajador == 'DLCDL3') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.delacruz', $semestre);
-        }
-
         //$carga = DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico, $semestre->Semestre, 'C', $trabajador->Trabajador, 'N'));
         $cargas = collect(
             DB::connection('sqlsrv')->select(

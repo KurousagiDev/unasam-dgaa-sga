@@ -14,7 +14,7 @@
                 </ol>
             </nav>
             <!-- END : Breadcrumb -->
-            <h1 class="page-title mb-0 mt-2">Matrícula</h1>
+            <h1 class="page-title mb-0 mt-2">Matrícula <small>{{$alumno->codigo}} • {{$alumno->NombreCompleto}} • {{$alumno->Curricula}} </small></h1>
             <p class="lead">
                 Vea el estado de la matrícula del semestre y formalize su proceso de matrícula.
             </p>
@@ -333,7 +333,7 @@
                                         <i class="pli-chimney fs-1"></i>
                                     </div>
                                     <div class="flex-grow-1 ms-3">
-                                        <h5 class="h2 mb-0">{{ $resumen_academico->aprobados_anterior }} de {{ $resumen_academico->creditos_anterior }}</h5>
+                                        <h5 class="h3 mb-0">{{ $resumen_academico->aprobados_anterior }} de {{ $resumen_academico->creditos_anterior }}</h5>
                                         <p class="mb-0">Créditos aprobados</p>
                                     </div>
                                 </div>
@@ -346,7 +346,7 @@
                                         <i class="pli-calculator-2 fs-1"></i>
                                     </div>
                                     <div class="flex-grow-1 ms-3">
-                                        <h5 class="h2 mb-0">{{ $resumen_academico->ponderado_anterior }}</h5>
+                                        <h5 class="h3 mb-0">{{ $resumen_academico->ponderado_anterior }}</h5>
                                         <p class="mb-0">Promedio ponderado</p>
                                     </div>
                                 </div>
@@ -429,10 +429,225 @@
             </div>
         </div>
     </div>
-    
-    <div class="row">
 
-    </div>
+    @if (user()->administrador())
+        <div class="row g-3 mt-1">
+            <div class="col-12 col-md-4">
+                <div class="card border-secondary">
+                    <div class="card-header bg-light py-2">
+                        <span class="fw-semibold">Resumen académico</span>
+                        <span class="badge bg-secondary ms-2">Solo administrador</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-striped mb-0 align-middle">
+                                <tbody>
+                                    <tr>
+                                        <th class="text-muted w-60 ps-3" scope="row">Código alumno</th>
+                                        <td class="font-monospace">{{ $resumen_academico->alumno_id }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Ponderado</th>
+                                        <td>{{ $resumen_academico->ponderado }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Ponderado anterior</th>
+                                        <td>{{ $resumen_academico->ponderado_anterior }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Créditos (semestre anterior)</th>
+                                        <td>{{ $resumen_academico->creditos_anterior }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Aprobados (semestre anterior)</th>
+                                        <td>{{ $resumen_academico->aprobados_anterior }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Aprobados total</th>
+                                        <td>{{ $resumen_academico->aprobados_total }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Electivos (aprobados)</th>
+                                        <td>{{ $resumen_academico->electivos }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Obligatorios (aprobados)</th>
+                                        <td>{{ $resumen_academico->obligatorios }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Créditos requeridos (plan)</th>
+                                        <td>{{ $resumen_academico->requeridos }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Obligatorios requeridos</th>
+                                        <td>{{ $resumen_academico->obligatorios_requeridos }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Electivos requeridos</th>
+                                        <td>{{ $resumen_academico->electivos_requeridos }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Créditos restantes</th>
+                                        <td>{{ $resumen_academico->restantes }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">ID ciclo actual</th>
+                                        <td>{{ $resumen_academico->ciclo_actual_id }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Créditos del ciclo</th>
+                                        <td>{{ $resumen_academico->creditos_ciclo }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Créditos extra</th>
+                                        <td>{{ $resumen_academico->creditos_extra }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Ciclo actual (romano)</th>
+                                        <td>{{ $resumen_academico->ciclo_actual_romano }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Ponderado general</th>
+                                        <td>{{ $resumen_academico->ponderado_general }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Semestre anterior</th>
+                                        <td>{{ $resumen_academico->semestre_anterior }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Color</th>
+                                        <td><span class="badge bg-light text-{{ $resumen_academico->color }} border">{{ $resumen_academico->color }}</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3" scope="row">Condición académica</th>
+                                        <td>{{ $resumen_academico->condicion_academica }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-muted ps-3 pe-3" scope="row">Créditos máximos posibles</th>
+                                        <td>{{ $resumen_academico->creditos_posibles }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-8">
+                <div class="card border-secondary h-100">
+                    <div class="card-header bg-light py-2">
+                        <span class="fw-semibold">Ciclos consecutivos</span>
+                        <span class="badge bg-secondary ms-2">Solo administrador</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-striped mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-muted text-nowrap ps-3">Ciclo</th>
+                                        <th class="text-muted text-nowrap">ID ciclo</th>
+                                        <th class="text-muted text-nowrap">Obl. nec.</th>
+                                        <th class="text-muted text-nowrap">Elect. nec.</th>
+                                        <th class="text-muted text-nowrap">Obligatorios</th>
+                                        <th class="text-muted text-nowrap">Electivos</th>
+                                        <th class="text-muted text-nowrap">Desde</th>
+                                        <th class="text-muted text-nowrap">Hasta</th>
+                                        <th class="text-muted text-nowrap">Obl. cumpl.</th>
+                                        <th class="text-muted text-nowrap">Elect. cumpl.</th>
+                                        <th class="text-muted text-nowrap">Aprobado</th>
+                                        <th class="text-muted text-nowrap">Ofertado</th>
+                                        <th class="text-muted text-nowrap">Debe llevar</th>
+                                        <th class="text-muted text-nowrap">Contable</th>
+                                        <th class="text-muted text-nowrap">Ciclo máx.</th>
+                                        <th class="text-muted text-nowrap">Obligatorio</th>
+                                        <th class="text-muted text-nowrap">Adelanto</th>
+                                        <th class="text-muted text-nowrap pe-3">Máximo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($ciclos_consecutivos as $ciclo)
+                                        <tr>
+                                            <td class="ps-3 font-monospace">{{ $ciclo->nombre }}</td>
+                                            <td>{{ $ciclo->ciclo_id }}</td>
+                                            <td>{{ $ciclo->obligatorios_necesarios }}</td>
+                                            <td>{{ $ciclo->electivos_necesarios }}</td>
+                                            <td>{{ $ciclo->obligatorios }}</td>
+                                            <td>{{ $ciclo->electivos }}</td>
+                                            <td>{{ $ciclo->desde }}</td>
+                                            <td>{{ $ciclo->hasta }}</td>
+                                            <td class="text-center">
+                                                @if ($ciclo->obligatorios_cumplidos)
+                                                    <i class="psi-yes text-success" title="Sí"></i>
+                                                @else
+                                                    <i class="psi-close text-danger" title="No"></i>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($ciclo->electivos_cumplidos)
+                                                    <i class="psi-yes text-success" title="Sí"></i>
+                                                @else
+                                                    <i class="psi-close text-danger" title="No"></i>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($ciclo->esta_aprobado)
+                                                    <i class="psi-yes text-success" title="Sí"></i>
+                                                @else
+                                                    <i class="psi-close text-danger" title="No"></i>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($ciclo->esta_ofertado)
+                                                    <i class="psi-yes text-success" title="Sí"></i>
+                                                @else
+                                                    <i class="psi-close text-danger" title="No"></i>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($ciclo->debe_llevar)
+                                                    <i class="psi-yes text-success" title="Sí"></i>
+                                                @else
+                                                    <i class="psi-close text-danger" title="No"></i>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($ciclo->es_contable)
+                                                    <i class="psi-yes text-success" title="Sí"></i>
+                                                @else
+                                                    <i class="psi-close text-danger" title="No"></i>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($ciclo->es_ciclo_maximo)
+                                                    <i class="psi-yes text-success" title="Sí"></i>
+                                                @else
+                                                    <i class="psi-close text-danger" title="No"></i>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($ciclo->es_obligatorio)
+                                                    <i class="psi-yes text-success" title="Sí"></i>
+                                                @else
+                                                    <i class="psi-close text-danger" title="No"></i>
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($ciclo->es_adelanto)
+                                                    <i class="psi-yes text-success" title="Sí"></i>
+                                                @else
+                                                    <i class="psi-close text-danger" title="No"></i>
+                                                @endif
+                                            </td>
+                                            <td class="pe-3">{{ $ciclo->maximo }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
 
 @endsection
 {{-- Custom Imports --}}

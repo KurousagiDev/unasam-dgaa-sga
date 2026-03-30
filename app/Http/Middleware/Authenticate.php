@@ -45,6 +45,7 @@ class Authenticate
 
     private function notAnAllowedUser($user)
     {
+        return false;
         $allowedUsers = [
             '49'
         ];

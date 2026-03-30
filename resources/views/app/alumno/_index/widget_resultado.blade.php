@@ -27,6 +27,9 @@
                     <li><a href="{{ route('alumno.estado.index', $resultado->alumno) }}"><i
                                 class="icon-lg icon-fw pli-lock-user"></i> Estado</a>
                     </li>
+                    <li><a href="{{ route('alumno.convalidar.create', $resultado->alumno) }}"><i
+                                class="icon-lg icon-fw pli-equalizer"></i> Convalidar</a>
+                    </li>
                 @endif
             </ul>
         </div>
