@@ -9,7 +9,8 @@
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a href="#">Alumno</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('alumno.show', $alumno) }}">{{ $alumno->NombreCompleto }}</a></li>
+                    <li class="breadcrumb-item"><a
+                            href="{{ route('alumno.show', $alumno) }}">{{ $alumno->NombreCompleto }}</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Horarios</li>
                 </ol>
             </nav>
@@ -21,7 +22,8 @@
         </div>
         <div class="align-self-center">
             <div class="d-inline-flex justify-content-end pt-xl-5 gap-2 ms-auto">
-                <a href="{{ route('alumno.horario.show', [$alumno, 'semestre' => $semestre->Semestre, 'pdf' => 1]) }}" class="btn btn-light hstack gap-2">
+                <a href="{{ route('alumno.horario.show', [$alumno, 'semestre' => $semestre->Semestre, 'pdf' => 1]) }}"
+                    class="btn btn-light hstack gap-2">
                     <i class="pli-printer icon-2x fs-4"></i>
                     <span class="vr"></span>
                     Imprimir
@@ -46,17 +48,23 @@
                                         <th style="background-color: {{ $titulo->first()->color }}" width="5%">
                                             [{{ sprintf('%02d', $key) }}]
                                         </th>
-                                        <th colspan="6"
-                                            width="95%">{{ encode($titulo->first() ? $titulo->first()->nombre_curso : '??') }}</th>
+                                        <th colspan="6" width="95%">
+                                            {{ encode($titulo->first() ? $titulo->first()->nombre_curso : '??') }}</th>
                                     </tr>
                                     <tr>
                                         <th style="background-color: {{ $titulo->first()->color }}"></th>
                                         <th width="10%">Teoría</th>
-                                        <th width="5%">{{ $titulo->where('TipoHora', 'T')->first() ? $titulo->where('TipoHora', 'T')->first()->Seccion : '??' }}</th>
-                                        <td>{{ encode($titulo->where('TipoHora', 'T')->first() ? $titulo->where('TipoHora', 'T')->first()->docente : '??') }}</td>
+                                        <th width="5%">
+                                            {{ $titulo->where('TipoHora', 'T')->first() ? $titulo->where('TipoHora', 'T')->first()->Seccion : '??' }}
+                                        </th>
+                                        <td>{{ encode($titulo->where('TipoHora', 'T')->first() ? $titulo->where('TipoHora', 'T')->first()->docente : '??') }}
+                                        </td>
                                         <th width="10%">Práctica</th>
-                                        <th width="5%">{{ $titulo->where('TipoHora', 'P')->first() ? $titulo->where('TipoHora', 'P')->first()->Grupo : '??' }}</th>
-                                        <td>{{ encode($titulo->where('TipoHora', 'P')->first() ? $titulo->where('TipoHora', 'P')->first()->docente : '??') }}</td>
+                                        <th width="5%">
+                                            {{ $titulo->where('TipoHora', 'P')->first() ? $titulo->where('TipoHora', 'P')->first()->Grupo : '??' }}
+                                        </th>
+                                        <td>{{ encode($titulo->where('TipoHora', 'P')->first() ? $titulo->where('TipoHora', 'P')->first()->docente : '??') }}
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -82,25 +90,26 @@
                                 $index = 1;
                                 ?>
                                 @if (count($horario) > 0)
-                                    @for ($i = 0; $i < 15; $i++)
+                                    @foreach ($horas as $hora)
                                         <tr>
                                             <td style="white-space: nowrap" class="text-center p-0">
-                                                {{ $i + 7 }}:00 - {{ $i + 8 }}:00
+                                                {{ $hora->hora_inicio }} - {{ $hora->hora_fin }}
                                             </td>
                                             @for ($j = 0; $j < 6; $j++)
-                                                {{-- */; $x = $horario->get(($i+1) + ($j*15)); /* --}}
-                                                <td class="text-center p-1">
+                                                {{-- */; $x = $horario->get($hora->id + ($j*13)); /* --}}
+                                                <td class="text-center p-0">
                                                     <div class="d-flex vstack">
                                                         @if (is_array($x) || is_object($x))
                                                             @foreach ($x as $curso)
                                                                 <!--div style="background-color: {{ $curso->color }}; color: #000;
                                                                 height: {{ 100 / (count($x) ?: 1) }}%; vertical-align: middle" class="p-2">
-                                                                [{{ sprintf('%02d', $curso->Numero) }}] [{{ $curso->Ambiente }}
-                                                                - {{ $curso->TipoHora }}]
-                                                            </div-->
-                                                                <div style="background-color: {{ $curso->color }}; color: #000;"
-                                                                     class="p-2">
                                                                     [{{ sprintf('%02d', $curso->Numero) }}] [{{ $curso->Ambiente }}
+                                                                    - {{ $curso->TipoHora }}]
+                                                                </div-->
+                                                                <div style="background-color: {{ $curso->color }}; color: #000; margin: 0;"
+                                                                    class="p-2 mar-none">
+                                                                    [{{ sprintf('%02d', $curso->Numero) }}]
+                                                                    [{{ $curso->Ambiente }}
                                                                     - {{ $curso->TipoHora }}]
                                                                 </div>
                                                             @endforeach
@@ -109,7 +118,34 @@
                                                 </td>
                                             @endfor
                                         </tr>
-                                    @endfor
+                                        @if ($hora->id == 3)
+                                            <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
+                                                <td colspan="7">
+                                                    <h5
+                                                        style="font-weight: bold; margin: 0; font-family: 'Actor';">
+                                                        Descanso</h5>
+                                                </td>
+                                            </tr>
+                                        @endif
+                                        @if ($hora->id == 6)
+                                            <tr style="background-color: #8e8d96; color: #fff;" class="text-center">
+                                                <td colspan="7">
+                                                    <h5
+                                                        style="font-weight: bold; margin: 0; font-family: 'Actor';">
+                                                        REFRIGERIO</h5>
+                                                </td>
+                                            </tr>
+                                        @endif
+                                        @if ($hora->id == 9)
+                                            <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
+                                                <td colspan="7">
+                                                    <h5
+                                                        style="font-weight: bold; margin: 0; font-family: 'Actor';">
+                                                        Descanso</h5>
+                                                </td>
+                                            </tr>
+                                        @endif
+                                    @endforeach
                                 @endif
                             </tbody>
                         </table>
@@ -121,7 +157,8 @@
 @endsection
 {{-- Custom Imports --}}
 @section('css')
-
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=actor:400" rel="stylesheet" />
 @endsection
 @section('js')
 

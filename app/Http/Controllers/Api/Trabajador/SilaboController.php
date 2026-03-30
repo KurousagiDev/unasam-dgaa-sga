@@ -113,6 +113,9 @@ class SilaboController extends Controller
      */
     public function copiar(Trabajador $trabajador, $alternativa, Request $request)
     {
+
+
+        
         $carga_alternativa = CursoProgramado::findOrFail($alternativa);
         $carga_nueva = CursoProgramado::findOrFail($request->get('curso_programado_id'));
        

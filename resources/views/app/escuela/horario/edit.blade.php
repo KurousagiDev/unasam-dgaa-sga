@@ -17,7 +17,7 @@
 
 @section('content')
     <div id="app" class="row">
-        <div class="col-md-8">
+        <div class="col-md-9">
             <div class="card border" id="tabla_horarios">
                 <div class="card-header">
                     <div class="float-end" v-if="curso_iniciado" style="font-size: 14px">
@@ -88,20 +88,17 @@
                                 <thead>
                                     <tr>
                                         <th class="text-center" @click="hora_12 = !hora_12">Hora</th>
-                                        <th class="text-center">Lunes</th>
-                                        <th class="text-center">Martes</th>
-                                        <th class="text-center">Miércoles</th>
-                                        <th class="text-center">Jueves</th>
-                                        <th class="text-center">Viernes</th>
-                                        <th class="text-center">Sábado</th>
+                                        <th class="text-center" width="15%">Lunes</th>
+                                        <th class="text-center" width="15%">Martes</th>
+                                        <th class="text-center" width="15%">Miércoles</th>
+                                        <th class="text-center" width="15%">Jueves</th>
+                                        <th class="text-center" width="15%">Viernes</th>
+                                        <th class="text-center" width="15%">Sábado</th>
                                     </tr>
                                 </thead>
                                 <tbody v-show="selecciones.seccion.integrado != 'H'">
-                                    <template v-for="(periodo, idx) in periodos" :key="'p-' + idx">
-                                        <tr v-if="periodo.tipo === 'receso'">
-                                            <td class="fw-bold text-center bg-light" colspan="7">Receso @{{ periodo.inicio }} - @{{ periodo.fin }}</td>
-                                        </tr>
-                                        <tr v-else>
+                                    <template v-for="(periodo, idx) in horas" :key="'ph-' + idx">
+                                        <tr :class="{ 'bg-light': periodo.turno == 'T' }">
                                             @include('app.escuela.horario._edit.horario')
                                         </tr>
                                     </template>
@@ -120,7 +117,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="card border">
                 <div class="card-header">
                     <div class="btn-group">
@@ -232,6 +229,7 @@
                             </div>
                         </div>
                     </div>
+                    @if(user()->administrador())
                     <hr>
                     <div class="row">
                         <div class="col-12">
@@ -255,6 +253,7 @@
                             </div>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </div>

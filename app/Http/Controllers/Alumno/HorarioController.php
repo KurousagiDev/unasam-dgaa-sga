@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Alumno;
 
 use App\Alumno;
 use App\Ciclo;
+use App\HorarioAlt;
 use App\Models\Audit\Alumno\Horario;
 use App\Models\Audit\IngresoHorario;
 use DB;
@@ -64,7 +65,7 @@ class HorarioController extends Controller
 
 
         if (guard() == 'alumno') {
-            //abort(403, 'El proceso de ingreso de horarios aun no ha terminado');
+            abort(403, 'El proceso de ingreso de horarios aun no ha terminado');
 
 
             if ($alumno->escuela->horario()) {
@@ -111,13 +112,23 @@ class HorarioController extends Controller
             [$alumno->getId(), $semestre->Semestre]));
         $titulos = $horario->groupBy('Numero');
         $horario = $horario->groupBy('Horario');
+        $horas = HorarioAlt::select('Horario as id', 'HoraIni as hora_inicio', 'HoraFin as hora_fin', 'Turno as turno')->where('Dia', 'LU')->where('programable', 1)->get();
+        $horas->map(function ($hora) {
+            $hora->id = (int)$hora->id;
+            $hora->hora_inicio = \Carbon\Carbon::parse($hora->hora_inicio)->format('g:i');
+            $hora->hora_inicio_alt = \Carbon\Carbon::parse($hora->hora_inicio)->format('H:i');
+            $hora->hora_fin = \Carbon\Carbon::parse($hora->hora_fin)->format('g:ia');
+            $hora->hora_fin_alt = \Carbon\Carbon::parse($hora->hora_fin)->format('H:i');
+            return $hora;
+        });
 
         if ($request->has('pdf')) {
-            return PDF::loadView('app.alumno.horario.print', compact('horario', 'semestre', 'alumno', 'titulos'))
+            return PDF::loadView('app.alumno.horario.print', compact('horario', 'semestre', 'alumno', 'titulos', 'horas'))
                 //->setOrientation('landscape')
+                ->setPaper('B4', 'portrait')
                 ->stream('Horario personalizado - ' . $alumno->getName() . '.pdf');
         }
-        return view('app.alumno.horario.show', compact('horario', 'semestre', 'alumno', 'titulos'));
+        return view('app.alumno.horario.show', compact('horario', 'semestre', 'alumno', 'titulos', 'horas'));
     }
 
     /**

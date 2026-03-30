@@ -24,23 +24,6 @@ class ReporteDocenteController extends Controller
 
     public function horario(Trabajador $trabajador, Semestre $semestre)
     {
-
-        if ($trabajador->Trabajador == 'MLJ246' || $trabajador->Trabajador == 'MLJ247') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.menacho', $semestre);
-        }
-        if ($trabajador->Trabajador == 'NPR289' || $trabajador->Trabajador == 'NPR289') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.norabuena', $semestre);
-        }
-        if ($trabajador->Trabajador == 'BCRE01' || $trabajador->Trabajador == 'BCRE01') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.bobadilla', $semestre);
-        }
-        if ($trabajador->Trabajador == 'PVM453' || $trabajador->Trabajador == 'PVM454') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.pajuelo', $semestre);
-        }
-        if ($trabajador->Trabajador == 'DLCDL2' || $trabajador->Trabajador == 'DLCDL3') {
-            return redirect()->route('reporte.prueba.carga.horario.semanal.delacruz', $semestre);
-        }
-
         IngresoHorario::create([
             'perfil_id' => $trabajador->getId(),
             'perfil_type' => get_class($trabajador),
@@ -58,7 +41,8 @@ class ReporteDocenteController extends Controller
         //    return View('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'));
 
 
-        return PDF::loadView('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'))->stream('Horario - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
+        return PDF::loadView('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'))
+        ->stream('Horario - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
     }
 
     public function horarioSemanal(Trabajador $trabajador, Semestre $semestre)

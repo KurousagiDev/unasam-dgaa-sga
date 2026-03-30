@@ -1,55 +1,41 @@
-<div class="panel">
-    <div class="panel-heading">
-        <h3 class="panel-title">Mis documentos</h3>
-    </div>
+<div class="card h-100">
+    <div class="card-body">
     <div class="row">
-        <div class="col-md-12">
-            <select class="form-control" id="semestre" name="semestre" v-modeL="semestre">
+        <div class="col-12">
+            <select class="form-select" id="semestre" name="semestre" v-model="semestre">
                 <option :value="semestre.Semestre" v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
             </select>
         </div>
     </div>
-    <div class="list-group bg-trans">
+    <div class="list-group mt-3">
         {{--Carga Académica--}}
-        <a target="_blank" :href="'/trabajador/{{$trabajador->Trabajador}}/carga/'+semestre" class="list-group-item">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
-                    <i class="ti-file"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Carga académica</p>
-                <small class="text-muted">@{{ semestre }}</small>
-            </div>
+        <a target="_blank" :href="'/trabajador/{{$trabajador->Trabajador}}/carga/'+semestre" class="list-group-item action-link">
+            <span class="action-link__icon icon-success"><i class="pli-file"></i></span>
+            <span class="action-link__text">
+                <strong>Carga académica</strong>
+                <small>@{{ semestre }}</small>
+            </span>
         </a>
         {{--Horario--}}
         <a target="_blank"
            :href="'/trabajador/{{$trabajador->Trabajador}}/horario/'+semestre"
-           class="list-group-item">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
-                    <i class="ti-id-badge"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Horario</p>
-                <small class="text-muted">@{{ semestre }}</small>
-            </div>
+           class="list-group-item action-link">
+            <span class="action-link__icon icon-primary"><i class="pli-identification-badge"></i></span>
+            <span class="action-link__text">
+                <strong>Horario</strong>
+                <small>@{{ semestre }}</small>
+            </span>
         </a>
         @unless(user()->esConsultas())
             {{--Encuesta--}}
             <a target="_blank"
                :href="'/trabajador/{{$trabajador->Trabajador}}/encuesta/'+semestre"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
-                        <i class="fa fa-archive"></i>
-                    </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Encuesta académica</p>
-                    <small class="text-muted">@{{ semestre }}</small>
-                </div>
+               class="list-group-item action-link">
+                <span class="action-link__icon icon-warning"><i class="pli-folder-archive"></i></span>
+                <span class="action-link__text">
+                    <strong>Encuesta académica</strong>
+                    <small>@{{ semestre }}</small>
+                </span>
             </a>
         @endunless
 
@@ -57,90 +43,67 @@
             {{--Legajo--}}
             <a target="_blank"
                href="{{route('trabajador.docente.index', [$trabajador->Trabajador])}}"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
-                        <i class="fa fa-file-pdf-o"></i>
-                    </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Legajo docente</p>
-                    <small class="text-muted">Mi ficha de información docente</small>
-                </div>
+               class="list-group-item action-link">
+                <span class="action-link__icon icon-pink"><i class="pli-file"></i></span>
+                <span class="action-link__text">
+                    <strong>Legajo docente</strong>
+                    <small>Mi ficha de información docente</small>
+                </span>
             </a>
         @endunless
         @if($trabajador->actividad_semestral()->count() > 0)
             {{--40 horas--}}
             <a target="_blank"
                :href="'/trabajador/{{$trabajador->Trabajador}}/actividad_semestral/{{$trabajador->actividad_semestral()->first()->id}}?semestre='+semestre"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
-                        <i class="ti-calendar"></i>
-                    </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Plan de acción semanal</p>
-                    <small class="text-muted">Imprimir mi declaración académica semestral</small>
-                </div>
+               class="list-group-item action-link">
+                <span class="action-link__icon icon-danger"><i class="pli-calendar"></i></span>
+                <span class="action-link__text">
+                    <strong>Plan de acción semanal</strong>
+                    <small>Imprimir mi declaración académica semestral</small>
+                </span>
             </a>
         @endif
         
         {{-- Listas de alumnos --}}
         <a :href="'/trabajador/{{ $trabajador->Trabajador }}/alumnos?semestre='+semestre"
-            class="list-group-item" target="_blank">
-             <div class="media-left pos-rel">   
-                 <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
-                     <i class="ti-check-box"></i>
-                 </div>
-             </div>
-             <div class="media-body">
-                 <p class="mar-no">Listas de alumnos</p>
-                 <small class="text-muted">Relación de alumnos matriculados en mis cursos</small>
-             </div>
+            class="list-group-item action-link" target="_blank">
+            <span class="action-link__icon icon-warning"><i class="pli-check"></i></span>
+            <span class="action-link__text">
+                <strong>Listas de alumnos</strong>
+                <small>Relación de alumnos matriculados en mis cursos</small>
+            </span>
          </a>
         {{--Reporte de asistencia--}}
         {{-- href="{{route('asistencia.trabajador.reporte.index', [$trabajador->Trabajador, 'semestre' => '2019-0'])}}--}}
         <a :href="'/asistencia/trabajador/{{$trabajador->Trabajador}}/reporte?semestre='+semestre"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
-                    <i class="ti-check-box"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Reportes de asistencia</p>
-                <small class="text-muted">Formatos S01, S02 y S03: @{{ semestre }}</small>
-            </div>
+           class="list-group-item action-link" target="_blank">
+            <span class="action-link__icon icon-mint"><i class="pli-check-2"></i></span>
+            <span class="action-link__text">
+                <strong>Reportes de asistencia</strong>
+                <small>Formatos S01, S02 y S03: @{{ semestre }}</small>
+            </span>
         </a>
 
         {{--Reporte de asistencia del docente
         href="{{route('asistencia.trabajador.reporte.asistenciadocente', $trabajador->Trabajador)}}
         --}}
         <a :href="'/asistencia/trabajador/{{$trabajador->Trabajador}}/asistenciaDocente?semestre='+semestre"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
-                    <i class="fa fa-vcard"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Reporte de asistencia del docente</p>
-                <small class="text-muted">@{{semestre}}</small>
-            </div>
+           class="list-group-item action-link" target="_blank">
+            <span class="action-link__icon icon-success"><i class="pli-identification-badge"></i></span>
+            <span class="action-link__text">
+                <strong>Reporte de asistencia del docente</strong>
+                <small>@{{ semestre }}</small>
+            </span>
         </a>
         {{--Regularizar Asistencia--}}
         <a :href="'/trabajador/{{$trabajador->Trabajador}}/carpeta/'+semestre"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
-                    <i class="fa fa-file"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Carpeta digital docente</p>
-                <small class="text-muted">Resumen digital de documentos</small>
-            </div>
+           class="list-group-item action-link" target="_blank">
+            <span class="action-link__icon icon-info"><i class="pli-file"></i></span>
+            <span class="action-link__text">
+                <strong>Carpeta digital docente</strong>
+                <small>Resumen digital de documentos</small>
+            </span>
         </a>
+    </div>
     </div>
 </div>

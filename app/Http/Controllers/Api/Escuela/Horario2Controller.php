@@ -6,7 +6,7 @@ use App\CargaLectiva;
 use App\CargaLectivaEliminada;
 use App\Ciclo;
 use App\Curso;
-use App\CursoProgramado;
+use App\HorarioAlt;
 use App\Escuela;
 use App\Horario;
 use App\Semestre;
@@ -46,25 +46,12 @@ class Horario2Controller extends Controller
             $sede, $escuela->escuela_id, $semestre
         ]));
 
-        if (user()->esJefeLaboratorio() /*  || user()->getId() == 66COORCIENCIAS */ ) {
-        
+        if (user()->esJefeLaboratorio() ) {
             $laboratorio = $this->asignarVariable('laboratorio', user()->laboratorios()->first() ? user()->laboratorios()->first()->id : 0, $request);
-           /* if(user()->getId() == 66){
-                $laboratorio = 0;
-            }         
-*/
             $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_horario_lista_cursos_laboratorio ?,?,?,?', [
                 $sede, $escuela->escuela_id, $semestre, $laboratorio
             ]));
         }
-        
-/*
-        if (!in_array($escuela->escuela_id, user()->escuelas->pluck('escuela_id')->toArray())) {
-            $laboratorio = $this->asignarVariable('laboratorio', user()->laboratorios()->first() ? user()->laboratorios()->first()->id : 0, $request);
-            $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_horario_lista_cursos_laboratorio_todo ?,?,?,?', [
-                $sede, $escuela->escuela_id, $semestre, user()->id
-            ]));
-        }*/
 
         $cursos->map(function ($curso) {
             $curso->nombre = encode($curso->nombre);
@@ -127,15 +114,15 @@ class Horario2Controller extends Controller
         $ciclo = Curso::where('Escuela', $curso->escuela_id)->where('Curricula', $curso->curricula)
             ->where('Curso', $curso->codigo)->firstOrFail();
 
-        $turno = Horario::where('Horario', $horario->hora)->select('Turno', 'Dia')->firstOrFail();
+        $turno = HorarioAlt::where('Horario', $horario->hora)->select('Turno', 'Dia')->firstOrFail();
         $ciclo = Ciclo::where('Ciclo', $ciclo->Ciclo)->firstOrFail()->Valor;
         $seccion = $curso->seccion;
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
 
         $docente = Trabajador::where('Trabajador', $curso->docente_id)->firstOrFail();
 
-        if (!user()->administrador()/* && !user()->esJefeLaboratorio()*/) {
-            $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
+        if (!user()->administrador() && !user()->esJefeLaboratorio()) {
+            $horas_por_dia = CargaLectiva::join('HorarioAlt', 'CargaLectivaZet.Horario', '=', 'HorarioAlt.Horario')
                 ->join('CursoProgramado', function ($join) {
                     $join->on('CursoProgramado.Sede', '=', 'CargaLectivaZet.Sede');
                     $join->on('CursoProgramado.Semestre', '=', 'CargaLectivaZet.Semestre');
@@ -145,7 +132,7 @@ class Horario2Controller extends Controller
                     $join->on('CursoProgramado.Seccion', '=', 'CargaLectivaZet.Seccion');
                 })
                 ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
-                ->where('Horario.Dia', $turno->Dia)
+                ->where('HorarioAlt.Dia', $turno->Dia)
                 ->where('CursoProgramado.tipo', '!=', 'H')
                 ->select('CargaLectivaZet.Horario')
                 ->distinct('CargaLectivaZet.Horario')
@@ -206,17 +193,27 @@ class Horario2Controller extends Controller
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente->codigo);
 
         $horario_programado = collect(DB::connection('sqlsrv')
-            ->select("spIT_CAMostrarHorarioCursoZet ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
+            ->select("sga.usako_mostrar_horario_curso ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
                 $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
                 $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
         $horario_programado->map(function ($hora) {
             $hora->nombrecompleto = encode($hora->nombrecompleto);
+            return $hora;
+        });
 
+        $horas = HorarioAlt::select('Horario as id', 'HoraIni as hora_inicio', 'HoraFin as hora_fin', 'Turno as turno')->where('Dia', 'LU')->where('programable', 1)->get();
+        $horas->map(function ($hora) {
+            $hora->id = (int)$hora->id;
+            $hora->hora_inicio = \Carbon\Carbon::parse($hora->hora_inicio)->format('g:i');
+            $hora->hora_inicio_alt = \Carbon\Carbon::parse($hora->hora_inicio)->format('H:i');
+            $hora->hora_fin = \Carbon\Carbon::parse($hora->hora_fin)->format('g:ia');
+            $hora->hora_fin_alt = \Carbon\Carbon::parse($hora->hora_fin)->format('H:i');
             return $hora;
         });
         return response([
             'horarios' => $horarios_finales->groupBy('hora'),
-            'horario_programado' => $horario_programado
+            'horario_programado' => $horario_programado,
+            'horas' => $horas
         ], 200);
     }
 
@@ -234,9 +231,9 @@ class Horario2Controller extends Controller
 
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
-
+        // spIT_CAMostrarHorarioCursoZet Del 2026-0 para atrás
         $horario_programado = collect(DB::connection('sqlsrv')
-            ->select("spIT_CAMostrarHorarioCursoZet ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
+            ->select("sga.usako_mostrar_horario_curso ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
                 $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
                 $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
         $horario_programado->map(function ($hora) {
@@ -304,8 +301,7 @@ class Horario2Controller extends Controller
                 ->whereIn('Escuela', $escuelas_usuario);
         } elseif (user()->esJefeLaboratorio()) {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
-                ->whereIn('Ambiente', user()->laboratorios()->first()->ambientes()->pluck('ambiente_id'))
-                ->where('modificable', 1);
+                ->whereIn('Ambiente', user()->laboratorios()->first()->ambientes()->pluck('ambiente_id'));
         } else {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
                 ->where('modificable', 1);
@@ -345,7 +341,6 @@ class Horario2Controller extends Controller
         $horarios = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_horario_edit ?,?,?,?,?,?,?,?', [
             $sede, $curso->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $ambiente, $curso->docente_id, $curso->seccion
         ]);
-
         $horarios_finales = collect([]);
         foreach ($horarios as $key => $campo) {
             $array = [];

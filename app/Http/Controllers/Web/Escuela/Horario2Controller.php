@@ -37,7 +37,7 @@ class Horario2Controller extends Controller
             'ingresante_type' => get_class(user()),
             'correcto' => 1
         ]);
-
+        
         if (guard() == 'alumno') {
 
 
@@ -94,7 +94,8 @@ class Horario2Controller extends Controller
         }
         // return view('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'));
         return PDF::loadView('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'))
-            ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo . '.pdf');
+            ->setOption('footer-center', 'P-[page]')
+            ->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo . '.pdf');
     }
 
     public function index(Escuela $escuela)

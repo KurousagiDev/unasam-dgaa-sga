@@ -15,15 +15,11 @@ class SemestreController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index(Request $request)
-    {
-        if ($request->ajax()) {
-            $semestres = Semestre::select('Semestre')->orderBy('Semestre','Desc')->get();
-            $semestre_activo = semestre_adelanto();
-            $semestre_adelanto = semestre_adelanto();
-            $semestre_actual = semestre_actual();
-            return compact('semestres', 'semestre_activo', 'semestre_adelanto', 'semestre_actual');
-        }
-
+    { $semestres = Semestre::select('Semestre')->orderBy('Semestre','Desc')->get();
+        $semestre_activo = semestre_adelanto();
+        $semestre_adelanto = semestre_adelanto();
+        $semestre_actual = semestre_actual();
+        return compact('semestres', 'semestre_activo', 'semestre_adelanto', 'semestre_actual');
     }
 
     /**

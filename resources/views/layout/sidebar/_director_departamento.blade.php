@@ -39,6 +39,21 @@
     'text' => 'Control de sílabos',
     'is_title' => true,
 ])
+<li class="list-header">Cátedra compartida</li>
+@include('layout.sidebar._sidebar_item', [
+    'id' => 'medicina_marcar_cursos',
+    'url' => url('medicina/marcar-cursos'),
+    'icon' => 'pli-check',
+    'text' => 'Marcar Cursos',
+    'is_title' => true,
+])
+@include('layout.sidebar._sidebar_item', [
+    'id' => 'medicina_carga',
+    'url' => route('medicina.carga.index'),
+    'icon' => 'pli-calendar',
+    'text' => 'Carga',
+    'is_title' => true,
+])
 
 <li class="list-header">Cierre de semestre</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'actividad_semestral_index', 'url' => route('actividad_semestral.index'),

@@ -25,8 +25,13 @@
                 <span class="text-danger" data-bs-title="Sin secciones programadas" data-bs-toggle="tooltip" v-else-if="curso.secciones.length == 0">@{{ curso.alumnos }}</span>
                 <span class="text-success fw-bold" data-bs-title="Suficientes secciones programadas" data-bs-toggle="tooltip" v-else-if="curso.alumnos <= curso.secciones.length * 40">@{{ curso.alumnos }}</span>
                 <span class="text-warning fw-bold" data-bs-title="No hay suficientes secciones programadas" data-bs-toggle="tooltip" v-else>@{{ curso.alumnos }}</span>
+            @if(user()->administrador())
+                <span class="fw-bold" :data-bs-title="curso.ingresantes + ' ingresantes'" data-bs-toggle="tooltip" v-if="curso.ingresantes > 0"> 
+                    <i class="pli-information ps-1"></i>
+                </span>
+            @endif
             </td>
-            <td class="text-center fw-bold" {!! $clases->curso_filas !!}>@{{ curso.ingresantes }}</td>
+            <!--td class="text-center fw-bold" {!! $clases->curso_filas !!}>@{{ curso.ingresantes }}</!--td-->
             <td {!! $clases->curso_filas !!}>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-bs-title="Agregar sección" data-bs-toggle="tooltip" @click="agregarSeccion(curso)">
                     <i class="pli-add"></i>

@@ -303,7 +303,7 @@ Route::get('test/passwords', function () {
 });*/
 
 
-Route::group(['middleware' => ['web', 'administrador']], function () {
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('medicina/marcar-cursos', 'Web\Medicina\MarcarCursosController@index');
     Route::post('medicina/marcar-cursos/toggle', 'Web\Medicina\MarcarCursosController@toggle')->name('medicina.cursos.toggle');
 

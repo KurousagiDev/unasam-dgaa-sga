@@ -42,7 +42,6 @@
                                 <button type="button" class="btn btn-info w-100" @click="integrarSeccion(seccion, curso, true)">Integrar</button>
                             </div>
                         </div>
-                        @if(user()->administrador())
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <div class="form-check">
@@ -51,7 +50,6 @@
                                 </div>
                             </div>
                         </div>
-                        @endif
                     </div>
                     <div class="col-md-4">
                         @include('app.cargas.create.reportes_rapidos')

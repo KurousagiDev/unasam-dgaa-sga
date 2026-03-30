@@ -196,7 +196,7 @@ class TrabajadorController extends Controller
 
         $inscrito = $trabajador->inscripcion ? 1 : 0;
         $inscritos = Inscripcion::count();
-
+        
         return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre', 'titulos', 'inscrito', 'inscritos'));
     }
 

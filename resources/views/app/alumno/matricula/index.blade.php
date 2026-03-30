@@ -271,48 +271,36 @@
                         </div>
                         <div class="col-12 col-md-4">
                             <div class="row">
-                                <div class="col-12">
-                                    <div class="card border-1 border-light mb-3 mb-xl-3 shadow-none">
-                                        <div class="card-body py-3 d-flex align-items-stretch">
-                                            <div
-                                                 class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-start text-{{ $resumen_academico->color }}">
-                                                <i class="pli-text-highlight-color fs-1"></i>
-                                            </div>
-                                            <div class="flex-grow-1 ms-3">
-                                                <h5 class="h2 mb-0">{{ $resumen_academico->condicion_academica }}</h5>
-                                                <p class="mb-0">Condición académica</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="card border-1 border-light mb-3 mb-xl-3 shadow-none">
-                                        <div class="card-body py-3 d-flex align-items-stretch">
-                                            <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-start text-pink">
-                                                <i class="pli-upward fs-1"></i>
-                                            </div>
-                                            <div class="flex-grow-1 ms-3">
-                                                <h5 class="h2 mb-0">{{ $resumen_academico->creditos_posibles }}</h5>
-                                                <p class="mb-0">Créditos máximos posibles</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="card border-1 border-light mb-3 mb-xl-3 shadow-none">
-                                        <div class="card-body py-3 d-flex align-items-stretch">
-                                            <div class="d-flex align-items-center justify-content-center flex-shrink-0 rounded-start text-info">
-                                                <i class="pli-numbering-list fs-1"></i>
-                                            </div>
-                                            <div class="flex-grow-1 ms-3">
-                                                <h5 class="h2 mb-0">
-                                                    {{ $ciclo_maximo ? $ciclo_maximo->nombre : '?' }}
-                                                </h5>
-                                                <p class="mb-0">Ciclo máximo posible</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @include('app.alumno.matricula._widget_stat_matricula_index', [
+                                    'label' => 'Condición académica',
+                                    'value' => $resumen_academico->condicion_academica,
+                                    'color' => $resumen_academico->color,
+                                    'icon' => 'pli-text-highlight-color fs-1',
+                                ])
+                                @include('app.alumno.matricula._widget_stat_matricula_index', [
+                                    'label' => 'Créditos máximos posibles',
+                                    'value' => $resumen_academico->creditos_posibles,
+                                    'color' => 'pink',
+                                    'icon' => 'pli-upward fs-1',
+                                ])
+                                @include('app.alumno.matricula._widget_stat_matricula_index', [
+                                    'label' => 'Ciclo máximo posible',
+                                    'value' => $ciclo_maximo ? $ciclo_maximo->nombre : '?',
+                                    'color' => 'info',
+                                    'icon' => 'pli-numbering-list fs-1',
+                                ])
+                                @include('app.alumno.matricula._widget_stat_matricula_index', [
+                                    'label' => 'Ciclo actual',
+                                    'value' => $resumen_academico->ciclo_actual_romano,
+                                    'color' => 'primary',
+                                    'icon' => 'pli-calendar-3 fs-1',
+                                ])
+                                @include('app.alumno.matricula._widget_stat_matricula_index', [
+                                    'label' => 'Créditos aprobados',
+                                    'value' => $resumen_academico->aprobados_total,
+                                    'color' => 'danger',
+                                    'icon' => 'pli-check fs-1',
+                                ])
                             </div>
                         </div>
                         @if (user()->administrador() && false)
@@ -440,6 +428,10 @@
                 </div>
             </div>
         </div>
+    </div>
+    
+    <div class="row">
+
     </div>
 
 @endsection

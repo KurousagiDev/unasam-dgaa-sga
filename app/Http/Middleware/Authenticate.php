@@ -36,64 +36,18 @@ class Authenticate
             }
         }
 
-
-        // 2) Encontrar el guard autenticado y su usuario
-        $user = null;
-
-        foreach ($guards as $guard) {
-            if (!Auth::guard($guard)->guest()) {
-                $user = Auth::guard($guard)->user();
-                
-                break;
-            }
+        if ($this->notAnAllowedUser(user())){
+            abort(500);
         }
-        if ($user->getId() != 'NSJ015' && $user->getId() != 'WJML01')
-        {
-            abort(403);
-        }
-      
-
+        
         return $next($request);
     }
 
-    private function use2FA($request, $user, $next)
+    private function notAnAllowedUser($user)
     {
-        
-        if (
-            $request->is('2fa/*') ||
-            $request->is('logout') ||
-            $request->is('auth/logout')
-        ) {
-            return $next($request);
-        }
-    
-        if ($user->isTwoFactorRequired() && !$user->isTwoFactorEnabled()) { 
-            return redirect('/2fa/registrar');
-        }
-
-        // 3) Gate 2FA (solo si el modelo tiene 2FA habilitado)
-        if ($user && !empty($user->two_factor_enabled)) {
-            // Evitar loop: dejar pasar rutas del challenge, logout, etc.
-            if (
-                $request->is('2fa/*') ||
-                $request->is('logout') ||
-                $request->is('auth/logout')
-            ) {
-                return $next($request);
-            }
-            // Si aún no pasó 2FA en la sesión => redirigir a challenge
-            if ($request->session()->get('2fa_passed') !== true) {
-                // Guarda el guard para saber con cuál validar luego (útil en challenge)
-                if ($request->ajax() || $request->wantsJson()) {
-                    // puedes devolver un json para que el front sepa que falta 2FA
-                    return response()->json([
-                        'message' => '2FA required',
-                        'redirect' => '/2fa/challenge',
-                    ], 403);
-                }
-
-                return redirect('/2fa/challenge');
-            }
-        }
+        $allowedUsers = [
+            '49'
+        ];
+        return !in_array(user()->getId(), $allowedUsers);
     }
 }

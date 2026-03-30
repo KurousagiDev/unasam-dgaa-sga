@@ -101,6 +101,7 @@ if (!function_exists('encode')) {
         return ($v);
     }
 }
+
 if (!function_exists('decode')) {
     /**
      * Get the notifications for current user

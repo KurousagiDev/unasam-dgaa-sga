@@ -39,7 +39,6 @@
                                         <th class="p-2 text-center">HP</th>
                                         <th class="p-2 text-center">Cred.</th>
                                         <th class="p-2 text-center">Matri</th>
-                                        <th class="p-2 text-center">Ingres.</th>
                                         <th class="p-2">T</th>
                                         <th class="p-2">Secciones (T)</th>
                                         <th class="p-2 text-center">I</th>
@@ -70,7 +69,29 @@
 
 @section('js')
     <script src="{{ asset('js/plugins/lodash.js') }}"></script>
-    <script src="{{ asset('js/plugins/select2.js') }}"></script>
+    <script src="{{ asset('js/plugins/select2.js') }}"></script>  <!-- DATATABLES -->
+    <link
+        href="https://cdn.datatables.net/v/bs5/jq-3.7.0/jszip-3.10.1/dt-1.13.6/b-2.4.1/b-colvis-2.4.1/b-html5-2.4.1/datatables.min.css"
+        rel="stylesheet">
+    <script
+        src="https://cdn.datatables.net/v/bs5/jq-3.7.0/jszip-3.10.1/dt-1.13.6/b-2.4.1/b-colvis-2.4.1/b-html5-2.4.1/datatables.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script>
+        // Function to export data
+        function exportData() {
+            new DataTable('#table_teoria', {
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json',
+                },
+                buttons: [
+                    'copy', 'excelHtml5', 'pdf'
+                ],
+                dom: 'lBfrtip',
+            });
+        }
+    </script>
     <script>
         (function() {
             const token = document.head.querySelector('meta[name="csrf-token"]');

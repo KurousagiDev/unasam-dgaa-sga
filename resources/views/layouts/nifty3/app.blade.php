@@ -141,7 +141,6 @@
     <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 
     <!-- Popper JS [ OPTIONAL ] -->
-    <script src="/vendor/nifty3/vendors/popperjs/popper.min.js" defer></script>
 
     <!-- Bootstrap JS [ OPTIONAL ] -->
     <!--script src="/vendor/nifty3/vendors/bootstrap/bootstrap.min.js" defer></!script-->

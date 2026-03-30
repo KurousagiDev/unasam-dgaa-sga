@@ -122,7 +122,7 @@
                         showToast(response.data.mensaje || 'Listo', 'success');
                         if ($ && $.fn) { $('.popover').remove(); }
                         self.$nextTick(function () {
-                            if ($ && $.fn.popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { new global.bootstrap.Popover(el); });
+                            if ($ && $.fn.popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { new global.bootstrap.Popover(el, {trigger: 'hover'}); });
                         });
                     })
                     .catch(function (err) {
@@ -142,7 +142,7 @@
                     showToast(response.data.mensaje || 'Listo', 'success');
                     if ($ && $.fn) $('.popover').remove();
                     self.$nextTick(function () {
-                        if (global.bootstrap && global.bootstrap.Popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { new global.bootstrap.Popover(el); });
+                        if (global.bootstrap && global.bootstrap.Popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { new global.bootstrap.Popover(el, {trigger: 'hover'}); });
                     });
                 }).catch(function (err) {
                     self.cargando = false;
@@ -153,7 +153,7 @@
         mounted: function () {
             var self = this;
             this.$nextTick(function () {
-                if (global.bootstrap && global.bootstrap.Popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { try { new global.bootstrap.Popover(el); } catch (e) {} });
+                if (global.bootstrap && global.bootstrap.Popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { try { new global.bootstrap.Popover(el, {trigger: 'hover'}); } catch (e) {} });
             });
         }
     };
@@ -181,6 +181,7 @@
             return {
                 semestre: '2021-2',
                 horarios: {},
+                horas: [],
                 is_admin: false,
                 horario_curso: [],
                 cursos: [],
@@ -237,7 +238,7 @@
                         vm.cursos.forEach(function (c) { c.seleccionado = false; });
                         curso.seleccionado = true;
                         vm.$nextTick(function () {
-                            if (global.bootstrap && global.bootstrap.Tooltip) document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) { try { new global.bootstrap.Tooltip(el); } catch (e) {} });
+                            if (global.bootstrap && global.bootstrap.Tooltip) document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) { try { new global.bootstrap.Tooltip(el, {trigger: 'hover'}); } catch (e) {} });
                         });
                     })
                     .catch(function (err) {
@@ -258,9 +259,10 @@
                 }).then(function (response) {
                     vm.horarios = response.data.horarios || {};
                     vm.horario_curso = response.data.horario_programado || [];
+                    vm.horas = response.data.horas || [];
                     vm.lista_horas_visible = true;
                     vm.$nextTick(function () {
-                        if (global.bootstrap && global.bootstrap.Popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { try { new global.bootstrap.Popover(el); } catch (e) {} });
+                        if (global.bootstrap && global.bootstrap.Popover) document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) { try { new global.bootstrap.Popover(el, {trigger: 'hover'}); } catch (e) {} });
                     });
                 }).catch(function () {});
             },

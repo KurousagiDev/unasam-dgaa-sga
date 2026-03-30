@@ -307,12 +307,12 @@
                         </div>
                     </div>
                     <hr v-if="carga.alternativas.length > 0 && (!carga.tiene_silabo && !carga.tiene_competencias)">
-                    <div class="row" v-if="carga.alternativas.length > 0 && (!carga.tiene_silabo && !carga.tiene_competencias)">
+                    <div class="row" v-if="carga.alternativas.length > 0 {{--&& (!carga.tiene_silabo && !carga.tiene_competencias)--}}">
                         <div class="col-md-12">
                             <h4 class="text-primary"><i class="fa fa-copy"></i> Copiar sílabo</h4>
                         </div>
                     </div>
-                    <div class="row" v-if="carga.alternativas.length > 0 && (!carga.tiene_silabo && !carga.tiene_competencias)">
+                    <div class="row" v-if="carga.alternativas.length > 0 {{--&& (!carga.tiene_silabo && !carga.tiene_competencias)--}}">
                         <div class="col-md-8 col-xs-12">
                             <select name="alternativas" id="alternativas" class="form-control" v-model="alternativa">
                                 <option v-for="alternativa in carga.alternativas" :value="alternativa.curso_programado_id">

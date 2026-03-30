@@ -52,7 +52,7 @@ class MatriculaController extends Controller
         $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
 
         $validacion = $alumno->matriculas()->where('semestre', $semestre)->first();
-
+        
         return view('app.alumno.matricula.index', compact('alumno', 'semestre', 'estado_alumno', 'proceso', 'horario', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo', 'validacion'));
     }
 

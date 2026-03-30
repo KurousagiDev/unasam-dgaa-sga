@@ -1,35 +1,49 @@
-<div class="panel widget">
-    <div class="widget-header bg-info text-center">
-        <h4 class="mar-no pad-top">{{encode($trabajador->NombreCompleto)}}</h4>
+<div class="card h-100 profile-widget">
+    <div class="profile-cover"></div>
+    <div class="card-body pt-0">
+        <div class="profile-header">
+            <img alt="Profile Picture" class="profile-avatar" src="/images/av7.png" width="96" height="96">
+            @unless(user()->esConsultas())
+                <a href="{{ route('trabajador.edit', $trabajador->Trabajador) }}" class="btn btn-sm btn-success" title="Modificar">
+                    <i class="pli-pen-5"></i>
+                </a>
+            @endunless
+        </div>
 
-        <p class="mar-btm">{{$trabajador->departamento->nombre}}</p>
-    </div>
-    <div class="widget-body">
-        @unless(user()->esConsultas())
-            <a href="{{route('trabajador.edit', $trabajador->Trabajador)}}"
-               class="add-tooltip btn btn-icon btn-circle bord-no ti-pencil-alt icon-lg pull-right btn-mint"
-               data-original-title="Modificar" style="left: 75% ; position: absolute; margin-left: -26px;
-    top: -26px;"></a>
-        @endunless()
-        <img alt="Profile Picture" class="widget-img img-circle img-border-light" src="/images/av7.png">
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <i class="pli-teacher text-primary"></i>
+            <h5 class="mb-0">{{ encode($trabajador->NombreCompleto) }}</h5>
+        </div>
+        <p class="text-muted mb-3 d-flex align-items-center gap-2">
+            <i class="pli-building"></i>
+            <span>{{ $trabajador->departamento->nombre }}</span>
+        </p>
 
-        <div class="list-group bg-trans mar-no">
-            <a class="list-group-item list-item-sm" href="#">
-                <span class="label label-primary pull-right">{{$trabajador->condicion?encode($trabajador->condicion->Descripcion):'No definido'}}</span>
-                Condicion
-            </a>
-            <a class="list-group-item list-item-sm" href="#">
-                <span class="label label-success pull-right">{{$trabajador->dedicacion?encode($trabajador->dedicacion->Descripcion):'No definido'}}</span>
-                Dedicacion
-            </a>
-            <a class="list-group-item list-item-sm" href="#">
-                <span class="label label-danger pull-right">{{$trabajador->categoria?encode($trabajador->categoria->Descripcion):'No definido'}}</span>
-                Categoría
-            </a>
-            <a class="list-group-item list-item-sm" href="#">
-                <span class="label label-mint pull-right">{{$trabajador->cargo?encode($trabajador->cargo->Descripcion):'No definido'}}</span>
-                Cargo
-            </a>
+        <div class="row g-2">
+            <div class="col-12 col-sm-6">
+                <div class="profile-stat">
+                    <span class="profile-stat__label"><i class="pli-check me-1"></i>Condición</span>
+                    <span class="profile-stat__value">{{ $trabajador->condicion ? encode($trabajador->condicion->Descripcion) : 'No definido' }}</span>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="profile-stat">
+                    <span class="profile-stat__label"><i class="pli-clock me-1"></i>Dedicación</span>
+                    <span class="profile-stat__value">{{ $trabajador->dedicacion ? encode($trabajador->dedicacion->Descripcion) : 'No definido' }}</span>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="profile-stat">
+                    <span class="profile-stat__label"><i class="pli-bookmark me-1"></i>Categoría</span>
+                    <span class="profile-stat__value">{{ $trabajador->categoria ? encode($trabajador->categoria->Descripcion) : 'No definido' }}</span>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="profile-stat">
+                    <span class="profile-stat__label"><i class="pli-id-card me-1"></i>Cargo</span>
+                    <span class="profile-stat__value">{{ $trabajador->cargo ? encode($trabajador->cargo->Descripcion) : 'No definido' }}</span>
+                </div>
+            </div>
         </div>
     </div>
 </div>

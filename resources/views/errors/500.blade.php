@@ -1,19 +1,53 @@
-@extends('auth.main')
-@section('form')
-    <div class="cls-content">
-        <h1 class="error-code text-info">500</h1>
-
-        <p class="h4 text-thin pad-btm mar-btm">
-            <i class="fa fa-exclamation-circle fa-fw"></i>
-            Parece que hubo en error con tu petición
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 Internal Server Error</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 100px;
+            margin: 0;
+            color: #e74c3c;
+        }
+        h2 {
+            font-size: 24px;
+            margin-top: 0;
+        }
+        p {
+            font-size: 16px;
+            color: #7f8c8d;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>500</h1>
+        <h2>Internal Server Error</h2>
+        <p>Oops, something went wrong on our end. We're working on fixing it!</p>
+        <p>
+            You can try <a href="javascript:location.reload()">reloading the page</a> or go back to the <a href="/">homepage</a>.
         </p>
-
-        <div class="row mar-btm">
-            <form class="col-xs-12 col-sm-10 col-sm-offset-1" method="post" action="pages-search-results.html">
-                <input type="text" placeholder="Search.." class="form-control input-lg error-search">
-            </form>
-        </div>
-        <br>
-        <div class="pad-top"><a class="btn-link" href="{{url('/')}}">Ir a la Página Principal</a></div>
     </div>
-@endsection
+</body>
+</html>
