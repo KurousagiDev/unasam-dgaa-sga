@@ -101,6 +101,12 @@
                                 'icon' => 'pli-file',
                                 'text' => 'Resumen',
                             ])
+                            @include('layouts.nifty3.navigation._sidebar_item', [
+                                'id' => 'medicina_resumen_escuela',
+                                'url' => route('medicina.resumen.escuela.index'),
+                                'icon' => 'pli-file',
+                                'text' => 'Resumen por escuela',
+                            ])
                         </ul>
                     </div>
                 @elseif (user()->esDirectorDepartamento() && user()->getId() == '193')
@@ -124,6 +130,36 @@
                                 'url' => route('medicina.carga.index'),
                                 'icon' => 'pli-calendar',
                                 'text' => 'Carga',
+                            ])
+                            @include('layouts.nifty3.navigation._sidebar_item', [
+                                'id' => 'medicina_resumen',
+                                'url' => route('medicina.resumen.index'),
+                                'icon' => 'pli-file',
+                                'text' => 'Resumen',
+                            ])
+                        </ul>
+                    </div>
+                @elseif (user()->esDirectorEscuela() && user()->getId() == '191')
+                    <div class="mainnav__categoriy py-3">
+                        <ul id="mainnav-menu" class="mainnav__menu nav flex-column"> @include('layouts.nifty3.navigation._sidebar_item', [
+                                'id' => 'volver_inicio',
+                                'url' => '/',
+                                'icon' => 'pli-home',
+                                'text' => 'Volver al inicio',
+                        ])</ul>
+                        <h6 class="mainnav__caption mt-0 px-3 fw-bold">Nuevos módulos</h6>
+                        <ul id="mainnav-menu" class="mainnav__menu nav flex-column">
+                            @include('layouts.nifty3.navigation._sidebar_item', [
+                                'id' => 'medicina_horario_calendario',
+                                'url' => route('medicina.horario.calendario.index'),
+                                'icon' => 'pli-calendar',
+                                'text' => 'Horario (Calendario)',
+                            ])
+                            @include('layouts.nifty3.navigation._sidebar_item', [
+                                'id' => 'medicina_resumen_escuela',
+                                'url' => route('medicina.resumen.escuela.index'),
+                                'icon' => 'pli-file',
+                                'text' => 'Resumen por escuela',
                             ])
                         </ul>
                     </div>

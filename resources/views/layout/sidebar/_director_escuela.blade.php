@@ -21,8 +21,12 @@
 {{-- ALUMNOS --}}
 @include('layout.sidebar._director_escuela._alumnos')
 
+
 {{-- PROCESOS --}}
 @include('layout.sidebar._director_escuela._procesos')
+
+{{-- NUEVOS MÓDULOS --}}
+@include('layout.sidebar._director_escuela._nuevos_modulos')
 
 <li class="list-divider"></li>
 <li class="list-header">Integración</li>

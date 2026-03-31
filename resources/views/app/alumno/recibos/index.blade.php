@@ -62,10 +62,11 @@
                             <div class="alert alert-info">
                                 Usted ha registrado pagos por un monto de <span
                                       class="fw-bold lead">S/{{ number_format($vouchers->sum('monto'), 2) }}</span>.<br>
-                                De los cuales <span class="fw-bold">S/{{ number_format($vouchers->where('externo', true)->sum('monto'), 2) }}</span> fueron en
-                                tesorería y
-                                <span class="fw-bold">S/{{ number_format($vouchers->where('externo', false)->sum('monto'), 2) }}</span> fueron por
-                                medios externos
+                                De los cuales <span class="fw-bold">S/{{ number_format($vouchers->where('en_tesoreria', true)->where('en_pagalo', false)->sum('monto'), 2) }}</span>
+                                fueron en tesorería, <span class="fw-bold">S/{{ number_format($vouchers->where('en_pagalo', true)->sum('monto'), 2) }}</span>
+                                en Págalo.pe y
+                                <span class="fw-bold">S/{{ number_format($vouchers->where('en_tesoreria', false)->where('en_pagalo', false)->sum('monto'), 2) }}</span>
+                                por medios externos.
                             </div>
                         </div>
                         @if ($vouchers->count() > 0)
@@ -83,13 +84,22 @@
                                     </thead>
                                     <tbody>
                                         @foreach ($vouchers as $key => $voucher)
+                                            @php($pagalo = isset($pagaloSeleccionados[$voucher->numero]) ? $pagaloSeleccionados[$voucher->numero] : null)
                                             <tr>
                                                 <td>{{ $key + 1 }}</td>
                                                 <td class="text-center">{{ $voucher->numero }}</td>
                                                 <td class="text-center">{{ Carbon::parse($voucher->fecha)->format('d/m/Y') }}</td>
                                                 <td class="text-center">S/ {{ number_format($voucher->monto, 2) }}</td>
                                                 <td class="text-center">
-                                                    @if ($voucher->externo)
+                                                    @if ($voucher->en_pagalo && $pagalo)
+                                                        <a href="{{ route('alumno.recibos.pagalo.mock', [$alumno, $pagalo->id]) }}"
+                                                           data-caption="Recibo Págalo.pe" data-toggle="lightbox">
+                                                            <div class="mb-2">
+                                                                <img src="{{ asset('images/pagalope.png') }}" alt="Págalo.pe" style="max-width: 90px; width: 100%; height: auto;">
+                                                            </div>
+                                                            <span class="btn btn-outline-primary btn-sm">Ampliar</span>
+                                                        </a>
+                                                    @elseif ($voucher->externo)
                                                         <a href="{{ config('app.url_tesoreria') }}/verificar/{{ $voucher->uuid }}" data-caption="Recibos"
                                                            data-toggle="lightbox">
                                                             <div>
@@ -114,7 +124,11 @@
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
-                                                    @if ($voucher->en_tesoreria)
+                                                    @if ($voucher->en_pagalo)
+                                                        <h5>
+                                                            <span class="badge bg-danger d-block">Pago en Págalo.pe</span>
+                                                        </h5>
+                                                    @elseif ($voucher->en_tesoreria)
                                                         <h5>
                                                             <span class="badge bg-teal d-block"></i>Pago en tesorería</span>
                                                         </h5>

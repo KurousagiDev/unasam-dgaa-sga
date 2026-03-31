@@ -7,6 +7,7 @@ use App\Curricula;
 use Carbon\Carbon;
 use App\Http\Controllers\Controller;
 use App\Models\Maestros\Ambiente;
+use App\Models\Maestros\AmbienteSemestre;
 use App\Models\Sga\CursoMultipleSemestre;
 use App\Models\Sga\CursoMultipleSemestreGrupoDocente;
 use App\Models\Sga\CursoMultipleSemestreSeccionDocente;
@@ -23,8 +24,8 @@ class HorarioCalendarioController extends Controller
      */
     public function index(Request $request)
     {
-        $departamentos = user()->departamentos()->orderBy('nombre')->get();
-        $departamento = $request->get('departamento') ?? (!$departamentos->isEmpty() ? $departamentos->first()->id : 0);
+        $escuelas = user()->escuelas()->orderBy('nombre')->get();
+        $escuela = $request->get('escuela') ?? (!$escuelas->isEmpty() ? $escuelas->first()->escuela_id : 0);
         $semestres = $this->listarSemestres();
         $semestre = $this->inicializarSemestre($request);
 
@@ -54,7 +55,7 @@ class HorarioCalendarioController extends Controller
                     $join->on('Curricula.Escuela', '=', 'Curso.Escuela');
                     $join->on('Curricula.Curricula', '=', 'Curso.Curricula');
                 })
-                ->where('Curso.DepartamentoAcademico', $departamento)
+                ->where('Curso.Escuela', $escuela)
                 ->where('Curricula.Activo', 1)
                 ->whereIn('Curso.id', $curso_ids_multiples)
                 ->orderBy('Ciclo.id')
@@ -151,7 +152,13 @@ class HorarioCalendarioController extends Controller
                         }
                     }
                 }
-                $ambientes = Ambiente::select('Ambiente')->orderBy('Ambiente')->get();
+                $ambientes_semesre = AmbienteSemestre::where('Semestre', $semestre)
+                    ->where('Escuela', $escuela)
+                    ->pluck('Ambiente')
+                    ->toArray();
+                $ambientes = Ambiente::select('Ambiente', 'Descripcion')->whereIn('Ambiente', $ambientes_semesre)
+                    ->orderBy('Ambiente')
+                    ->get();
 
                 if ($cms) {
                     $seccionDocenteIds = $cms->secciones->pluck('seccionDocentes')->flatten(1)->pluck('id')->unique()->values()->all();
@@ -220,8 +227,8 @@ class HorarioCalendarioController extends Controller
         }
 
         return view('medicina.horario.calendario', compact(
-            'departamentos',
-            'departamento',
+            'escuelas',
+            'escuela',
             'semestres',
             'semestre',
             'cursos',
@@ -399,9 +406,9 @@ class HorarioCalendarioController extends Controller
     }
 
     /**
-     * Copiar horarios de una semana a otra (destino = semana actual).
-     * Request: curso_id, semana_origen, semana_destino.
-     * Elimina todas las sesiones de la semana destino y crea copias de las de la semana origen.
+     * Copiar horarios de una semana a otra.
+     * Request: curso_id, semana_origen, semana_destino|semana_destinos[].
+     * Elimina todas las sesiones de las semanas destino y crea copias de las de la semana origen.
      */
     public function copyWeek(Request $request)
     {
@@ -409,15 +416,36 @@ class HorarioCalendarioController extends Controller
             'curso_id' => 'required|integer',
             'semestre' => 'required|string',
             'semana_origen' => 'required|integer|min:1|max:16',
-            'semana_destino' => 'required|integer|min:1|max:16',
+            'semana_destino' => 'sometimes|integer|min:1|max:16',
+            'semana_destinos' => 'sometimes|array',
+            'semana_destinos.*' => 'integer|min:1|max:16',
         ]);
 
         $cursoId = (int) $request->input('curso_id');
         $semestre = $request->input('semestre');
         $semanaOrigen = (int) $request->input('semana_origen');
-        $semanaDestino = (int) $request->input('semana_destino');
+        $semanasDestino = collect($request->input('semana_destinos', []))
+            ->map(function ($n) {
+                return (int) $n;
+            })
+            ->filter(function ($n) {
+                return $n >= 1 && $n <= 16;
+            })
+            ->values();
 
-        if ($semanaOrigen === $semanaDestino) {
+        if ($request->has('semana_destino') && $request->input('semana_destino') !== '') {
+            $semanasDestino->push((int) $request->input('semana_destino'));
+        }
+
+        $semanasDestino = $semanasDestino
+            ->unique()
+            ->values();
+
+        if ($semanasDestino->isEmpty()) {
+            return response()->json(['ok' => false, 'message' => 'Debe seleccionar al menos una semana destino.'], 422);
+        }
+
+        if ($semanasDestino->contains($semanaOrigen)) {
             return response()->json(['ok' => false, 'message' => 'La semana origen y destino deben ser distintas.'], 422);
         }
 
@@ -445,64 +473,71 @@ class HorarioCalendarioController extends Controller
             ->with('fuente.docente')
             ->get();
 
-        $sesionesDestino = Sesion::where('semana', $semanaDestino)
-            ->where(function ($q) use ($seccionDocenteIds, $grupoDocenteIds) {
-                $q->where(function ($q2) use ($seccionDocenteIds) {
-                    $q2->where('fuente_type', CursoMultipleSemestreSeccionDocente::class)
-                        ->whereIn('fuente_id', $seccionDocenteIds);
-                })->orWhere(function ($q2) use ($grupoDocenteIds) {
-                    $q2->where('fuente_type', CursoMultipleSemestreGrupoDocente::class)
-                        ->whereIn('fuente_id', $grupoDocenteIds);
-                });
-            })
-            ->get();
-
-        $removedSesionIds = $sesionesDestino->pluck('id')->values()->all();
-        Sesion::whereIn('id', $removedSesionIds)->delete();
-
-        $base = Carbon::createFromFormat('Y-m-d', self::FECHA_BASE_SEMANA_1)->startOfDay();
+        $removedSesionIds = [];
         $createdEvents = [];
 
-        foreach ($sesionesOrigen as $s) {
-            $inicio = Carbon::parse($s->inicio);
-            $fin = Carbon::parse($s->fin);
-            $diaSemana = (int) $inicio->dayOfWeek; // 0=Sun, 1=Mon .. 6=Sat
-            $duracionMin = $inicio->diffInMinutes($fin);
+        $base = Carbon::createFromFormat('Y-m-d', self::FECHA_BASE_SEMANA_1)->startOfDay();
+        foreach ($semanasDestino as $semanaDestino) {
+            $sesionesDestino = Sesion::where('semana', $semanaDestino)
+                ->where(function ($q) use ($seccionDocenteIds, $grupoDocenteIds) {
+                    $q->where(function ($q2) use ($seccionDocenteIds) {
+                        $q2->where('fuente_type', CursoMultipleSemestreSeccionDocente::class)
+                            ->whereIn('fuente_id', $seccionDocenteIds);
+                    })->orWhere(function ($q2) use ($grupoDocenteIds) {
+                        $q2->where('fuente_type', CursoMultipleSemestreGrupoDocente::class)
+                            ->whereIn('fuente_id', $grupoDocenteIds);
+                    });
+                })
+                ->get();
 
-            $nuevoInicio = $base->copy()
-                ->addWeeks($semanaDestino - 1)
-                ->addDays($diaSemana === 0 ? 6 : $diaSemana - 1)
-                ->setTime((int) $inicio->format('G'), (int) $inicio->format('i'), (int) $inicio->format('s'));
-            $nuevoFin = $nuevoInicio->copy()->addMinutes($duracionMin);
+            $removedSesionIds = array_merge($removedSesionIds, $sesionesDestino->pluck('id')->values()->all());
 
-            $nueva = Sesion::create([
-                'fuente_type' => $s->fuente_type,
-                'fuente_id' => $s->fuente_id,
-                'semana' => $semanaDestino,
-                'inicio' => $nuevoInicio->format('Y-m-d H:i:s'),
-                'fin' => $nuevoFin->format('Y-m-d H:i:s'),
-                'ambiente' => $s->ambiente,
-                'user_id' => auth()->id(),
-            ]);
-
-            $titulo = $s->ambiente;
-            if ($s->fuente && method_exists($s->fuente, 'docente') && $s->fuente->docente) {
-                $titulo = ($s->fuente->docente->NombreCompleto ?? $s->fuente->docente->Nombre ?? 'Sesión') . ' - ' . $s->ambiente;
+            if (!$sesionesDestino->isEmpty()) {
+                Sesion::whereIn('id', $sesionesDestino->pluck('id')->all())->delete();
             }
-            $createdEvents[] = [
-                'id' => $nueva->id,
-                'start' => $nueva->inicio,
-                'end' => $nueva->fin,
-                'title' => $titulo,
-                'semana' => $semanaDestino,
-                'fuente_id' => (int) $s->fuente_id,
-            ];
+
+            foreach ($sesionesOrigen as $s) {
+                $inicio = Carbon::parse($s->inicio);
+                $fin = Carbon::parse($s->fin);
+                $diaSemana = (int) $inicio->dayOfWeek; // 0=Sun, 1=Mon .. 6=Sat
+                $duracionMin = $inicio->diffInMinutes($fin);
+
+                $nuevoInicio = $base->copy()
+                    ->addWeeks($semanaDestino - 1)
+                    ->addDays($diaSemana === 0 ? 6 : $diaSemana - 1)
+                    ->setTime((int) $inicio->format('G'), (int) $inicio->format('i'), (int) $inicio->format('s'));
+                $nuevoFin = $nuevoInicio->copy()->addMinutes($duracionMin);
+
+                $nueva = Sesion::create([
+                    'fuente_type' => $s->fuente_type,
+                    'fuente_id' => $s->fuente_id,
+                    'semana' => $semanaDestino,
+                    'inicio' => $nuevoInicio->format('Y-m-d H:i:s'),
+                    'fin' => $nuevoFin->format('Y-m-d H:i:s'),
+                    'ambiente' => $s->ambiente,
+                    'user_id' => auth()->id(),
+                ]);
+
+                $titulo = $s->ambiente;
+                if ($s->fuente && method_exists($s->fuente, 'docente') && $s->fuente->docente) {
+                    $titulo = ($s->fuente->docente->NombreCompleto ?? $s->fuente->docente->Nombre ?? 'Sesión') . ' - ' . $s->ambiente;
+                }
+                $createdEvents[] = [
+                    'id' => $nueva->id,
+                    'start' => $nueva->inicio,
+                    'end' => $nueva->fin,
+                    'title' => $titulo,
+                    'semana' => $semanaDestino,
+                    'fuente_id' => (int) $s->fuente_id,
+                ];
+            }
         }
 
         return response()->json([
             'ok' => true,
+            'semanas_destino' => $semanasDestino->values()->all(),
             'created_events' => $createdEvents,
-            'removed_sesion_ids' => $removedSesionIds,
+            'removed_sesion_ids' => array_values(array_unique($removedSesionIds)),
         ]);
     }
 

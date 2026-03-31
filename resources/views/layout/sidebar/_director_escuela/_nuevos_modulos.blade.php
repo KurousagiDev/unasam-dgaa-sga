@@ -1,0 +1,3 @@
+<li class="list-header">Nuevos módulos</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'medicina_horario_calendario', 'url' => route('medicina.horario.calendario.index'), 'icon' => 'pli-calendar', 'text' => 'Horario (Calendario)', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'medicina_resumen', 'url' => route('medicina.resumen.escuela.index'), 'icon' => 'pli-file', 'text' => 'Resumen', 'is_title' => true])

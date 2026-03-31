@@ -41,7 +41,7 @@
             </ol>
         </nav>
         <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Programación de horarios (Calendario)</h1>
-        <p class="lead">Seleccione departamento académico, semestre y curso. Vista con calendario.</p>
+        <p class="lead">Seleccione escuela, semestre y curso. Vista con calendario.</p>
     </div>
 @endsection
 
@@ -63,11 +63,11 @@
                     <div class="card-body">
                         <form action="{{ route('medicina.horario.calendario.index') }}" method="GET" class="row g-2 align-items-end">
                             <div class="col-12 col-md-6 col-lg-3">
-                                <label for="departamento" class="form-label">Departamento académico</label>
-                                <select name="departamento" id="departamento" class="form-select" onchange="this.form.submit()">
-                                    @foreach ($departamentos as $dep)
-                                        <option value="{{ $dep->id }}" {{ (string) $dep->id === (string) $departamento ? 'selected' : '' }}>
-                                            {{ $dep->nombre }}
+                                <label for="escuela" class="form-label">Escuela</label>
+                                <select name="escuela" id="escuela" class="form-select" onchange="this.form.submit()">
+                                    @foreach ($escuelas as $esc)
+                                        <option value="{{ $esc->escuela_id }}" {{ (string) $esc->escuela_id === (string) $escuela ? 'selected' : '' }}>
+                                            {{ $esc->nombre }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -100,7 +100,7 @@
 
                         @if($cursos->isEmpty())
                             <div class="alert alert-info mt-3 mb-0">
-                                No hay cursos con múltiples docentes para el departamento y semestre seleccionados. Utilice <a href="{{ route('medicina.carga.index') }}?departamento={{ $departamento }}&semestre={{ urlencode($semestre) }}">Carga</a> para configurarlos.
+                                No hay cursos con cátedra compartida para la escuela y semestre seleccionados. Utilice <a href="{{ route('medicina.carga.index') }}?escuela={{ $escuela }}&semestre={{ urlencode($semestre) }}">Carga</a> para configurarlos.
                             </div>
                         @endif
                     </div>
@@ -125,32 +125,43 @@
                         <hr class="my-3">
                         <h6 class="text-uppercase text-muted small mb-2">Copiar horarios entre semanas</h6>
                         <p class="small text-muted mb-2">Puede copiar desde otra semana hacia la actual, o desde la semana actual (Semana @{{ semanaSeleccionada }}) hacia otra. Si la semana de destino ya tiene horarios, se reemplazarán.</p>
-                        <div class="row g-2 align-items-end mb-3">
-                            <div class="col-12 col-sm-7">
-                                <label for="semana-copiar-origen" class="form-label small mb-0">Desde otra semana → Semana actual</label>
-                                <select id="semana-copiar-origen" class="form-select form-select-sm" v-model="semanaCopiarOrigen">
-                                    <option value="">-- Seleccione semana origen --</option>
-                                    <option v-for="n in semanasParaCopiar" :key="'origen-'+n" :value="n">Semana @{{ n }}@{{ tieneHorariosEnSemana(n) ? ' - Tiene horarios programados' : '' }}</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-sm-5">
-                                <button type="button" class="btn btn-outline-primary btn-sm w-100" :disabled="!semanaCopiarOrigen" @click="copiarHorarios">
-                                    <i class="psi-file-import me-1"></i> Copiar
-                                </button>
+                        <div class="border rounded p-2 mb-2 bg-light bg-opacity-25">
+                            <div class="small fw-semibold text-primary mb-1">Opción 1: Copiar hacia la semana actual</div>
+                            <div class="row g-2 align-items-end">
+                                <div class="col-12 col-sm-7">
+                                    <label for="semana-copiar-origen" class="form-label small mb-0">Desde otra semana → Semana actual</label>
+                                    <select id="semana-copiar-origen" class="form-select form-select-sm" v-model="semanaCopiarOrigen">
+                                        <option value="">-- Seleccione semana origen --</option>
+                                        <option v-for="n in semanasParaCopiar" :key="'origen-'+n" :value="n">Semana @{{ n }}@{{ tieneHorariosEnSemana(n) ? ' - Tiene horarios programados' : '' }}</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-5">
+                                    <button type="button" class="btn btn-outline-primary btn-sm w-100" :disabled="!semanaCopiarOrigen" @click="copiarHorarios">
+                                        <i class="psi-file-import me-1"></i> Copiar
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                        <div class="row g-2 align-items-end">
-                            <div class="col-12 col-sm-7">
-                                <label for="semana-copiar-destino" class="form-label small mb-0">Desde semana actual → Hacia</label>
-                                <select id="semana-copiar-destino" class="form-select form-select-sm" v-model="semanaCopiarDestino">
-                                    <option value="">-- Seleccione semana destino --</option>
-                                    <option v-for="n in semanasParaCopiar" :key="'destino-'+n" :value="n">Semana @{{ n }}@{{ tieneHorariosEnSemana(n) ? ' - Tiene horarios programados' : '' }}</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-sm-5">
-                                <button type="button" class="btn btn-outline-primary btn-sm w-100" :disabled="!semanaCopiarDestino" @click="copiarHorariosHacia">
-                                    <i class="psi-file-export me-1"></i> Copiar
-                                </button>
+                        <div class="d-flex align-items-center my-2">
+                            <div class="flex-grow-1"><hr class="my-0"></div>
+                            <span class="px-2 small text-muted">o</span>
+                            <div class="flex-grow-1"><hr class="my-0"></div>
+                        </div>
+                        <div class="border rounded p-2 bg-light bg-opacity-25">
+                            <div class="small fw-semibold text-primary mb-1">Opción 2: Copiar desde la semana actual</div>
+                            <div class="row g-2 align-items-end">
+                                <div class="col-12 col-sm-7">
+                                    <label for="semana-copiar-destino" class="form-label small mb-0">Desde semana actual → Hacia (múltiple)</label>
+                                    <select id="semana-copiar-destino" class="form-select form-select-sm" v-model="semanasCopiarDestino" multiple size="5">
+                                        <option v-for="n in semanasParaCopiar" :key="'destino-'+n" :value="n">Semana @{{ n }}@{{ tieneHorariosEnSemana(n) ? ' - Tiene horarios programados' : '' }}</option>
+                                    </select>
+                                    <small class="text-muted d-block mt-1">Use Ctrl/Cmd + clic para seleccionar varias semanas.</small>
+                                </div>
+                                <div class="col-12 col-sm-5">
+                                    <button type="button" class="btn btn-outline-primary btn-sm w-100" :disabled="!semanasCopiarDestino || semanasCopiarDestino.length === 0" @click="copiarHorariosHacia">
+                                        <i class="psi-file-export me-1"></i> Copiar
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -174,7 +185,7 @@
                         <h6 class="text-uppercase text-muted small mb-2">Ambiente</h6>
                         <select class="form-select form-select-sm mb-4" v-model="ambiente">
                             <option value="">-- Seleccione ambiente --</option>
-                            <option v-for="a in ambientes" :key="a.Ambiente" :value="a.Ambiente">@{{ a.Ambiente }}</option>
+                            <option v-for="a in ambientes" :key="a.Ambiente" :value="a.Ambiente">@{{ a.Ambiente }} - @{{ a.Descripcion }}</option>
                         </select>
 
                         <h6 class="text-uppercase text-muted small mb-1">Asignar horario a</h6>
@@ -504,7 +515,7 @@
             csrfToken: '{{ csrf_token() }}',
             fechaBaseSemana1: '{{ $fechaBaseSemana1 ?? "2026-03-02" }}',
             semanaCopiarOrigen: '',
-            semanaCopiarDestino: '',
+            semanasCopiarDestino: [],
         };
         Vue.createApp({
             data: function() { return initialData; },
@@ -723,16 +734,20 @@
                 },
                 copiarHorariosHacia: function() {
                     var self = this;
-                    if (!this.semanaCopiarDestino) return;
+                    if (!this.semanasCopiarDestino || !this.semanasCopiarDestino.length) return;
                     var origen = this.semanaSeleccionada;
-                    var destino = this.semanaCopiarDestino;
-                    if (!confirm('¿Copiar el horario de la Semana ' + origen + ' (actual) a la Semana ' + destino + '? Los horarios actuales de la semana ' + destino + ' se eliminarán.')) return;
+                    var destinos = (this.semanasCopiarDestino || []).map(function(n) { return parseInt(n, 10); }).filter(function(n) { return !isNaN(n); });
+                    if (!destinos.length) return;
+                    var destinosTexto = destinos.join(', ');
+                    if (!confirm('¿Copiar el horario de la Semana ' + origen + ' (actual) a las semanas: ' + destinosTexto + '? Los horarios actuales de esas semanas se eliminarán.')) return;
                     var fd = new FormData();
                     fd.append('_token', this.csrfToken);
                     fd.append('curso_id', this.cursoId);
                     fd.append('semestre', this.semestre);
                     fd.append('semana_origen', origen);
-                    fd.append('semana_destino', destino);
+                    destinos.forEach(function(n) {
+                        fd.append('semana_destinos[]', n);
+                    });
                     fetch(this.copyWeekUrl, {
                         method: 'POST',
                         headers: { 'X-CSRF-TOKEN': this.csrfToken, 'Accept': 'application/json' },
@@ -800,7 +815,7 @@
                                 }
                             }
                         });
-                        self.semanaCopiarDestino = '';
+                        self.semanasCopiarDestino = [];
                     }).catch(function() { alert('Error de conexión.'); });
                 },
                 eliminarSesion: function(s) {

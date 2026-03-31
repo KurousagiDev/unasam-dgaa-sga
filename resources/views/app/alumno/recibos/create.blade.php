@@ -97,57 +97,56 @@
                     </div>
                 </div>
             </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h5 class="card-title">Seleccione sus recibos</h5>
+                    <p class="small mb-3">
+                        Seleccione los pagos que corresponden a su matrícula. Si no pagó en tesorería, use
+                        <span class="fw-bold">Pago externo</span>.
+                    </p>
+
+                    <form id="form_semestre">
+                        <div class="form-floating mb-3">
+                            <select class="form-select" id="semestres" aria-label="Semestre" name="semestre"
+                                    onchange="document.getElementById('form_semestre').submit();">
+                                @foreach ($semestres as $s)
+                                    <option value="{{ $s->id }}" {{ $s->id === $semestre->Semestre ? 'selected' : '' }}>{{ $s->nombre }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <label for="semestres">Semestre: </label>
+                        </div>
+                    </form>
+
+                    <div class="alert alert-info small mb-3">
+                        Ha registrado <span class="fw-bold">S/{{ number_format($vouchers->sum('monto'), 2) }}</span>.<br>
+                        Tesorería:
+                        <span class="fw-bold">S/{{ number_format($vouchers->where('en_tesoreria', true)->where('en_pagalo', false)->sum('monto'), 2) }}</span><br>
+                        Págalo.pe:
+                        <span class="fw-bold">S/{{ number_format($vouchers->where('en_pagalo', true)->sum('monto'), 2) }}</span><br>
+                        Externo:
+                        <span class="fw-bold">S/{{ number_format($vouchers->where('en_tesoreria', false)->where('en_pagalo', false)->sum('monto'), 2) }}</span>
+                    </div>
+
+                    <a href="{{ route('alumno.voucher.create', [$alumno, config('settings.semestre')]) }}"
+                       class="btn btn-primary btn-sm w-100" type="submit">Pago externo</a>
+
+                    @if (session('status'))
+                        <div class="alert alert-{{ session('alert') }} mt-3 mb-0" role="alert">
+                            {{ session('status') }}
+                        </div>
+                    @endif
+                </div>
+            </div>
         </div>
         <div class="col-12 col-md-8">
             <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title">Seleccione sus recibos</h5>
-                    <p>Se encontraron los siguientes recibos pendientes de asignación. Por favor seleccione el o los recibos que corresponden a su matrícula del
-                        semestre. Si no ha pagado en la tesorería de la UNASAM, seleccione la opción <span class="fw-bold">"Pago externo"</span> y registre ahí sus
-                        pagos. Asegúrese que el monto total mostrado corresponda a lo especificado en su
-                        <a href="{{ route('alumno.matricula.show', [$alumno, $semestre->Semestre]) }}" class="link-primary" target="_blank">proforma de
-                            matrícula</a>. Si ya terminó de registrar sus pagos espere a que su dirección de escuela valide su matrícula.
-                    </p>
-
                     <div class="row g-3">
-                        <div class="col-12 col-sm-4 col-md-3">
-                            <form id="form_semestre">
-                                <div class="form-floating mb-3">
-                                    <select class="form-select" id="semestres" aria-label="Semestre" name="semestre"
-                                            onchange="document.getElementById('form_semestre').submit();">
-                                        @foreach ($semestres as $s)
-                                            <option value="{{ $s->id }}" {{ $s->id === $semestre->Semestre ? 'selected' : '' }}>{{ $s->nombre }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    <label for="semestres">Semestre: </label>
-                                </div>
-                            </form>
-                        </div>
-                        <div class="col-12 col-sm-6 col-md-7">
-                            <div class="alert alert-info">
-                                Hasta el momento ha registrado pagos por un monto de <span
-                                      class="fw-bold lead">S/{{ number_format($vouchers->sum('monto'), 2) }}</span>.<br>
-                                De los cuales <span class="fw-bold">S/{{ number_format($vouchers->where('externo', true)->sum('monto'), 2) }}</span> fueron en
-                                tesorería y
-                                <span class="fw-bold">S/{{ number_format($vouchers->where('externo', false)->sum('monto'), 2) }}</span> fueron por
-                                medios externos
-                            </div>
-                        </div>
-                        <div class="col-12 col-sm-2 text-center">
-                            <a href="{{ route('alumno.voucher.create', [$alumno, config('settings.semestre')]) }}"
-                               class="btn btn-sm btn-primary mt-2" type="submit"> Pago externo
-                            </a>
-                        </div>
-                        @if (session('status'))
-                            <div class="col-12">
-                                <div class="alert alert-{{ session('alert') }} mt-3" role="alert">
-                                    {{ session('status') }}
-                                </div>
-                            </div>
-                        @endif
                         <div class="col-12">
-                            <h5 class="card-title my-0">Recibos en tesorería</h5>
+                            <h4 class="card-title my-0">Recibos en tesorería</h4>
+                            <p class="text-muted small mb-2">Recibos registrados en la tesorería de la UNASAM asociados a su documento.</p>
                         </div>
                         @if ($recibos->count() > 0)
                             <div class="col-12 table-responsive">
@@ -221,61 +220,82 @@
                             </div>
                         @endif
 
-                        @if ($vouchers->where('en_tesoreria', false)->count() > 0)
-                            <div class="col-12">
-                                <h5 class="card-title my-0">Recibos externos</h5>
-                            </div>
+                        <div class="col-12 mt-3">
+                            <h4 class="card-title my-0">Pagos Págalo.pe</h4>
+                            <p class="text-muted small mb-2">Pagos registrados en la red Págalo.pe asociados a su documento.</p>
+                        </div>
+                        @if ($pagaloPagos->count() > 0)
                             <div class="col-12 table-responsive">
                                 <table class="table">
-                                    @foreach ($vouchers->where('externo', false) as $key => $voucher)
+                                    <thead>
                                         <tr>
-                                            <td>{{ $recibos->count() + $key + 1 }}</td>
-                                            <td class="text-center">{{ $voucher->numero }}</td>
-                                            <td class="text-center">{{ Carbon::parse($voucher->fecha)->format('d/m/Y') }}</td>
-                                            <td class="text-center">S/ {{ number_format($voucher->monto, 2) }}</td>
-                                            <td class="text-center">
-                                                @if ($voucher->externo)
-                                                    <a href="{{ config('app.url_tesoreria') }}/verificar/{{ $voucher->uuid }}" data-caption="Recibos"
-                                                       data-toggle="lightbox">
-                                                        <div>
-                                                            <iframe src="{{ config('app.url_tesoreria') }}/verificar/{{ $voucher->archivo }}"
-                                                                    width="200" height="300">
-                                                            </iframe>
-                                                        </div>
-                                                        Ampliar
-                                                    </a>
-                                                @else
-                                                    <a href="/res/vouchers/{{ $voucher->archivo }}" data-caption="Recibos externos" data-toggle="lightbox">
-                                                        @if (substr($voucher->archivo, -3) == 'pdf')
-                                                            <div>
-                                                                <iframe src="/res/vouchers/{{ $voucher->archivo }}" width="200" height="200"></iframe>
-
-                                                            </div>
-                                                            Ampliar
-                                                        @else
-                                                            <img src="/res/vouchers/{{ $voucher->archivo }}" width="150" height="150">
-                                                        @endif
-                                                    </a>
-                                                @endif
-                                            </td>
-                                            <td class="text-center">
-                                                <h5>
-                                                    <span class="badge bg-success d-block">Pago externo</span>
-                                                </h5>
-                                            </td>
-                                            <td class="text-center">
-                                                <form action="/vouchers/{{ $voucher->id }}" onSubmit="if(!confirm('Eliminar voucher?')){return false;}"
-                                                      method="POST">
-                                                    {{ csrf_field() }}
-                                                    {{ method_field('DELETE') }}
-                                                    @if (!$voucher->valido)
-                                                        <button type="submit" class="btn btn-outline-danger btn-sm">Eliminar</button>
-                                                    @endif
-                                                </form>
-                                            </td>
+                                            <th>N°</th>
+                                            <th>Código recibo / Concepto</th>
+                                            <th class="text-center">Monto</th>
+                                            <th class="text-center">Recibo</th>
+                                            <th class="text-center">Fecha</th>
+                                            <th class="text-center">En su matrícula</th>
                                         </tr>
-                                    @endforeach
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($pagaloPagos as $key => $pagalo)
+                                            <tr>
+                                                <td>{{ $key + 1 }}</td>
+                                                <td>
+                                                    <div class="fw-bold text-nowrap">{{ $pagalo->codigo_recibo }}</div>
+                                                    <small class="text-muted">{{ $pagalo->concepto_name ?: '—' }}</small>
+                                                </td>
+                                                <td class="text-center">S/{{ number_format($pagalo->importe_soles, 2) }}</td>
+                                                <td class="text-center">
+                                                    <div class="text-start small mb-2" style="min-width: 190px;">
+                                                        <div><span class="fw-bold">Monto:</span> S/{{ number_format($pagalo->importe_soles, 2) }}</div>
+                                                        <div><span class="fw-bold">Recibo:</span> {{ $pagalo->codigo_recibo }}</div>
+                                                        <div><span class="fw-bold">Operación:</span> {{ $pagalo->codigo_oper ?: '—' }}</div>
+                                                    </div>
+                                                    <a href="{{ route('alumno.recibos.pagalo.mock', [$alumno, $pagalo->id]) }}"
+                                                       data-caption="Recibo Págalo.pe" data-toggle="lightbox">
+                                                        <span class="btn btn-outline-primary btn-sm">Ampliar</span>
+                                                    </a>
+                                                </td>
+                                                <td class="text-center text-nowrap">
+                                                    @if ($pagalo->fecha_hora)
+                                                        {{ Carbon::parse($pagalo->fecha_hora)->format('d/m/Y H:i') }}
+                                                    @elseif ($pagalo->fecha && strlen((string) $pagalo->fecha) === 8)
+                                                        {{ Carbon::createFromFormat('Ymd', (string) $pagalo->fecha)->format('d/m/Y') }}
+                                                    @else
+                                                        —
+                                                    @endif
+                                                </td>
+                                                <td class="text-center">
+                                                    @if ($pagalo->asignado)
+                                                        <span class="badge bg-teal d-block"><i class="pli-yes me-2"></i>Asignado</span>
+                                                        @if ($pagalo->eliminable)
+                                                            <form action="/alumno/{{ $alumno->codigo }}/recibos/{{ $pagalo->voucher_id }}" method="POST"
+                                                                  class="mt-2"
+                                                                  onSubmit="if(!confirm('¿Quitar la selección del recibo?')){return false;}">
+                                                                {{ csrf_field() }}
+                                                                {{ method_field('DELETE') }}
+                                                                <button type="submit" class="btn btn-danger btn-sm">Quitar selección</button>
+                                                            </form>
+                                                        @endif
+                                                    @else
+                                                        <form action="/alumno/{{ $alumno->codigo }}/recibos" method="POST">
+                                                            {{ csrf_field() }}
+                                                            <input type="hidden" name="origen" value="pagalo">
+                                                            <input type="hidden" name="pagalo_id" value="{{ $pagalo->id }}">
+                                                            <input type="hidden" name="semestre" value="{{ $semestre->Semestre }}">
+                                                            <button type="submit" class="btn btn-primary btn-sm">Seleccionar</button>
+                                                        </form>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
                                 </table>
+                            </div>
+                        @else
+                            <div class="col-12">
+                                <div class="alert alert-light border">No hay registros de Págalo (PE) para su documento.</div>
                             </div>
                         @endif
                     </div>

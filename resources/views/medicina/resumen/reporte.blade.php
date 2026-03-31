@@ -56,7 +56,20 @@
                 </div>
             </div>
             <div class="table-responsive">
-                <table class="table table-bordered table-condensed mb-0">
+                <table class="table table-bordered table-condensed mb-0 table-fixed">
+                    <colgroup>
+                        <col style="width: 5%;">
+                        <col style="width: 8%;">
+                        <col style="width: 27%;">
+                        <col style="width: 6%;">
+                        <col style="width: 20%;">
+                        <col style="width: 6%;">
+                        <col style="width: 6%;">
+                        <col style="width: 6%;">
+                        <col style="width: 5%;">
+                        <col style="width: 6%;">
+                        <col style="width: 5%;">
+                    </colgroup>
                     <thead>
                         <tr class="table-light">
                             <th colspan="11" class="py-2">
@@ -106,67 +119,99 @@
 
     {{-- Horario por semana (3 semanas aleatorias, rangos según HT/HP) --}}
     @if(!empty($semanasHorario) && !empty($horariosPorSemana))
-        @foreach ($semanasHorario as $numSemana)
-            @php
-                $slotsSemana = $horariosPorSemana[$numSemana] ?? [];
-                $grid = [];
-                foreach ($slotsSemana as $s) {
-                    $grid[$s['hora']][$s['dia']] = $s;
-                }
-            @endphp
-            <div class="card border shadow-sm mb-4">
-                <div class="card-header bg-light">
-                    <h5 class="m-0">Horario — Semana {{ $numSemana }}</h5>
-                </div>
-                <div class="card-body p-2 overflow-auto">
-                    <table class="table table-bordered table-sm mb-0">
-                        <thead>
-                            <tr class="table-light">
-                                <th class="text-center" style="width: 4rem;">Hora</th>
-                                @foreach ($diasNombres as $d)
-                                    <th class="text-center">{{ $d }}</th>
-                                @endforeach
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($horasRango as $hora)
-                                <tr>
-                                    <td class="text-end text-muted small pe-2">{{ str_pad((string)$hora, 2, '0', STR_PAD_LEFT) }}:00</td>
-                                    @foreach (range(0, count($diasNombres) - 1) as $dia)
-                                        <td class="p-1 small">
-                                            @if(isset($grid[$hora][$dia]))
-                                                @php $s = $grid[$hora][$dia]; @endphp
-                                                <div style="background-color: {{ $s['color'] ?? '#f8f9fa' }}; color: #000;" class="p-2 rounded">
-                                                    <span class="d-block fw-semibold">{{ $s['nombre'] }} ({{ $s['tipo'] }})</span>
-                                                    <span class="small" title="Ambiente">{{ $s['ambiente'] ?? '—' }}</span>
-                                                </div>
-                                            @else
-                                                —
-                                            @endif
-                                        </td>
-                                    @endforeach
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                    <p class="small text-muted mt-2 mb-0">
-                        <span class="badge bg-primary">T</span> Teoría &nbsp; <span class="badge bg-success">P</span> Práctica
-                    </p>
-                    @if(!empty($cursoColores) && !empty($cargas))
-                        <p class="small mt-2 mb-0"><strong>Cursos:</strong>
-                            @foreach ($cargas as $carga)
-                                <span style="background-color: {{ $cursoColores[$carga->curso] ?? '#f8f9fa' }}; color: #000;" class="badge border border-dark ms-1">{{ $carga->nombre }}</span>
-                            @endforeach
-                        </p>
-                    @endif
-                </div>
+        <div class="card border shadow-sm mb-4">
+            <div class="card-header bg-light">
+                <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                    @foreach ($semanasHorario as $idx => $numSemana)
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link {{ $idx === 0 ? 'active' : '' }}"
+                                    id="tab-semana-{{ $numSemana }}"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#pane-semana-{{ $numSemana }}"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="pane-semana-{{ $numSemana }}"
+                                    aria-selected="{{ $idx === 0 ? 'true' : 'false' }}">
+                                Semana {{ $numSemana }}
+                            </button>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
-        @endforeach
+            <div class="card-body p-2">
+                <div class="tab-content">
+                    @foreach ($semanasHorario as $idx => $numSemana)
+                        @php
+                            $slotsSemana = $horariosPorSemana[$numSemana] ?? [];
+                            $grid = [];
+                            foreach ($slotsSemana as $s) {
+                                $grid[$s['hora']][$s['dia']] = $s;
+                            }
+                        @endphp
+                        <div class="tab-pane fade {{ $idx === 0 ? 'show active' : '' }}"
+                             id="pane-semana-{{ $numSemana }}"
+                             role="tabpanel"
+                             aria-labelledby="tab-semana-{{ $numSemana }}">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-sm mb-0 table-fixed">
+                                    <colgroup>
+                                        <col style="width: 10%;">
+                                        @foreach ($diasNombres as $d)
+                                            <col style="width: 15%;">
+                                        @endforeach
+                                    </colgroup>
+                                    <thead>
+                                        <tr class="table-light">
+                                            <th class="text-center">Hora</th>
+                                            @foreach ($diasNombres as $d)
+                                                <th class="text-center">{{ $d }}</th>
+                                            @endforeach
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($horasRango as $hora)
+                                            <tr>
+                                                <td class="text-end text-muted small pe-2">{{ str_pad((string)$hora, 2, '0', STR_PAD_LEFT) }}:00</td>
+                                                @foreach (range(0, count($diasNombres) - 1) as $dia)
+                                                    <td class="p-1 small">
+                                                        @if(isset($grid[$hora][$dia]))
+                                                            @php $s = $grid[$hora][$dia]; @endphp
+                                                            <div style="background-color: {{ $s['color'] ?? '#f8f9fa' }}; color: #000;" class="p-2 rounded">
+                                                                <span class="d-block fw-semibold">{{ $s['nombre'] }} ({{ $s['tipo'] }})</span>
+                                                                <span class="small" title="Ambiente">{{ $s['ambiente'] ?? '—' }}</span>
+                                                            </div>
+                                                        @else
+                                                            —
+                                                        @endif
+                                                    </td>
+                                                @endforeach
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <p class="small text-muted mt-2 mb-0">
+                    <span class="badge bg-primary">T</span> Teoría &nbsp; <span class="badge bg-success">P</span> Práctica
+                </p>
+                @if(!empty($cursoColores) && !empty($cargas))
+                    <p class="small mt-2 mb-0"><strong>Cursos:</strong>
+                        @foreach ($cargas as $carga)
+                            <span style="background-color: {{ $cursoColores[$carga->curso] ?? '#f8f9fa' }}; color: #000;" class="badge border border-dark ms-1">{{ $carga->nombre }}</span>
+                        @endforeach
+                    </p>
+                @endif
+            </div>
+        </div>
     @endif
 @endsection
 
 @section('css')
     <style>
         .table-bordered td, .table-bordered th { border-color: #7f7f7f !important; }
+        .table-fixed { table-layout: fixed; width: 100%; }
+        .table-fixed td, .table-fixed th { word-wrap: break-word; overflow-wrap: anywhere; }
     </style>
 @endsection

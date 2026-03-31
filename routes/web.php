@@ -333,6 +333,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     Route::get('medicina/formulas', 'Web\Medicina\FormulasController@index')->name('medicina.formulas.index');
     Route::get('medicina/resumen', 'Web\Medicina\ResumenController@index')->name('medicina.resumen.index');
+    Route::get('medicina/resumen-escuela', 'Web\Medicina\ResumenController@indexEscuela')->name('medicina.resumen.escuela.index');
     Route::get('medicina/resumen/docente/{trabajador}', 'Web\Medicina\ResumenController@reporte')->name('medicina.resumen.reporte');
     Route::get('medicina/resumen/docente/{trabajador}/pdf', 'Web\Medicina\ResumenController@reportePdf')->name('medicina.resumen.reporte.pdf');
 });

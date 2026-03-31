@@ -10,8 +10,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Sga\Voucher;
 use App\Semestre;
 use Tesoreria\Models\Recibo;
+use Tesoreria\Models\PagaloPe;
 use Tesoreria\Models\CriterioPago;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class RecibosController extends Controller
 {
@@ -47,11 +48,17 @@ class RecibosController extends Controller
             return $r;
         });
 
+        $pagaloSeleccionados = PagaloPe::where('persona_numero_documento', $alumno->Dni)
+            ->whereIn('codigo_recibo', $vouchers->where('en_pagalo', true)->pluck('numero')->toArray())
+            ->orderBy('fecha_hora', 'desc')
+            ->get()
+            ->keyBy('codigo_recibo');
+
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre->Semestre]);
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
 
 
-        return view('app.alumno.recibos.index', compact('alumno', 'semestre', 'semestres', 'recibos', 'vouchers', 'cursos'));
+        return view('app.alumno.recibos.index', compact('alumno', 'semestre', 'semestres', 'recibos', 'vouchers', 'cursos', 'pagaloSeleccionados'));
     }
 
     public function create(Alumno $alumno)
@@ -72,13 +79,13 @@ class RecibosController extends Controller
         $recibos = Recibo::select('recibos.id', 'recibos.codigo', 'recibos.uuid', 'recibos.monto', 'precios.codigo as codigo_pago', 'precios.nombre', 'personas.numero_documento', 'recibos.anulado')
             ->join('personas', 'personas.id', '=', 'recibos.persona_id')->join('precios', 'precios.id', '=', 'recibos.precio_id')
             ->where('personas.numero_documento', $alumno->Dni)
-            ->where('recibos.anio', '>=', '2023')
+            ->where('recibos.anio', '>=', '2026')
             ->whereIn('recibos.precio_id', $criterios->toArray())
             ->whereNotIn('recibos.codigo', $alumno->vouchers()->where('semestre', '!=', $semestre->Semestre)->pluck('numero'))
             ->get();
 
         $recibos->map(function ($r) use ($vouchers) {
-            $v = $vouchers->where('numero', $r->codigo)->first();
+            $v = $vouchers->where('en_pagalo', false)->where('numero', $r->codigo)->first();
 
             $r->asignado = !!$v;
             $r->eliminable = $v ? !$v->matricula_id : true;
@@ -87,19 +94,79 @@ class RecibosController extends Controller
             return $r;
         });
 
+        $pagaloPagos = PagaloPe::where('persona_numero_documento', $alumno->Dni)
+            ->whereNotIn('codigo_recibo', $alumno->vouchers()->where('semestre', '!=', $semestre->Semestre)->pluck('numero'))
+            ->where('fecha', '>=', '20260101')
+            ->orderBy('fecha_hora', 'desc')
+            ->get();
+
+        $pagaloPagos->map(function ($p) use ($vouchers) {
+            $v = $vouchers->where('en_pagalo', true)->where('numero', $p->codigo_recibo)->first();
+            $p->asignado = !!$v;
+            $p->eliminable = $v ? !$v->matricula_id : true;
+            $p->voucher_id = $v ? $v->id : null;
+
+            return $p;
+        });
+
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre->Semestre]);
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
 
 
-        return view('app.alumno.recibos.create', compact('alumno', 'semestre', 'semestres', 'recibos', 'vouchers', 'cursos'));
+        return view('app.alumno.recibos.create', compact('alumno', 'semestre', 'semestres', 'recibos', 'vouchers', 'cursos', 'pagaloPagos'));
     }
 
     public function store(Alumno $alumno, Request $request)
     {
+        $this->authorizeForUser(user(), 'puede_registrar_recibos', $alumno);
+
+        $origen = $request->get('origen', 'recibo');
+
+        if ($origen === 'pagalo') {
+            $this->validate($request, [
+                'pagalo_id' => 'required'
+            ]);
+
+            $pagalo = PagaloPe::findOrFail($request->get('pagalo_id'));
+            if ((string) $pagalo->persona_numero_documento !== (string) $alumno->Dni) {
+                abort(403);
+            }
+
+            $registrado_anteriormente = $alumno->vouchers()->where('numero', $pagalo->codigo_recibo)->exists();
+
+            if ($registrado_anteriormente) {
+                return back()->withStatus('El pago de Págalo.pe que intentó seleccionar ya se encuentra registrado.')->withAlert('danger');
+            };
+
+            $fecha = $pagalo->fecha_hora;
+            if (!$fecha && $pagalo->fecha && strlen((string) $pagalo->fecha) === 8) {
+                $fecha = \Carbon\Carbon::createFromFormat('Ymd', (string) $pagalo->fecha)->format('Y-m-d H:i:s');
+            }
+
+            $alumno->vouchers()->create([
+                'tipo' => 'tesoreria',
+                'monto' => $pagalo->importe_soles,
+                'numero' => $pagalo->codigo_recibo,
+                'operacion' => $pagalo->codigo_oper ?: $pagalo->codigo_recibo,
+                'archivo' => $pagalo->codigo_recibo,
+                'en_tesoreria' => true,
+                'en_pagalo' => true,
+                'fecha' => $fecha ?: date('Y-m-d H:i:s'),
+                'valido' => true,
+                'user_id' => user()->getId(),
+                'user_type' => get_class(user()),
+                'semestre' => $request->get('semestre'),
+                'validador_id' => user()->getId(),
+                'validador_type' => get_class(user()),
+                'motivo' => 'matricula'
+            ]);
+
+            return back();
+        }
+
         $this->validate($request, [
             'recibo_id' => 'required'
         ]);
-        $this->authorizeForUser(user(), 'puede_registrar_recibos', $alumno);
 
         $recibo = Recibo::where('anulado', false)->findOrFail($request->get('recibo_id'));
 
@@ -116,6 +183,7 @@ class RecibosController extends Controller
             'operacion' => $recibo->codigo,
             'archivo' => $recibo->uuid,
             'en_tesoreria' => true,
+            'en_pagalo' => false,
             'fecha' => $recibo->created_at,
             'valido' => true,
             'user_id' => user()->getId(),
@@ -127,6 +195,18 @@ class RecibosController extends Controller
         ]);
 
         return back();
+    }
+
+    public function pagaloMock(Alumno $alumno, $pagalo)
+    {
+        $this->authorizeForUser(user(), 'puede_registrar_recibos', $alumno);
+
+        $pagalo = PagaloPe::findOrFail($pagalo);
+        if ((string) $pagalo->persona_numero_documento !== (string) $alumno->Dni) {
+            abort(403);
+        }
+
+        return view('app.alumno.recibos.pagalo_mock', compact('alumno', 'pagalo'));
     }
 
     public function destroy(Alumno $alumno, $voucher)

@@ -80,6 +80,12 @@ class MatriculaController extends Controller
         $semestre = $this->inicializarSemestre($request);
         $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
 
+
+        DB::connection('sqlsrv')->select(
+            'EXEC sga.usako_alumno_convalidacion_cambio_curricula ?, ?',
+            [$alumno->alumno, $alumno->Curricula]
+        );
+
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
         $resumen_academico = $alumno->getCondicionAcademica($semestre);
         $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));

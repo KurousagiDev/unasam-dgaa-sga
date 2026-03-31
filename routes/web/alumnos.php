@@ -51,6 +51,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
 
     Route::post('alumno/{alumno}/password', 'AlumnoController@updatePassword')->name('alumno.password.store');
 
+    Route::get('alumno/{alumno}/recibos/pagalo/{pagalo}/mock', 'Web\Alumno\RecibosController@pagaloMock')->name('alumno.recibos.pagalo.mock');
     Route::resource('alumno.recibos', 'Web\Alumno\RecibosController');
     Route::get('alumno/{alumno}/vouchers', 'Web\Alumno\VoucherController@index');
     Route::get('alumno/{alumno}/voucher/{semestre}', 'Web\Alumno\VoucherController@create')->name('alumno.voucher.create');
