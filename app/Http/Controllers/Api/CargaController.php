@@ -68,10 +68,12 @@ class CargaController extends Controller
     {
         $docentes_semestre = DB::connection('sqlsrv')->table('sga.semestre_trabajador')->select('trabajador_id')->where('semestre_id', semestre_adelanto())->pluck('trabajador_id');
 
-        $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->whereIn('id', $docentes_semestre)->get();
+        $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->whereIn('id', $docentes_semestre)->where('DepartamentoAcademico', '!=', '00')
+        ->where('DepartamentoAcademico', '!=', '69')->orderBy('NombreCompleto', 'ASC')->get();
 
         if (user()->administrador()) {
-            $docentes = Trabajador::select('Trabajador', 'NombreCompleto')->get();
+            $docentes = Trabajador::select('Trabajador', 'NombreCompleto')->where('DepartamentoAcademico', '!=', '00')
+            ->where('DepartamentoAcademico', '!=', '69')->orderBy('NombreCompleto', 'ASC')->get();
         }
 
         return $docentes;

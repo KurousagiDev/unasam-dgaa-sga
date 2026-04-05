@@ -1,35 +1,38 @@
 @extends('layouts.nifty4.app')
 
 @section('header')
-    <link rel="stylesheet" href="{{ asset('vendor/nifty3/vendors/fullcalendar/fullcalendar.min.css') }}">
     <style>
-        /* Mayor altura de celdas en la vista semanal del calendario */
-        #medicina-horario-calendario-el .fc-time-grid .fc-slots td.fc-time-grid-slot,
-        #medicina-horario-calendario-el .fc-time-grid .fc-slots td.fc-time-grid-slot-minor {
-            height: 4rem !important;
-            min-height: 4rem !important;
+        .horario-grid {
+            min-width: 760px;
         }
-        #medicina-horario-calendario-el .fc-time-grid .fc-day-grid .fc-day-body .fc-widget-content {
-            min-height: 4rem !important;
+        .horario-grid table {
+            table-layout: fixed;
+            width: 100%;
         }
-
-        .fc .fc-timegrid-slot {
-            height: 2.5em !important;
+        .horario-grid-time {
+            width: 120px;
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
         }
-        /* Franja 1–2 PM: no disponible (receso) */
-        #medicina-horario-calendario-el .fc-slot-no-disponible,
-        #medicina-horario-calendario-el .fc-slot-no-disponible .fc-timegrid-slot-lane {
-            background: repeating-linear-gradient(
-                -45deg,
-                #f8f9fa,
-                #f8f9fa 4px,
-                #e9ecef 4px,
-                #e9ecef 8px
-            ) !important;
-            opacity: 0.85;
+        .horario-grid-cell {
+            cursor: pointer;
+            height: 2.6rem;
+            transition: background-color .12s ease;
         }
-        #medicina-horario-calendario-el .fc-slot-no-disponible .fc-timegrid-slot-label {
-            color: #6c757d !important;
+        .horario-grid-cell:hover {
+            background: #f3f6ff;
+        }
+        .horario-grid-cell-occupied {
+            font-weight: 600;
+        }
+        .horario-grid-cell-occupied:hover {
+            filter: brightness(0.96);
+        }
+        .horario-grid-cell-disabled {
+            background: #f8f9fa;
+            color: #adb5bd;
+            cursor: not-allowed;
         }
     </style>
     <div class="content__wrap py-4">
@@ -111,16 +114,63 @@
 
     @if($curso)
         <div id="app-horario-calendario" class="row g-3">
-            {{-- Calendario (FullCalendar) --}}
+            {{-- Grilla horaria custom --}}
             <div class="col-12 col-lg-8">
                 <div class="card border h-100">
                     <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <h5 class="m-0">Calendario / Horario</h5>
                     </div>
                     <div class="card-body p-2 overflow-auto">
-                        <div id="medicina-horario-calendario-el"></div>
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" @click="semanaAnterior">
+                                <i class="psi-arrow-left"></i> Semana anterior
+                            </button>
+                            <div class="small fw-semibold text-primary">
+                                Semana @{{ semanaSeleccionada }} ( @{{ weekRangeText }} )
+                            </div>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" @click="semanaSiguiente">
+                                Semana siguiente <i class="psi-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="mostrar_todos_horarios" v-model="mostrarTodosHorariosCurso">
+                            <label class="form-check-label small" for="mostrar_todos_horarios">
+                                Mostrar todos los horarios del curso
+                            </label>
+                        </div>
+                        <div class="horario-grid table-responsive">
+                            <table class="table table-sm table-bordered align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="horario-grid-time text-center">Horario</th>
+                                        <th v-for="d in diasSemana" :key="'head-'+d.index" class="text-center">
+                                            @{{ d.label }}<br>
+                                            <small class="text-muted">@{{ d.fecha }}</small>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="b in horasProgramables" :key="'row-'+b.id">
+                                        <td class="horario-grid-time text-center">@{{ b.hora_inicio_alt }} - @{{ b.hora_fin_alt }}</td>
+                                        <td
+                                            v-for="d in diasSemana"
+                                            :key="'c-'+b.id+'-'+d.index"
+                                            class="text-center horario-grid-cell"
+                                            :class="celdaClass(d.index, b)"
+                                            :style="celdaStyle(d.index, b)"
+                                            @click="toggleCelda(d.index, b)"
+                                        >
+                                            <span v-if="sesionEnCelda(d.index, b)" class="small fw-semibold">
+                                                @{{ getCeldaOcupadaLabel(sesionEnCelda(d.index, b)) }}
+                                            </span>
+                                            <span v-else class="text-muted small">—</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                         <p class="small text-muted mt-2 mb-0">
-                            Vista de calendario. Seleccione docente, semanas y ambiente en el panel de la derecha para asignar horarios.
+                            Clic en celda vacía para registrar una sesión. Clic en celda ocupada para eliminarla.
                         </p>
                         <hr class="my-3">
                         <h6 class="text-uppercase text-muted small mb-2">Copiar horarios entre semanas</h6>
@@ -215,7 +265,7 @@
                                         <span class="text-muted">Teoría:</span>
                                         <template v-if="sec.docentes && sec.docentes.length">
                                             <span v-for="doc in sec.docentes" :key="doc.id" class="badge border ms-1"
-                                                  :class="claseBadgeAsignacion(valorSeccionDocente(sec.id, doc.id))">@{{ doc.docente_nombre || '—' }}@{{ doc.es_principal ? ' (Principal)' : ' (Auxiliar)' }}</span>
+                                                  :class="claseBadgeAsignacion(valorSeccionDocente(sec.id, doc.id))">@{{ doc.docente_nombre || '—' }}@{{ doc.es_principal ? ' (Coordinador)' : ' (Apoyo)' }}</span>
                                         </template>
                                         <span v-else class="text-muted">—</span>
                                     </div>
@@ -246,7 +296,8 @@
                         </div>
 
                         <h6 class="text-uppercase text-muted small mb-2 mt-3">Sesiones programadas</h6>
-                        <p class="small text-muted mb-2" v-if="docenteAsignacion">Solo se muestran las del docente seleccionado.</p>
+                        <p class="small text-muted mb-2" v-if="mostrarTodosHorariosCurso">Mostrando todas las sesiones del curso en la semana seleccionada.</p>
+                        <p class="small text-muted mb-2" v-else-if="docenteAsignacion">Solo se muestran las del docente seleccionado.</p>
                         <div class="table-responsive">
                             <table class="table table-sm table-bordered mb-0 small">
                                 <thead class="table-light">
@@ -293,204 +344,45 @@
 
 @section('js')
     @if(isset($curso) && $curso)
-    {{-- FullCalendar 5 --}}
-    <script src="{{ asset('vendor/nifty3/vendors/fullcalendar/main.min.js') }}"></script>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var calendarEl = document.getElementById('medicina-horario-calendario-el');
-        if (!calendarEl) return;
-        var fechaBase = '{{ $fechaBaseSemana1 ?? "2026-03-02" }}';
-        var fechaFin = '{{ $fechaFinSemanas ?? "2026-06-22" }}';
-        var eventosIniciales = {!! json_encode($eventosCalendario ?? []) !!};
-        var calendar = new FullCalendar.Calendar(calendarEl, {
-            initialView: 'timeGridWeek',
-            initialDate: fechaBase,
-            validRange: { start: fechaBase, end: fechaFin },
-            locale: 'es',
-            slotDuration: '01:00:00',
-            slotMinTime: '07:00:00',
-            slotMaxTime: '22:00:00',
-            slotMinHeight: 64,
-            allDaySlot: false,
-            hiddenDays: [0],
-            slotLabelContent: function(arg) {
-                var start = arg.date;
-                var end = new Date(start.getTime() + 60 * 60 * 1000);
-                var fmt = function(d) {
-                    var h = d.getHours();
-                    var ampm = h >= 12 ? 'pm' : 'am';
-                    h = h % 12; if (h === 0) h = 12;
-                    return h + ampm;
-                };
-                return fmt(start) + ' - ' + fmt(end);
-            },
-            selectAllow: function(selectInfo) {
-                var d = new Date(selectInfo.start);
-                var end = new Date(selectInfo.end);
-                while (d < end) {
-                    if (d.getHours() === 13) return false;
-                    d.setHours(d.getHours() + 1);
-                }
-                return true;
-            },
-            slotLaneClassNames: function(arg) {
-                if (arg.date && arg.date.getHours() === 13) {
-                    return ['fc-slot-no-disponible'];
-                }
-                return [];
-            },
-            selectable: true,
-            selectMirror: true,
-            selectOverlap: false,
-            headerToolbar: {
-                left: 'prev,next today',
-                center: 'title',
-                right: 'dayGridMonth,timeGridWeek,timeGridDay'
-            },
-            events: eventosIniciales,
-            height: 'auto',
-            select: function(info) {
-                var state = window.medicinaHorarioCalendarioState || null;
-                if (!state || !state.docenteAsignacion || !state.ambiente || !state.semanaSeleccionada) {
-                    alert('Seleccione ambiente, docente y semana antes de asignar horarios.');
-                    return;
-                }
-
-                var slots = [];
-                var d = new Date(info.start);
-                var end = new Date(info.end);
-                while (d < end) {
-                    var day = (d.getDay() + 6) % 7;
-                    if (day <= 5) {
-                        slots.push({ dia: day, hora: d.getHours() });
-                    }
-                    d.setHours(d.getHours() + 1);
-                }
-                if (slots.length === 0) return;
-
-                var docenteLabel = '';
-                if (state.opcionesDocente && state.opcionesDocente.length) {
-                    var opt = state.opcionesDocente.find(function(o) { return o.valor === state.docenteAsignacion; });
-                    if (opt && opt.etiqueta) docenteLabel = opt.etiqueta;
-                }
-                var title = (docenteLabel || 'Horario') + ' - ' + state.ambiente;
-
-                var fd = new FormData();
-                fd.append('_token', state.csrfToken);
-                fd.append('curso_id', state.cursoId);
-                fd.append('docente_asignacion', state.docenteAsignacion);
-                fd.append('ambiente', state.ambiente);
-                fd.append('semanas[]', state.semanaSeleccionada);
-                for (var i = 0; i < slots.length; i++) {
-                    fd.append('slots[' + i + '][dia]', slots[i].dia);
-                    fd.append('slots[' + i + '][hora]', slots[i].hora);
-                }
-
-                fetch(state.storeUrl, {
-                    method: 'POST',
-                    headers: { 'X-CSRF-TOKEN': state.csrfToken, 'Accept': 'application/json' },
-                    body: fd
-                }).then(function(r) { return r.json().then(function(j) { return { ok: r.ok, json: j }; }); })
-                .then(function(result) {
-                    if (result.ok && result.json.ok) {
-                        var sesionIds = (result.json.sesion_ids && result.json.sesion_ids.length) ? result.json.sesion_ids : [];
-                        calendar.addEvent({
-                            title: title,
-                            start: info.start,
-                            end: info.end,
-                            allDay: false,
-                            extendedProps: { slots: slots, sesion_ids: sesionIds }
-                        });
-                        if (state.horariosGuardados) {
-                            slots.forEach(function(s) {
-                                state.horariosGuardados.push({
-                                    tipo: state.currentDocenteKey ? state.currentDocenteKey.tipo : 'seccion',
-                                    seccion_id: state.currentDocenteKey && state.currentDocenteKey.tipo === 'seccion' ? state.currentDocenteKey.id : null,
-                                    grupo_id: state.currentDocenteKey && state.currentDocenteKey.tipo === 'grupo' ? state.currentDocenteKey.id : null,
-                                    dia: s.dia,
-                                    hora: s.hora
-                                });
-                            });
-                        }
-                        if (state.sesionesProgramadas && sesionIds.length) {
-                            var startStr = info.start && info.start.toISOString ? info.start.toISOString().slice(0, 16) : '';
-                            var endStr = info.end && info.end.toISOString ? info.end.toISOString().slice(0, 16) : '';
-                            var fid = state.currentFuenteId != null ? state.currentFuenteId : null;
-                            state.sesionesProgramadas.push({
-                                id: sesionIds[0],
-                                semana: state.semanaSeleccionada,
-                                start: startStr,
-                                end: endStr,
-                                title: title,
-                                fuente_id: fid
-                            });
-                        }
-                    } else {
-                        alert((result.json && result.json.message) ? result.json.message : 'Error al guardar.');
-                    }
-                }).catch(function() {
-                    alert('Error de conexión.');
-                });
-            },
-            eventClick: function(info) {
-                if (!confirm('¿Eliminar este horario del calendario?')) return;
-                var state = window.medicinaHorarioCalendarioState || null;
-                var sesionIds = (info.event.extendedProps && info.event.extendedProps.sesion_ids) || (info.event.id ? [info.event.id] : []);
-                var slots = info.event.extendedProps && info.event.extendedProps.slots;
-                if (sesionIds.length) {
-                    var fd = new FormData();
-                    fd.append('_token', state.csrfToken);
-                    fd.append('_method', 'DELETE');
-                    sesionIds.forEach(function(id) { fd.append('sesion_ids[]', id); });
-                    fetch(state.destroyUrl, {
-                        method: 'POST',
-                        headers: { 'X-CSRF-TOKEN': state.csrfToken, 'Accept': 'application/json' },
-                        body: fd
-                    }).then(function(r) { return r.json(); }).then(function(res) {
-                        if (res && res.ok) {
-                            info.event.remove();
-                            if (state.horariosGuardados && slots && slots.length && state.currentDocenteKey) {
-                                var key = state.currentDocenteKey;
-                                state.horariosGuardados = state.horariosGuardados.filter(function(s) {
-                                    var slotMatch = slots.some(function(slot) { return s.dia === slot.dia && s.hora === slot.hora; });
-                                    if (!slotMatch) return true;
-                                    if (key.tipo === 'seccion') return !(s.tipo === 'seccion' && s.seccion_id === key.id);
-                                    if (key.tipo === 'grupo') return !(s.tipo === 'grupo' && s.grupo_id === key.id);
-                                    return true;
-                                });
-                            }
-                            if (state.sesionesProgramadas && sesionIds.length) {
-                                state.sesionesProgramadas = state.sesionesProgramadas.filter(function(s) {
-                                    return sesionIds.indexOf(s.id) === -1;
-                                });
-                            }
-                        }
-                    }).catch(function() { alert('Error al eliminar.'); });
-                    return;
-                }
-                if (!slots || !slots.length) {
-                    var start = info.event.start;
-                    if (start) { var day = (start.getDay() + 6) % 7; if (day <= 5) slots = [{ dia: day, hora: start.getHours() }]; }
-                }
-                info.event.remove();
-                if (state.horariosGuardados && slots && slots.length && state.currentDocenteKey) {
-                    var key = state.currentDocenteKey;
-                    state.horariosGuardados = state.horariosGuardados.filter(function(s) {
-                        var slotMatch = slots.some(function(slot) { return s.dia === slot.dia && s.hora === slot.hora; });
-                        if (!slotMatch) return true;
-                        if (key.tipo === 'seccion') return !(s.tipo === 'seccion' && s.seccion_id === key.id);
-                        if (key.tipo === 'grupo') return !(s.tipo === 'grupo' && s.grupo_id === key.id);
-                        return true;
-                    });
-                }
-            }
-        });
-        window.medicinaHorarioCalendario = calendar;
-        calendar.render();
-    });
-    </script>
     <script>
     (function() {
+        var horasProgramables = {!! json_encode($horasProgramables ?? []) !!};
+        var two = function(n) { return n < 10 ? '0' + n : '' + n; };
+        var slotKeyFn = function(slot) {
+            return slot.dia + '-' + two(parseInt(slot.hora, 10)) + ':' + two(parseInt(slot.minuto || 0, 10));
+        };
+        var normalizeDate = function(value) {
+            if (!value) return null;
+            if (typeof value === 'string' && value.indexOf(' ') !== -1 && value.indexOf('T') === -1) {
+                value = value.replace(' ', 'T');
+            }
+            var d = new Date(value);
+            return isNaN(d.getTime()) ? null : d;
+        };
+        var blocksForEvent = function(start, end) {
+            var s = normalizeDate(start);
+            var e = normalizeDate(end);
+            if (!s || !e || s >= e) return [];
+            var dia = (s.getDay() + 6) % 7;
+            var finDia = (e.getDay() + 6) % 7;
+            if (dia > 5 || dia !== finDia) return [];
+            var minStart = s.getHours() * 60 + s.getMinutes();
+            var minEnd = e.getHours() * 60 + e.getMinutes();
+            return horasProgramables.filter(function(b) {
+                var from = parseInt(b.hora, 10) * 60 + parseInt(b.minuto, 10);
+                var to = parseInt(b.fin_hora, 10) * 60 + parseInt(b.fin_minuto, 10);
+                return from >= minStart && to <= minEnd;
+            }).map(function(b) {
+                return {
+                    dia: dia,
+                    hora: parseInt(b.hora, 10),
+                    minuto: parseInt(b.minuto, 10),
+                    fin_hora: parseInt(b.fin_hora, 10),
+                    fin_minuto: parseInt(b.fin_minuto, 10),
+                    block_id: b.id
+                };
+            });
+        };
         var initialData = {
             curso: {!! json_encode([
                 'Nombre' => $curso->Nombre,
@@ -513,22 +405,14 @@
             destroyUrl: '{{ route("medicina.horario.calendario.destroy") }}',
             copyWeekUrl: '{{ route("medicina.horario.calendario.copy-week") }}',
             csrfToken: '{{ csrf_token() }}',
-            fechaBaseSemana1: '{{ $fechaBaseSemana1 ?? "2026-03-02" }}',
+            fechaBaseSemana1: '{{ $fechaBaseSemana1 ?? "2026-04-06" }}',
             semanaCopiarOrigen: '',
             semanasCopiarDestino: [],
+            mostrarTodosHorariosCurso: false,
+            horasProgramables: horasProgramables,
         };
         Vue.createApp({
             data: function() { return initialData; },
-            watch: {
-                semanaSeleccionada: function(n) {
-                    var cal = window.medicinaHorarioCalendario;
-                    if (!cal || !n) return;
-                    var base = new Date(this.fechaBaseSemana1 + 'T00:00:00');
-                    if (isNaN(base.getTime())) return;
-                    base.setDate(base.getDate() + (n - 1) * 7);
-                    cal.gotoDate(base);
-                }
-            },
             computed: {
                 horasCursoTexto: function() {
                     var t = this.curso.HorasTeoria;
@@ -540,10 +424,6 @@
                     return parts.join(' + ') || '—';
                 },
                 horasMaximas: function() {
-                    var key = this.currentDocenteKey;
-                    if (!key) return null;
-                    if (key.tipo === 'seccion') return this.curso.HorasTeoria != null ? this.curso.HorasTeoria : null;
-                    if (key.tipo === 'grupo') return this.curso.HorasPractica != null ? this.curso.HorasPractica : null;
                     return null;
                 },
                 horasAsignadas: function() {
@@ -551,8 +431,8 @@
                     if (!key) return 0;
                     var set = {};
                     this.horariosGuardados.forEach(function(s) {
-                        if (key.tipo === 'seccion' && s.tipo === 'seccion' && s.seccion_id === key.id) set[s.dia + '-' + s.hora] = true;
-                        if (key.tipo === 'grupo' && s.tipo === 'grupo' && s.grupo_id === key.id) set[s.dia + '-' + s.hora] = true;
+                        if (key.tipo === 'seccion' && s.tipo === 'seccion' && s.seccion_id === key.id) set[slotKeyFn(s)] = true;
+                        if (key.tipo === 'grupo' && s.tipo === 'grupo' && s.grupo_id === key.id) set[slotKeyFn(s)] = true;
                     });
                     return Object.keys(set).length;
                 },
@@ -600,16 +480,104 @@
                     var partes = this.docenteAsignacion.split('-');
                     return partes.length >= 3 ? parseInt(partes[2], 10) : null;
                 },
+                currentFuenteTipo: function() {
+                    if (!this.docenteAsignacion) return null;
+                    var partes = this.docenteAsignacion.split('-');
+                    return partes.length >= 3 ? partes[0] : null;
+                },
+                currentFuenteRef: function() {
+                    if (this.currentFuenteId == null || !this.currentFuenteTipo) return null;
+                    return { tipo: this.currentFuenteTipo, id: parseInt(this.currentFuenteId, 10) };
+                },
+                currentDocenteId: function() {
+                    if (!this.docenteAsignacion) return null;
+                    var opt = this.opcionesDocente.find(function(o) { return o.valor === this.docenteAsignacion; }.bind(this));
+                    if (!opt || opt.docente_id == null) return null;
+                    return parseInt(opt.docente_id, 10);
+                },
+                currentFuenteIdsDelDocente: function() {
+                    var docenteId = this.currentDocenteId;
+                    if (docenteId == null) return [];
+                    return (this.opcionesDocente || [])
+                        .filter(function(o) { return o.docente_id != null && parseInt(o.docente_id, 10) === docenteId; })
+                        .map(function(o) {
+                            var partes = o.valor.split('-');
+                            if (partes.length < 3) return null;
+                            return { tipo: partes[0], id: parseInt(partes[2], 10) };
+                        })
+                        .filter(function(v) { return v != null && !isNaN(v.id); });
+                },
                 sesionesProgramadasFiltradas: function() {
-                    var fid = this.currentFuenteId;
-                    if (fid == null) return [];
+                    if (this.mostrarTodosHorariosCurso) {
+                        var semanaActual = parseInt(this.semanaSeleccionada, 10);
+                        return (this.sesionesProgramadas || []).filter(function(s) {
+                            return parseInt(s.semana, 10) === semanaActual;
+                        });
+                    }
+                    var fuentes = this.currentFuenteIdsDelDocente;
+                    if (!fuentes.length) return [];
                     return (this.sesionesProgramadas || []).filter(function(s) {
-                        return s.fuente_id != null && s.fuente_id === fid;
+                        if (s.fuente_id == null) return false;
+                        var sid = parseInt(s.fuente_id, 10);
+                        var stipo = s.fuente_tipo || null;
+                        return fuentes.some(function(f) {
+                            if (sid !== f.id) return false;
+                            return stipo ? stipo === f.tipo : true;
+                        });
                     });
                 },
                 semanasParaCopiar: function() {
                     var actual = this.semanaSeleccionada;
                     return (this.semanas || []).filter(function(n) { return n !== actual; });
+                },
+                diasSemana: function() {
+                    var base = this.semanaBaseDate ? new Date(this.semanaBaseDate) : null;
+                    var labels = [
+                        { index: 0, label: 'Lun' },
+                        { index: 1, label: 'Mar' },
+                        { index: 2, label: 'Mié' },
+                        { index: 3, label: 'Jue' },
+                        { index: 4, label: 'Vie' },
+                        { index: 5, label: 'Sáb' }
+                    ];
+                    return labels.map(function(item) {
+                        var fecha = '—';
+                        if (base) {
+                            var d = new Date(base);
+                            d.setDate(d.getDate() + item.index);
+                            fecha = two(d.getDate()) + '/' + two(d.getMonth() + 1);
+                        }
+                        return Object.assign({}, item, { fecha: fecha });
+                    });
+                },
+                semanaBaseDate: function() {
+                    var base = new Date(this.fechaBaseSemana1 + 'T00:00:00');
+                    if (isNaN(base.getTime())) return null;
+                    base.setDate(base.getDate() + (parseInt(this.semanaSeleccionada, 10) - 1) * 7);
+                    return base;
+                },
+                weekRangeText: function() {
+                    if (!this.semanaBaseDate) return '—';
+                    var ini = new Date(this.semanaBaseDate);
+                    var fin = new Date(this.semanaBaseDate);
+                    fin.setDate(fin.getDate() + 5);
+                    var fmt = function(d) { return two(d.getDate()) + '/' + two(d.getMonth() + 1); };
+                    return fmt(ini) + ' - ' + fmt(fin);
+                },
+                docenteColorMap: function() {
+                    var palette = ['#1d4ed8', '#0f766e', '#7c3aed', '#b45309', '#be123c', '#0369a1', '#4d7c0f', '#6d28d9'];
+                    var map = {};
+                    var docenteIds = [];
+                    (this.opcionesDocente || []).forEach(function(opt) {
+                        if (opt.docente_id != null) {
+                            docenteIds.push(parseInt(opt.docente_id, 10));
+                        }
+                    });
+                    var unique = Array.from(new Set(docenteIds));
+                    unique.forEach(function(docId, idx) {
+                        map[docId] = palette[idx % palette.length];
+                    });
+                    return map;
                 }
             },
             mounted: function() {
@@ -626,6 +594,11 @@
                     var pad = function(n) { return n < 10 ? '0' + n : n; };
                     return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
                 },
+                formatLocalDateTimeForState: function(d) {
+                    if (!d || isNaN(d.getTime())) return '';
+                    var pad = function(n) { return n < 10 ? '0' + n : n; };
+                    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':00';
+                },
                 valorSeccionDocente: function(seccionId, docId) {
                     return 'seccion-' + seccionId + '-' + docId;
                 },
@@ -637,14 +610,168 @@
                         ? 'border-info border-2 bg-info text-white'
                         : 'bg-light text-dark';
                 },
-                tieneHorariosEnSemana: function(semana) {
-                    return (this.sesionesProgramadas || []).some(function(s) { return s.semana === semana; });
+                semanaAnterior: function() {
+                    if (this.semanaSeleccionada > 1) this.semanaSeleccionada--;
                 },
-                getDocenteKeyFromFuenteId: function(fuenteId) {
+                semanaSiguiente: function() {
+                    var maxSemana = (this.semanas && this.semanas.length) ? Math.max.apply(Math, this.semanas) : 16;
+                    if (this.semanaSeleccionada < maxSemana) this.semanaSeleccionada++;
+                },
+                getSlotsForEvent: function(ev) {
+                    return blocksForEvent(ev.start, ev.end);
+                },
+                sessionMatchesCurrentFilter: function(s) {
+                    var sem = parseInt(this.semanaSeleccionada, 10);
+                    if (parseInt(s.semana, 10) !== sem) return false;
+                    if (this.mostrarTodosHorariosCurso) return true;
+                    var fuentes = this.currentFuenteIdsDelDocente;
+                    if (!fuentes.length || s.fuente_id == null) return false;
+                    var sid = parseInt(s.fuente_id, 10);
+                    var stipo = s.fuente_tipo || null;
+                    return fuentes.some(function(f) {
+                        if (sid !== f.id) return false;
+                        return stipo ? stipo === f.tipo : true;
+                    });
+                },
+                sesionEnCelda: function(dia, bloque) {
+                    var self = this;
+                    return (this.sesionesProgramadas || []).find(function(s) {
+                        if (!self.sessionMatchesCurrentFilter(s)) return false;
+                        return self.getSlotsForEvent(s).some(function(slot) {
+                            return slot.dia === dia && parseInt(slot.block_id, 10) === parseInt(bloque.id, 10);
+                        });
+                    }) || null;
+                },
+                celdaClass: function(dia, bloque) {
+                    if (!this.docenteAsignacion || !this.ambiente || !this.semanaSeleccionada) {
+                        return 'horario-grid-cell-disabled';
+                    }
+                    return this.sesionEnCelda(dia, bloque) ? 'horario-grid-cell-occupied' : '';
+                },
+                getDocenteIdFromFuenteId: function(fuenteId, fuenteTipo) {
                     if (fuenteId == null) return null;
                     var opt = this.opcionesDocente.find(function(o) {
                         var partes = o.valor.split('-');
-                        return partes.length >= 3 && parseInt(partes[2], 10) === fuenteId;
+                        if (partes.length < 3) return false;
+                        if (parseInt(partes[2], 10) !== parseInt(fuenteId, 10)) return false;
+                        return fuenteTipo ? partes[0] === fuenteTipo : true;
+                    });
+                    if (!opt) return null;
+                    return opt.docente_id != null ? parseInt(opt.docente_id, 10) : null;
+                },
+                getFuenteEtiquetaById: function(fuenteId, fuenteTipo) {
+                    if (fuenteId == null) return '';
+                    var opt = this.opcionesDocente.find(function(o) {
+                        var partes = o.valor.split('-');
+                        if (partes.length < 3) return false;
+                        if (parseInt(partes[2], 10) !== parseInt(fuenteId, 10)) return false;
+                        return fuenteTipo ? partes[0] === fuenteTipo : true;
+                    });
+                    return opt && opt.etiqueta ? opt.etiqueta : '';
+                },
+                getCeldaOcupadaLabel: function(sesion) {
+                    if (!sesion) return 'Ocupado';
+                    var ambiente = sesion.ambiente || 'Ocupado';
+                    var etiqueta = this.getFuenteEtiquetaById(sesion.fuente_id, sesion.fuente_tipo || null);
+                    if (!etiqueta) return ambiente;
+                    var seccionGrupo = etiqueta.split(' - ')[0] || etiqueta;
+                    return ambiente + ' | ' + seccionGrupo;
+                },
+                celdaStyle: function(dia, bloque) {
+                    var sesion = this.sesionEnCelda(dia, bloque);
+                    if (!sesion) return {};
+                    var docenteId = this.getDocenteIdFromFuenteId(sesion.fuente_id, sesion.fuente_tipo || null);
+                    var color = docenteId != null ? this.docenteColorMap[docenteId] : null;
+                    if (!color) return {};
+                    return {
+                        backgroundColor: color + '22',
+                        borderColor: color,
+                        color: color
+                    };
+                },
+                toggleCelda: function(dia, bloque) {
+                    if (!this.docenteAsignacion || !this.ambiente || !this.semanaSeleccionada) {
+                        alert('Seleccione ambiente, docente y semana antes de asignar horarios.');
+                        return;
+                    }
+                    var existing = this.sesionEnCelda(dia, bloque);
+                    if (existing) {
+                        this.eliminarSesion(existing);
+                        return;
+                    }
+                    var self = this;
+                    var docenteLabel = '';
+                    if (this.opcionesDocente && this.opcionesDocente.length) {
+                        var opt = this.opcionesDocente.find(function(o) { return o.valor === self.docenteAsignacion; });
+                        if (opt && opt.etiqueta) docenteLabel = opt.etiqueta;
+                    }
+                    var title = (docenteLabel || 'Horario') + ' - ' + this.ambiente;
+                    var fd = new FormData();
+                    fd.append('_token', this.csrfToken);
+                    fd.append('curso_id', this.cursoId);
+                    fd.append('docente_asignacion', this.docenteAsignacion);
+                    fd.append('ambiente', this.ambiente);
+                    fd.append('semanas[]', this.semanaSeleccionada);
+                    fd.append('slots[0][dia]', dia);
+                    fd.append('slots[0][hora]', bloque.hora);
+                    fd.append('slots[0][minuto]', bloque.minuto);
+                    fd.append('slots[0][fin_hora]', bloque.fin_hora);
+                    fd.append('slots[0][fin_minuto]', bloque.fin_minuto);
+                    fetch(this.storeUrl, {
+                        method: 'POST',
+                        headers: { 'X-CSRF-TOKEN': this.csrfToken, 'Accept': 'application/json' },
+                        body: fd
+                    }).then(function(r) { return r.json().then(function(j) { return { ok: r.ok, json: j }; }); })
+                    .then(function(result) {
+                        if (!result.ok || !result.json.ok) {
+                            alert((result.json && result.json.message) ? result.json.message : 'Error al guardar.');
+                            return;
+                        }
+                        var base = self.semanaBaseDate ? new Date(self.semanaBaseDate) : null;
+                        if (!base) return;
+                        base.setDate(base.getDate() + dia);
+                        var start = new Date(base);
+                        start.setHours(parseInt(bloque.hora, 10), parseInt(bloque.minuto, 10), 0, 0);
+                        var end = new Date(base);
+                        end.setHours(parseInt(bloque.fin_hora, 10), parseInt(bloque.fin_minuto, 10), 0, 0);
+                        var sesionIds = (result.json.sesion_ids && result.json.sesion_ids.length) ? result.json.sesion_ids : [];
+                        if (self.horariosGuardados) {
+                            self.horariosGuardados.push({
+                                tipo: self.currentDocenteKey ? self.currentDocenteKey.tipo : 'seccion',
+                                seccion_id: self.currentDocenteKey && self.currentDocenteKey.tipo === 'seccion' ? self.currentDocenteKey.id : null,
+                                grupo_id: self.currentDocenteKey && self.currentDocenteKey.tipo === 'grupo' ? self.currentDocenteKey.id : null,
+                                dia: dia,
+                                hora: parseInt(bloque.hora, 10),
+                                minuto: parseInt(bloque.minuto, 10),
+                                fin_hora: parseInt(bloque.fin_hora, 10),
+                                fin_minuto: parseInt(bloque.fin_minuto, 10)
+                            });
+                        }
+                        if (self.sesionesProgramadas && sesionIds.length) {
+                            self.sesionesProgramadas.push({
+                                id: sesionIds[0],
+                                semana: parseInt(self.semanaSeleccionada, 10),
+                                start: self.formatLocalDateTimeForState(start),
+                                end: self.formatLocalDateTimeForState(end),
+                                title: title,
+                                ambiente: self.ambiente,
+                                fuente_tipo: self.currentFuenteTipo || null,
+                                fuente_id: self.currentFuenteId != null ? parseInt(self.currentFuenteId, 10) : null
+                            });
+                        }
+                    }).catch(function() {
+                        alert('Error de conexión.');
+                    });
+                },
+                tieneHorariosEnSemana: function(semana) {
+                    return (this.sesionesProgramadas || []).some(function(s) { return s.semana === semana; });
+                },
+                getDocenteKeyFromFuenteId: function(fuenteId, fuenteTipo) {
+                    if (fuenteId == null) return null;
+                    var opt = this.opcionesDocente.find(function(o) {
+                        var partes = o.valor.split('-');
+                        if (partes.length < 3 || parseInt(partes[2], 10) !== parseInt(fuenteId, 10)) return false;
+                        return fuenteTipo ? partes[0] === fuenteTipo : true;
                     });
                     if (!opt) return null;
                     if (opt.tipo === 'seccion') return { tipo: 'seccion', id: opt.seccion_id };
@@ -673,30 +800,23 @@
                         }
                         var removed = result.json.removed_sesion_ids || [];
                         var created = result.json.created_events || [];
-                        var cal = window.medicinaHorarioCalendario;
                         var removedEvents = (self.sesionesProgramadas || []).filter(function(s) { return removed.indexOf(s.id) !== -1; });
                         removedEvents.forEach(function(ev) {
-                            var key = self.getDocenteKeyFromFuenteId(ev.fuente_id);
-                            var start = ev.start ? new Date(typeof ev.start === 'string' && ev.start.indexOf(' ') !== -1 ? ev.start.replace(' ', 'T') : ev.start) : null;
-                            var end = ev.end ? new Date(typeof ev.end === 'string' && ev.end.indexOf(' ') !== -1 ? ev.end.replace(' ', 'T') : ev.end) : null;
+                            var key = self.getDocenteKeyFromFuenteId(ev.fuente_id, ev.fuente_tipo || null);
+                            var start = normalizeDate(ev.start);
+                            var end = normalizeDate(ev.end);
                             if (key && start && end && !isNaN(start.getTime()) && !isNaN(end.getTime())) {
-                                for (var d = new Date(start); d < end; d.setHours(d.getHours() + 1)) {
-                                    var day = (d.getDay() + 6) % 7;
-                                    if (day <= 5) {
-                                        self.horariosGuardados = self.horariosGuardados.filter(function(x) {
-                                            if (x.dia !== day || x.hora !== d.getHours()) return true;
-                                            if (key.tipo === 'seccion') return !(x.tipo === 'seccion' && x.seccion_id === key.id);
-                                            if (key.tipo === 'grupo') return !(x.tipo === 'grupo' && x.grupo_id === key.id);
-                                            return true;
-                                        });
-                                    }
-                                }
+                                var slotsToRemove = blocksForEvent(start, end);
+                                self.horariosGuardados = self.horariosGuardados.filter(function(x) {
+                                    var match = slotsToRemove.some(function(slot) { return slotKeyFn(slot) === slotKeyFn(x); });
+                                    if (!match) return true;
+                                    if (key.tipo === 'seccion') return !(x.tipo === 'seccion' && x.seccion_id === key.id);
+                                    if (key.tipo === 'grupo') return !(x.tipo === 'grupo' && x.grupo_id === key.id);
+                                    return true;
+                                });
                             }
                         });
                         self.sesionesProgramadas = self.sesionesProgramadas.filter(function(s) { return removed.indexOf(s.id) === -1; });
-                        removed.forEach(function(id) {
-                            if (cal) { var e = cal.getEventById(String(id)); if (e) e.remove(); }
-                        });
                         created.forEach(function(ev) {
                             self.sesionesProgramadas.push({
                                 id: ev.id,
@@ -704,28 +824,27 @@
                                 start: ev.start,
                                 end: ev.end,
                                 title: ev.title,
+                                ambiente: ev.ambiente || null,
+                                fuente_tipo: ev.fuente_tipo || null,
                                 fuente_id: ev.fuente_id
                             });
-                            if (cal) {
-                                cal.addEvent({ id: String(ev.id), title: ev.title, start: ev.start, end: ev.end, allDay: false });
-                            }
-                            var key = self.getDocenteKeyFromFuenteId(ev.fuente_id);
+                            var key = self.getDocenteKeyFromFuenteId(ev.fuente_id, ev.fuente_tipo || null);
                             if (key && ev.start && ev.end) {
-                                var start = new Date(typeof ev.start === 'string' && ev.start.indexOf(' ') !== -1 ? ev.start.replace(' ', 'T') : ev.start);
-                                var end = new Date(typeof ev.end === 'string' && ev.end.indexOf(' ') !== -1 ? ev.end.replace(' ', 'T') : ev.end);
+                                var start = normalizeDate(ev.start);
+                                var end = normalizeDate(ev.end);
                                 if (!isNaN(start.getTime()) && !isNaN(end.getTime())) {
-                                    for (var d = new Date(start); d < end; d.setHours(d.getHours() + 1)) {
-                                        var day = (d.getDay() + 6) % 7;
-                                        if (day <= 5) {
-                                            self.horariosGuardados.push({
-                                                tipo: key.tipo,
-                                                seccion_id: key.tipo === 'seccion' ? key.id : null,
-                                                grupo_id: key.tipo === 'grupo' ? key.id : null,
-                                                dia: day,
-                                                hora: d.getHours()
-                                            });
-                                        }
-                                    }
+                                    blocksForEvent(start, end).forEach(function(slot) {
+                                        self.horariosGuardados.push({
+                                            tipo: key.tipo,
+                                            seccion_id: key.tipo === 'seccion' ? key.id : null,
+                                            grupo_id: key.tipo === 'grupo' ? key.id : null,
+                                            dia: slot.dia,
+                                            hora: slot.hora,
+                                            minuto: slot.minuto,
+                                            fin_hora: slot.fin_hora,
+                                            fin_minuto: slot.fin_minuto
+                                        });
+                                    });
                                 }
                             }
                         });
@@ -759,30 +878,23 @@
                         }
                         var removed = result.json.removed_sesion_ids || [];
                         var created = result.json.created_events || [];
-                        var cal = window.medicinaHorarioCalendario;
                         var removedEvents = (self.sesionesProgramadas || []).filter(function(s) { return removed.indexOf(s.id) !== -1; });
                         removedEvents.forEach(function(ev) {
-                            var key = self.getDocenteKeyFromFuenteId(ev.fuente_id);
-                            var start = ev.start ? new Date(typeof ev.start === 'string' && ev.start.indexOf(' ') !== -1 ? ev.start.replace(' ', 'T') : ev.start) : null;
-                            var end = ev.end ? new Date(typeof ev.end === 'string' && ev.end.indexOf(' ') !== -1 ? ev.end.replace(' ', 'T') : ev.end) : null;
+                            var key = self.getDocenteKeyFromFuenteId(ev.fuente_id, ev.fuente_tipo || null);
+                            var start = normalizeDate(ev.start);
+                            var end = normalizeDate(ev.end);
                             if (key && start && end && !isNaN(start.getTime()) && !isNaN(end.getTime())) {
-                                for (var d = new Date(start); d < end; d.setHours(d.getHours() + 1)) {
-                                    var day = (d.getDay() + 6) % 7;
-                                    if (day <= 5) {
-                                        self.horariosGuardados = self.horariosGuardados.filter(function(x) {
-                                            if (x.dia !== day || x.hora !== d.getHours()) return true;
-                                            if (key.tipo === 'seccion') return !(x.tipo === 'seccion' && x.seccion_id === key.id);
-                                            if (key.tipo === 'grupo') return !(x.tipo === 'grupo' && x.grupo_id === key.id);
-                                            return true;
-                                        });
-                                    }
-                                }
+                                var slotsToRemove = blocksForEvent(start, end);
+                                self.horariosGuardados = self.horariosGuardados.filter(function(x) {
+                                    var match = slotsToRemove.some(function(slot) { return slotKeyFn(slot) === slotKeyFn(x); });
+                                    if (!match) return true;
+                                    if (key.tipo === 'seccion') return !(x.tipo === 'seccion' && x.seccion_id === key.id);
+                                    if (key.tipo === 'grupo') return !(x.tipo === 'grupo' && x.grupo_id === key.id);
+                                    return true;
+                                });
                             }
                         });
                         self.sesionesProgramadas = self.sesionesProgramadas.filter(function(s) { return removed.indexOf(s.id) === -1; });
-                        removed.forEach(function(id) {
-                            if (cal) { var e = cal.getEventById(String(id)); if (e) e.remove(); }
-                        });
                         created.forEach(function(ev) {
                             self.sesionesProgramadas.push({
                                 id: ev.id,
@@ -790,28 +902,27 @@
                                 start: ev.start,
                                 end: ev.end,
                                 title: ev.title,
+                                ambiente: ev.ambiente || null,
+                                fuente_tipo: ev.fuente_tipo || null,
                                 fuente_id: ev.fuente_id
                             });
-                            if (cal) {
-                                cal.addEvent({ id: String(ev.id), title: ev.title, start: ev.start, end: ev.end, allDay: false });
-                            }
-                            var key = self.getDocenteKeyFromFuenteId(ev.fuente_id);
+                            var key = self.getDocenteKeyFromFuenteId(ev.fuente_id, ev.fuente_tipo || null);
                             if (key && ev.start && ev.end) {
-                                var start = new Date(typeof ev.start === 'string' && ev.start.indexOf(' ') !== -1 ? ev.start.replace(' ', 'T') : ev.start);
-                                var end = new Date(typeof ev.end === 'string' && ev.end.indexOf(' ') !== -1 ? ev.end.replace(' ', 'T') : ev.end);
+                                var start = normalizeDate(ev.start);
+                                var end = normalizeDate(ev.end);
                                 if (!isNaN(start.getTime()) && !isNaN(end.getTime())) {
-                                    for (var d = new Date(start); d < end; d.setHours(d.getHours() + 1)) {
-                                        var day = (d.getDay() + 6) % 7;
-                                        if (day <= 5) {
-                                            self.horariosGuardados.push({
-                                                tipo: key.tipo,
-                                                seccion_id: key.tipo === 'seccion' ? key.id : null,
-                                                grupo_id: key.tipo === 'grupo' ? key.id : null,
-                                                dia: day,
-                                                hora: d.getHours()
-                                            });
-                                        }
-                                    }
+                                    blocksForEvent(start, end).forEach(function(slot) {
+                                        self.horariosGuardados.push({
+                                            tipo: key.tipo,
+                                            seccion_id: key.tipo === 'seccion' ? key.id : null,
+                                            grupo_id: key.tipo === 'grupo' ? key.id : null,
+                                            dia: slot.dia,
+                                            hora: slot.hora,
+                                            minuto: slot.minuto,
+                                            fin_hora: slot.fin_hora,
+                                            fin_minuto: slot.fin_minuto
+                                        });
+                                    });
                                 }
                             }
                         });
@@ -833,22 +944,13 @@
                     }).then(function(r) { return r.json(); }).then(function(res) {
                         if (res && res.ok) {
                             state.sesionesProgramadas = state.sesionesProgramadas.filter(function(x) { return x.id !== s.id; });
-                            var cal = window.medicinaHorarioCalendario;
-                            if (cal) {
-                                var ev = cal.getEventById(String(s.id));
-                                if (ev) ev.remove();
-                            }
                             if (s.start && s.end && state.horariosGuardados && state.currentDocenteKey) {
                                 var key = state.currentDocenteKey;
-                                var start = new Date(typeof s.start === 'string' && s.start.indexOf(' ') !== -1 ? s.start.replace(' ', 'T') : s.start);
-                                var end = new Date(typeof s.end === 'string' && s.end.indexOf(' ') !== -1 ? s.end.replace(' ', 'T') : s.end);
-                                var slotsToRemove = [];
-                                for (var d = new Date(start); d < end; d.setHours(d.getHours() + 1)) {
-                                    var day = (d.getDay() + 6) % 7;
-                                    if (day <= 5) slotsToRemove.push({ dia: day, hora: d.getHours() });
-                                }
+                                var start = normalizeDate(s.start);
+                                var end = normalizeDate(s.end);
+                                var slotsToRemove = blocksForEvent(start, end);
                                 state.horariosGuardados = state.horariosGuardados.filter(function(x) {
-                                    var match = slotsToRemove.some(function(slot) { return x.dia === slot.dia && x.hora === slot.hora; });
+                                    var match = slotsToRemove.some(function(slot) { return slotKeyFn(slot) === slotKeyFn(x); });
                                     if (!match) return true;
                                     if (key.tipo === 'seccion') return !(x.tipo === 'seccion' && x.seccion_id === key.id);
                                     if (key.tipo === 'grupo') return !(x.tipo === 'grupo' && x.grupo_id === key.id);

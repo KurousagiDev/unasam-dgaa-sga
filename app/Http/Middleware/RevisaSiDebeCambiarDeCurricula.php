@@ -16,7 +16,7 @@ class RevisaSiDebeCambiarDeCurricula
      * @return mixed
      */
     public function handle($request, Closure $next)
-    {
+    {  
         if (!in_array(guard(), ['admin', 'alumno'])){
             return $next($request);
         }
@@ -67,7 +67,7 @@ class RevisaSiDebeCambiarDeCurricula
         $datos = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?, ?", [
             $alumno->alumno, config('settings.semestre')
         ]))->first();
-
+            
         if ($datos->obligatorios_aprobados + $datos->electivos_aprobados < $creditos_necesarios->creditos_maximos){
             return redirect()->route('alumno.convalidacion.obligatoria', $alumno);
         }

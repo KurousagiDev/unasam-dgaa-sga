@@ -42,7 +42,7 @@
                         <span style="float: right;">AÑO Y SEMESTRE ACADÉMICO: {{ $semestre }}</span>
                     </th>
                 </tr>
-                <tr class="active">
+                <tr class="active" style="font-size: 11px;">
                     <th style="width: 3%;">N°</th>
                     <th style="width: 5%;"></th>
                     <th>Cursos asignados</th>
@@ -67,14 +67,14 @@
                         <td class="text-center">{{ $carga->numerocreditos }}</td>
                         <td class="text-center">{{ $carga->seccion }}</td>
                         <td class="text-center">{{ $carga->grupo }}</td>
-                        <td class="text-center">{{ $carga->horasteoria }}</td>
-                        <td class="text-center">{{ $carga->horaspractica }}@if($carga->horasreales != $carga->horaspractica) ({{ $carga->horasreales }})@endif</td>
-                        <td class="text-center">{{ $carga->total }}</td>
+                        <td class="text-center">{{ is_numeric($carga->horasteoria) ? number_format((float) $carga->horasteoria, 2) : $carga->horasteoria }}</td>
+                        <td class="text-center">{{ is_numeric($carga->horaspractica) ? number_format((float) $carga->horaspractica, 2) : $carga->horaspractica }}@if(is_numeric($carga->horasreales) && is_numeric($carga->horaspractica) && (float)$carga->horasreales !== (float)$carga->horaspractica) ({{ number_format((float)$carga->horasreales, 2) }})@endif</td>
+                        <td class="text-center">{{ number_format((float) $carga->total, 2) }}</td>
                     </tr>
                 @endforeach
                 <tr class="active">
                     <td colspan="10" class="text-right"><strong>Total de horas asignadas:</strong></td>
-                    <td class="text-center"><strong>{{ $totalHoras }}</strong></td>
+                    <td class="text-center"><strong>{{ number_format((float) $totalHoras, 2) }}</strong></td>
                 </tr>
             </tbody>
         </table>
@@ -85,28 +85,34 @@
                     $slotsSemana = $horariosPorSemana[$numSemana] ?? [];
                     $grid = [];
                     foreach ($slotsSemana as $s) {
-                        $grid[$s['hora']][$s['dia']] = $s;
+                        $grid[$s['bloque_id']][$s['dia']] = $s;
                     }
                 @endphp
                 <div style="margin-top: 20px; page-break-inside: avoid;">
                     <h5 style="margin: 0 0 8px 0;">Horario — Semana {{ $numSemana }}</h5>
-                    <table class="table table-bordered table-condensed" style="font-size: 11px;">
+                    <table class="table table-bordered table-condensed" style="font-size: 11px; table-layout: fixed; width: 100%;">
+                        <colgroup>
+                            <col style="width: 12%;">
+                            @foreach ($diasNombres as $d)
+                                <col style="width: 14.6666%;">
+                            @endforeach
+                        </colgroup>
                         <thead>
                             <tr class="active">
-                                <th class="text-center" style="width: 50px;">Hora</th>
+                                <th class="text-center">Bloque</th>
                                 @foreach ($diasNombres as $d)
                                     <th class="text-center">{{ $d }}</th>
                                 @endforeach
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($horasRango as $hora)
+                            @foreach ($bloquesHorario as $bloque)
                                 <tr>
-                                    <td class="text-center">{{ str_pad((string)$hora, 2, '0', STR_PAD_LEFT) }}:00</td>
+                                    <td class="text-center">{{ $bloque['rango'] }}</td>
                                     @foreach (range(0, count($diasNombres) - 1) as $dia)
-                                        <td class="text-center" style="padding: 4px; @if(isset($grid[$hora][$dia])) background-color: {{ $grid[$hora][$dia]['color'] ?? '#f8f9fa' }}; color: #000; @endif">
-                                            @if(isset($grid[$hora][$dia]))
-                                                @php $s = $grid[$hora][$dia]; @endphp
+                                        <td class="text-center" style="padding: 4px; @if(isset($grid[$bloque['id']][$dia])) background-color: {{ $grid[$bloque['id']][$dia]['color'] ?? '#f8f9fa' }}; color: #000; @endif">
+                                            @if(isset($grid[$bloque['id']][$dia]))
+                                                @php $s = $grid[$bloque['id']][$dia]; @endphp
                                                 <span style="display: block; font-weight: bold;">{{ $s['nombre'] }} ({{ $s['tipo'] }})</span>
                                                 <span style="font-size: 10px;">{{ $s['ambiente'] ?? '—' }}</span>
                                             @else

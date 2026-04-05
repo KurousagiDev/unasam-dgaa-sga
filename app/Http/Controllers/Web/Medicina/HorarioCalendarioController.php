@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web\Medicina;
 
 use App\Curso;
 use App\Curricula;
+use App\HorarioAlt;
 use Carbon\Carbon;
 use App\Http\Controllers\Controller;
 use App\Models\Maestros\Ambiente;
@@ -24,6 +25,7 @@ class HorarioCalendarioController extends Controller
      */
     public function index(Request $request)
     {
+        $horasProgramables = self::programableHours();
         $escuelas = user()->escuelas()->orderBy('nombre')->get();
         $escuela = $request->get('escuela') ?? (!$escuelas->isEmpty() ? $escuelas->first()->escuela_id : 0);
         $semestres = $this->listarSemestres();
@@ -144,6 +146,7 @@ class HorarioCalendarioController extends Controller
                                     'tipo' => 'grupo',
                                     'valor' => 'grupo-' . $grupo->id . '-' . $gd->id,
                                     'etiqueta' => 'Grupo G' . $grupo->codigo . ' (Sección ' . $s->codigo . ') - ' . $nombre,
+                                    'seccion_id' => $s->id,
                                     'grupo_id' => $grupo->id,
                                     'asignacion_id' => $gd->id,
                                     'docente_id' => $d ? $d->id : null,
@@ -183,19 +186,26 @@ class HorarioCalendarioController extends Controller
                         $tipo = $s->fuente_type === CursoMultipleSemestreSeccionDocente::class ? 'seccion' : 'grupo';
                         $seccionId = $tipo === 'seccion' ? $s->fuente->cursos_multiples_semestre_seccion_id : null;
                         $grupoId = $tipo === 'grupo' ? $s->fuente->cursos_multiples_semestre_grupo_id : null;
-                        for ($t = $inicio->copy(); $t->lt($fin); $t->addHour()) {
-                            $diaNum = (int) $t->dayOfWeek - 1;
-                            if ($diaNum < 0) {
-                                $diaNum = 6;
-                            }
-                            if ($diaNum <= 5) {
-                                $horariosGuardados[] = [
-                                    'tipo' => $tipo,
-                                    'seccion_id' => $seccionId,
-                                    'grupo_id' => $grupoId,
-                                    'dia' => $diaNum,
-                                    'hora' => (int) $t->format('G'),
-                                ];
+                        $diaNum = (int) $inicio->dayOfWeek - 1;
+                        if ($diaNum < 0) {
+                            $diaNum = 6;
+                        }
+                        if ($diaNum <= 5) {
+                            foreach ($horasProgramables as $bloque) {
+                                $bloqueInicio = $inicio->copy()->setTime($bloque['hora'], $bloque['minuto'], 0);
+                                $bloqueFin = $inicio->copy()->setTime($bloque['fin_hora'], $bloque['fin_minuto'], 0);
+                                if ($bloqueInicio->greaterThanOrEqualTo($inicio) && $bloqueFin->lessThanOrEqualTo($fin)) {
+                                    $horariosGuardados[] = [
+                                        'tipo' => $tipo,
+                                        'seccion_id' => $seccionId,
+                                        'grupo_id' => $grupoId,
+                                        'dia' => $diaNum,
+                                        'hora' => $bloque['hora'],
+                                        'minuto' => $bloque['minuto'],
+                                        'fin_hora' => $bloque['fin_hora'],
+                                        'fin_minuto' => $bloque['fin_minuto'],
+                                    ];
+                                }
                             }
                         }
                     }
@@ -210,7 +220,9 @@ class HorarioCalendarioController extends Controller
                             'start' => $s->inicio,
                             'end' => $s->fin,
                             'title' => $titulo,
+                            'ambiente' => $s->ambiente,
                             'semana' => (int) $s->semana,
+                            'fuente_tipo' => $s->fuente_type === CursoMultipleSemestreSeccionDocente::class ? 'seccion' : 'grupo',
                             'fuente_id' => (int) $s->fuente_id,
                         ];
                     })->values()->all();
@@ -241,7 +253,8 @@ class HorarioCalendarioController extends Controller
             'horariosGuardados',
             'eventosCalendario',
             'fechaBaseSemana1',
-            'fechaFinSemanas'
+            'fechaFinSemanas',
+            'horasProgramables'
         ));
     }
 
@@ -264,6 +277,9 @@ class HorarioCalendarioController extends Controller
             'slots' => 'required|array',
             'slots.*.dia' => 'required|integer|min:0|max:5',
             'slots.*.hora' => 'required|integer|min:7|max:21',
+            'slots.*.minuto' => 'required|integer|min:0|max:59',
+            'slots.*.fin_hora' => 'required|integer|min:7|max:22',
+            'slots.*.fin_minuto' => 'required|integer|min:0|max:59',
         ]);
 
         $valor = $request->input('docente_asignacion');
@@ -286,7 +302,6 @@ class HorarioCalendarioController extends Controller
         $fuenteType = null;
         $fuenteId = null;
         $fuenteIdsPorSeccionOGrupo = []; // todos los *Docente de la misma sección o grupo (mismo cursos_multiples_semestre_seccion_id / _grupo_id)
-        $maxHoras = null;
 
         if ($esSeccion) {
             $seccionDocenteId = (int) $partes[2];
@@ -301,8 +316,6 @@ class HorarioCalendarioController extends Controller
             $fuenteId = $seccionDocenteId;
             $seccionId = $seccionDocente->cursos_multiples_semestre_seccion_id;
             $fuenteIdsPorSeccionOGrupo = CursoMultipleSemestreSeccionDocente::where('cursos_multiples_semestre_seccion_id', $seccionId)->pluck('id')->values()->all();
-            $curso = Curso::where('id', $cursoId)->first();
-            $maxHoras = $curso && isset($curso->HorasTeoria) ? (int) $curso->HorasTeoria : null;
         }
 
         if ($esGrupo) {
@@ -318,8 +331,6 @@ class HorarioCalendarioController extends Controller
             $fuenteId = $grupoDocenteId;
             $grupoId = $grupoDocente->cursos_multiples_semestre_grupo_id;
             $fuenteIdsPorSeccionOGrupo = CursoMultipleSemestreGrupoDocente::where('cursos_multiples_semestre_grupo_id', $grupoId)->pluck('id')->values()->all();
-            $curso = Curso::where('id', $cursoId)->first();
-            $maxHoras = $curso && isset($curso->HorasPractica) ? (int) $curso->HorasPractica : null;
         }
 
         if ($fuenteType === null || $fuenteId === null) {
@@ -332,37 +343,56 @@ class HorarioCalendarioController extends Controller
             return response()->json(['ok' => false, 'message' => 'La selección debe ser en un solo día.'], 422);
         }
 
-        $horas = collect($slots)->pluck('hora');
-        $horaMin = (int) $horas->min();
-        $horaMax = (int) $horas->max() + 1;
         $dia = (int) $dias->first();
-
-        if ($horaMin < 7 || $horaMax > 22 || $horaMin >= $horaMax) {
-            return response()->json(['ok' => false, 'message' => 'Rango de horas inválido (7–21).'], 422);
+        $allowedSlotsByKey = collect(self::programableHours())->keyBy(function ($block) {
+            return self::slotKey($block['hora'], $block['minuto'], $block['fin_hora'], $block['fin_minuto']);
+        });
+        $slotsNormalizados = collect($slots)->map(function ($slot) {
+            return [
+                'dia' => (int) ($slot['dia'] ?? -1),
+                'hora' => (int) ($slot['hora'] ?? -1),
+                'minuto' => (int) ($slot['minuto'] ?? -1),
+                'fin_hora' => (int) ($slot['fin_hora'] ?? -1),
+                'fin_minuto' => (int) ($slot['fin_minuto'] ?? -1),
+            ];
+        });
+        if ($slotsNormalizados->isEmpty()) {
+            return response()->json(['ok' => false, 'message' => 'Debe seleccionar al menos un bloque horario.'], 422);
         }
-
-        $horasNuevoBloque = $horaMax - $horaMin;
-
-        // Validación por semana: la suma de horas programadas a todos los docentes de la misma sección (o grupo) no puede superar el máximo en esa semana.
-        if ($maxHoras !== null && !empty($fuenteIdsPorSeccionOGrupo)) {
-            foreach ($semanas as $numeroSemana) {
-                $horasEnEstaSemana = Sesion::where('fuente_type', $fuenteType)
-                    ->whereIn('fuente_id', $fuenteIdsPorSeccionOGrupo)
-                    ->where('semana', (int) $numeroSemana)
-                    ->get()
-                    ->sum(function ($s) {
-                        $inicio = Carbon::parse($s->inicio);
-                        $fin = Carbon::parse($s->fin);
-                        return $inicio->diffInMinutes($fin) / 60;
-                    });
-                if ($horasEnEstaSemana + $horasNuevoBloque > $maxHoras) {
-                    return response()->json([
-                        'ok' => false,
-                        'message' => 'En la semana ' . $numeroSemana . ' se supera el máximo de ' . $maxHoras . ' hora(s) por semana para esta ' . ($esSeccion ? 'sección' : 'grupo') . '. Ya hay ' . (int) $horasEnEstaSemana . ' h programadas en esa semana.',
-                    ], 422);
-                }
+        $slotsUnicos = $slotsNormalizados
+            ->keyBy(function ($slot) {
+                return self::slotKey($slot['hora'], $slot['minuto'], $slot['fin_hora'], $slot['fin_minuto']);
+            })
+            ->values()
+            ->sortBy(function ($slot) {
+                return ($slot['hora'] * 60) + $slot['minuto'];
+            })
+            ->values();
+        foreach ($slotsUnicos as $slot) {
+            $key = self::slotKey($slot['hora'], $slot['minuto'], $slot['fin_hora'], $slot['fin_minuto']);
+            if (!$allowedSlotsByKey->has($key)) {
+                return response()->json(['ok' => false, 'message' => 'El bloque seleccionado no está permitido.'], 422);
             }
         }
+        for ($i = 1; $i < $slotsUnicos->count(); $i++) {
+            $prev = $slotsUnicos[$i - 1];
+            $curr = $slotsUnicos[$i];
+            $prevFin = ((int) $prev['fin_hora'] * 60) + (int) $prev['fin_minuto'];
+            $currInicio = ((int) $curr['hora'] * 60) + (int) $curr['minuto'];
+            if ($currInicio !== $prevFin) {
+                return response()->json(['ok' => false, 'message' => 'La selección debe ser continua y sin breaks intermedios.'], 422);
+            }
+        }
+        $primerSlot = $slotsUnicos->first();
+        $ultimoSlot = $slotsUnicos->last();
+        $inicioMinutos = ((int) $primerSlot['hora'] * 60) + (int) $primerSlot['minuto'];
+        $finMinutos = ((int) $ultimoSlot['fin_hora'] * 60) + (int) $ultimoSlot['fin_minuto'];
+        if ($inicioMinutos >= $finMinutos) {
+            return response()->json(['ok' => false, 'message' => 'Rango horario inválido.'], 422);
+        }
+        $horasNuevoBloque = ($finMinutos - $inicioMinutos) / 60;
+
+        // Sin restricción de máximo de horas por semana.
 
         $sesionIds = [];
         foreach ($semanas as $numeroSemana) {
@@ -371,8 +401,8 @@ class HorarioCalendarioController extends Controller
                 ->copy()
                 ->addWeeks(((int) $numeroSemana) - 1)
                 ->addDays($dia)
-                ->setTime($horaMin, 0, 0);
-            $fin = $inicio->copy()->setTime($horaMax, 0, 0);
+                ->setTime((int) $primerSlot['hora'], (int) $primerSlot['minuto'], 0);
+            $fin = $inicio->copy()->setTime((int) $ultimoSlot['fin_hora'], (int) $ultimoSlot['fin_minuto'], 0);
 
             $sesion = Sesion::create([
                 'fuente_type' => $fuenteType,
@@ -527,7 +557,9 @@ class HorarioCalendarioController extends Controller
                     'start' => $nueva->inicio,
                     'end' => $nueva->fin,
                     'title' => $titulo,
+                    'ambiente' => $nueva->ambiente,
                     'semana' => $semanaDestino,
+                    'fuente_tipo' => $s->fuente_type === CursoMultipleSemestreSeccionDocente::class ? 'seccion' : 'grupo',
                     'fuente_id' => (int) $s->fuente_id,
                 ];
             }
@@ -554,5 +586,36 @@ class HorarioCalendarioController extends Controller
         }
         $date = \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', substr($value, 0, 19));
         return $date ?: null;
+    }
+
+    protected static function slotKey($hora, $minuto, $finHora, $finMinuto)
+    {
+        return sprintf('%02d:%02d-%02d:%02d', (int) $hora, (int) $minuto, (int) $finHora, (int) $finMinuto);
+    }
+
+    protected static function programableHours()
+    {
+        $rows = HorarioAlt::select('Horario as id', 'HoraIni as hora_inicio', 'HoraFin as hora_fin', 'Turno as turno')
+            ->where('Dia', 'LU')
+            ->where('programable', 1)
+            ->orderBy('HoraIni')
+            ->get();
+
+        return $rows->map(function ($hora) {
+            $inicio = Carbon::parse($hora->hora_inicio);
+            $fin = Carbon::parse($hora->hora_fin);
+            return [
+                'id' => (int) $hora->id,
+                'turno' => $hora->turno,
+                'hora_inicio' => $inicio->format('g:i'),
+                'hora_inicio_alt' => $inicio->format('H:i'),
+                'hora_fin' => $fin->format('g:ia'),
+                'hora_fin_alt' => $fin->format('H:i'),
+                'hora' => (int) $inicio->format('G'),
+                'minuto' => (int) $inicio->format('i'),
+                'fin_hora' => (int) $fin->format('G'),
+                'fin_minuto' => (int) $fin->format('i'),
+            ];
+        })->values()->all();
     }
 }

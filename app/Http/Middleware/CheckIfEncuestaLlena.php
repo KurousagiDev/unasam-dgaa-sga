@@ -58,11 +58,11 @@ class CheckIfEncuestaLlena {
             return $next($request);
         }
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 61)->get()->isEmpty()) {
+             /*if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 61)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }  
 
-            /*
+           
             if (user()->rendimientos(config('settings.semestre'))->count() > 0) {
                 if (user()->fichas->where('semestre', config('settings.semestre'))->count() == 0){
                     return redirect(route('alumno.ficha.create', user()));

@@ -102,14 +102,14 @@
                                 <td class="text-center">{{ $carga->numerocreditos }}</td>
                                 <td class="text-center">{{ $carga->seccion }}</td>
                                 <td class="text-center">{{ $carga->grupo }}</td>
-                                <td class="text-center">{{ $carga->horasteoria }}</td>
-                                <td class="text-center">{{ $carga->horaspractica }}@if($carga->horasreales != $carga->horaspractica) ({{ $carga->horasreales }})@endif</td>
-                                <td class="text-center">{{ $carga->total }}</td>
+                                <td class="text-center">{{ is_numeric($carga->horasteoria) ? number_format((float) $carga->horasteoria, 2) : $carga->horasteoria }}</td>
+                                <td class="text-center">{{ is_numeric($carga->horaspractica) ? number_format((float) $carga->horaspractica, 2) : $carga->horaspractica }}@if(is_numeric($carga->horasreales) && is_numeric($carga->horaspractica) && (float)$carga->horasreales !== (float)$carga->horaspractica) ({{ number_format((float)$carga->horasreales, 2) }})@endif</td>
+                                <td class="text-center">{{ number_format((float) $carga->total, 2) }}</td>
                             </tr>
                         @endforeach
                         <tr class="table-light fw-bold">
                             <td colspan="10" class="text-end">Total de horas asignadas:</td>
-                            <td class="text-center">{{ $totalHoras }}</td>
+                            <td class="text-center">{{ number_format((float) $totalHoras, 2) }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -145,7 +145,7 @@
                             $slotsSemana = $horariosPorSemana[$numSemana] ?? [];
                             $grid = [];
                             foreach ($slotsSemana as $s) {
-                                $grid[$s['hora']][$s['dia']] = $s;
+                                $grid[$s['bloque_id']][$s['dia']] = $s;
                             }
                         @endphp
                         <div class="tab-pane fade {{ $idx === 0 ? 'show active' : '' }}"
@@ -162,20 +162,20 @@
                                     </colgroup>
                                     <thead>
                                         <tr class="table-light">
-                                            <th class="text-center">Hora</th>
+                                            <th class="text-center">Bloque</th>
                                             @foreach ($diasNombres as $d)
                                                 <th class="text-center">{{ $d }}</th>
                                             @endforeach
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($horasRango as $hora)
+                                        @foreach ($bloquesHorario as $bloque)
                                             <tr>
-                                                <td class="text-end text-muted small pe-2">{{ str_pad((string)$hora, 2, '0', STR_PAD_LEFT) }}:00</td>
+                                                <td class="text-end text-muted small pe-2">{{ $bloque['rango'] }}</td>
                                                 @foreach (range(0, count($diasNombres) - 1) as $dia)
                                                     <td class="p-1 small">
-                                                        @if(isset($grid[$hora][$dia]))
-                                                            @php $s = $grid[$hora][$dia]; @endphp
+                                                        @if(isset($grid[$bloque['id']][$dia]))
+                                                            @php $s = $grid[$bloque['id']][$dia]; @endphp
                                                             <div style="background-color: {{ $s['color'] ?? '#f8f9fa' }}; color: #000;" class="p-2 rounded">
                                                                 <span class="d-block fw-semibold">{{ $s['nombre'] }} ({{ $s['tipo'] }})</span>
                                                                 <span class="small" title="Ambiente">{{ $s['ambiente'] ?? '—' }}</span>

@@ -450,7 +450,7 @@ class Alumno extends Authenticatable
 
         if ($this->forzar_regular == 1) {
             $condicion = 'Regular';
-            $creditos_posibles = 24;
+            $creditos_posibles = 28;
             $color = 'success';
         }
 

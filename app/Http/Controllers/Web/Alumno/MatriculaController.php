@@ -179,6 +179,41 @@ class MatriculaController extends Controller
         return $total_pago;
     }
 
+    public function apiDatosAlumno($dni)
+    {
+        $alumno = Alumno::query()
+            ->leftJoin('Escuela', 'Escuela.Escuela', '=', 'alumnos.Escuela')
+            ->where('alumnos.Dni', $dni)
+            ->select([
+                'alumnos.alumno',
+                'alumnos.id',
+                'alumnos.Dni as dni',
+                'alumnos.codigo',
+                'alumnos.NombreCompleto as nombre_completo',
+                'alumnos.Email as email',
+                'alumnos.Telefono as telefono',
+                'alumnos.Celular as celular',
+                'alumnos.Escuela as escuela_id',
+                DB::raw('Escuela.Descripcion as escuela'),
+                'alumnos.foto as foto_url',
+            ])
+            ->firstOrFail();
+
+        return response()->json([
+            'alumno' => $alumno->alumno,
+            'id' => $alumno->id,
+            'dni' => $alumno->Dni,
+            'codigo' => $alumno->codigo,
+            'nombre_completo' => $alumno->NombreCompleto,
+            'email' => $alumno->Email,
+            'telefono' => $alumno->Telefono,
+            'celular' => $alumno->Celular,
+            'escuela_id' => $alumno->escuela_id,
+            'escuela' => $alumno->escuela,
+            'foto_url' => '/res/fotos/' . $alumno->alumno . '.jpg',
+        ]);
+    }
+
     /**
      * Show the form for editing the specified resource.
      *

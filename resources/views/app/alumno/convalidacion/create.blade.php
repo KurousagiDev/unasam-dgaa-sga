@@ -78,11 +78,22 @@
                         <strong>@{{ curriculaSeleccionada }}</strong>.
                     </p>
 
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Filtrar duplicados</label>
+                            <select v-model="filtroDuplicados" class="form-select">
+                                <option value="todos">Todos</option>
+                                <option value="solo_duplicados">Solo duplicados</option>
+                                <option value="solo_no_duplicados">Solo no duplicados</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div v-if="!cargando && prevision.length === 0" class="alert alert-warning mb-0">
                         No se encontraron cursos con equivalencia para la currícula seleccionada.
                     </div>
 
-                    <div v-if="prevision.length > 0" class="table-responsive">
+                    <div v-if="previsionFiltrada.length > 0" class="table-responsive">
                         <table class="table table-sm table-hover align-middle">
                             <thead class="table-light">
                                 <tr>
@@ -92,10 +103,11 @@
                                     <th>Semestre origen</th>
                                     <th class="text-center">Promedio</th>
                                     <th class="text-center">Tipo equivalencia</th>
+                                    <th class="text-center">Duplicado</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="(fila, index) in prevision">
+                                <tr v-for="(fila, index) in previsionFiltrada">
                                     <td class="text-center">
                                         @{{ index + 1 }}
                                     </td>
@@ -124,11 +136,15 @@
                                         <span v-if="fila.tipoequivalencia" class="badge bg-secondary">@{{ fila.tipoequivalencia }}</span>
                                         <span v-else class="text-muted">—</span>
                                     </td>
+                                    <td class="text-center">
+                                        <span v-if="fila.duplicado" class="badge bg-danger">Sí</span>
+                                        <span v-else class="text-muted">No</span>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                         <p class="text-muted mt-2 mb-0">
-                            Total de cursos con equivalencia: <strong>@{{ prevision.length }}</strong>
+                            Total mostrado: <strong>@{{ previsionFiltrada.length }}</strong> de <strong>@{{ prevision.length }}</strong>
                         </p>
                     </div>
                 </div>
@@ -153,6 +169,7 @@
                     curriculaActual: '{{ $alumno->Curricula }}',
                     curriculaSeleccionada: '{{ $alumno->Curricula }}',
                     prevision: [],
+                    filtroDuplicados: 'todos',
                     cargando: false,
                     ejecutando: false,
                     rutaPrevision: '{{ route('alumno.convalidar.prevision', $alumno) }}',
@@ -226,6 +243,27 @@
                             this.ejecutando = false;
                         });
                     });
+                },
+            },
+            computed: {
+                previsionFiltrada() {
+                    if (this.filtroDuplicados === 'solo_duplicados') {
+                        const cursosSemestresDuplicados = new Set(
+                            this.prevision
+                                .filter((fila) => !!fila.duplicado)
+                                .map((fila) => `${fila.curso || ''}|${fila.semestre || ''}`)
+                                .filter((clave) => clave !== '|')
+                        );
+
+                        return this.prevision.filter((fila) => {
+                            const claveFila = `${fila.curso || ''}|${fila.semestre || ''}`;
+                            return !!fila.duplicado || cursosSemestresDuplicados.has(claveFila);
+                        });
+                    }
+                    if (this.filtroDuplicados === 'solo_no_duplicados') {
+                        return this.prevision.filter((fila) => !fila.duplicado);
+                    }
+                    return this.prevision;
                 },
             },
         }).mount('#app');

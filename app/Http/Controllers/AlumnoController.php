@@ -120,8 +120,28 @@ class AlumnoController extends Controller
 
         $semestre = $this->inicializarSemestre();
 
-        $promedios = collect(DB::connection('sqlsrv')->select("EXEC kw_alumnos_resumen_curricular ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre]))->first();
+        $start = microtime(true);
 
+        $params = [
+            $alumno->alumno,
+            $alumno->Escuela,
+            $alumno->Curricula,
+            config('settings')->semestre,
+        ];
+        
+        $result = DB::connection('sqlsrv')->select(
+            "EXEC kw_alumnos_resumen_curricular ?,?,?,?",
+            $params
+        );
+        
+        \Log::info('kw_alumnos_resumen_curricular', [
+            'params' => $params,
+            'ms' => round((microtime(true) - $start) * 1000, 2),
+            'count' => count($result),
+        ]);
+        
+        $promedios = collect($result)->first();
+        
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre]);
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
 

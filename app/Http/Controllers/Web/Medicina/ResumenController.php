@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Web\Medicina;
 
 use App\Http\Controllers\Controller;
+use App\HorarioAlt;
 use App\Models\Sga\CursoMultipleSemestreGrupoDocente;
 use App\Models\Sga\CursoMultipleSemestreSeccionDocente;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -185,14 +187,14 @@ class ResumenController extends Controller
             if (!isset($resumen[$docenteId])) {
                 $resumen[$docenteId] = ['teoria' => 0, 'practica' => 0];
             }
-            $resumen[$docenteId]['teoria'] = (int) round(((int) $fila->minutos) / 60);
+            $resumen[$docenteId]['teoria'] = round(((int) $fila->minutos) / 50, 2);
         }
         foreach ($practica as $fila) {
             $docenteId = (int) $fila->docente_id;
             if (!isset($resumen[$docenteId])) {
                 $resumen[$docenteId] = ['teoria' => 0, 'practica' => 0];
             }
-            $resumen[$docenteId]['practica'] = (int) round(((int) $fila->minutos) / 60);
+            $resumen[$docenteId]['practica'] = round(((int) $fila->minutos) / 50, 2);
         }
 
         return $resumen;
@@ -262,9 +264,9 @@ class ResumenController extends Controller
         $cargasMap = [];
         $totalHoras = 0;
         foreach ($sesiones as $s) {
-            $inicio = \Carbon\Carbon::parse($s->inicio);
-            $fin = \Carbon\Carbon::parse($s->fin);
-            $duracion = (int) round($inicio->diffInMinutes($fin) / 60);
+            $inicio = Carbon::parse($s->inicio);
+            $fin = Carbon::parse($s->fin);
+            $duracion = round($inicio->diffInMinutes($fin) / 50, 2);
             $grupo = isset($s->grupo) && $s->grupo !== null ? (int) $s->grupo : '—';
             $key = implode('|', [$s->curso, (int) $s->seccion, $grupo]);
 
@@ -277,10 +279,10 @@ class ResumenController extends Controller
                     'numerocreditos' => $s->numerocreditos ?: '—',
                     'seccion' => (int) $s->seccion,
                     'grupo' => $grupo,
-                    'horasteoria' => 0,
-                    'horaspractica' => 0,
-                    'horasreales' => 0,
-                    'total' => 0,
+                    'horasteoria' => 0.0,
+                    'horaspractica' => 0.0,
+                    'horasreales' => 0.0,
+                    'total' => 0.0,
                 ];
             }
 
@@ -309,9 +311,9 @@ class ResumenController extends Controller
                     'numerocreditos' => $item['numerocreditos'],
                     'seccion' => $item['seccion'],
                     'grupo' => $item['grupo'],
-                    'horasteoria' => $item['horasteoria'] ?: '—',
-                    'horaspractica' => $item['horaspractica'] ?: '—',
-                    'horasreales' => $item['horasreales'] ?: '—',
+                    'horasteoria' => $item['horasteoria'] > 0 ? round($item['horasteoria'], 2) : '—',
+                    'horaspractica' => $item['horaspractica'] > 0 ? round($item['horaspractica'], 2) : '—',
+                    'horasreales' => $item['horasreales'] > 0 ? round($item['horasreales'], 2) : '—',
                     'total' => $item['total'],
                 ];
             });
@@ -324,11 +326,11 @@ class ResumenController extends Controller
         }
 
         $diasNombres = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-        $horasRango = range(7, 21);
+        $bloquesHorario = $this->obtenerBloquesHorarioProgramables();
         $horariosPorSemana = [];
         foreach ($sesiones as $s) {
-            $inicio = \Carbon\Carbon::parse($s->inicio);
-            $fin = \Carbon\Carbon::parse($s->fin);
+            $inicio = Carbon::parse($s->inicio);
+            $fin = Carbon::parse($s->fin);
             $dia = (int) $inicio->dayOfWeek - 1;
             if ($dia < 0) {
                 $dia = 6;
@@ -337,21 +339,22 @@ class ResumenController extends Controller
                 continue;
             }
             $cursoColor = isset($cursoColores[$s->curso]) ? $cursoColores[$s->curso] : '#f8f9fa';
+            $inicioMin = ((int) $inicio->format('G') * 60) + (int) $inicio->format('i');
+            $finMin = ((int) $fin->format('G') * 60) + (int) $fin->format('i');
 
-            for ($t = $inicio->copy(); $t->lt($fin); $t->addHour()) {
-                $hora = (int) $t->format('G');
-                if ($hora < min($horasRango) || $hora > max($horasRango)) {
-                    continue;
+            foreach ($bloquesHorario as $bloque) {
+                if ($bloque['inicio_min'] >= $inicioMin && $bloque['fin_min'] <= $finMin) {
+                    $horariosPorSemana[(int) $s->semana][] = [
+                        'dia' => $dia,
+                        'bloque_id' => $bloque['id'],
+                        'rango' => $bloque['rango'],
+                        'curso' => $s->curso,
+                        'nombre' => $s->nombre ?: $s->curso,
+                        'tipo' => $s->tipo,
+                        'ambiente' => $s->ambiente ?: '—',
+                        'color' => $cursoColor,
+                    ];
                 }
-                $horariosPorSemana[(int) $s->semana][] = [
-                    'dia' => $dia,
-                    'hora' => $hora,
-                    'curso' => $s->curso,
-                    'nombre' => $s->nombre ?: $s->curso,
-                    'tipo' => $s->tipo,
-                    'ambiente' => $s->ambiente ?: '—',
-                    'color' => $cursoColor,
-                ];
             }
         }
 
@@ -362,9 +365,31 @@ class ResumenController extends Controller
             'totalHoras' => $totalHoras,
             'semanasHorario' => $semanasHorario,
             'diasNombres' => $diasNombres,
-            'horasRango' => $horasRango,
+            'bloquesHorario' => $bloquesHorario,
             'horariosPorSemana' => $horariosPorSemana,
             'cursoColores' => $cursoColores,
         ];
+    }
+
+    private function obtenerBloquesHorarioProgramables()
+    {
+        return HorarioAlt::query()
+            ->select('Horario as id', 'HoraIni as hora_inicio', 'HoraFin as hora_fin')
+            ->where('Dia', 'LU')
+            ->where('programable', 1)
+            ->orderBy('HoraIni')
+            ->get()
+            ->map(function ($h) {
+                $ini = Carbon::parse($h->hora_inicio);
+                $fin = Carbon::parse($h->hora_fin);
+                return [
+                    'id' => (int) $h->id,
+                    'inicio_min' => ((int) $ini->format('G') * 60) + (int) $ini->format('i'),
+                    'fin_min' => ((int) $fin->format('G') * 60) + (int) $fin->format('i'),
+                    'rango' => $ini->format('H:i') . ' - ' . $fin->format('H:i'),
+                ];
+            })
+            ->values()
+            ->all();
     }
 }
