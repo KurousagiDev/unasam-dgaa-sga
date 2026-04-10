@@ -166,6 +166,7 @@
             'text' => 'Constancia de validación de actas',
             'is_title' => true,
         ])
+        @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_actualizacion_datos_laborales_index', 'url' => route('trabajador.actualizacion-datos-laborales.index'), 'text' => 'Actualización de datos laborales', 'is_title' => false])
     </ul>
 </li>
 <li>
@@ -203,6 +204,7 @@
     <ul class="collapse">
         @include('layout.sidebar._sidebar_item', ['id' => 'semestre_index', 'url' => route('semestres.index'), 'text' => 'Apertura de semestre', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'actas_create', 'url' => route('actas.create'), 'text' => 'Validación de preactas', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'alumno_convalidaciones_index', 'url' => route('alumno.convalidaciones.index'), 'text' => 'Convalidaciones de alumnos', 'is_title' => false])
     </ul>
 </li>
 @if(user()->administrador_general())

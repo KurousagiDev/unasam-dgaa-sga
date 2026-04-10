@@ -140,6 +140,18 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
 Route::group(['middleware' => ['administrador']], function () {
 
+    Route::get('alumno-convalidaciones/curriculas', 'Api\AlumnoConvalidacionesController@curriculas')
+        ->name('api.alumno_convalidaciones.curriculas');
+    Route::get('alumno-convalidaciones/cursos', 'Api\AlumnoConvalidacionesController@cursos')
+        ->name('api.alumno_convalidaciones.cursos');
+    Route::get('alumno-convalidaciones/historial', 'Api\AlumnoConvalidacionesController@historial')
+        ->name('api.alumno_convalidaciones.historial');
+    Route::post('alumno-convalidaciones', 'Api\AlumnoConvalidacionesController@store')
+        ->name('api.alumno_convalidaciones.store');
+    Route::patch('alumno-convalidaciones/{id}/promedio', 'Api\AlumnoConvalidacionesController@updatePromedio')
+        ->name('api.alumno_convalidaciones.update_promedio');
+    Route::delete('alumno-convalidaciones/{id}', 'Api\AlumnoConvalidacionesController@destroy')
+        ->name('api.alumno_convalidaciones.destroy');
 });
 
 Route::get('indicadores/{semestre}', 'ReporteController@indicadores_api')->name('api.indicadores.index');

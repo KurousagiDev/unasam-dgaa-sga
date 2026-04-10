@@ -19,6 +19,7 @@
                <ui-button color="green" v-else type="primary" icon="edit" href="{{route('plan_estudios.plan.cursos', [$plan])}}">Modificar</ui-button>
                <ui-button class="mar-top" color="primary" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.sumillas', [$plan])}}">Sumillas</ui-button>
                <ui-button class="mar-top" color="primary" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.equivalencias', [$plan])}}">Equivalencias</ui-button>
+               <ui-button class="mar-top" color="primary" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.equivalencias_dobles', [$plan])}}">Equivalencias dobles</ui-button>
            </div>
        </div>
     </div>

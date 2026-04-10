@@ -24,6 +24,7 @@ use Evaluacion\Models\Evaluacion;
 use Evaluacion\Models\Emprendedor;
 use Evaluacion\Models\FichaDocente;
 use App\Http\Controllers\Controller;
+use ZipArchive;
 
 use Evaluacion\Models\FeRetornoClases;
 use Evaluacion\Models\OpinionSgaAlumno;
@@ -231,5 +232,137 @@ class HomeController extends Controller
             $user->encriptado = true;
             $user->save();
         }
+    }
+
+    /**
+     * Información de PHP (solo administradores del sistema).
+     */
+    public function phpInfo()
+    {
+        if (!user() || !user()->administrador()) {
+            abort(403);
+        }
+
+        ob_start();
+        phpinfo();
+
+        return response(ob_get_clean())->header('Content-Type', 'text/html; charset=UTF-8');
+    }
+
+    /**
+     * Divide un CSV en partes de 2 500 líneas (cabecera + 2 499 filas de datos) y devuelve un ZIP.
+     */
+    public function procesaCSV(Request $request)
+    {   
+        if ($request->isMethod('get')) {
+            return view('test.procesa_csv');
+        }
+
+        $source = $request->get('source', 'storage');
+        $path = null;
+        $baseName = 'alumnos';
+
+        if ($source === 'upload') {
+            $this->validate($request, [
+                'csv' => 'required|file|max:512000',
+            ]);
+
+            $uploaded = $request->file('csv');
+            if (!$uploaded) {
+                return back()->withErrors(['csv' => 'No se recibió el archivo CSV.']);
+            }
+            $path = $uploaded->getRealPath();
+            $baseName = pathinfo($uploaded->getClientOriginalName(), PATHINFO_FILENAME);
+        } else {
+            $path = storage_path('app/alumnos.csv');
+            if (!file_exists($path)) {
+                return back()->withErrors(['csv' => 'No se encontró el archivo storage/app/alumnos.csv']);
+            }
+        }
+
+        $fh = fopen($path, 'rb');
+        if ($fh === false) {
+            return back()->withErrors(['csv' => 'No se pudo leer el archivo.']);
+        }
+
+        $header = fgets($fh);
+        if ($header === false || $header === '') {
+            fclose($fh);
+
+            return back()->withErrors(['csv' => 'El archivo está vacío.']);
+        }
+
+        $linesPerFile = 2500;
+        $dataLinesPerChunk = $linesPerFile - 1;
+
+        $zip = new ZipArchive();
+        $safeBase = preg_replace('/[^a-zA-Z0-9_-]/', '_', $baseName);
+        if ($safeBase === '') {
+            $safeBase = 'archivo';
+        }
+
+        $tempDir = storage_path('app/temp');
+        if (!is_dir($tempDir)) {
+            @mkdir($tempDir, 0755, true);
+        }
+        $zipPath = $tempDir . DIRECTORY_SEPARATOR . $safeBase . '_partes_' . time() . '.zip';
+
+        if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            fclose($fh);
+
+            return back()->withErrors(['csv' => 'No se pudo crear el archivo ZIP.']);
+        }
+
+        $part = 1;
+        $dataLinesInChunk = 0;
+        $currentChunk = $header;
+
+        while (($line = fgets($fh)) !== false) {
+            $currentChunk .= $line;
+            $dataLinesInChunk++;
+
+            if ($dataLinesInChunk >= $dataLinesPerChunk) {
+                $zip->addFromString(
+                    $safeBase . '_parte_' . str_pad((string) $part, 4, '0', STR_PAD_LEFT) . '.csv',
+                    $currentChunk
+                );
+                $part++;
+                $dataLinesInChunk = 0;
+                $currentChunk = $header;
+            }
+        }
+        fclose($fh);
+
+        if ($dataLinesInChunk > 0) {
+            $zip->addFromString(
+                $safeBase . '_parte_' . str_pad((string) $part, 4, '0', STR_PAD_LEFT) . '.csv',
+                $currentChunk
+            );
+        } elseif ($part === 1) {
+            $zip->addFromString(
+                $safeBase . '_parte_0001.csv',
+                $header
+            );
+        }
+
+        $zip->close();
+
+        if (!file_exists($zipPath) || filesize($zipPath) === 0) {
+            return back()->withErrors(['csv' => 'El ZIP generado está vacío o no se pudo crear correctamente.']);
+        }
+
+        // Evita contaminación de salida que pueda corromper la descarga en algunos entornos.
+        while (ob_get_level() > 0) {
+            @ob_end_clean();
+        }
+
+        register_shutdown_function(function () use ($zipPath) {
+            @unlink($zipPath);
+        });
+
+        return response()->download($zipPath, $safeBase . '_partes.zip', [
+            'Content-Type' => 'application/zip',
+            'Content-Transfer-Encoding' => 'binary',
+        ]);
     }
 }

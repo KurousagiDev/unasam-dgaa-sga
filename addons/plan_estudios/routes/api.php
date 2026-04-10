@@ -42,6 +42,10 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
    Route::post('plan/{plan}/equivalencias', 'PlanesController@guardarEquivalencia')->name('plan.equivalencias.store');
    Route::delete('plan/{plan}/equivalencias', 'PlanesController@eliminarEquivalencia')->name('plan.equivalencias.destroy');
 
+   Route::get('plan/{plan}/equivalencias-dobles', 'PlanesController@obtenerEquivalenciasDobles')->name('plan.equivalencias_dobles');
+   Route::post('plan/{plan}/equivalencias-dobles', 'PlanesController@guardarEquivalenciaDoble')->name('plan.equivalencias_dobles.store');
+   Route::delete('plan/{plan}/equivalencias-dobles', 'PlanesController@eliminarEquivalenciaDoble')->name('plan.equivalencias_dobles.destroy');
+
    Route::get('plan/{plan}/area_general', 'PlanesController@obtenerAreaGeneral')->name('plan.area_general');
    Route::post('plan/{plan}/area_general', 'PlanesController@guardarAreaGeneral')->name('plan.area_general.store');
 

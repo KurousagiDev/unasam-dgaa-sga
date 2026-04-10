@@ -23,7 +23,7 @@ use PDF;
 class StatusController extends Controller
 {
 
-    public $fecha_inicio = '2026-01-19';
+    public $fecha_inicio = '2026-04-06';
     public function index(Trabajador $trabajador)
     {
         $semestre = $this->inicializarSemestre();

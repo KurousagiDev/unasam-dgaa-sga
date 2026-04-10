@@ -209,6 +209,17 @@ class RecibosController extends Controller
         return view('app.alumno.recibos.pagalo_mock', compact('alumno', 'pagalo'));
     }
 
+    public function pagaloMockByCodigo(Alumno $alumno, $codigo)
+    {
+        $this->authorizeForUser(user(), 'puede_registrar_recibos', $alumno);
+
+        $pagalo = PagaloPe::where('codigo_recibo', $codigo)
+            ->where('persona_numero_documento', $alumno->Dni)
+            ->firstOrFail();
+
+        return view('app.alumno.recibos.pagalo_mock', compact('alumno', 'pagalo'));
+    }
+
     public function destroy(Alumno $alumno, $voucher)
     {
         $voucher = $alumno->vouchers()->findOrFail($voucher);

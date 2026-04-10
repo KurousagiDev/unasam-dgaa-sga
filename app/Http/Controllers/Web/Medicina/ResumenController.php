@@ -82,13 +82,28 @@ class ResumenController extends Controller
                 ->leftJoin('Condicion', 'Trabajador.Condicion', '=', 'Condicion.Condicion')
                 ->leftJoin('Dedicacion', 'Trabajador.Dedicacion', '=', 'Dedicacion.Dedicacion')
                 ->leftJoin('Categoria', 'Trabajador.Categoria', '=', 'Categoria.Categoria')
-                ->join('sga.cursos_multiples_semestre_seccion_docentes as sd', 'sd.docente_id', '=', 'Trabajador.id')
-                ->join('sga.cursos_multiples_semestre_secciones as sec', 'sec.id', '=', 'sd.cursos_multiples_semestre_seccion_id')
-                ->join('sga.cursos_multiples_semestre as cms', 'cms.id', '=', 'sec.cursos_multiples_semestre_id')
-                ->join('Curso as c', 'c.id', '=', 'cms.curso_id')
-                ->where('cms.semestre_id', $semestre)
-                ->where('c.Escuela', $escuela)
-                ->distinct()
+                ->where(function ($query) use ($semestre, $escuela) {
+                    $query->whereExists(function ($q) use ($semestre, $escuela) {
+                        $q->select(DB::raw(1))
+                            ->from('sga.cursos_multiples_semestre_seccion_docentes as sd')
+                            ->join('sga.cursos_multiples_semestre_secciones as sec', 'sec.id', '=', 'sd.cursos_multiples_semestre_seccion_id')
+                            ->join('sga.cursos_multiples_semestre as cms', 'cms.id', '=', 'sec.cursos_multiples_semestre_id')
+                            ->join('Curso as c', 'c.id', '=', 'cms.curso_id')
+                            ->whereColumn('sd.docente_id', 'Trabajador.id')
+                            ->where('cms.semestre_id', $semestre)
+                            ->where('c.Escuela', $escuela);
+                    })->orWhereExists(function ($q) use ($semestre, $escuela) {
+                        $q->select(DB::raw(1))
+                            ->from('sga.cursos_multiples_semestre_grupo_docentes as gd')
+                            ->join('sga.cursos_multiples_semestre_grupos as grp', 'grp.id', '=', 'gd.cursos_multiples_semestre_grupo_id')
+                            ->join('sga.cursos_multiples_semestre_secciones as sec', 'sec.id', '=', 'grp.cursos_multiples_semestre_seccion_id')
+                            ->join('sga.cursos_multiples_semestre as cms', 'cms.id', '=', 'sec.cursos_multiples_semestre_id')
+                            ->join('Curso as c', 'c.id', '=', 'cms.curso_id')
+                            ->whereColumn('gd.docente_id', 'Trabajador.id')
+                            ->where('cms.semestre_id', $semestre)
+                            ->where('c.Escuela', $escuela);
+                    });
+                })
                 ->orderBy('Trabajador.NombreCompleto')
                 ->get();
 

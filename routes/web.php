@@ -19,6 +19,19 @@ use App\CursoProgramado;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
+
+
+/** PENDIENTES DE CLASIFICACION */
+Route::group(['middleware' => ['web', 'administrador']], function () {
+    Route::get('/trabajador/actualizacion-datos-laborales', 'Web\Trabajador\ActualizacionDatosLaboralesController@index')
+        ->name('trabajador.actualizacion-datos-laborales.index');
+    Route::patch('/trabajador/actualizacion-datos-laborales/{trabajador}', 'Web\Trabajador\ActualizacionDatosLaboralesController@update')
+        ->name('trabajador.actualizacion-datos-laborales.update');
+    Route::get('/alumno/convalidaciones', 'Web\AlumnoConvalidacionesController@index')
+        ->name('alumno.convalidaciones.index');
+});
+
+
 require 'web/generales.php';
 
 /**
@@ -53,8 +66,6 @@ require 'web/reportes.php';
 /**
  * Trabajadores.
  */
-
-
 
 Route::group(['middleware' => ['web', 'auth:admin,docente', 'password_cambiado', '2fa']], function () {
     Route::resource('trabajador', 'TrabajadorController');
@@ -256,6 +267,12 @@ Route::get('auth/palestra/login', 'Auth\PalestraController@login');
  * Administradores
  */
 Route::group(['middleware' => ['web', 'administrador']], function () {
+    Route::get('/info', 'HomeController@phpInfo');
+
+    Route::get('/test/procesaCSV', 'HomeController@procesaCSV')->name('test.procesaCSV');
+    Route::post('/test/procesaCSV', 'HomeController@procesaCSV');
+
+
     Route::get('/alumnos/encrypt', 'HomeController@alumnosCrypt');
     Route::get('/docentes/encrypt', 'HomeController@docentesCrypt');
     Route::get('/users/encrypt', 'HomeController@usuariosCrypt');

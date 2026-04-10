@@ -123,8 +123,14 @@
                                         </td>
                                         <td class="text-center">
                                             <div v-for="recibo in alumno.recibos">
+                                                <a target="_blank"
+                                                   :href="'/alumno/' + alumno.codigo + '/recibos/pagalo/mock/' + recibo.numero"
+                                                   style="border: none" v-if="recibo.en_pagalo"
+                                                   class="btn text-primary btn-xs" data-fancybox="alumno" data-caption="Recibos">
+                                                    @{{ recibo.numero }}
+                                                </a>
                                                 <a target="_blank" :href="'{{ config('app.url_tesoreria') }}/verificar/' + recibo.archivo"
-                                                   style="border: none" v-if="recibo.en_tesoreria"
+                                                   style="border: none" v-else-if="recibo.en_tesoreria"
                                                    class="btn text-info btn-xs" data-fancybox="alumno" data-caption="Recibos">
                                                     @{{ recibo.numero }}
                                                 </a>

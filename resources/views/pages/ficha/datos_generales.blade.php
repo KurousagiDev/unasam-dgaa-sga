@@ -33,7 +33,7 @@
         <div class="col-md-4">
             <div class="form-group" :class="{'has-error': !datos_socioeconomicos.fecha_ingreso_universidad}">
                 <label for="fecha_ingreso_universidad" class="control-label">Fecha de ingreso a la universidad</label>
-                <input type="text" class="form-control" id="fecha_ingreso_universidad" name="fecha_ingreso_universidad"
+                <input type="date" class="form-control" id="fecha_ingreso_universidad1" name="fecha_ingreso_universidad"
                        v-model="datos_socioeconomicos.fecha_ingreso_universidad"
                        placeholder="Fecha de ingreso a la universidad"
                        v-validate:datos_socioeconomicos[fecha_ingreso_universidad]="{required: true}">
@@ -54,7 +54,7 @@
         <div class="col-md-4">
             <div class="form-group">
                 <label for="fecha_ingreso_comedor" class="control-label">Fecha de ingreso al comedor</label>
-                <input type="text" class="form-control" id="fecha_ingreso_comedor" name="fecha_ingreso_comedor"
+                <input type="date" class="form-control" id="fecha_ingreso_comedor1" name="fecha_ingreso_comedor"
                        v-model="datos_socioeconomicos.fecha_ingreso_comedor" placeholder="Fecha de ingreso al comedor">
             </div>
         </div>
@@ -63,7 +63,7 @@
         <div class="col-md-2">
             <div class="form-group" :class="{'has-error': !alumno.FechaNacimiento}">
                 <label for="fecha_nacimiento" class="control-label">Fecha de nacimiento</label>
-                <input type="text" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento"
+                <input type="date" class="form-control" id="fecha_nacimiento2" name="fecha_nacimiento"
                        v-model="alumno.FechaNacimiento" placeholder="Fecha de nacimiento"
                        value="{{$alumno->FechaNacimiento}}"
                        v-validate:alumno[fecha_nacimiento]="{required: true}">

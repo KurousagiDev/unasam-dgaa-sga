@@ -4,6 +4,7 @@ namespace PlanEstudios\Http\Controllers\Api;
 
 use App\Ciclo;
 use App\Curso;
+use App\EquivalenciaDoble;
 use App\EquivalenciaSimple;
 use App\Models\Sga\CompetenciaEspecifica;
 use App\Models\Sga\CursoAreaFormativa;
@@ -588,6 +589,162 @@ class PlanesController extends Controller
 
         return compact('equivalencias');
     }
+
+    /**
+     * Código de escuela tal como lo usan tablas/procs en SQL Server (p. ej. dos dígitos con cero a la izquierda).
+     */
+    protected function escuelaIdFormateadaPlan(PlanEstudio $plan): string
+    {
+        return sprintf('%02d', $plan->escuela_id);
+    }
+
+    /**
+     * Equivalencias dobles (un curso del plan equivale a dos cursos de la otra currícula).
+     */
+    public function obtenerEquivalenciasDobles($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+        $curricula_equivalente = $request->get('curricula_equivalente');
+
+        $escuela = $this->escuelaIdFormateadaPlan($plan);
+
+        $cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_equivalencias_listar_cursos ?,?', [$escuela, $plan->curricula]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+        $cursos_equivalentes = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_equivalencias_listar_cursos ?,?', [$escuela, $curricula_equivalente]);
+        $cursos_equivalentes = $this->convierteConsultaAObjeto($cursos_equivalentes);
+
+        $equivalencias = $this->listarEquivalenciasDoblesParaPlan($plan, $curricula_equivalente);
+
+        return compact('plan', 'curricula_equivalente', 'cursos', 'cursos_equivalentes', 'equivalencias');
+    }
+
+    public function guardarEquivalenciaDoble($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $request->validate([
+            'curso_id' => 'required',
+            'curso_equivalente_id_1' => 'required',
+            'curso_equivalente_id_2' => 'required',
+            'curricula_equivalente' => 'required',
+        ]);
+
+        $curso = Curso::where('id', $request->get('curso_id'))->firstOrFail();
+        $eq1 = Curso::where('id', $request->get('curso_equivalente_id_1'))->firstOrFail();
+        $eq2 = Curso::where('id', $request->get('curso_equivalente_id_2'))->firstOrFail();
+
+        $escuelaPlan = $this->escuelaIdFormateadaPlan($plan);
+
+        if ((string) $curso->Escuela !== $escuelaPlan || $curso->Curricula != $plan->curricula) {
+            abort(422, 'El curso del plan no corresponde a la currícula del plan.');
+        }
+        if ((string) $eq1->Escuela !== $escuelaPlan || (string) $eq2->Escuela !== $escuelaPlan) {
+            abort(422, 'Los cursos equivalentes deben pertenecer a la misma escuela.');
+        }
+        if ($eq1->id == $eq2->id) {
+            abort(422, 'Debe seleccionar dos cursos distintos.');
+        }
+
+        $curricula_equivalente = $request->get('curricula_equivalente');
+        if ($eq1->Curricula != $curricula_equivalente || $eq2->Curricula != $curricula_equivalente) {
+            abort(422, 'Ambos cursos equivalentes deben pertenecer a la currícula equivalente seleccionada.');
+        }
+
+        $exists = EquivalenciaDoble::where([
+            'Escuela' => $escuelaPlan,
+            'Curricula' => $curso->Curricula,
+            'Curso' => $curso->Curso,
+        ])->exists();
+
+        if ($exists) {
+            abort(422, 'Este curso del plan ya tiene una equivalencia doble registrada.');
+        }
+
+        EquivalenciaDoble::create([
+            'Escuela' => $escuelaPlan,
+            'Curricula' => $curso->Curricula,
+            'Curso' => $curso->Curso,
+            'CurriculaDos1' => $eq1->Curricula,
+            'CursoDos1' => $eq1->Curso,
+            'CurriculaDos2' => $eq2->Curricula,
+            'CursoDos2' => $eq2->Curso,
+        ]);
+
+        $equivalencias = $this->listarEquivalenciasDoblesParaPlan($plan, $curricula_equivalente);
+
+        return compact('equivalencias');
+    }
+
+    public function eliminarEquivalenciaDoble($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $curso = Curso::where('id', $request->get('curso_id'))->firstOrFail();
+        $eq1 = Curso::where('id', $request->get('curso_equivalente_id_1'))->firstOrFail();
+        $eq2 = Curso::where('id', $request->get('curso_equivalente_id_2'))->firstOrFail();
+
+        EquivalenciaDoble::where('Escuela', $this->escuelaIdFormateadaPlan($plan))
+            ->where('Curricula', $curso->Curricula)
+            ->where('Curso', $curso->Curso)
+            ->where(function ($q) use ($eq1, $eq2) {
+                $q->where(function ($q2) use ($eq1, $eq2) {
+                    $q2->where('CurriculaDos1', $eq1->Curricula)->where('CursoDos1', $eq1->Curso)
+                        ->where('CurriculaDos2', $eq2->Curricula)->where('CursoDos2', $eq2->Curso);
+                })->orWhere(function ($q2) use ($eq1, $eq2) {
+                    $q2->where('CurriculaDos1', $eq2->Curricula)->where('CursoDos1', $eq2->Curso)
+                        ->where('CurriculaDos2', $eq1->Curricula)->where('CursoDos2', $eq1->Curso);
+                });
+            })
+            ->delete();
+
+        $curricula_equivalente = $request->get('curricula_equivalente');
+        $equivalencias = $this->listarEquivalenciasDoblesParaPlan($plan, $curricula_equivalente);
+
+        return compact('equivalencias');
+    }
+
+    /**
+     * @param  \App\Models\Sga\PlanEstudio  $plan
+     * @param  string|null  $curricula_equivalente
+     * @return \Illuminate\Support\Collection
+     */
+    protected function listarEquivalenciasDoblesParaPlan($plan, $curricula_equivalente)
+    {
+        $curEqNorm = trim((string) ($curricula_equivalente ?? ''));
+        if ($curEqNorm === '') {
+            return collect();
+        }
+
+        $rows = EquivalenciaDoble::where('Escuela', $this->escuelaIdFormateadaPlan($plan))
+            ->where('Curricula', $plan->curricula)
+            ->get();
+
+        return $rows->map(function ($row) use ($curEqNorm) {
+            $cursoPlan = Curso::where('Escuela', $row->Escuela)->where('Curricula', $row->Curricula)->where('Curso', $row->Curso)->first();
+            $c1 = Curso::where('Escuela', $row->Escuela)->where('Curricula', $row->CurriculaDos1)->where('Curso', $row->CursoDos1)->first();
+            $c2 = Curso::where('Escuela', $row->Escuela)->where('Curricula', $row->CurriculaDos2)->where('Curso', $row->CursoDos2)->first();
+            if (!$cursoPlan || !$c1 || !$c2) {
+                return null;
+            }
+
+            $c1Eq = trim((string) $c1->Curricula);
+            $c2Eq = trim((string) $c2->Curricula);
+            if ($c1Eq !== $curEqNorm || $c2Eq !== $curEqNorm) {
+                return null;
+            }
+
+            return (object) [
+                'curso_id' => (int) $cursoPlan->id,
+                'curso_equivalente_id_1' => (int) $c1->id,
+                'curso_equivalente_id_2' => (int) $c2->id,
+            ];
+        })->filter()->values();
+    }
+
     /**
      * AREAS DE FORMACION GENERAL
      */

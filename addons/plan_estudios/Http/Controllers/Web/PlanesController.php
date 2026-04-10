@@ -384,6 +384,16 @@ class PlanesController extends Controller
         return view('plan_estudios::app.planes.edit.4_5_equivalencias', compact('plan', 'curriculas', 'curricula_equivalente'));
     }
 
+    public function equivalenciasDobles($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+        $curriculas = $plan->escuela->curriculas()->orderBy('Curricula', 'Desc')->where('Curricula', '!=', $plan->curricula)->get();
+        $curriculas = $this->convierteModelosAObjeto($curriculas);
+        $curricula_equivalente = $plan->escuela->curriculas()->where('Curricula', '!=', $plan->curricula)->max('Curricula');
+
+        return view('plan_estudios::app.planes.edit.4_5_equivalencias_dobles', compact('plan', 'curriculas', 'curricula_equivalente'));
+    }
 
     public function areaGeneral($plan)
     {

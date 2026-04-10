@@ -34,7 +34,7 @@ class DatosSocioeconomicos extends Model
      */
     public function setFechaIngresoUniversidadAttribute($value)
     {
-        $this->attributes['fecha_ingreso_universidad'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+      //  $this->attributes['fecha_ingreso_universidad'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
     }
 
     /**
@@ -45,7 +45,7 @@ class DatosSocioeconomicos extends Model
     public function setFechaIngresoComedorAttribute($value)
     {
         if ($value) {
-            $this->attributes['fecha_ingreso_comedor'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+       //     $this->attributes['fecha_ingreso_comedor'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
         }
     }
 }

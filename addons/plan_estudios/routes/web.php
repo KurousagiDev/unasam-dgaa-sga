@@ -36,6 +36,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
    Route::get('plan/{plan}/perfil_egreso', 'PlanesController@perfilEgreso')->name('plan.perfil_egreso');
    Route::get('plan/{plan}/cursos', 'PlanesController@cursos')->name('plan.cursos');
    Route::get('plan/{plan}/equivalencias', 'PlanesController@equivalencias')->name('plan.equivalencias');
+   Route::get('plan/{plan}/equivalencias-dobles', 'PlanesController@equivalenciasDobles')->name('plan.equivalencias_dobles');
    Route::get('plan/{plan}/area_general', 'PlanesController@areaGeneral')->name('plan.area_general');
    Route::get('plan/{plan}/plan_estudios', 'PlanesController@planEstudios')->name('plan.plan_estudios');
    Route::get('plan/{plan}/perfil_docente', 'PlanesController@perfilDocente')->name('plan.perfil_docente');

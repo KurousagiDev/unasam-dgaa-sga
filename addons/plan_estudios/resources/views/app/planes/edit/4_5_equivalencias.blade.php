@@ -11,6 +11,14 @@
             </ui-button>
         </div>
     </div>
+    <div class="row mar-top">
+        <div class="col-xs-12 text-end">
+            <ui-button buttonType="a" href="{{ route('plan_estudios.plan.equivalencias_dobles', [$plan]) }}"
+                       type="primary" color="primary" size="small" icon="edit" raised>
+                Ir a equivalencias dobles
+            </ui-button>
+        </div>
+    </div>
 @endsection
 @section('breadcrumb')
     <li>

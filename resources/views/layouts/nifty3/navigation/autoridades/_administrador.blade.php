@@ -117,6 +117,7 @@
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index', ['departamento' => user()->departamentos()->first()->id]), 'text' => 'Resultados encuestas'])
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()), 'text' => 'Carga y horarios docentes'])
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'departamento_procesos_carga_academica_index', 'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()), 'text' => 'Distribución de carga académica'])
+                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'trabajador_actualizacion_datos_laborales_index', 'url' => route('trabajador.actualizacion-datos-laborales.index'), 'text' => 'Actualización de datos laborales'])
             </ul>
         </li>
         <li  class="nav-item has-sub">
@@ -155,6 +156,7 @@
             <ul class="mininav-content nav collapse">
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'actas_create', 'url' => route('actas.create'), 'text' => 'Listado'])
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'actas_create', 'url' => '/indicadores/actas/'.config('settings.semestre'), 'text' => 'Indicadores'])
+                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'alumno_convalidaciones_index', 'url' => route('alumno.convalidaciones.index'), 'text' => 'Convalidaciones de alumnos'])
             </ul>
         </li>
     </ul>
