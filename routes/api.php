@@ -84,6 +84,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::get('horario/curso/{curso}', 'Api\Escuela\HorarioController@secciones');
     Route::resource('escuela.no_presenciales', 'Api\Escuela\NoPresencialesController');
     Route::resource('escuela.virtuales', 'Api\Escuela\CursosVirtualesController');
+    Route::resource('escuela.alternativas_horarios', 'Api\Escuela\AlternativasHorariosDisponiblesController');
     Route::resource('escuela.adaptacion_no_presencial', 'Api\Escuela\AdaptacionNoPresencialController');
     Route::resource('escuela.analisis_no_presencial', 'Api\Escuela\AnalisisNoPresencialController');
 
@@ -116,6 +117,11 @@ Route::group(['middleware' => ['auth:admin,alumno']], function () {
     Route::resource('alumno.cuadro_meritos', 'Api\Alumno\CuadroMeritosController');
     Route::resource('alumno.verificacion', 'Api\Alumno\VerificacionController');
     Route::resource('alumno.matricula', 'Api\Alumno\MatriculaController');
+    // TEMPORAL_MATRICULA_ESPECIAL
+    Route::get('alumno/{alumno}/matricula_especial/create', 'Api\Alumno\MatriculaEspecialController@create')
+        ->name('api.alumno.matricula_especial.create');
+    Route::post('alumno/{alumno}/matricula_especial', 'Api\Alumno\MatriculaEspecialController@store')
+        ->name('api.alumno.matricula_especial.store');
     Route::resource('alumno.prematricula', 'Api\Alumno\PreMatriculaController');
     Route::post('alumno/{alumno}/justificacion_especial', 'Api\Alumno\MatriculaController@guardarJustificacionEspecial');
 });

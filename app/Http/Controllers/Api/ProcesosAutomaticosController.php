@@ -46,4 +46,61 @@ class ProcesosAutomaticosController extends Controller
         return $egresados;
     }
 
+    /**
+     * Sincronizar curriculas.
+     * Nombre tentativo del procedimiento: procesos.usako_exporta_curriculas
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse|array
+     */
+    public function sincronizarCurriculas(Request $request)
+    {
+        if (!$this->validateApiToken($request)) {
+            return response()->json(['error' => 'Invalid or missing API token'], 401);
+        }
+
+        $curriculas = DB::connection('sqlsrv')->select('EXEC procesos.usako_exporta_curriculas');
+        $curriculas = $this->convierteConsultaAObjeto($curriculas);
+
+        return $curriculas;
+    }
+
+    /**
+     * Sincronizar facultades.
+     * Nombre tentativo del procedimiento: procesos.usako_exporta_facultades
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse|array
+     */
+    public function sincronizarFacultades(Request $request)
+    {
+        if (!$this->validateApiToken($request)) {
+            return response()->json(['error' => 'Invalid or missing API token'], 401);
+        }
+
+        $facultades = DB::connection('sqlsrv')->select('EXEC procesos.usako_exporta_facultades');
+        $facultades = $this->convierteConsultaAObjeto($facultades);
+
+        return $facultades;
+    }
+
+    /**
+     * Sincronizar semestres.
+     * Nombre tentativo del procedimiento: procesos.usako_exporta_semestres
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse|array
+     */
+    public function sincronizarSemestres(Request $request)
+    {
+        if (!$this->validateApiToken($request)) {
+            return response()->json(['error' => 'Invalid or missing API token'], 401);
+        }
+
+        $semestres = DB::connection('sqlsrv')->select('EXEC procesos.usako_exporta_semestres');
+        $semestres = $this->convierteConsultaAObjeto($semestres);
+
+        return $semestres;
+    }
+
 }

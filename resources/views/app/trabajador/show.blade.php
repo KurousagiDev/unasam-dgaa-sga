@@ -44,7 +44,7 @@
                                         <tr>
                                             <th colspan="9">
                                                 Carga académica
-                                                <span class="float-end">AÑO Y SEMESTRE ACADÉMICO: {{ config('settings')->semestre }}</span>
+                                                <span class="float-end">AÑO Y SEMESTRE ACADÉMICO: {{ $semestre }}</span>
                                             </th>
                                         </tr>
                                         <tr>
@@ -197,33 +197,6 @@
 @endsection
 
 @section('js')
-    <script>
-        const app = Vue.createApp({
-            data() {
-                return {
-                    semestres: [],
-                    semestre: '',
-                    inscrito: {{ $inscrito }}
-                };
-            },
-            mounted() {
-                axios.get('/api/semestres').then((response) => {
-                    this.semestres = response.data.semestres;
-                    this.semestre = response.data.semestre_actual;
-                }).catch(() => {});
-            },
-            methods: {
-                inscribirse() {
-                    axios.get('/api/inscripcion', {
-                        params: { trabajador_id: '{{ $trabajador->Trabajador }}' }
-                    }).then((response) => {
-                        this.inscrito = response.data.inscripcion;
-                    }).catch(() => {});
-                }
-            }
-        });
-        app.mount('#app');
-    </script>
     <script>
         $('#trabajador_show').attr('class', 'active');
     </script>

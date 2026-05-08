@@ -67,7 +67,7 @@
                 @endif
             </div>
             <div class="row gy-3">
-                <div class="col-12 col-md-8">
+                <div class="col-12">
                     <div class="card">
                         <div class="card-body">
                             <h5 class="card-title">Reportes</h5>
@@ -96,9 +96,10 @@
                                     </form>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-12 col-sm-6 col-xxl-4">
+                            <div class="row g-4">
+                                <div class="col-12 col-xl-4">
                                     @if (user()->can('ver_reportes_academicos', $alumno))
+                                        <h6 class="text-uppercase text-muted small mb-2">Semestre actual</h6>
                                         <div class="list-group list-group-borderless">
                                             <a href="{{ route('alumno.matricula.show', [$alumno, $semestre]) }}"
                                                class="list-group-item list-group-item-action d-flex align-items-start mb-3">
@@ -124,6 +125,20 @@
                                                     <div class="badge bg-light text-dark">Ver cruces de horarios</div>
                                                 </div>
                                             </a>
+                                            @if (!empty($tieneCursosMultiplesSemestre))
+                                                <a href="{{ route('alumno.catedra_compartida.show', ['alumno' => $alumno, 'semestre' => $semestre->Semestre]) }}"
+                                                   class="list-group-item list-group-item-action d-flex align-items-start mb-3">
+                                                    <div class="flex-shrink-0">
+                                                        <div class="img-sm bg-info ratio ratio-1x1 text-white rounded-circle m-1 p-4">
+                                                            <div class="d-flex align-items-center justify-content-center psi-calendar-3 fs-2"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <div class="h6 d-block mb-2 text-decoration-none">Horario (cátedra compartida)</div>
+                                                        <div class="badge bg-light text-dark">Horario de cursos de cátedra compartida</div>
+                                                    </div>
+                                                </a>
+                                            @endif
                                             <a href="{{ route('alumno.avance_notas.show', [$alumno, $semestre]) }}"
                                                class="list-group-item list-group-item-action d-flex align-items-start mb-3">
                                                 <div class="flex-shrink-0">
@@ -151,10 +166,11 @@
                                         </div>
                                     @endif
                                 </div>
-                                <div class="col-12 col-sm-6 col-md-4">
+                                <div class="col-12 col-xl-4">
                                     <div class="list-group list-group-borderless">
 
                                         @if (user()->can('ver_reportes_generales', $alumno))
+                                            <h6 class="text-uppercase text-muted small mb-2">Generales e históricos</h6>
                                             <a href="{{ route('alumno.rci.show', [$alumno]) }}"
                                                class="list-group-item list-group-item-action d-flex align-items-start mb-3">
                                                 <div class="flex-shrink-0">
@@ -196,9 +212,10 @@
                                         @endif
                                     </div>
                                 </div>
-                                <div class="col-12 col-sm-6 col-md-4">
+                                <div class="col-12 col-xl-4">
 
                                     @if (user()->can('ver_reportes_academicos', $alumno))
+                                        <h6 class="text-uppercase text-muted small mb-2">Seguimiento académico</h6>
                                         <div class="list-group list-group-borderless">
                                             <a href="{{ route('alumno.reporteInasistencias', [$alumno, 'semestre' => $semestre]) }}"
                                                class="list-group-item list-group-item-action d-flex align-items-start mb-3">
@@ -255,29 +272,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-md-4">
-                    <div class="row g-3">
-                        <div class="col-10 offset-1 col-md-8 offset-md-2">
-                            <div class="card text-center mb-md-0">
-                                <div class="card-body">
-                                    <div class="h1 my-4"><i class="psi-idea-4 display-3 text-head text-opacity-20"></i></div>
-                                    <p class="h4">Perfil</p>
-                                    <p class="text-head fw-semibold">Estudiante</p>
-                                    <small class="d-block text-muted my-3">Datos generales, procesos y plataformas</small>
-                                    <a href="{{ route('alumno.show', $alumno) }}" class="btn btn-success mar-ver">Ir a perfil</a>
-                                </div>
+                <div class="col-12 row g-2">
+                    
+                    <div class="col-12 col-md-6">
+                        <div class="card text-center mb-md-0 h-100">
+                            <div class="card-body">
+                                <div class="h1 my-4"><i class="psi-idea-4 display-3 text-head text-opacity-20"></i></div>
+                                <p class="h4">Perfil</p>
+                                <p class="text-head fw-semibold">Estudiante</p>
+                                <small class="d-block text-muted my-3">Datos generales, procesos y plataformas</small>
+                                <a href="{{ route('alumno.show', $alumno) }}" class="btn btn-success mar-ver">Ir a perfil</a>
                             </div>
                         </div>
-                        <div class="col-10 offset-1 col-md-8 offset-md-2">
-                            <div class="card text-center mb-md-0">
-                                <div class="card-body">
-                                    <div class="h1 my-4"><i class="psi-pen-4 display-3 text-head text-opacity-20"></i></div>
-                                    <p class="h4">Editar datos</p>
-                                    <p class="text-head fw-semibold">Estudiante</p>
-                                    <small class="d-block text-muted my-3">Cambiar datos personales, de contacto, subir imágenes digitales de mi DNI y cambio de
-                                        contraseña</small>
-                                    <a href="{{ route('alumno.edit', $alumno) }}" class="btn btn-success mar-ver">Modificar datos</a>
-                                </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="card text-center mb-md-0 h-100">
+                            <div class="card-body">
+                                <div class="h1 my-4"><i class="psi-pen-4 display-3 text-head text-opacity-20"></i></div>
+                                <p class="h4">Editar datos</p>
+                                <p class="text-head fw-semibold">Estudiante</p>
+                                <small class="d-block text-muted my-3">Cambiar datos personales, de contacto, subir imágenes digitales de mi DNI y cambio de contraseña</small>
+                                <a href="{{ route('alumno.edit', $alumno) }}" class="btn btn-success mar-ver">Modificar datos</a>
                             </div>
                         </div>
                     </div>

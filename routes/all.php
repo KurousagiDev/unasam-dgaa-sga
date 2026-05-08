@@ -55,6 +55,9 @@ Route::group(['prefix' => 'asistencia'], function () {
   
   /** Procesos automaticos */
   Route::get('/api/procesos/sincronizar_egresados', 'Api\ProcesosAutomaticosController@sincronizarEgresados');
+  Route::get('/api/procesos/sincronizar_curriculas', 'Api\ProcesosAutomaticosController@sincronizarCurriculas');
+  Route::get('/api/procesos/sincronizar_facultades', 'Api\ProcesosAutomaticosController@sincronizarFacultades');
+  Route::get('/api/procesos/sincronizar_semestres', 'Api\ProcesosAutomaticosController@sincronizarSemestres');
 
   /** Horario Docente API Routes */
   Route::get('/api/horario/docente/{dni}/{semestre}', 'Api\HorarioDocenteController@horario');

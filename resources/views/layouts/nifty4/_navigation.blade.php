@@ -60,6 +60,9 @@
 
             <!-- Navigation Category -->
 
+            @if (guard() == 'docente')
+                @include('layouts.nifty3.navigation._docente')
+            @endif
             @if (guard() == 'admin')
                 @if (user()->getId() == '49')
                     <div class="mainnav__categoriy py-3">

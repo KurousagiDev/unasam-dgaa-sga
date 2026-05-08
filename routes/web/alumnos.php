@@ -43,6 +43,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
     Route::get('alumno/{alumno}/boleta_notas/{semestre}', 'Web\Alumno\ReportesController@boleta_notas')->name('alumno.boleta_notas.show');
     Route::get('alumno/{alumno}/consolidado_notas/{semestre}', 'Web\Alumno\ReportesController@consolidado_notas')->name('alumno.consolidado_notas.show');
     Route::get('alumno/{alumno}/analisis_academico/{semestre}', 'Web\Alumno\ReportesController@analisisAcademico')->name('alumno.analisis_academico.show');
+    Route::get('alumno/{alumno}/catedra_compartida', 'Web\Alumno\ReportesController@catedraCompartida')->name('alumno.catedra_compartida.show');
+    Route::get('alumno/{alumno}/catedra_compartida/pdf', 'Web\Alumno\ReportesController@catedraCompartidaPdf')->name('alumno.catedra_compartida.pdf');
     Route::get('alumno/{alumno}/plan_curricular', 'Web\Alumno\ReportesController@plan_curricular')->name('alumno.plan_curricular.index');
     Route::resource('alumno.silabo', 'Web\Alumno\SilabosController');
     Route::resource('alumno.horario', 'Alumno\HorarioController');
@@ -106,6 +108,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
   /**  Matrícula y Prematrícula */
     Route::get('alumno/{alumno}/matricula/eliminadas', 'Web\Alumno\MatriculaController@verEliminadas')->name('alumno.matricula.eliminadas');
     Route::get('alumno/{alumno}/matricula/crear', 'Web\Alumno\MatriculaController@create2');
+    // TEMPORAL_MATRICULA_ESPECIAL
+    Route::get('alumno/{alumno}/matricula_especial', 'Web\Alumno\MatriculaController@createEspecial')->name('alumno.matricula_especial.create');
     Route::resource('alumno.matricula', 'Web\Alumno\MatriculaController');
 
     Route::get('alumno/{alumno}/prematricula/crear', 'Web\Alumno\PreMatriculaController@create2');

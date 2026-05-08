@@ -46,6 +46,18 @@
                         <div class="row g-3">
                             @if (user()->administrador())
                                 <div class="col-12 col-sm-6">
+                                    <label for="ApellidoPaterno" class="form-label">Apellido paterno: <span class="text-danger">*</span></label>
+                                    <input class="form-control" id="ApellidoPaterno" name="ApellidoPaterno" value="{{ $alumno->ApellidoPaterno }}" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label for="ApellidoMaterno" class="form-label">Apellido materno: <span class="text-danger">*</span></label>
+                                    <input class="form-control" id="ApellidoMaterno" name="ApellidoMaterno" value="{{ $alumno->ApellidoMaterno }}" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label for="Nombre" class="form-label">Nombre: <span class="text-danger">*</span></label>
+                                    <input class="form-control" id="Nombre" name="Nombre" value="{{ $alumno->Nombre }}" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
                                     <label for="dni" class="form-label">DNI: <span class="text-danger">*</span></label>
                                     <input class="form-control" id="dni" name="Dni" value="{{ $alumno->Dni }}" minlength="8" maxlength="8" required>
                                     <div class="invalid-feedback">El DNI debe tener 8 carácteres.</div>

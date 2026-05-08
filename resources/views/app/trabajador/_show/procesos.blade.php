@@ -101,7 +101,7 @@
         @endif
         @unless (user()->esConsultas())
             {{-- Actividad semestral --}}
-            <a :href="'/trabajador/{{ $trabajador->Trabajador }}/actividad_semestral/create?semestre='+semestre"
+            <a href="{{ url('/trabajador/' . $trabajador->Trabajador . '/actividad_semestral/create') }}?semestre={{ urlencode($semestre) }}"
                class="list-group-item action-link" target="_blank">
                 <span class="action-link__icon icon-danger"><i class="pli-notepad"></i></span>
                 <span class="action-link__text">
@@ -124,12 +124,12 @@
         href="{{route('asistencia.trabajador.reporte.regularizar', $trabajador->Trabajador)}}"
         --}}
         {{-- @if (user()->administrador()) --}}
-        <a :href="'/asistencia/trabajador/{{ $trabajador->Trabajador }}/regularizar?semestre=' + semestre"
+        <a href="{{ url('/asistencia/trabajador/' . $trabajador->Trabajador . '/regularizar') }}?semestre={{ urlencode($semestre) }}"
            class="list-group-item action-link" target="_blank">
             <span class="action-link__icon icon-purple"><i class="pli-pen-5"></i></span>
             <span class="action-link__text">
                 <strong>Regularizar asistencia</strong>
-                <small>Ingresar asistencias de sesiones pasadas: @{{ semestre }}</small>
+                <small>Ingresar asistencias de sesiones pasadas: {{ $semestre }}</small>
             </span>
         </a>
         {{-- @endif --}}

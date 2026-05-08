@@ -122,6 +122,28 @@
                         </div>
                     </div>
                 @endif
+                {{-- TEMPORAL_MATRICULA_ESPECIAL: acceso directo desde ficha --}}
+                @if (
+                    user()->can('matricular', $alumno) &&
+                    (string) $alumno->Escuela === '37' &&
+                    (string) $alumno->Curricula === '01' &&
+                    \Illuminate\Support\Str::startsWith((string) $alumno->codigo, '251.37')
+                )
+                    <div class="col-12">
+                        <div class="card mb-3 border-info">
+                            <div class="card-body">
+                                <h2>Matrícula especial disponible</h2>
+                                <p>El alumno cumple las condiciones para el proceso temporal de matrícula especial.</p>
+                                <div class="d-flex flex-wrap justify-content-end">
+                                    <a href="{{ route('alumno.matricula_especial.create', [$alumno]) }}"
+                                       class="btn btn-sm btn-info" type="submit"><i
+                                           class="psi-right-4 icon-fw"></i> Ir a matrícula especial
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
                 @if (user()->can('prematricular', $alumno))
                     <div class="col-12 col-md-6">
                         <div class="card mb-3">
@@ -156,6 +178,7 @@
                         </div>
                     </div>
                 @endif
+               
             </div>
             @if ($cursos->count() > 0 && !config('settings.prematricula'))
                 <div class="row">

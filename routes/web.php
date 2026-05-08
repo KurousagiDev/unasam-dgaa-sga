@@ -129,6 +129,9 @@ Route::resource('semestres', 'Maestros\SemestreController');
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('test', 'TestController@test');
+    Route::get('test403', function () {
+        abort(401, 'Se están realizando tareas de mantenimiento. Por favor, intente nuevamente en unos minutos.');
+    });
     Route::get('test2', 'TestController@test2');
     Route::get('api/test', 'TestController@api');
 });

@@ -8,6 +8,7 @@ use App\Curricula;
 use App\CursoProgramado;
 use App\Escuela;
 use App\Formula;
+use App\HorarioAlt;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -15,6 +16,11 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Nota;
 use App\Models\Asistencia\Clases;
+use App\Models\Sga\CursoMultipleSemestre;
+use App\Models\Sga\CursoMultipleSemestreGrupoDocente;
+use App\Models\Sga\CursoMultipleSemestreSeccionDocente;
+use App\Models\Sga\CursoMultipleSemestreSeccion;
+use App\Models\Sga\Sesion;
 use App\Resolucion;
 use App\Rendimiento;
 use App\Semestre;
@@ -31,8 +37,34 @@ class ReportesController extends Controller
         $semestre = $this->inicializarSemestre($request);
         $semestre = Semestre::findOrFail($semestre);
 
+        $cursoIdsMatriculados = $this->obtenerCursoIdsMatriculados($alumno, $semestre->Semestre);
+        $tieneCursosMultiplesSemestre = $this->tieneCursosMultiplesEnSemestre($semestre->Semestre, $cursoIdsMatriculados);
         $this->authorizeForUser(user(), 'ver_reportes', $alumno);
-        return view('app.alumno.reportes.index', compact('alumno', 'semestre'));
+        return view('app.alumno.reportes.index', compact('alumno', 'semestre', 'tieneCursosMultiplesSemestre'));
+    }
+
+    public function catedraCompartida(Alumno $alumno, Request $request)
+    {
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
+
+        $semestre = $this->inicializarSemestre($request);
+        $semestre = Semestre::findOrFail($semestre);
+        $data = $this->armarDataCatedraCompartidaAlumno($alumno, $semestre->Semestre);
+
+        return view('app.alumno.reportes.catedra_compartida.show', compact('alumno', 'semestre') + $data);
+    }
+
+    public function catedraCompartidaPdf(Alumno $alumno, Request $request)
+    {
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
+
+        $semestre = $this->inicializarSemestre($request);
+        $semestre = Semestre::findOrFail($semestre);
+        $data = $this->armarDataCatedraCompartidaAlumno($alumno, $semestre->Semestre);
+
+        return PDF::loadView('app.alumno.reportes.catedra_compartida.print', compact('alumno', 'semestre') + $data)
+            ->setPaper('B4', 'portrait')
+            ->stream('Horario catedra compartida - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
     }
 
 
@@ -525,5 +557,304 @@ class ReportesController extends Controller
             $curso->sustitutorio = Aplazado::where('alumno', $curso->Alumno)->where('curso_programado_id', $curso->CursoProgramado)->first();
         }
         return $cursos_matriculados;
+    }
+
+    private function armarDataCatedraCompartidaAlumno(Alumno $alumno, $semestre)
+    {
+        $rendimientosMatriculados = Rendimiento::where('Rendimiento.Alumno', $alumno->getId())
+            ->join('Curso', function ($join) {
+                $join->on('Curso.Escuela', '=', 'Rendimiento.Escuela');
+                $join->on('Curso.Curricula', '=', 'Rendimiento.Curricula');
+                $join->on('Curso.Curso', '=', 'Rendimiento.Curso');
+            })
+            ->where('Rendimiento.Semestre', $semestre)
+            ->where('Rendimiento.TipoAprobado', 'M')
+            ->select([
+                'Curso.id as curso_id',
+                'Rendimiento.Seccion as seccion_codigo',
+                'Rendimiento.Grupo as grupo_codigo',
+            ])
+            ->get();
+
+        $cursoIdsMatriculados = $rendimientosMatriculados->pluck('curso_id')->map(function ($id) {
+            return (int) $id;
+        })->unique()->values()->all();
+
+        $cmsPorCurso = collect();
+        if (!empty($cursoIdsMatriculados)) {
+            $cmsPorCurso = CursoMultipleSemestre::where('semestre_id', $semestre)
+                ->whereIn('curso_id', $cursoIdsMatriculados)
+                ->with([
+                    'curso',
+                    'secciones' => function ($q) {
+                        $q->orderBy('codigo');
+                    },
+                    'secciones.seccionDocentes.docente',
+                    'secciones.grupos' => function ($q) {
+                        $q->orderBy('codigo');
+                    },
+                    'secciones.grupos.grupoDocentes.docente',
+                ])
+                ->get();
+        }
+
+        $seccionDocenteIds = [];
+        $grupoDocenteIds = [];
+        $metaSeccionDocente = [];
+        $metaGrupoDocente = [];
+        $resumenCursosMap = [];
+        foreach ($rendimientosMatriculados as $r) {
+            $cms = $cmsPorCurso->where('curso_id', (int) $r->curso_id)->first();
+            if (!$cms) {
+                continue;
+            }
+            $cursoObj = $cms->curso;
+            $cursoCodigo = $cursoObj ? (isset($cursoObj->Curso) ? $cursoObj->Curso : '—') : '—';
+            $cursoNombre = $cursoObj ? (isset($cursoObj->Nombre) ? $cursoObj->Nombre : '—') : '—';
+            $seccion = $cms->secciones->first(function ($index, $s) use ($r) {
+                return (string) $s->codigo === (string) $r->seccion_codigo;
+            });
+            if (!$seccion) {
+                continue;
+            }
+            $docentesTeoria = [];
+            foreach ($seccion->seccionDocentes as $sd) {
+                $seccionDocenteIds[] = (int) $sd->id;
+                $d = $sd->docente;
+                $docenteNombre = $d
+                    ? (isset($d->NombreCompleto) ? $d->NombreCompleto : (isset($d->Nombre) ? $d->Nombre : '—'))
+                    : '—';
+                $docentesTeoria[] = $docenteNombre . ' (' . ((bool) $sd->es_principal ? 'Coordinador' : 'Asistente') . ')';
+                $metaSeccionDocente[(int) $sd->id] = [
+                    'curso_codigo' => $cursoCodigo,
+                    'curso_nombre' => $cursoNombre,
+                    'docente' => $docenteNombre,
+                    'tipo' => 'T',
+                ];
+            }
+            $keyTeoria = implode('|', [
+                $cursoCodigo,
+                (string) $seccion->codigo,
+                '—',
+                'T',
+            ]);
+            if (!isset($resumenCursosMap[$keyTeoria])) {
+                $resumenCursosMap[$keyTeoria] = [
+                    'curso_codigo' => $cursoCodigo,
+                    'curso_nombre' => $cursoNombre,
+                    'ciclo' => $cursoObj ? (isset($cursoObj->Ciclo) ? $cursoObj->Ciclo : '—') : '—',
+                    'tipo' => 'Teoría',
+                    'seccion' => $seccion->codigo,
+                    'grupo' => '—',
+                    'docentes' => $docentesTeoria,
+                ];
+            }
+
+            $grupoCodigo = trim((string) (isset($r->grupo_codigo) ? $r->grupo_codigo : ''));
+            $docentesGrupo = [];
+            if ($grupoCodigo !== '') {
+                $grupo = $seccion->grupos->first(function ($index, $g) use ($grupoCodigo) {
+                    return (string) $g->codigo === (string) $grupoCodigo;
+                });
+                if (!$grupo) {
+                    continue;
+                }
+                foreach ($grupo->grupoDocentes as $gd) {
+                    $grupoDocenteIds[] = (int) $gd->id;
+                    $d = $gd->docente;
+                    $docenteNombre = $d
+                        ? (isset($d->NombreCompleto) ? $d->NombreCompleto : (isset($d->Nombre) ? $d->Nombre : '—'))
+                        : '—';
+                    $docentesGrupo[] = $docenteNombre;
+                    $metaGrupoDocente[(int) $gd->id] = [
+                        'curso_codigo' => $cursoCodigo,
+                        'curso_nombre' => $cursoNombre,
+                        'docente' => $docenteNombre,
+                        'tipo' => 'P',
+                    ];
+                }
+                $keyPractica = implode('|', [
+                    $cursoCodigo,
+                    (string) $seccion->codigo,
+                    (string) $grupo->codigo,
+                    'P',
+                ]);
+                if (!isset($resumenCursosMap[$keyPractica])) {
+                    $resumenCursosMap[$keyPractica] = [
+                        'curso_codigo' => $cursoCodigo,
+                        'curso_nombre' => $cursoNombre,
+                        'ciclo' => $cursoObj ? (isset($cursoObj->Ciclo) ? $cursoObj->Ciclo : '—') : '—',
+                        'tipo' => 'Práctica',
+                        'seccion' => $seccion->codigo,
+                        'grupo' => $grupo->codigo,
+                        'docentes' => $docentesGrupo,
+                    ];
+                }
+            }
+        }
+        $seccionDocenteIds = array_values(array_unique($seccionDocenteIds));
+        $grupoDocenteIds = array_values(array_unique($grupoDocenteIds));
+
+        $resumenCursos = collect(array_values($resumenCursosMap))
+            ->sortBy(function ($item) {
+                return str_pad((string) $item['ciclo'], 4, '0', STR_PAD_LEFT)
+                    . '-' . $item['curso_codigo']
+                    . '-' . ($item['tipo'] === 'Teoría' ? '0' : '1')
+                    . '-' . str_pad((string) $item['seccion'], 4, '0', STR_PAD_LEFT)
+                    . '-' . str_pad((string) ($item['grupo'] === '—' ? 0 : $item['grupo']), 4, '0', STR_PAD_LEFT);
+            })
+            ->values()
+            ->all();
+
+        $sesiones = collect();
+        if (!empty($seccionDocenteIds) || !empty($grupoDocenteIds)) {
+            $sesiones = Sesion::query()
+                ->where(function ($q) use ($seccionDocenteIds, $grupoDocenteIds) {
+                    if (!empty($seccionDocenteIds)) {
+                        $q->orWhere(function ($q2) use ($seccionDocenteIds) {
+                            $q2->where('fuente_type', CursoMultipleSemestreSeccionDocente::class)
+                                ->whereIn('fuente_id', $seccionDocenteIds);
+                        });
+                    }
+                    if (!empty($grupoDocenteIds)) {
+                        $q->orWhere(function ($q2) use ($grupoDocenteIds) {
+                            $q2->where('fuente_type', CursoMultipleSemestreGrupoDocente::class)
+                                ->whereIn('fuente_id', $grupoDocenteIds);
+                        });
+                    }
+                })
+                ->orderBy('semana')
+                ->orderBy('inicio')
+                ->get();
+        }
+
+        $diasNombres = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+        $coloresPaleta = ['#d4edda', '#cce5ff', '#fff3cd', '#f8d7da', '#e2d5f1', '#d1ecf1', '#fce8d5'];
+        $cursoColores = [];
+        $cursoCodigos = [];
+        foreach ($metaSeccionDocente as $meta) {
+            if (!in_array($meta['curso_codigo'], $cursoCodigos)) {
+                $cursoCodigos[] = $meta['curso_codigo'];
+            }
+        }
+        foreach ($metaGrupoDocente as $meta) {
+            if (!in_array($meta['curso_codigo'], $cursoCodigos)) {
+                $cursoCodigos[] = $meta['curso_codigo'];
+            }
+        }
+        foreach ($cursoCodigos as $idx => $codigo) {
+            $cursoColores[$codigo] = isset($coloresPaleta[$idx]) ? $coloresPaleta[$idx] : $coloresPaleta[$idx % count($coloresPaleta)];
+        }
+        $bloquesHorario = HorarioAlt::query()
+            ->select('Horario as id', 'HoraIni as hora_inicio', 'HoraFin as hora_fin')
+            ->where('Dia', 'LU')
+            ->where('programable', 1)
+            ->orderBy('HoraIni')
+            ->get();
+        $bloquesHorario = $bloquesHorario->map(function ($h) {
+            $ini = \Carbon\Carbon::parse($h->hora_inicio);
+            $fin = \Carbon\Carbon::parse($h->hora_fin);
+            return [
+                'id' => (int) $h->id,
+                'inicio_min' => ((int) $ini->format('G') * 60) + (int) $ini->format('i'),
+                'fin_min' => ((int) $fin->format('G') * 60) + (int) $fin->format('i'),
+                'rango' => $ini->format('H:i') . ' - ' . $fin->format('H:i'),
+            ];
+        })->values()->all();
+
+        $horariosPorSemana = [];
+        foreach ($sesiones as $s) {
+            $inicio = \Carbon\Carbon::parse($s->inicio);
+            $fin = \Carbon\Carbon::parse($s->fin);
+            $dia = (int) $inicio->dayOfWeek - 1;
+            if ($dia < 0) {
+                $dia = 6;
+            }
+            if ($dia > 5) {
+                continue;
+            }
+            $inicioMin = ((int) $inicio->format('G') * 60) + (int) $inicio->format('i');
+            $finMin = ((int) $fin->format('G') * 60) + (int) $fin->format('i');
+            $meta = null;
+            if ($s->fuente_type === CursoMultipleSemestreSeccionDocente::class) {
+                $meta = isset($metaSeccionDocente[(int) $s->fuente_id]) ? $metaSeccionDocente[(int) $s->fuente_id] : null;
+            } elseif ($s->fuente_type === CursoMultipleSemestreGrupoDocente::class) {
+                $meta = isset($metaGrupoDocente[(int) $s->fuente_id]) ? $metaGrupoDocente[(int) $s->fuente_id] : null;
+            }
+            $cursoCodigo = $meta ? $meta['curso_codigo'] : '—';
+            $cursoNombre = $meta ? $meta['curso_nombre'] : '—';
+            $docenteNombre = $meta ? $meta['docente'] : '—';
+            $tipo = $meta ? $meta['tipo'] : ($s->fuente_type === CursoMultipleSemestreSeccionDocente::class ? 'T' : 'P');
+            $color = isset($cursoColores[$cursoCodigo]) ? $cursoColores[$cursoCodigo] : '#f8f9fa';
+            foreach ($bloquesHorario as $bloque) {
+                if ($bloque['inicio_min'] >= $inicioMin && $bloque['fin_min'] <= $finMin) {
+                    $horariosPorSemana[(int) $s->semana][] = [
+                        'dia' => $dia,
+                        'bloque_id' => $bloque['id'],
+                        'rango' => $bloque['rango'],
+                        'curso_codigo' => $cursoCodigo,
+                        'curso_nombre' => $cursoNombre,
+                        'docente' => $docenteNombre,
+                        'ambiente' => $s->ambiente ?: '—',
+                        'tipo' => $tipo,
+                        'color' => $color,
+                    ];
+                }
+            }
+        }
+        $semanasHorario = collect(array_keys($horariosPorSemana))->sort()->values()->all();
+        foreach ($horariosPorSemana as $semana => $items) {
+            usort($items, function ($a, $b) {
+                if ($a['bloque_id'] === $b['bloque_id']) {
+                    if ($a['dia'] == $b['dia']) {
+                        return 0;
+                    }
+                    return ($a['dia'] < $b['dia']) ? -1 : 1;
+                }
+                if ($a['bloque_id'] == $b['bloque_id']) {
+                    return 0;
+                }
+                return ($a['bloque_id'] < $b['bloque_id']) ? -1 : 1;
+            });
+            $horariosPorSemana[$semana] = $items;
+        }
+
+        return [
+            'resumenCursos' => $resumenCursos,
+            'semanasHorario' => $semanasHorario,
+            'diasNombres' => $diasNombres,
+            'bloquesHorario' => $bloquesHorario,
+            'horariosPorSemana' => $horariosPorSemana,
+            'cursoColores' => $cursoColores,
+        ];
+    }
+
+    private function obtenerCursoIdsMatriculados(Alumno $alumno, $semestre)
+    {
+        return Rendimiento::where('Rendimiento.Alumno', $alumno->getId())
+            ->join('Curso', function ($join) {
+                $join->on('Curso.Escuela', '=', 'Rendimiento.Escuela');
+                $join->on('Curso.Curricula', '=', 'Rendimiento.Curricula');
+                $join->on('Curso.Curso', '=', 'Rendimiento.Curso');
+            })
+            ->where('Rendimiento.Semestre', $semestre)
+            ->where('Rendimiento.TipoAprobado', 'M')
+            ->distinct()
+            ->pluck('Curso.id')
+            ->map(function ($id) {
+                return (int) $id;
+            })
+            ->values()
+            ->all();
+    }
+
+    private function tieneCursosMultiplesEnSemestre($semestre, array $cursoIdsMatriculados)
+    {
+        return !empty($cursoIdsMatriculados) && CursoMultipleSemestreSeccion::query()
+            ->whereHas('cursoMultipleSemestre', function ($q) use ($semestre, $cursoIdsMatriculados) {
+                $q->where('semestre_id', $semestre)
+                    ->whereIn('curso_id', $cursoIdsMatriculados);
+            })
+            ->exists();
     }
 }

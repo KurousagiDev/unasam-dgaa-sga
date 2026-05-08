@@ -246,7 +246,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => ($request->has('motivo') ? $request->get('motivo') : 'Matrícula 2021-1.') . ' - ' . $extra,
+            'Observaciones' => ($request->has('motivo') ? $request->get('motivo') : 'Matrícula 2026-1.') . ' - ' . $extra,
             /*   TODO
             Este es el caso normal
             'modificable' => guard()=='admin'?false:true,*/

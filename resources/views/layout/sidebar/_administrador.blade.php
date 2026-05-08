@@ -84,7 +84,6 @@
     </a>
     <ul class="collapse">
         @include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]), 'text' => 'Solicitud de cursos'])
-
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher','text' => 'Validación de váuchers'])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/validacion_matricula', 'text' => 'Validación de matrícula'])
 
@@ -127,6 +126,14 @@
         </a>
     </ul>
 </li>
+@if(user()->administrador() && user()->id === 49)
+    @include('layout.sidebar._sidebar_item', [
+        'id' => 'escuela_alternativas_horarios_index',
+        'url' => route('escuela.alternativas_horarios.index', [user()->escuelas->first()]),
+        'text' => 'Alternativas de horarios disponibles de cursos',
+        'is_title' => true
+    ])
+@endif
 <li>
     <a href="#">
         <i class="ti-bookmark-alt"></i>

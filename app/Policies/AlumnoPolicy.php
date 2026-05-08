@@ -99,7 +99,16 @@ class AlumnoPolicy
         if (is_null($semestre)) {
             $semestre = config('settings.semestre');
         }
-        if(user()->getId() == 178){
+        // TEMPORAL_MATRICULA_ESPECIAL: bypass temporal para alumnos objetivo.
+        if (
+            (string) $alumno->Escuela === '37' &&
+            (string) $alumno->Curricula === '01' &&
+            \Illuminate\Support\Str::startsWith((string) $alumno->alumno, '251.') &&
+            (string) $semestre === (string) config('settings.semestre')
+        ) {
+            if (guard() == 'alumno') {
+                return $usuario->id == $alumno->id;
+            }
             return true;
         }
         if ($usuario->esConsultas()) {
@@ -128,9 +137,6 @@ class AlumnoPolicy
             return false;
         }
         return $usuario->id == $alumno->id && (config('settings.matricula') && !config('settings.matricula_extemporanea')) && $permitido;
-        // abort(403, 'Es de otro semestre');
-        // abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-        // abort(403, encode($estado?$estado->detalle_estado->descripcion:'Sin estado'));
     }
 
 
@@ -139,11 +145,6 @@ class AlumnoPolicy
     {
         if (is_null($semestre)) {
             $semestre = config('settings.semestre');
-        }
-
-        // TODO - Eliminar y verificar que solo sean directores y coordinadores
-        if(user()->getId() == 178){
-            return true;
         }
         if ($usuario->esConsultas()) {
             return false;

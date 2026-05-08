@@ -139,12 +139,15 @@ class TrabajadorController extends Controller
                 return redirect()->route('trabajador.confirmar.correo', $trabajador)->withError('No tiene acceso a este sistema');
             }
         }
+        $semestres = $this->listarSemestres();
+        $semestre = $request->get('semestre') ?: $this->inicializarSemestre($request);
+
         $cursos = collect(DB::connection('sqlsrv')->select(
             'spIT_CAReporteCarga ?,?,?,?,?,?',
             array(
                 '01',
                 $trabajador->DepartamentoAcademico,
-                config('settings')->semestre,
+                $semestre,
                 'C',
                 $trabajador->Trabajador,
                 'N'
@@ -152,11 +155,10 @@ class TrabajadorController extends Controller
         ))->groupBy('curso');
 
         $cursos = $this->asignarColores($cursos);
-        $semestre = $this->inicializarSemestre($request);
 
         $actividad_semestre = collect([]);
 
-        if ($trabajador->actividad_semestral(config('settings')->semestre)->first()) {
+        if ($trabajador->actividad_semestral($semestre)->first()) {
             $actividad_semestre = $trabajador->actividad_semestral($semestre)->first()->contenido;
             $actividad_semestre = collect(json_decode($actividad_semestre));
 
@@ -196,8 +198,27 @@ class TrabajadorController extends Controller
 
         $inscrito = $trabajador->inscripcion ? 1 : 0;
         $inscritos = Inscripcion::count();
-        
-        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre', 'titulos', 'inscrito', 'inscritos'));
+
+        $tieneCursosMultiples = DB::connection('sqlsrv')
+            ->table('sga.cursos_multiples_semestre_seccion_docentes as sd')
+            ->join('sga.cursos_multiples_semestre_secciones as sec', 'sec.id', '=', 'sd.cursos_multiples_semestre_seccion_id')
+            ->join('sga.cursos_multiples_semestre as cms', 'cms.id', '=', 'sec.cursos_multiples_semestre_id')
+            ->where('sd.docente_id', $trabajador->id)
+            ->where('cms.semestre_id', $semestre)
+            ->exists();
+
+        if (!$tieneCursosMultiples) {
+            $tieneCursosMultiples = DB::connection('sqlsrv')
+                ->table('sga.cursos_multiples_semestre_grupo_docentes as gd')
+                ->join('sga.cursos_multiples_semestre_grupos as grp', 'grp.id', '=', 'gd.cursos_multiples_semestre_grupo_id')
+                ->join('sga.cursos_multiples_semestre_secciones as sec', 'sec.id', '=', 'grp.cursos_multiples_semestre_seccion_id')
+                ->join('sga.cursos_multiples_semestre as cms', 'cms.id', '=', 'sec.cursos_multiples_semestre_id')
+                ->where('gd.docente_id', $trabajador->id)
+                ->where('cms.semestre_id', $semestre)
+                ->exists();
+        }
+
+        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre', 'titulos', 'inscrito', 'inscritos', 'semestre', 'semestres', 'tieneCursosMultiples'));
     }
 
     /**

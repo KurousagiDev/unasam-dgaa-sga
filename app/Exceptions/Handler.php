@@ -38,8 +38,8 @@ class Handler extends ExceptionHandler
            // Log::error($e->getMessage());  // Log the message
            // Log::error($e->getTraceAsString());  // Log the stack trace
     
-           if (user()->administrador()) {
-            dd($e);
+           if (user() && user()->administrador()) {
+                config(['app.debug' => true]);
            }
           
             // Call parent report method

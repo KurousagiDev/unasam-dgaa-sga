@@ -79,7 +79,7 @@ class MatriculaController extends Controller
 
         $semestre = $this->inicializarSemestre($request);
         $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
-
+        
 
         DB::connection('sqlsrv')->select(
             'EXEC sga.usako_alumno_convalidacion_cambio_curricula ?, ?',
@@ -90,9 +90,32 @@ class MatriculaController extends Controller
         $resumen_academico = $alumno->getCondicionAcademica($semestre);
         $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
         $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
-        
+
         return view(
             'app.alumno.matricula.create',
+            compact('semestre', 'alumno', 'estado_alumno', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo')
+        );
+    }
+
+    public function createEspecial(Alumno $alumno, Request $request)
+    {
+        // TEMPORAL_MATRICULA_ESPECIAL: acceso dedicado a vista temporal.
+        $semestre = $this->inicializarSemestre($request);
+        $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
+
+        if (!((string) $alumno->Escuela === '37'
+            && (string) $alumno->Curricula === '01'
+            && (string) $semestre === (string) config('settings.semestre'))) {
+            abort(403, 'Alumno no elegible para matrícula especial');
+        }
+
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        $resumen_academico = $alumno->getCondicionAcademica($semestre);
+        $ciclos_consecutivos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre]));
+        $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
+
+        return view(
+            'app.alumno.matricula.create_especial',
             compact('semestre', 'alumno', 'estado_alumno', 'resumen_academico', 'ciclos_consecutivos', 'ciclo_maximo')
         );
     }

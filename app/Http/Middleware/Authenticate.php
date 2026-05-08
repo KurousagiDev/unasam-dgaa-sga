@@ -37,7 +37,7 @@ class Authenticate
         }
 
         if ($this->notAnAllowedUser(user())){
-            abort(500);
+            abort(401, 'Se están realizando tareas de mantenimiento. Por favor, intente nuevamente en unos minutos.');
         }
         
         return $next($request);

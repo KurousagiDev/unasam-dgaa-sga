@@ -242,6 +242,16 @@ class AlumnoController extends Controller
             ]);
         }
         if (user()->administrador()) {
+            $this->validate($request, [
+                'ApellidoPaterno' => 'required',
+                'ApellidoMaterno' => 'required',
+                'Nombre' => 'required',
+                'Dni' => 'required|digits:8',
+            ]);
+
+            $alumno->ApellidoPaterno = decode($request->get('ApellidoPaterno'));
+            $alumno->ApellidoMaterno = decode($request->get('ApellidoMaterno'));
+            $alumno->Nombre = decode($request->get('Nombre'));
             $alumno->Dni = $request->get('Dni');
         }
 
@@ -254,6 +264,7 @@ class AlumnoController extends Controller
         $alumno->FechaNacimiento = $request->get('FechaNacimiento');
         $alumno->PaginaWeb = $request->get('PaginaWeb');
         $alumno->Ubigeo = $request->get('Ubigeo');
+        $alumno->NombreCompleto = trim($alumno->ApellidoPaterno . ' ' . $alumno->ApellidoMaterno . ' ' . $alumno->Nombre);
 
         $alumno->save();
 

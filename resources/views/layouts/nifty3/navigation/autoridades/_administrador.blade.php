@@ -65,7 +65,6 @@
             </a>
             <ul class="mininav-content nav collapse">
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]), 'text' => 'Solicitud de cursos'])
-
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher','text' => 'Validación de váuchers'])
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/validacion_matricula','text' => 'Validación de matrícula'])
         
@@ -133,6 +132,13 @@
                 @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'biblioteca_libros_todos', 'url' => route('biblioteca.libros.todos'), 'text' => 'Materiales por escuela'])
             </ul>
         </li>
+       @if(user()->administrador() && user()->id === 49)
+            @include('layouts.nifty3.navigation._sidebar_item', [
+                'id' => 'escuela_alternativas_horarios_index',
+                'url' => route('escuela.alternativas_horarios.index', [user()->escuelas->first()]),
+                'text' => 'Alternativas de horarios disponibles de cursos'
+            ])
+       @endif
     </ul>
 </div>
 
