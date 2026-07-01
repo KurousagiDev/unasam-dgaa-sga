@@ -20,6 +20,14 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class TestController extends Controller
 {
+
+
+    public function testBarranca()
+    {
+        $cursos = DB::connection('barranca')->select('SELECT TOP 100 * FROM Curso');
+        dd($cursos);
+    }
+
     public function test()
     {
         /*$cursos_programados = CursoProgramado::where('Semestre', config('settings')->semestre)->distinct()->pluck('TrabajadorTeoria');

@@ -79,7 +79,7 @@ class MatriculaController extends Controller
 
         $semestre = $this->inicializarSemestre($request);
         $this->authorizeForUser(user(), 'matricular', [$alumno, $semestre]);
-        
+
 
         DB::connection('sqlsrv')->select(
             'EXEC sga.usako_alumno_convalidacion_cambio_curricula ?, ?',
@@ -167,7 +167,7 @@ class MatriculaController extends Controller
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
         $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->first();
         $validacion = $alumno->matriculas()->where('semestre', $semestre->Semestre)->first();
-      
+
         if (!$validacion) {
             return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
         }
@@ -179,8 +179,8 @@ class MatriculaController extends Controller
             return response()->file($archivo);
             if (Storage::exists($archivo))
                 return response()->file($archivo);
-                else
-            return 'Necesita revalidar esta ficha de matrícula';
+            else
+                return 'Necesita revalidar esta ficha de matrícula';
             //  return redirect('/constancias/verificar/' . $validacion->uuid);
         }
         return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
@@ -248,10 +248,20 @@ class MatriculaController extends Controller
     public function edit(Alumno $alumno, $semestre)
     {
         $this->authorizeForUser(user(), 'puede_realizar_retiro_materias', [$alumno->escuela, $semestre]);
-
         $semestre = Semestre::findOrFail($semestre);
 
-        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show_con_convalidacion_desaprobados ?, ?', [$alumno->codigo, $semestre->Semestre]);
+
+        DB::connection('sqlsrv')->update('EXEC sga.kw_procesos_actualiza_veces_matriculadas_alumno ?, ?', [
+            $semestre->Semestre,
+            $alumno->codigo,
+        ]);
+        $en_riesgo_academico = config('settings.retiro_materias_riesgo');
+
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show_con_convalidacion_desaprobados ?, ?, ?', [
+            $alumno->codigo,
+            $semestre->Semestre,
+            $en_riesgo_academico ? '1' : '0'
+        ]);
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
 
         $retiros = $alumno->retiros_materia()->get();
@@ -303,7 +313,7 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-            if(config('settings.matriculas_eliminables_sin_restriccion')){
+            if (config('settings.matriculas_eliminables_sin_restriccion')) {
                 $dato_rendimiento->eliminable = true;
             }
 
@@ -326,9 +336,7 @@ class MatriculaController extends Controller
         $rendimiento->delete();
     }
 
-    private function checkIfMatriculaHabilitada($alumno)
-    {
-    }
+    private function checkIfMatriculaHabilitada($alumno) {}
 
     /**
      * @param Alumno $alumno

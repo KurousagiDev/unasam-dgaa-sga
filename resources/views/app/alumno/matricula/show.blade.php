@@ -84,7 +84,7 @@
                                 <td class="text-center">{{ $curso->seccion }} - {{ $curso->grupo }}</td>
                                 <td class="text-center">{{ $curso->ciclo->romano }}</td>
                                 <td class="text-center">{{ $curso->numero_creditos }}</td>
-                                <td class="text-center">{{ $curso->veces }}</td>
+                                <td class="text-center">{{ $curso->vez }}</td>
                                 <td class="text-right">{{ number_format($curso->costo_creditos, 2) }}</td>
                             </tr>
                         @endforeach

@@ -68,6 +68,14 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
     Route::get('alumno/{alumno}/convalidar/prevision', 'Web\Alumno\ConvalidacionController@prevision')->name('alumno.convalidar.prevision');
     Route::post('alumno/{alumno}/convalidar/cambiar-curricula', 'Web\Alumno\ConvalidacionController@cambiarCurricula')->name('alumno.convalidar.cambiar_curricula');
     Route::post('alumno/{alumno}/convalidar/ejecutar', 'Web\Alumno\ConvalidacionController@ejecutar')->name('alumno.convalidar.ejecutar');
+
+    /** Transferencia Barranca */
+    Route::get('alumno/transferencia-barranca/buscar', 'Web\Alumno\TransferenciaBarrancaController@buscar')->name('alumno.transferencia_barranca.buscar');
+    Route::get('alumno/transferencia-barranca/buscar/prevision', 'Web\Alumno\TransferenciaBarrancaController@previsionBusqueda')->name('alumno.transferencia_barranca.buscar.prevision');
+    Route::post('alumno/transferencia-barranca/buscar/ejecutar', 'Web\Alumno\TransferenciaBarrancaController@ejecutarBusqueda')->name('alumno.transferencia_barranca.buscar.ejecutar');
+    Route::get('alumno/{alumno}/transferencia-barranca', 'Web\Alumno\TransferenciaBarrancaController@create')->name('alumno.transferencia_barranca.create');
+    Route::get('alumno/{alumno}/transferencia-barranca/prevision', 'Web\Alumno\TransferenciaBarrancaController@prevision')->name('alumno.transferencia_barranca.prevision');
+    Route::post('alumno/{alumno}/transferencia-barranca/ejecutar', 'Web\Alumno\TransferenciaBarrancaController@ejecutar')->name('alumno.transferencia_barranca.ejecutar');
   
 
     Route::resource('alumno.asistencias', 'Web\Alumno\AsistenciasController');

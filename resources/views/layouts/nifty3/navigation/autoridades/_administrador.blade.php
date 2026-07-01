@@ -133,11 +133,24 @@
             </ul>
         </li>
        @if(user()->administrador() && user()->id === 49)
-            @include('layouts.nifty3.navigation._sidebar_item', [
-                'id' => 'escuela_alternativas_horarios_index',
-                'url' => route('escuela.alternativas_horarios.index', [user()->escuelas->first()]),
-                'text' => 'Alternativas de horarios disponibles de cursos'
-            ])
+            <li class="nav-item has-sub">
+                <a href="#" class="mininav-toggle nav-link collapsed">
+                    <i class="pli-gear fs-5 me-2"></i>
+                    <span class="nav-label ms-1">Administración general</span>
+                </a>
+                <ul class="mininav-content nav collapse">
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'escuela_alternativas_horarios_index',
+                        'url' => route('escuela.alternativas_horarios.index', [user()->escuelas->first()]),
+                        'text' => 'Alternativas de horarios disponibles de cursos'
+                    ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'alumno_transferencia_barranca_buscar',
+                        'url' => route('alumno.transferencia_barranca.buscar'),
+                        'text' => 'Transferencia de Barranca'
+                    ])
+                </ul>
+            </li>
        @endif
     </ul>
 </div>

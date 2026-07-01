@@ -127,12 +127,27 @@
     </ul>
 </li>
 @if(user()->administrador() && user()->id === 49)
-    @include('layout.sidebar._sidebar_item', [
-        'id' => 'escuela_alternativas_horarios_index',
-        'url' => route('escuela.alternativas_horarios.index', [user()->escuelas->first()]),
-        'text' => 'Alternativas de horarios disponibles de cursos',
-        'is_title' => true
-    ])
+    <li>
+        <a href="#">
+            <i class="ti-settings"></i>
+            <span class="menu-title">Administración general</span>
+            <i class="arrow"></i>
+        </a>
+        <ul class="collapse">
+            @include('layout.sidebar._sidebar_item', [
+                'id' => 'escuela_alternativas_horarios_index',
+                'url' => route('escuela.alternativas_horarios.index', [user()->escuelas->first()]),
+                'text' => 'Alternativas de horarios disponibles de cursos',
+                'is_title' => false
+            ])
+            @include('layout.sidebar._sidebar_item', [
+                'id' => 'alumno_transferencia_barranca_buscar',
+                'url' => route('alumno.transferencia_barranca.buscar'),
+                'text' => 'Transferencia de Barranca',
+                'is_title' => false
+            ])
+        </ul>
+    </li>
 @endif
 <li>
     <a href="#">

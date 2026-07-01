@@ -34,7 +34,10 @@ Route::group(['prefix' => 'api', 'as' => 'api.', 'middleware' => ['api_all']], f
    Route::get('dbu/matriculados/{semestre}/dni/{dni}', 'Especificos\DbuController@datosMatriculado')->name('dbu.datosMatriculado');
 
    Route::get('biblioteca/general', 'Especificos\BibliotecaController@todo')->name('biblioteca.todo');
+   Route::get('biblioteca/docente/{dni}', 'Especificos\BibliotecaController@docente')->name('biblioteca.docente');
+   Route::get('biblioteca/docentesTodo/{departamento}', 'Especificos\BibliotecaController@docentesTodo')->name('biblioteca.docentesTodo');
    Route::get('biblioteca/matriculados/{dni}', 'Especificos\BibliotecaController@matriculado')->name('biblioteca.matriculado');
+   Route::get('biblioteca/matriculadosTodo/{semestre}', 'Especificos\BibliotecaController@matriculadosTodo')->name('biblioteca.matriculadosTodo');
    Route::get('biblioteca/escuelas/{escuela}', 'Especificos\BibliotecaController@escuela')->name('biblioteca.escuela');
    Route::get('biblioteca/facultades/{facultad}', 'Especificos\BibliotecaController@facultad')->name('biblioteca.facultad');
 

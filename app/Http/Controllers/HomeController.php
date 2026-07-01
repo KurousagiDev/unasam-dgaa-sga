@@ -66,44 +66,16 @@ class HomeController extends Controller
         }
 
         if (guard() == 'alumno') {
-        /*    if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 61)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 62)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }  
-            
-
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 55)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 56)->get()->isEmpty()) {
-                return redirect(route('encuesta2.index'));
-            }
-
-            $opinion = OpinionSgaAlumno::where('alumno_id', user()->getId())->first();
-            if (!$opinion) {
-                return redirect(route('evaluaciones.opinionsga.alumnos.create'));
-            }
-            
-            if (user()->rendimientos(config('settings.semestre'))->count() > 0) {
-                if (user()->fichas->where('semestre', config('settings.semestre'))->count() == 0){
-                    return redirect(route('alumno.ficha.create', user()));
-                }
-            }
-*/
             return redirect(route('alumno.show', user()->getId()));
         }
 
         if (guard() == 'docente') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 55)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 56)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
-           /*  if (config('settings')->pedir_ficha) {
-                if (Docente::where('trabajador', user()->Trabajador)->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
-                    return redirect(route('trabajador.docente.create', user()->Trabajador));
-                }
-            }
-           if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 51)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }*/
             return redirect(route('trabajador.show', user()));
         }
 

@@ -258,12 +258,12 @@ class TrabajadorController extends Controller
         if ($request->has('password')) {
 
             $this->validate($request, [
-                'password' => 'confirmed|required',
+                'password' => 'confirmed|required|min:12',
                 'currentPassword' => 'required'
             ]);
 
 
-            if (trim($trabajador->password) != $request->get('currentPassword')) {
+            if (!Hash::check($request->get('currentPassword'), $trabajador->getPassword())) {
                 return response([
                     'message' => 'El password ingresado no concuerda con su password actual'
                 ], 403);
