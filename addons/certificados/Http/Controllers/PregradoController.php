@@ -134,6 +134,57 @@ class PregradoController extends Controller
     }
 
     /**
+     * Genera e imprime el certificado de estudios del alumno (versión digital de plantilla)
+     *
+     * @param Alumno $alumno Modelo del alumno
+     * @param Request $request La solicitud HTTP que puede contener:
+     *                        - numero: Número del certificado
+     *                        - con_equivalencias: Si se deben incluir equivalencias
+     * @return \Illuminate\Http\Response PDF del certificado
+     */
+    public function imprimirDigital(Alumno $alumno, Request $request)
+    {
+        $numero = $request->get('numero');
+
+        $procedimiento = 'kw_certificado_show';
+
+        if ($request->has('con_equivalencias') && $request->get('con_equivalencias') == 'true') {
+            $procedimiento = 'kw_certificado_show_equivalencias';
+        }
+
+        $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.' . $procedimiento . ' ?,?', [$alumno->alumno, $alumno->escuela->id]);
+        $cursos_all = $this->convierteConsultaAObjeto($cursos_all)->values();
+
+        $cursos_all->map(function ($c, $i) {
+            if ($i < 37) {
+                return $c->mitad = true;
+            }
+            return $c->mitad = false;
+        });
+        $cursos = [
+            'primera_mitad' => $cursos_all->where('mitad', true),
+            'segunda_mitad' => $cursos_all->where('mitad', false)
+        ];
+
+        $certificado = new Certificado();
+        $certificado->alumno_id = $alumno->id;
+        $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
+        $certificado->numero = $numero;
+        $certificado->tipo = 'pregrado_2026';
+        $certificado->nivel = 'pregrado';
+        $certificado->anio = config('settings.anio');
+        $certificado->cursos = count($cursos);
+        $certificado->save();
+
+        $pdf = PDF::loadView('certificados::app.pregrado.print_digital', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
+            ->setOption('margin-bottom', '5')->setPaper('A4');
+
+        $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
+
+        return $pdf->stream();
+    }
+
+    /**
      * Elimina un certificado del sistema
      * 
      * @param Certificado $certificado Modelo del certificado a eliminar
@@ -165,7 +216,12 @@ class PregradoController extends Controller
     {
         $certificado = Certificado::where('uuid', $uuid)->firstOrFail();
         $archivo = public_path('res/certificados/' . $certificado->uuid . '.pdf');
-        return response()->download($archivo);
+        return response()->stream(function () use ($archivo) {
+            echo file_get_contents($archivo);
+        }, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . $certificado->uuid . '.pdf"',
+        ]);
     }
 
     /**

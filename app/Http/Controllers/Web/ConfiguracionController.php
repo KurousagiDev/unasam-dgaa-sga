@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Configuracion;
 use App\Semestre;
+use App\User;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -98,5 +99,62 @@ class ConfiguracionController extends Controller
         $preferencia->save();
 
         return response('Tema guardado');
+    }
+
+    public function activarHorarios()
+    {
+        $niveles = User::select('nivel')->distinct()->orderBy('nivel')->pluck('nivel');
+        $usuarios = User::select('id', 'username', 'NombreCompleto', 'nivel', 'puede_llenar_carga', 'puede_llenar_horarios')
+            ->orderBy('username')
+            ->get();
+
+        return view('app.configuraciones.activar_horarios', compact('usuarios', 'niveles'));
+    }
+
+    public function togglePermisoUsuario(Request $request, $id)
+    {
+        $campo = $request->get('campo');
+        if (!$this->esCampoPermisoValido($campo)) {
+            return response(['mensaje' => 'Campo no válido'], 422);
+        }
+
+        $usuario = User::findOrFail($id);
+        $usuario->{$campo} = $request->get('valor') == 1 ? 1 : 0;
+        $usuario->save();
+
+        return response([
+            'ok' => true,
+            'campo' => $campo,
+            'valor' => (bool) $usuario->{$campo},
+        ]);
+    }
+
+    public function togglePermisoTodos(Request $request)
+    {
+        $campo = $request->get('campo');
+        if (!$this->esCampoPermisoValido($campo)) {
+            return response(['mensaje' => 'Campo no válido'], 422);
+        }
+
+        $valor = $request->get('valor') == 1 ? 1 : 0;
+        $query = User::query();
+
+        if ($request->has('nivel') && $request->get('nivel') !== '') {
+            $query->where('nivel', $request->get('nivel'));
+        }
+
+        $actualizados = $query->update([$campo => $valor]);
+
+        return response([
+            'ok' => true,
+            'campo' => $campo,
+            'valor' => (bool) $valor,
+            'actualizados' => $actualizados,
+        ]);
+    }
+
+    protected function esCampoPermisoValido($campo)
+    {
+        return in_array($campo, ['puede_llenar_carga', 'puede_llenar_horarios'], true);
     }
 }

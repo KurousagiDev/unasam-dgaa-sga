@@ -117,9 +117,9 @@ class ReportesController extends Controller
         $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
         $semestre = $this->inicializarSemestre($request);
-        $cursos = DB::connection('sqlsrv')->select('kw_analisis_academico_curricula_nueva ?', [$alumno->getId()]);
+        $cursos = DB::connection('sqlsrv')->select('kw_analisis_academico_curricula_nueva ?, ?', [$alumno->getId(), $semestre]);
 
-        return PDF::loadView('app.alumno.reportes.veces_llevadas.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Veces llevadas - ' . $alumno->getId() . '.pdf');
+        return PDF::loadView('app.alumno.reportes.veces_llevadas.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Veces desaprobadas - ' . $alumno->getId() . '.pdf');
     }
 
     public function resumenPronabec(Alumno $alumno, Request $request)
@@ -127,7 +127,7 @@ class ReportesController extends Controller
         $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
         $semestre = $this->inicializarSemestre($request);
-        $cursos = DB::connection('sqlsrv')->select('kw_analisis_academico_curricula_nueva ?', [$alumno->getId()]);
+        $cursos = DB::connection('sqlsrv')->select('kw_analisis_academico_curricula_nueva ?, ?', [$alumno->getId(), $semestre]);
 
         $cursos_matriculados = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre]);
         $cursos_matriculados = collect($this->convierteConsultaAObjeto($cursos_matriculados));
@@ -183,7 +183,7 @@ class ReportesController extends Controller
 
         //dd($vecesDesaprobado->count());
         $cursos_curricula_anterior = collect(DB::connection('sqlsrv')->select('EXEC kw_analisis_academico_curricula_anterior ?', [$alumno->alumno]));
-        $cursos_curricula_nueva = collect(DB::connection('sqlsrv')->select('EXEC kw_analisis_academico_curricula_nueva ?', [$alumno->alumno]));
+        $cursos_curricula_nueva = collect(DB::connection('sqlsrv')->select('EXEC kw_analisis_academico_curricula_nueva ?, ?', [$alumno->alumno, config('settings')->semestre]));
         //dd($cursosDesaprobados);
         $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->alumno, $alumno->Escuela, $alumno->Curricula]));
 

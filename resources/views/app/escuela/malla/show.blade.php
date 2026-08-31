@@ -1,51 +1,46 @@
-@extends('layout.principal')
+@extends('layouts.nifty3.app')
+@section('pagetitle', 'Malla curricular - ' . $escuela->nombre)
+
+{{-- Titulo --}}
+@section('title')
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="#">Escuela</a></li>
+            <li class="breadcrumb-item"><a href="#">{{ $escuela->nombre }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Malla curricular</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-0 mt-2">Malla curricular</h1>
+    <p class="lead">
+        Plan de estudios — Currícula {{ $curricula }} — {{ $escuela->nombre }}
+    </p>
+@endsection
+
+{{-- Contenido --}}
 @section('content')
-    <div class="panel">
-        <div class="panel-body">
-            <div id="sample">
-                <!-- The DIV for the Diagram needs an explicit size or else we won't see anything.
-                     This also adds a border to help see the edges of the viewport. -->
-                <div id="myDiagramDiv" style="border: solid 1px black; width:1000px; height:1000px"></div>
-                <p>
-                    This isn't a truly <i>minimal</i> demonstration of <b>GoJS</b>,
-                    because we do specify a custom Node template, but it's pretty simple.
-                    The whole source for the sample is shown below if you click on the link.
-                </p>
-                <p>
-                    This sample sets the <a>Diagram.nodeTemplate</a>, with a <a>Node</a> template that data binds both
-                    the text string and the shape's fill color.
-                    For an overview of building your own templates and model data, see the <a
-                            href="../learn/index.html">Getting Started tutorial.</a>
-                </p>
-                <p>
-                    Using the mouse and common keyboard commands, you can pan, select, move, copy, delete, and
-                    undo/redo.
-                    On touch devices, use your finger to act as the mouse, and hold your finger stationary to bring up a
-                    context menu.
-                    The default context menu supports most of the standard commands that
-                    are enabled at that time for the selected object.
-                </p>
-                <p>
-                    For a more elaborate and capable sample, see the <a href="basic.html">Basic</a> sample.
-                    For a sample that loads JSON data from the server,
-                    see the <a href="minimalJSON.html">Minimal JSON</a> sample.
-                    For a sample that loads XML data from the server,
-                    see the <a href="minimalXML.html">Minimal XML</a> sample.
-                </p>
+    <div class="row g-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Diagrama de malla curricular</h5>
+                    <p class="text-muted mb-3">
+                        Visualice los cursos y sus prerrequisitos. Puede panear, seleccionar y mover nodos con el mouse.
+                    </p>
+                    <div id="sample" class="overflow-auto">
+                        <div id="myDiagramDiv"
+                             style="border: solid 1px #dee2e6; width:100%; min-width:1000px; height:1000px; border-radius: .375rem;"></div>
+                    </div>
+                </div>
             </div>
-            <div id="imag">asd</div>
         </div>
     </div>
 @endsection
+
+{{-- Custom Imports --}}
+@section('css')
+@endsection
 @section('js')
-    <script src="https://unpkg.com/gojs/release/go.js"></script>
-    <script>
-        /*
-        document.getElementById("imag").appendChild(myDiagram.makeImage({
-  scale: 0.9,
-}))
-         */
-    </script>
+    <script src="https://unpkg.com/gojs@2.0.3/release/go.js"></script>
     <script>
         var MINLENGTH = 200;  // this controls the minimum length of any swimlane
         var MINBREADTH = 100;  // this controls the minimum breadth of any non-collapsed swimlane
@@ -250,12 +245,5 @@
         $(document).ready(function () {
             init();
         });
-
-        /*
-         $("#imag").append(myDiagram.makeImage({
-         scale: 0.8,
-         type: "image/png"
-         }));
-         */
     </script>
 @endsection

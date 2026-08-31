@@ -15,7 +15,7 @@ use DB;
 use Illuminate\Database\Eloquent\Model;
 
 
-class Escuela extends Model
+class EscuelaSQL extends Model
 {
 
     protected $connection = 'sqlsrv';

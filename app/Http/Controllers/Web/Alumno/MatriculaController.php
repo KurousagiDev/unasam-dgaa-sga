@@ -162,7 +162,10 @@ class MatriculaController extends Controller
         $this->authorizeForUser(user(), 'verFichaMatricula', [$alumno, $semestre]);
 
         $semestre = Semestre::findOrFail($semestre);
-
+        DB::connection('sqlsrv')->update('EXEC sga.kw_procesos_actualiza_veces_matriculadas_alumno ?, ?', [
+            $semestre->Semestre,
+            $alumno->codigo,
+        ]);
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre->Semestre]);
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
         $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->first();

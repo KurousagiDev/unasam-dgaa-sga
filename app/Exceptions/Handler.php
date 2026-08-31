@@ -35,13 +35,13 @@ class Handler extends ExceptionHandler
     public function report(Exception $e)
     {
         try {
-           // Log::error($e->getMessage());  // Log the message
-           // Log::error($e->getTraceAsString());  // Log the stack trace
-    
-           if (user() && user()->administrador()) {
+            // Log::error($e->getMessage());  // Log the message
+            // Log::error($e->getTraceAsString());  // Log the stack trace
+
+            if (user() && user()->administrador()) {
                 config(['app.debug' => true]);
-           }
-          
+            }
+
             // Call parent report method
             parent::report($e);
         } catch (Exception $ex) {
@@ -68,14 +68,14 @@ class Handler extends ExceptionHandler
         }
 
 */
-if ($e instanceof AuthorizationException) {
-    if ($request->ajax() || $request->wantsJson()) {
-        return response()->json([
-            'error' => 'No autorizado',
-            'message' => $e->getMessage()
-        ], 403);
-    }
-}
+        if ($e instanceof AuthorizationException) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'error' => 'No autorizado',
+                    'message' => $e->getMessage()
+                ], 403);
+            }
+        }
         //  if (config('app')['debug']) {
         return parent::render($request, $e);
         //  }

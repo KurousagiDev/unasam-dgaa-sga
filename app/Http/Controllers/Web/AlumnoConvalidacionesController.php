@@ -19,7 +19,6 @@ class AlumnoConvalidacionesController extends Controller
             ->table('Semestre')
             ->select('Semestre')
             ->orderBy('orden', 'desc')
-            ->take(8)
             ->get());
 
         return view('app.alumno.convalidaciones.index', compact('escuelas', 'semestres'));

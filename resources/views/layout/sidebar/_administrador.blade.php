@@ -227,6 +227,8 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'semestre_index', 'url' => route('semestres.index'), 'text' => 'Apertura de semestre', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'actas_create', 'url' => route('actas.create'), 'text' => 'Validación de preactas', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'alumno_convalidaciones_index', 'url' => route('alumno.convalidaciones.index'), 'text' => 'Convalidaciones de alumnos', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'activar_horarios_index', 'url' => route('configuraciones.activar_horarios'), 'text' => 'Activar carga y horarios', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'lecturas_anuncios_index', 'url' => route('configuraciones.lecturas_anuncios'), 'text' => 'Lectura de anuncios', 'is_title' => false])
     </ul>
 </li>
 @if(user()->administrador_general())

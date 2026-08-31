@@ -267,6 +267,7 @@
                         hasta: { curriculas: [], cursos: [] },
                         desde: { curriculas: [], cursos: [] },
                     },
+                    semestres: {!! !empty($semestres) ? $semestres->pluck('Semestre')->values() : [] !!},
                 };
             },
             watch: {
@@ -475,9 +476,16 @@
                     });
                 },
                 editarRegistro(item) {
+                    const semestresOptions = this.semestres.map((semestre) => {
+                        const selected = semestre === item.semestre ? ' selected' : '';
+                        return '<option value="' + semestre + '"' + selected + '>' + semestre + '</option>';
+                    }).join('');
+
                     Swal.fire({
-                        title: 'Editar promedio y resolucion',
+                        title: 'Editar promedio, resolucion y semestre',
                         html:
+                            '<div class="text-start mb-2">Semestre</div>' +
+                            '<select id="swal-semestre" class="swal2-input">' + semestresOptions + '</select>' +
                             '<div class="text-start mb-2">Promedio</div>' +
                             '<input id="swal-promedio" type="number" class="swal2-input" min="0" max="20" step="0.01" value="' + (item.promedio ?? 0) + '">' +
                             '<div class="text-start mb-2">Numero de resolucion</div>' +
@@ -486,9 +494,14 @@
                         confirmButtonText: 'Guardar',
                         cancelButtonText: 'Cancelar',
                         preConfirm: () => {
+                            const semestreValor = document.getElementById('swal-semestre').value;
                             const promedioValor = document.getElementById('swal-promedio').value;
                             const resolucionValor = document.getElementById('swal-resolucion').value;
                             const numero = parseFloat(promedioValor);
+                            if (!semestreValor) {
+                                Swal.showValidationMessage('Seleccione un semestre');
+                                return false;
+                            }
                             if (isNaN(numero) || numero < 0 || numero > 20) {
                                 Swal.showValidationMessage('Ingrese un promedio valido entre 0 y 20');
                                 return false;
@@ -498,6 +511,7 @@
                                 return false;
                             }
                             return {
+                                semestre: semestreValor,
                                 promedio: numero,
                                 resolucion: resolucionValor.trim(),
                             };
@@ -506,6 +520,7 @@
                         if (!result.isConfirmed) return;
 
                         axios.patch('/api/alumno-convalidaciones/' + item.id + '/promedio', {
+                            semestre: result.value.semestre,
                             promedio: result.value.promedio,
                             resolucion: result.value.resolucion,
                         }).then((response) => {

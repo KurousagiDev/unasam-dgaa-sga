@@ -23,6 +23,7 @@
             </figcaption>
         </figure>
         <div class="d-inline-flex justify-content-end pt-xl-5 gap-2 ms-auto">
+            <a href="{{ route('alumno.resumen_academico', $alumno) }}" class="btn btn-outline-primary text-nowrap">Resumen académico</a>
             <a href="{{ route('alumno.edit', $alumno) }}" class="btn btn-light text-nowrap">Editar perfil</a>
             {{-- }} <button class="btn btn-success text-nowrap">Activo</button> --}}
         </div>

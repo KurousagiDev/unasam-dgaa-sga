@@ -130,6 +130,12 @@
                                 <li>
                                     <a href="/configuraciones"><i class="pli-gear icon-lg icon-fw"></i> Configuraciones</a>
                                 </li>
+                                <li>
+                                    <a href="{{ route('configuraciones.activar_horarios') }}"><i class="pli-calendar-4 icon-lg icon-fw"></i> Activar carga y horarios</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('configuraciones.lecturas_anuncios') }}"><i class="pli-checked icon-lg icon-fw"></i> Lectura de anuncios</a>
+                                </li>
                             @endif
                             <li>
                                 <a href="/logout"><i class="pli-unlock icon-lg icon-fw"></i> Salir</a>

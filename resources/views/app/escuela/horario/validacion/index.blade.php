@@ -50,6 +50,17 @@
                                             <i class="ti-check-box"></i>&nbsp;
                                             Ir a validación
                                         </a>
+                                    @else
+                                        <form action="{{route('api.escuela.validacion_horario.destroy', [$escuela, $horario])}}"
+                                              method="POST"
+                                              onsubmit="return confirm('¿Quitar la validación de este horario? La carga lectiva volverá a ser modificable.');">
+                                            {{csrf_field()}}
+                                            {{method_field('DELETE')}}
+                                            <button type="submit" class="btn btn-hover-danger btn-bordered-danger">
+                                                <i class="ti-close"></i>&nbsp;
+                                                Quitar validación
+                                            </button>
+                                        </form>
                                     @endif
                                 </td>
                             </tr>

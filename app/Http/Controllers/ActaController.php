@@ -133,11 +133,7 @@ class ActaController extends Controller
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
-            /*
-            if(!$curso_programado->no_presencial){
-                abort(403, 'El coordinador de nivelación no ha señalado que este curso se puede dictar de manera no presencial.');
-            }*/
-            return abort(403, 'No puede acceder, periodo de validación de actas finalizado');
+         //   return abort(403, 'No puede acceder, periodo de validación de actas finalizado');
 
             if (!config('settings.actas_validables')) {
                 return abort(403, 'No puede acceder, periodo de validación de actas finalizado');

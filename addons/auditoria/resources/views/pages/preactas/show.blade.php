@@ -28,7 +28,7 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="list-group">
-                                <a href="#" v-for="(batch, item) in batches" :key="batch.id"
+                                <a href="#" v-for="(batch, item) in batches" :key="item"
                                     :class="{ 'active': batch_id == item }" @click="seleccionarBatch(item)"
                                     class="list-group-item list-group-item-action d-flex align-items-center justify-content-between list-group-item-sm">
                                     <div class="d-flex align-items-center">
@@ -55,7 +55,7 @@
         </div>
         <div class="col-12 col-md-9">
             <div class="card">
-                <div class="card-body">
+                <div class="card-body" v-if="notas">
                     <div class="row">
                         <div class="col-12">
                             <h3 class="card-title">Preactas de notas <small>Batch: @{{ notas.batch }}</small></h3>
@@ -82,10 +82,10 @@
                                         <td>@{{ dato.nombre_completo }}</td>
                                         <td v-for="(formula_id, variable_id) in notas.variables">
                                             <span>@{{ dato[formula_id] }}</span>
-                                            <span v-if="notas_all[batch_id-1]">
+                                            <span v-if="notas.batch_anterior && notas_all[notas.batch_anterior] && notas_all[notas.batch_anterior].datos[dato.codigo]">
                                                 <small
-                                                    v-if="dato[formula_id] != notas_all[batch_id-1].datos[dato.codigo][formula_id]">
-                                                    ( @{{ notas_all[batch_id - 1].datos[dato.codigo][formula_id] }} )
+                                                    v-if="dato[formula_id] != notas_all[notas.batch_anterior].datos[dato.codigo][formula_id]">
+                                                    ( @{{ notas_all[notas.batch_anterior].datos[dato.codigo][formula_id] }} )
                                                 </small>
                                             </span>
                                         </td>
@@ -107,7 +107,7 @@
                 batches: [],
                 batch_id: 0,
                 notas_all: {},
-                notas: []
+                notas: {}
             },
             mounted() {
                 this.getBatch();
@@ -121,6 +121,7 @@
 
                             for (let i in this.batches) {
                                 this.batch_id = i;
+                                this.notas = this.notas_all[this.batch_id];
                                 break;
                             }
                         })

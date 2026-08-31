@@ -74,7 +74,7 @@
                                     </td>
                                 @endforeach
                             </tr>
-                            @if ((int) $fila['id'] === 3 || (int) $fila['id'] === 9)
+                            @if ((int) $fila['id'] === 113 || (int) $fila['id'] === 119)
                                 <tr class="fila-break fila-descanso text-center">
                                     <td colspan="7"><h5>Descanso</h5></td>
                                 </tr>

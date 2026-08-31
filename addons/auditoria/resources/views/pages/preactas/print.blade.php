@@ -75,11 +75,11 @@
                                         <?php
                                         $diferencia = false;
 
-                                        if (isset($new_notas[$notas['batch'] - 1])) {
-                                            if (isset($new_notas[$notas['batch'] - 1]['datos'])) {
-                                                if (isset($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']])) {
-                                                    if (isset($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id])) {
-                                                        $diferencia = $new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id] != $dato[$variable_id];
+                                        if ($notas['batch_anterior'] !== null && isset($new_notas[$notas['batch_anterior']])) {
+                                            if (isset($new_notas[$notas['batch_anterior']]['datos'])) {
+                                                if (isset($new_notas[$notas['batch_anterior']]['datos'][$dato['codigo']])) {
+                                                    if (isset($new_notas[$notas['batch_anterior']]['datos'][$dato['codigo']][$variable_id])) {
+                                                        $diferencia = $new_notas[$notas['batch_anterior']]['datos'][$dato['codigo']][$variable_id] != $dato[$variable_id];
                                                     }
                                                 }
                                             }
@@ -87,14 +87,14 @@
                                         ?>
                                         <td class="text-center {{$diferencia?'bg-warning text-black':''}}" >
                                             <span>{{ $dato[$variable_id] }}</span>
-                                            @if (isset($new_notas[$notas['batch'] - 1]))
-                                                @if (isset($new_notas[$notas['batch'] - 1]['datos']))
-                                                    @if (isset($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']]))
-                                                        @if (isset($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id]))
+                                            @if ($notas['batch_anterior'] !== null && isset($new_notas[$notas['batch_anterior']]))
+                                                @if (isset($new_notas[$notas['batch_anterior']]['datos']))
+                                                    @if (isset($new_notas[$notas['batch_anterior']]['datos'][$dato['codigo']]))
+                                                        @if (isset($new_notas[$notas['batch_anterior']]['datos'][$dato['codigo']][$variable_id]))
                                                             <span>
-                                                                @if ($new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id] != $dato[$variable_id])
+                                                                @if ($new_notas[$notas['batch_anterior']]['datos'][$dato['codigo']][$variable_id] != $dato[$variable_id])
                                                                     <small>
-                                                                        ({{ $new_notas[$notas['batch'] - 1]['datos'][$dato['codigo']][$variable_id] }})
+                                                                        ({{ $new_notas[$notas['batch_anterior']]['datos'][$dato['codigo']][$variable_id] }})
                                                                     </small>
                                                                 @endif
                                                             @else

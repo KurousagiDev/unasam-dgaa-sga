@@ -11,6 +11,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+Route::get('/verificar/{uuid}', 'PregradoController@verificar'); // Verifica la autenticidad de un certificado
 /**
  * Rutas para que el alumno gestione sus solicitudes de certificado
  * Requieren autenticación de alumno o administrador
@@ -79,6 +80,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
    // Rutas para gestionar certificados individuales de pregrado
    Route::get('alumnos/{alumno}/certificado/imprimir', 'PregradoController@imprimir'); // Imprime certificado de pregrado
+   Route::get('alumnos/{alumno}/certificado/imprimir-digital', 'PregradoController@imprimirDigital')->name('pregrado.certificado.imprimir_digital'); // Imprime certificado de pregrado (versión digital)
    Route::get('alumnos/{alumno}/certificado', 'PregradoController@show'); // Muestra certificado de pregrado
 
    // Rutas para gestionar certificados individuales de posgrado
@@ -98,7 +100,6 @@ Route::group(['middleware' => ['auth:admin']], function () {
     */
    Route::delete('/certificados/{certificado}', 'PregradoController@destroy'); // Elimina un certificado
    Route::get('/certificados/{certificado}', 'PregradoController@view'); // Visualiza un certificado específico
-   Route::get('/verificar/{uuid}', 'PregradoController@verificar'); // Verifica la autenticidad de un certificado
 });
 
 /**

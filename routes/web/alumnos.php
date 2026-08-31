@@ -24,6 +24,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
      */
     Route::resource('alumno', 'AlumnoController');
     Route::patch('alumno/{alumno}/activar', 'AlumnoController@activar');
+    Route::get('alumno/{alumno}/resumen_academico', 'AlumnoController@resumenAcademico')->name('alumno.resumen_academico');
+    Route::get('alumno/{alumno}/recomendacion_cursos', 'AlumnoController@recomendacionCursos')->name('alumno.recomendacion_cursos');
     Route::get('alumno/{alumno}/ficha/crear', 'FichaAlumnoController@create2')->name('alumno.ficha_socioeconomica.create');
     Route::resource('alumno.dni', 'Web\Alumno\DniController');
     Route::resource('alumno.foto', 'Web\Alumno\FotoController');

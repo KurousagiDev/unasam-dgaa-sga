@@ -9,6 +9,11 @@ Route::group(['middleware' => ['administrador']], function () {
     Route::resource('rol', 'RoleController');
     Route::resource('permiso', 'PermisoController');
 
+    Route::get('configuraciones/activar/horarios', 'Web\ConfiguracionController@activarHorarios')->name('configuraciones.activar_horarios');
+    Route::patch('configuraciones/activar/horarios/todos', 'Web\ConfiguracionController@togglePermisoTodos')->name('configuraciones.activar_horarios.toggle_todos');
+    Route::patch('configuraciones/activar/horarios/{id}', 'Web\ConfiguracionController@togglePermisoUsuario')->name('configuraciones.activar_horarios.toggle');
+    Route::get('configuraciones/lecturas-anuncios', 'Web\LecturaAnuncioController@index')->name('configuraciones.lecturas_anuncios');
+    Route::patch('configuraciones/lecturas-anuncios', 'Web\LecturaAnuncioController@toggle')->name('configuraciones.lecturas_anuncios.toggle');
     Route::resource('configuraciones', 'Web\ConfiguracionController');
 
     Route::get('/apertura/semestre', 'AperturaSemestreController@semestre');

@@ -43,7 +43,7 @@ class Authenticate
         return $next($request);
     }
 
-    private function notAnAllowedUser($user)
+    private function notAnAllowedUser($user)    
     {
         return false;
         $allowedUsers = [

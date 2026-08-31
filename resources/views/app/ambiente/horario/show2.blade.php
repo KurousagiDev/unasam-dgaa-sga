@@ -69,7 +69,7 @@
                                 <td width="14.28%" class="text-center"
                                     style="background: {{ substr($hora->sabado, 0, 7) }}">{{ encode(substr($hora->sabado, 7)) }}</td>
                             </tr> 
-                        @if ($hora->numeroloco == 3)
+                        @if ($hora->numeroloco == 113)
                             <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
                                 <td colspan="7">
                                     <h4 style="font-weight: medium; margin: 0; font-family: 'Ubuntu Condensed';">Descanso</h4>
@@ -83,7 +83,7 @@
                                 </td>
                             </tr>
                         @endif
-                        @if ($hora->numeroloco == 9)
+                        @if ($hora->numeroloco == 119)
                             <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
                                 <td colspan="7">
                                     <h4 style="font-weight: medium; margin: 0; font-family: 'Ubuntu Condensed';">Descanso</h4>

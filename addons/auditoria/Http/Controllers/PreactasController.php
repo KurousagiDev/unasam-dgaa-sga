@@ -59,16 +59,21 @@ class PreactasController extends Controller
         // From notas, get the unique batches and created_at date
         $batches = $notas->pluck('created_at', 'batch')->sort();
 
-        $notas_agrupadas = $notas->groupBy('batch')->values();
+        $notas_agrupadas = $notas->groupBy('batch');
+        $batchOrdenados = $batches->keys();
         $curso_programado->load('datoscurso');
         $new_notas = collect();
 
-        foreach ($notas_agrupadas as $batch => $n) {
+        foreach ($batchOrdenados as $indice => $batch) {
+            $n = $notas_agrupadas->get($batch);
+            $batchAnterior = $indice > 0 ? $batchOrdenados[$indice - 1] : null;
+
             $usuarios = DB::connection('sqlsrv')->table('sga.usuarios_todos')->select(DB::raw("CONCAT(id, ': ', nombre, ' - ', tipo) as nombre"))->whereIn('id', $n->pluck('usuario_id')->unique()->toArray())->get();
             $usuarios = collect($usuarios)->pluck('nombre')->implode('nombre');
             $new_notas[$batch] = [
                 'batch' => $batch,
                 'batch_original' => $n->first()->batch,
+                'batch_anterior' => $batchAnterior,
                 'fecha_min' => $n->min('created_at'),
                 'fecha_max' => $n->max('created_at'),
                 'usuarios' => $usuarios,

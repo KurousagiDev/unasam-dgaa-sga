@@ -244,6 +244,7 @@ class TrabajadorNotaController extends Controller
         
         $curso = CursoProgramado::find($cursoProgramado);
         if (guard() == 'docente') {
+                return response(['No puede modificar esta acta'], 403);
             if ($curso->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }

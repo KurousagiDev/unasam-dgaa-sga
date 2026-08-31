@@ -133,13 +133,13 @@ class AlumnoController extends Controller
             "EXEC kw_alumnos_resumen_curricular ?,?,?,?",
             $params
         );
-        
+        /*
         \Log::info('kw_alumnos_resumen_curricular', [
             'params' => $params,
             'ms' => round((microtime(true) - $start) * 1000, 2),
             'count' => count($result),
         ]);
-        
+        */
         $promedios = collect($result)->first();
         
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre]);
@@ -153,6 +153,45 @@ class AlumnoController extends Controller
         $fecha_final_validacion = $fecha_final_validacion ? $fecha_final_validacion->fecha_fin : null;
 
         return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'vouchers', 'semestre', 'validacion', 'fecha_final_validacion'));
+    }
+
+    /**
+     * Resumen académico del alumno (condición, créditos y último semestre).
+     *
+     * @param Alumno $alumno
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function resumenAcademico(Alumno $alumno)
+    {
+        if (user()->cannot('manage', [$alumno, guard()])) {
+            abort(403);
+        }
+
+        $semestre = $this->inicializarSemestre();
+        $resumen_academico = $alumno->getCondicionAcademica($semestre);
+        $ciclos_consecutivos = $this->convierteConsultaAObjeto(
+            DB::connection('sqlsrv')->select('sga.kw_alumno_matricula_ciclos_ofertados ?, ?', [$alumno->codigo, $semestre])
+        );
+        $ciclo_maximo = $ciclos_consecutivos->where('es_ciclo_maximo', true)->first();
+
+        return view('app.alumno.resumen_academico', compact('alumno', 'semestre', 'resumen_academico', 'ciclo_maximo'));
+    }
+
+    /**
+     * Recomendación / prioridad de cursos disponibles (vista de apoyo a matrícula).
+     *
+     * @param Alumno $alumno
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function recomendacionCursos(Alumno $alumno)
+    {
+        if (user()->cannot('manage', [$alumno, guard()])) {
+            abort(403);
+        }
+
+        $semestre = $this->inicializarSemestre();
+
+        return view('app.alumno.recomendacion_cursos', compact('alumno', 'semestre'));
     }
 
     /**

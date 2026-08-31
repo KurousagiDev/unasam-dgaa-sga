@@ -120,7 +120,7 @@
                                         </td>
                                     @endfor
                                 </tr>
-                                @if ($hora->id == 3)
+                                @if ($hora->id == 113)
                                     <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
                                         <td colspan="7">
                                             <h4 style="font-weight: medium; margin: 0; font-family: 'Ubuntu Condensed';">Descanso</h4>
@@ -134,7 +134,7 @@
                                         </td>
                                     </tr>
                                 @endif
-                                @if ($hora->id == 9)
+                                @if ($hora->id == 119)
                                     <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
                                         <td colspan="7">
                                             <h4 style="font-weight: medium; margin: 0; font-family: 'Ubuntu Condensed';">Descanso</h4>

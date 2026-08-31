@@ -14,8 +14,12 @@
             <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?numero=' + numero + '&con_equivalencias=' + con_equivalencias" label="Emitir certificado"
                    color="primary" flat icon="print"></q-btn>
             <q-space></q-space>
-            <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?con_horas=1&numero=' + numero + '&con_equivalencias=' + con_equivalencias"
-                   label="Emitir certificado con horas" color="primary" flat icon="print"></q-btn>
+            @if (user()->administrador())
+                <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir-digital?numero=' + numero + '&con_equivalencias=' + con_equivalencias"
+                   label="Emitir certificado digital" color="pink" outline icon="print"></q-btn>
+                <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?con_horas=1&numero=' + numero + '&con_equivalencias=' + con_equivalencias"
+                        label="Emitir certificado con horas" color="indigo" outline icon="print"></q-btn>
+            @endif
             <q-checkbox v-model="con_equivalencias" label="Con equivalencias" color="primary" class="q-ma-sm"></q-checkbox>
         </q-card-actions>
         <q-separator></q-separator>

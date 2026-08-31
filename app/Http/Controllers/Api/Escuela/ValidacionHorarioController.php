@@ -130,11 +130,25 @@ class ValidacionHorarioController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param  \Illuminate\Http\Request $request
+     * @param Escuela $escuela
+     * @param $horario
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request, Escuela $escuela, $horario)
     {
-        //
+        $horario = Horario::findOrFail($horario);
+
+        if ($horario->escuela_id != $escuela->id) {
+            abort(403, 'No puede modificar otro horario');
+        }
+
+        CargaLectiva::where('Semestre', $horario->semestre)->where('Escuela', $escuela->escuela_id)->update([
+            'modificable' => 1
+        ]);
+
+        $horario->delete();
+
+        return redirect()->route('escuela.validacion_horario.index', $escuela);
     }
 }

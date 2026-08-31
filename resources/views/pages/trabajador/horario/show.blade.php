@@ -129,7 +129,7 @@
                     <td width="12.5%" class="text-center font-normal"
                         style="background: {{ substr($cuerpo->sabado, 0, 7) }}"><?php echo format_horario_escuela_celda_html(substr($cuerpo->sabado, 7)); ?></td>
               </tr>
-              @if ($cuerpo->numeroloco == 3)
+              @if ($cuerpo->numeroloco == 113)
                   <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
                       <td colspan="7">
                           <h5 style="font-weight: medium; margin: 0; font-family: 'Ubuntu Condensed';">Descanso
@@ -145,7 +145,7 @@
                       </td>
                   </tr>
               @endif
-              @if ($cuerpo->numeroloco == 9)
+              @if ($cuerpo->numeroloco == 119)
                   <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
                       <td colspan="7">
                           <h5 style="font-weight: medium; margin: 0; font-family: 'Ubuntu Condensed';">Descanso

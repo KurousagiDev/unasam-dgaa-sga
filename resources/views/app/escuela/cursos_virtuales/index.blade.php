@@ -95,7 +95,7 @@
                                 <tr>
                                     <th class="text-center" colspan="2">2025-1</th>
                                     <th class="text-center" colspan="2">2025-2</th>
-                                    <th class="text-center" colspan="2">2026-0</th>
+                                    <th class="text-center" colspan="2">2026-1</th>
                                 </tr>
                             </thead>
                             <tbody>

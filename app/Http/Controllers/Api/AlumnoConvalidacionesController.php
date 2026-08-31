@@ -313,6 +313,7 @@ class AlumnoConvalidacionesController extends Controller
     public function updatePromedio(Request $request, $id)
     {
         $this->validate($request, [
+            'semestre' => 'required|string|max:20',
             'promedio' => 'required|numeric|min:0|max:20',
             'resolucion' => 'required|string|max:100',
         ]);
@@ -322,10 +323,12 @@ class AlumnoConvalidacionesController extends Controller
             return response()->json(['message' => 'Convalidacion no encontrada.'], 404);
         }
 
+        $semestre = $request->input('semestre');
         $promedio = $request->input('promedio');
         $resolucion = $request->input('resolucion');
 
-        DB::connection('sqlsrv')->transaction(function () use ($convalidacion, $promedio, $resolucion) {
+        DB::connection('sqlsrv')->transaction(function () use ($convalidacion, $semestre, $promedio, $resolucion) {
+            $convalidacion->semestre = $semestre;
             $convalidacion->promedio = $promedio;
             $convalidacion->resolucion = $resolucion;
             $convalidacion->save();
@@ -335,6 +338,7 @@ class AlumnoConvalidacionesController extends Controller
                     ->table('Rendimiento')
                     ->where('Rendimiento', $convalidacion->rendimiento_id)
                     ->update([
+                        'Semestre' => $semestre,
                         'Promedio' => $promedio,
                         'PromedioIngresado' => $promedio,
                         'Resolucion' => $resolucion,
@@ -343,7 +347,7 @@ class AlumnoConvalidacionesController extends Controller
         });
 
         return response()->json([
-            'message' => 'Promedio y resolucion actualizados correctamente.',
+            'message' => 'Promedio, resolucion y semestre actualizados correctamente.',
         ], 200);
     }
 }

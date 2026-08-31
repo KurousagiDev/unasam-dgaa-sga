@@ -10,6 +10,8 @@
                 <div class="panel-body table-responsive">
                     <div class="row">
                         <a class="btn btn-primary btn-labeled fa fa-plus" href="{{route('configuraciones.create')}}">Nueva configuración</a>
+                        <a class="btn btn-mint btn-labeled fa fa-calendar" href="{{route('configuraciones.activar_horarios')}}">Activar carga y horarios</a>
+                        <a class="btn btn-info btn-labeled fa fa-check-square-o" href="{{route('configuraciones.lecturas_anuncios')}}">Lectura de anuncios</a>
                     </div>
                     <hr>
                     <table class="table" id="tabla_semestres">

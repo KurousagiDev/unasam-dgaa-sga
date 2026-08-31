@@ -112,7 +112,7 @@
                             <td width="14.28%" class="text-center"
                                 style="background-color: {{ substr($hora->sabado, 0, 7) }}">{!! format_horario_ambiente_html(substr($hora->sabado, 15)) !!}</td>
                         </tr>
-                        @if ($hora->numeroloco == 3)
+                        @if ($hora->numeroloco == 113)
                             <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
                                 <td colspan="7">
                                     <h5 style="font-weight: medium; margin: 0; font-family: 'Ubuntu Condensed';">Descanso
@@ -128,7 +128,7 @@
                                 </td>
                             </tr>
                         @endif
-                        @if ($hora->numeroloco == 9)
+                        @if ($hora->numeroloco == 119)
                             <tr style="background-color: #c8c8c8; color: #000000;" class="text-center">
                                 <td colspan="7">
                                     <h5 style="font-weight: medium; margin: 0; font-family: 'Ubuntu Condensed';">Descanso
