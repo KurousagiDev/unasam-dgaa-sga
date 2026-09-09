@@ -74,3 +74,23 @@ Route::patch('facultad/{facultad}/docentes/{semestre}', 'Web\Facultad\DocentesCo
 Route::get('reportes/rci', 'Reportes\RciController@index');
 Route::post('reportes/rci', 'Reportes\RciController@printRci')->name('reportes.rci');
 
+Route::group(['middleware' => ['auth:admin']], function () {
+    Route::get('escuelas/validacion_horario', 'Web\Escuela\ValidacionHorarioEscuelasController@index')
+        ->name('escuelas.validacion_horario.index');
+    Route::get('escuelas/procesos', 'Web\Escuela\EscuelaProcesosController@index')
+        ->name('escuelas.procesos.index');
+
+    Route::get('ambientes/asignacion', 'Web\Maestros\AmbienteAsignacionController@index')
+        ->name('ambientes.asignacion.index');
+    Route::get('ambientes/reporte', 'Web\Maestros\AmbienteAsignacionReporteController@index')
+        ->name('ambientes.reporte.index');
+    Route::post('ambientes/reporte', 'Web\Maestros\AmbienteAsignacionReporteController@pdf')
+        ->name('ambientes.reporte.pdf');
+    Route::get('ambientes/create', 'Web\Maestros\AmbienteController@create')
+        ->name('ambientes.create');
+    Route::get('ambientes/{sede}/{ambiente}/edit', 'Web\Maestros\AmbienteController@edit')
+        ->name('ambientes.edit');
+    Route::get('ambientes', 'Web\Maestros\AmbienteController@index')
+        ->name('ambientes.index');
+});
+

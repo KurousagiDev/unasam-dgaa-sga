@@ -32,7 +32,7 @@ class RecursosController extends Controller
             $cursos = Curso::Programados($semestre)
                 ->select('Curso.DepartamentoAcademico as DepartamentoAcademico','CursoProgramado.TrabajadorTeoria as trabajador',
                     'Curso.Curso','CursoProgramado.Seccion', 'CursoProgramado.CursoProgramado as CursoProgramado')
-                ->where('DepartamentoAcademico', $dep->id)
+                ->where('Curso.DepartamentoAcademico', $dep->id)
                 ->distinct()->get();
             foreach ($cursos as $cu){
                 array_push($formulas,['departamento_id'=>$dep->id,'departamento'=>$dep->nombre,
@@ -50,7 +50,7 @@ class RecursosController extends Controller
                     ->where('departamento_academico',$dep->id)
                     ->distinct('trabajador')
                     ->count(),
-                'c_docentes'=>Curso::Programados($semestre)->where('DepartamentoAcademico', $dep->id)
+                'c_docentes'=>Curso::Programados($semestre)->where('Curso.DepartamentoAcademico', $dep->id)
                 ->distinct('CursoProgramado.TrabajadorTeoria')->count('CursoProgramado.TrabajadorTeoria')
             ]);
         }

@@ -145,6 +145,26 @@
                         'text' => 'Alternativas de horarios disponibles de cursos'
                     ])
                     @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'escuelas_validacion_horario_index',
+                        'url' => route('escuelas.validacion_horario.index'),
+                        'text' => 'Validación de horarios'
+                    ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'escuelas_procesos_index',
+                        'url' => route('escuelas.procesos.index'),
+                        'text' => 'Procesos por escuela'
+                    ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'ambientes_index',
+                        'url' => route('ambientes.index'),
+                        'text' => 'Ambientes'
+                    ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'ambientes_asignacion_index',
+                        'url' => route('ambientes.asignacion.index'),
+                        'text' => 'Asignación de ambientes'
+                    ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
                         'id' => 'alumno_transferencia_barranca_buscar',
                         'url' => route('alumno.transferencia_barranca.buscar'),
                         'text' => 'Transferencia de Barranca'

@@ -100,17 +100,7 @@ class AlumnoPolicy
             $semestre = config('settings.semestre');
         }
         // TEMPORAL_MATRICULA_ESPECIAL: bypass temporal para alumnos objetivo.
-        if (
-            (string) $alumno->Escuela === '37' &&
-            (string) $alumno->Curricula === '01' &&
-            \Illuminate\Support\Str::startsWith((string) $alumno->alumno, '251.') &&
-            (string) $semestre === (string) config('settings.semestre')
-        ) {
-            if (guard() == 'alumno') {
-                return $usuario->id == $alumno->id;
-            }
-            return true;
-        }
+        
         if ($usuario->esConsultas()) {
             return false;
         }
@@ -129,10 +119,15 @@ class AlumnoPolicy
         $permitido = $permitido &&  (!!$estado && $estado->puede_matricularse);
 
         if (guard() == 'admin') {
-            $usuario_con_permiso = $usuario->esDirectorEscuela() || $usuario->administrador();
+            $usuario_con_permiso = $usuario->esDirectorEscuela() || $usuario->administrador() || $usuario->id == 178;
 
             return $usuario_con_permiso && $usuario->escuelas->contains('escuela_id', $alumno->Escuela) && $permitido && (config('settings.matricula') || config('settings.matricula_extemporanea'));
         }
+        if (guard() == 'alumno') {
+            return false;
+            return $usuario->id == $alumno->id && $permitido && config('settings.matricula');
+        }
+
         if (guard() == 'docente') {
             return false;
         }

@@ -78,6 +78,27 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::post('escuela/{escuela}/horario/{semestre}/obten_hora_programadas', 'Api\Escuela\Horario2Controller@obtenHorasProgramadas');
     Route::resource('escuela.horario', 'Api\Escuela\Horario2Controller');
     Route::resource('escuela.validacion_horario', 'Api\Escuela\ValidacionHorarioController');
+    Route::post('escuelas/validacion_horario/{escuela}/validar', 'Api\Escuela\ValidacionHorarioEscuelasController@validar')
+        ->name('api.escuelas.validacion_horario.validar');
+    Route::delete('escuelas/validacion_horario/{escuela}/{horario}', 'Api\Escuela\ValidacionHorarioEscuelasController@destroy')
+        ->name('api.escuelas.validacion_horario.destroy');
+    Route::patch('escuelas/procesos/{escuela}/toggle', 'Api\Escuela\EscuelaProcesosController@toggle')
+        ->name('api.escuelas.procesos.toggle');
+    Route::patch('escuelas/procesos/toggle-bloque', 'Api\Escuela\EscuelaProcesosController@toggleBloque')
+        ->name('api.escuelas.procesos.toggle_bloque');
+
+    Route::get('ambientes/asignacion/por-ambiente', 'Api\Maestros\AmbienteAsignacionController@porAmbiente')
+        ->name('api.ambientes.asignacion.por_ambiente');
+    Route::get('ambientes/asignacion/por-escuela', 'Api\Maestros\AmbienteAsignacionController@porEscuela')
+        ->name('api.ambientes.asignacion.por_escuela');
+    Route::patch('ambientes/asignacion/toggle', 'Api\Maestros\AmbienteAsignacionController@toggle')
+        ->name('api.ambientes.asignacion.toggle');
+    Route::get('ambientes', 'Api\Maestros\AmbienteMaestroController@index');
+    Route::post('ambientes', 'Api\Maestros\AmbienteMaestroController@store');
+    Route::get('ambientes/{sede}/{ambiente}', 'Api\Maestros\AmbienteMaestroController@show');
+    Route::patch('ambientes/{sede}/{ambiente}', 'Api\Maestros\AmbienteMaestroController@update');
+    Route::delete('ambientes/{sede}/{ambiente}', 'Api\Maestros\AmbienteMaestroController@destroy');
+
     Route::resource('escuela.inconsistencias', 'Api\Escuela\InconsistenciasController');
     Route::resource('escuela.distribucion', 'Api\Escuela\DistribucionHorarioController');
 

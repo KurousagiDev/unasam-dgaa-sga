@@ -67,14 +67,26 @@
 </li>
         @include('layout.sidebar._sidebar_item', ['id' => 'recursos_index', 'url' => route('app.facultad.recursos.index',[user()->facultades->first(),'semestre' => config('settings.semestre')]),
         'icon' => 'fa fa-list-ul', 'text' => 'Cumplimiento de ingreso de recursos al SGA', 'is_title' => true])
-
+{{--
         @include('layout.sidebar._sidebar_item', ['id' => 'asistencia_show', 'url' => route('departamento.asistencia.show',[user()->departamentos->first(),'semestre' => config('settings.semestre')]),
         'icon' => 'fa fa-check-square', 'text' => 'Uso del sistema de registro de asistencia', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'sva_show', 'url' => route('departamento.sva.show',[user()->departamentos->first(),'semestre' => config('settings.semestre')]),
         'icon' => 'fa fa-university', 'text' => 'Uso del campus digital de aprendizaje', 'is_title' => true])
-
+--}}
         <li class="list-header">Secretario de consejo de facultad</li>
         @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('resolucion.index'),
          'icon' => 'fa fa-file-pdf-o', 'text' => 'Resoluciones ingresadas', 'is_title' => true])
 
 
+<li>
+    <a href="#">
+        <i class="ti-layout-accordion-list"></i>
+        <span class="menu-title">Supervisiones</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Formato S04--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.index', user()->departamentos->first()), 'text' => 'Resumen S04', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_create', 'url' => route('supervision.departamento.s04.create', user()->departamentos->first()), 'text' => 'Supervisión S04', 'is_title' => true])
+  </ul>
+</li>

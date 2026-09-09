@@ -625,7 +625,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'edit', $plan);
 
-        $request->validate([
+        $this->validate($request, [
             'curso_id' => 'required',
             'curso_equivalente_id_1' => 'required',
             'curso_equivalente_id_2' => 'required',

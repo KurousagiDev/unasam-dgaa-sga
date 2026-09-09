@@ -100,6 +100,21 @@
             color: #777;
             line-height: 1.45;
         }
+
+        .tag {
+            display: inline-block;
+            background: #0a4d8c;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            line-height: 1.35;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 6px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
     </style>
 </head>
 
@@ -132,7 +147,7 @@
             </tr>
             <tr>
                 <td class="etiqueta">Concepto</td>
-                <td class="valor">{{ $pagalo->concepto_name ?: 'Matrícula' }}</td>
+                <td class="valor">{!! $pagalo->concepto_name !!}</td>
             </tr>
             <tr>
                 <td class="etiqueta">Estado</td>

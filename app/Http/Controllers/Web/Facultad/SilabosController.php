@@ -82,7 +82,7 @@ class SilabosController extends Controller
         foreach ($departamentos as $dep) {
             $cursos = Curso::Programados($semestre)
                 ->select('Curso.DepartamentoAcademico as DepartamentoAcademico', 'Curso.Curso', 'Curso.Curricula', 'CursoProgramado.Seccion', 'CursoProgramado.CursoProgramado as CursoProgramado')
-                ->where('DepartamentoAcademico', $dep->id)
+                ->where('Curso.DepartamentoAcademico', $dep->id)
                 ->distinct()->get();
             foreach ($cursos as $cu) {
                 array_push($silabos, ['departamento_id' => $dep->id, 'departamento' => $dep->nombre,

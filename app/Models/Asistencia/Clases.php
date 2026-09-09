@@ -13,13 +13,17 @@ class Clases extends Model
     protected $fillable = [
         'numero_semana','fecha_inicio', 'fecha_fin', 'validado','tema','sesion_id','estado','ambiente','validador_id','validador_type',
         'tema_programado','fecha_ingreso','alumno','observacion','regularizado','justificacion','fecha_regularizacion',
-        'num_regularizacion'
+        'num_regularizacion',
+        'validacion_inicio_at', 'validacion_inicio_en_ventana', 'usuario_validador_inicio_id',
+        'validacion_fin_at', 'validacion_fin_en_ventana', 'usuario_validador_fin_id',
     ];
 
     protected $casts = [
         'validado' => 'boolean',
         'regularizado' => 'boolean',
         'validador_id' => 'string',
+        'validacion_inicio_en_ventana' => 'boolean',
+        'validacion_fin_en_ventana' => 'boolean',
     ];
 
     public function alumnos()

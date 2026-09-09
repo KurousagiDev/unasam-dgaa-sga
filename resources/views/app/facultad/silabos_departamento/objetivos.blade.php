@@ -12,7 +12,7 @@
                     <div class="panel-body">
                         <div class="col-md-4 form-group">
                             <label for="semestre" class="control-badge">Semestre: </label>
-                            <select v-select="semestre" class="form-control" id="semestre"
+                            <select class="form-control" id="semestre"
                                     name="semestre"
                                     v-model="semestre" style="font-size: 12px">
                                 <option value="0">Seleccione el semestre...</option>
@@ -23,7 +23,7 @@
                         </div>
                         <div class="col-md-4 form-group">
                             <label for="facultad" class="control-badge">Facultad</label>
-                            <select v-select="facultad" class="form-control" id="facultad"
+                            <select class="form-control" id="facultad"
                                     name="facultad"
                                     v-model="facultad" style="font-size: 12px">
                                 <option value="0">Seleccione el facultad...</option>
