@@ -236,13 +236,12 @@
                                     flat
                                     round
                                     dense
-                                    icon="download"
+                                    icon="picture_as_pdf"
                                     color="green"
                                     size="sm"
-                                    :href="'/certificaciones/admin/listos-certificado/' + props.row.tramite_id + '/descargar-certificado'"
-                                    target="_blank"
+                                    @click="verCertificado(props.row)"
                                 >
-                                    <q-tooltip>Descargar certificado</q-tooltip>
+                                    <q-tooltip>Ver certificado</q-tooltip>
                                 </q-btn>
 
                                 <q-btn
@@ -254,6 +253,20 @@
                                     @click="iniciarEmision(props.row)"
                                     :loading="props.row.procesando"
                                 ></q-btn>
+
+                                <q-btn
+                                    v-if="props.row.esta_listo && props.row.tiene_certificado"
+                                    color="orange"
+                                    flat
+                                    round
+                                    dense
+                                    size="sm"
+                                    icon="refresh"
+                                    @click="reiniciarEmision(props.row)"
+                                    :loading="props.row.procesando"
+                                >
+                                    <q-tooltip>Elimina firmas previas y regenera con la plantilla digital</q-tooltip>
+                                </q-btn>
 
                                 <q-btn
                                     flat
@@ -388,6 +401,40 @@
             </q-card-actions>
         </q-card>
     </q-dialog>
+
+    {{-- Dialog para ver certificado PDF --}}
+    <q-dialog v-model="dialogCertificado" maximized>
+        <q-card class="column full-height">
+            <q-card-section class="bg-primary text-white row items-center q-pb-sm">
+                <div class="text-h6">
+                    Certificado
+                    <span v-if="tramiteCertificado"> — @{{ tramiteCertificado.nombre_completo }} (@{{ tramiteCertificado.alumno_id }})</span>
+                </div>
+                <q-space></q-space>
+                <q-btn
+                    v-if="tramiteCertificado"
+                    flat
+                    dense
+                    icon="download"
+                    label="Descargar"
+                    color="white"
+                    class="q-mr-sm"
+                    :href="urlDescargaCertificado"
+                    target="_blank"
+                ></q-btn>
+                <q-btn flat dense round icon="close" color="white" v-close-popup></q-btn>
+            </q-card-section>
+
+            <q-card-section class="col q-pa-none" style="min-height: 0;">
+                <iframe
+                    v-if="urlVistaCertificado"
+                    :src="urlVistaCertificado"
+                    style="width: 100%; height: calc(100vh - 70px); border: 0;"
+                    title="Vista previa del certificado"
+                ></iframe>
+            </q-card-section>
+        </q-card>
+    </q-dialog>
 @endsection
 
 @section('js')
@@ -423,7 +470,9 @@
                     rowsPerPage: 15
                 },
                 dialogDetalle: false,
-                tramiteSeleccionado: null
+                tramiteSeleccionado: null,
+                dialogCertificado: false,
+                tramiteCertificado: null
             },
             computed: {
                 tramitesFiltrados: function() {
@@ -437,12 +486,32 @@
                     }
                     
                     return filtrados;
+                },
+                urlVistaCertificado: function() {
+                    if (!this.tramiteCertificado) {
+                        return '';
+                    }
+                    return '/certificaciones/admin/listos-certificado/'
+                        + this.tramiteCertificado.tramite_id
+                        + '/descargar-certificado?inline=1';
+                },
+                urlDescargaCertificado: function() {
+                    if (!this.tramiteCertificado) {
+                        return '';
+                    }
+                    return '/certificaciones/admin/listos-certificado/'
+                        + this.tramiteCertificado.tramite_id
+                        + '/descargar-certificado';
                 }
             },
             mounted: function() {
                 this.cargarTramites();
             },
             methods: {
+                verCertificado: function(tramite) {
+                    this.tramiteCertificado = tramite;
+                    this.dialogCertificado = true;
+                },
                 cargarTramites: function() {
                     this.cargando = true;
                     
@@ -521,6 +590,71 @@
                         }).catch(function(err) {
                             tramite.procesando = false;
                             var mensaje = 'Error al generar el certificado';
+                            if (err.response && err.response.data) {
+                                if (err.response.data.message) {
+                                    mensaje = err.response.data.message;
+                                }
+                                if (err.response.data.errores && err.response.data.errores.length > 0) {
+                                    mensaje += ': ' + err.response.data.errores.join(', ');
+                                }
+                            }
+                            self.$q.notify({
+                                type: 'negative',
+                                message: mensaje,
+                                position: 'top',
+                                timeout: 5000
+                            });
+                        });
+                    });
+                },
+                reiniciarEmision: function(tramite) {
+                    var self = this;
+                    var nombreAlumno = tramite.nombre_completo || tramite.alumno_id || '';
+                    var etapas = (tramite.etapas_certificado || []).join(', ');
+
+                    this.$q.dialog({
+                        title: 'Reiniciar emisión',
+                        message: 'Se eliminarán todas las versiones/firmas del certificado de ' + nombreAlumno
+                            + (etapas ? ' (etapas actuales: ' + etapas + ')' : '')
+                            + ' y se generará uno nuevo con la plantilla digital. ¿Continuar?',
+                        cancel: {
+                            label: 'Cancelar',
+                            flat: true
+                        },
+                        ok: {
+                            label: 'Reiniciar',
+                            color: 'orange'
+                        }
+                    }).onOk(function() {
+                        tramite.procesando = true;
+
+                        var url = '/certificaciones/admin/listos-certificado/' + tramite.tramite_id + '/reiniciar-emision';
+
+                        self.$http.post(url).then(function(res) {
+                            tramite.procesando = false;
+                            if (res.data.success) {
+                                self.$q.notify({
+                                    type: 'positive',
+                                    message: res.data.message || 'Certificado regenerado exitosamente',
+                                    position: 'top',
+                                    timeout: 4000
+                                });
+                                self.cargarTramites();
+                            } else {
+                                var mensaje = res.data.message || 'Error al reiniciar la emisión';
+                                if (res.data.errores && res.data.errores.length > 0) {
+                                    mensaje += ': ' + res.data.errores.join(', ');
+                                }
+                                self.$q.notify({
+                                    type: 'negative',
+                                    message: mensaje,
+                                    position: 'top',
+                                    timeout: 5000
+                                });
+                            }
+                        }).catch(function(err) {
+                            tramite.procesando = false;
+                            var mensaje = 'Error al reiniciar la emisión';
                             if (err.response && err.response.data) {
                                 if (err.response.data.message) {
                                     mensaje = err.response.data.message;

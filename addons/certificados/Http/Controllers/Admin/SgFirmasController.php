@@ -5,6 +5,7 @@ namespace Certificados\Http\Controllers\Admin;
 use App\Escuela;
 use App\Http\Controllers\Controller;
 use App\Traits\AsignaVariables;
+use Certificados\Http\Controllers\Admin\Concerns\FirmaEnLinea;
 use Certificados\Models\Tramite;
 use Certificados\Models\CertificadoVersion;
 use Carbon\Carbon;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\Storage;
 class SgFirmasController extends Controller
 {
     use AsignaVariables;
+    use FirmaEnLinea;
 
     /**
      * Muestra la bandeja de firmas de Secretaría General
@@ -107,14 +109,15 @@ class SgFirmasController extends Controller
     }
 
     /**
-     * Descarga el certificado para firma por Secretaría General
+     * Descarga o visualiza el certificado para firma por Secretaría General
      * 
      * SG descarga el certificado firmado por OGA - última versión con etapa OGA_FIRMADO
      * 
+     * @param  \Illuminate\Http\Request  $request
      * @param  int  $tramiteId
      * @return \Illuminate\Http\Response
      */
-    public function descargar($tramiteId)
+    public function descargar(Request $request, $tramiteId)
     {
         $tramite = Tramite::findOrFail($tramiteId);
 
@@ -136,7 +139,7 @@ class SgFirmasController extends Controller
 
         $nombreArchivo = 'certificado_firma_sg_' . $tramite->alumno_id . '_' . $tramite->semestre . '.pdf';
 
-        return response()->download($rutaArchivo, $nombreArchivo);
+        return $this->responderPdf($rutaArchivo, $nombreArchivo, $request);
     }
 
     /**
@@ -224,5 +227,23 @@ class SgFirmasController extends Controller
                 'message' => 'Error al subir el certificado: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    /**
+     * Firma en línea (sello visual demostrativo) y crea versión SG_FIRMADO.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $tramiteId
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function firmarEnLinea(Request $request, $tramiteId): JsonResponse
+    {
+        return $this->procesarFirmaEnLinea($request, $tramiteId, [
+            'etapa_origen' => CertificadoVersion::ETAPA_OGA_FIRMADO,
+            'etapa_destino' => CertificadoVersion::ETAPA_SG_FIRMADO,
+            'rol' => 'sg',
+            'carpeta' => 'sg',
+            'mensaje_sin_origen' => 'No se encontró el certificado firmado por OGA para este trámite.',
+        ]);
     }
 }

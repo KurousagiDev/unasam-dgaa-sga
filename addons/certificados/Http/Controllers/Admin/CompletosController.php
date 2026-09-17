@@ -191,12 +191,13 @@ class CompletosController extends Controller
     }
 
     /**
-     * Descarga el certificado final (con todas las firmas)
-     * 
+     * Descarga o visualiza el certificado final (con todas las firmas)
+     *
+     * @param  \Illuminate\Http\Request  $request
      * @param  int  $tramiteId
      * @return \Illuminate\Http\Response
      */
-    public function descargarCertificado($tramiteId)
+    public function descargarCertificado(Request $request, $tramiteId)
     {
         $tramite = Tramite::findOrFail($tramiteId);
 
@@ -217,6 +218,13 @@ class CompletosController extends Controller
         }
 
         $nombreArchivo = 'certificado_final_' . $tramite->alumno_id . '_' . $tramite->semestre . '.pdf';
+
+        if ($request->get('inline') == '1' || $request->get('inline') === 'true') {
+            return response()->make(file_get_contents($rutaArchivo), 200, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="' . $nombreArchivo . '"',
+            ]);
+        }
 
         return response()->download($rutaArchivo, $nombreArchivo);
     }

@@ -69,7 +69,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         if ($request->get('tipoUsuario') == 1) {
-            return redirect('/login');
+            //return redirect('/login');
             $auth = auth()->guard('alumno');
             Session::put('guard', 'alumno');
             $usuario = Alumno::where('puede_ingresar_al_sga', 1)

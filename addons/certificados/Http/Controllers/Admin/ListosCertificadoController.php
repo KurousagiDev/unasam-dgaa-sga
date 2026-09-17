@@ -77,13 +77,14 @@ class ListosCertificadoController extends Controller
             
             $estaListo = $tieneFoto && $tieneConsolidado && $tieneNoAdeudo;
 
-            // Verificar si tiene certificado generado
-            $versionCertificado = CertificadoVersion::where('tramite_id', $tramite->id)
-                ->where('etapa', CertificadoVersion::ETAPA_SIN_FIRMAS)
-                ->first();
+            // Verificar si tiene certificado generado (cualquier versión del flujo)
+            $versiones = CertificadoVersion::where('tramite_id', $tramite->id)->get();
+            // En Laravel 5.2, Collection::first(callback) recibe ($key, $value); preferir where()->first()
+            $versionBase = $versiones->where('etapa', CertificadoVersion::ETAPA_SIN_FIRMAS)->first();
             
-            $tieneCertificado = $versionCertificado !== null;
-            $certificadoUrl = $tieneCertificado ? $versionCertificado->documento_url : null;
+            $tieneCertificado = $versiones->count() > 0;
+            $certificadoUrl = $versionBase ? $versionBase->documento_url : ($versiones->first() ? $versiones->first()->documento_url : null);
+            $etapasFirmadas = $versiones->pluck('etapa')->unique()->values()->all();
 
             return [
                 'tramite_id' => $tramite->id,
@@ -103,6 +104,7 @@ class ListosCertificadoController extends Controller
                 'no_adeudo_biblioteca_uuid' => $tramite->no_adeudo_biblioteca_uuid,
                 'tiene_certificado' => $tieneCertificado,
                 'certificado_url' => $certificadoUrl,
+                'etapas_certificado' => $etapasFirmadas,
                 'alumno' => $tramite->alumno ? [
                     'nombre_completo' => $tramite->alumno->NombreCompleto,
                     'codigo' => $tramite->alumno->getId()
@@ -181,82 +183,7 @@ class ListosCertificadoController extends Controller
                 ], 400);
             }
 
-            // 2. Generación del certificado de estudios
-            $alumno = $tramite->alumno;
-            
-            if (!$alumno) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'No se encontró el alumno asociado al trámite.'
-                ], 404);
-            }
-
-            // Obtener el número de certificado para el tipo correspondiente al semestre
-            $tipoCertificado = 'pregrado_version_nueva_' . $tramite->semestre;
-            $numero = Certificado::where('tipo', $tipoCertificado)->max('numero');
-            $numero = $numero ? $numero + 1 : 1;
-
-            // Obtener los cursos del alumno
-            $procedimiento = 'kw_certificado_show';
-            $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.' . $procedimiento . ' ?,?', [$alumno->alumno, $alumno->escuela->id]);
-            $cursos_all = $this->convierteConsultaAObjeto($cursos_all)->values();
-
-            // Dividir cursos en dos mitades para la impresión
-            $cursos_all->map(function ($c, $i) {
-                if ($i < 39) {
-                    return $c->mitad = true;
-                }
-                return $c->mitad = false;
-            });
-            
-            $cursos = [
-                'primera_mitad' => $cursos_all->where('mitad', true),
-                'segunda_mitad' => $cursos_all->where('mitad', false)
-            ];
-
-            // Crear el certificado
-            $certificado = new Certificado();
-            $certificado->alumno_id = $alumno->id;
-            $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
-            $certificado->numero = $numero;
-            $certificado->tipo = $tipoCertificado;
-            $certificado->nivel = 'pregrado';
-            $certificado->anio = config('settings.anio');
-            $certificado->cursos = count($cursos_all);
-            $certificado->save();
-
-            // Generar el PDF
-            $pdf = PDF::loadView('certificados::app.pregrado.print', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
-                ->setOption('margin-bottom', '5')->setPaper('A4');
-
-            // Guardar el PDF
-            $rutaArchivo = 'res/certificados/' . $certificado->uuid . '.pdf';
-            $pdf->save(public_path($rutaArchivo), true);
-
-            // Crear la versión inicial del certificado asociada al trámite
-            $version = new CertificadoVersion();
-            $version->tramite_id = $tramite->id;
-            $version->etapa = CertificadoVersion::ETAPA_SIN_FIRMAS;
-            $version->documento_url = $rutaArchivo;
-            $version->user_id = user()->id;
-            $version->user_type = get_class(user());
-            $version->fecha = Carbon::now();
-            $version->save();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Certificado generado exitosamente',
-                'certificado' => [
-                    'id' => $certificado->id,
-                    'uuid' => $certificado->uuid,
-                    'numero' => $certificado->numero,
-                    'url' => url($rutaArchivo)
-                ],
-                'version' => [
-                    'id' => $version->id,
-                    'etapa' => $version->etapa
-                ]
-            ]);
+            return $this->generarCertificadoBase($tramite);
 
         } catch (\Exception $e) {
             return response()->json([
@@ -267,19 +194,194 @@ class ListosCertificadoController extends Controller
     }
 
     /**
-     * Descarga el certificado generado para un trámite
-     * 
+     * Reinicia el flujo de emisión/firmas y regenera el certificado con la plantilla digital.
+     *
+     * Elimina todas las versiones (SIN_FIRMAS, DRCA, OGA, SG), sus archivos PDF
+     * y vuelve a generar una versión base. Si el trámite estaba EMITIDO, regresa a REGISTRADO.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $tramiteId
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function reiniciarEmision(Request $request, $tramiteId): JsonResponse
+    {
+        try {
+            $tramite = Tramite::with(['alumno' => function ($q) {
+                $q->with('escuela');
+            }])->findOrFail($tramiteId);
+
+            $errores = [];
+
+            if ($tramite->estado === Tramite::ESTADO_ANULADO) {
+                $errores[] = 'El trámite está anulado y no puede procesarse.';
+            }
+            if (empty($tramite->foto_url)) {
+                $errores[] = 'El estudiante no ha cargado su foto.';
+            }
+            if (!$tramite->tieneConsolidado()) {
+                $errores[] = 'No existe consolidado de notas validado.';
+            }
+            if (!$tramite->tieneNoAdeudoBiblioteca()) {
+                $errores[] = 'No existe constancia de no adeudo validada.';
+            }
+
+            $versiones = CertificadoVersion::where('tramite_id', $tramite->id)->get();
+            if ($versiones->isEmpty()) {
+                $errores[] = 'No hay un certificado previo para reiniciar. Use "Iniciar emisión".';
+            }
+
+            if (!empty($errores)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No se puede reiniciar la emisión del certificado',
+                    'errores' => $errores
+                ], 400);
+            }
+
+            // Eliminar archivos y registros de versiones
+            foreach ($versiones as $version) {
+                if (!empty($version->documento_url)) {
+                    $ruta = public_path($version->documento_url);
+                    if (is_file($ruta)) {
+                        @unlink($ruta);
+                    }
+                }
+                $version->delete();
+            }
+
+            // Si ya se había marcado como emitido, volver al estado registrable
+            if ($tramite->estado === Tramite::ESTADO_EMITIDO) {
+                $tramite->estado = Tramite::ESTADO_REGISTRADO;
+                $tramite->save();
+            }
+
+            $resultado = $this->generarCertificadoBase($tramite);
+
+            // Enriquecer mensaje para dejar claro que se reinició
+            $payload = $resultado->getData(true);
+            if (!empty($payload['success'])) {
+                $payload['message'] = 'Flujo reiniciado. Certificado regenerado con la plantilla digital.';
+                $payload['versiones_eliminadas'] = $versiones->count();
+                return response()->json($payload);
+            }
+
+            return $resultado;
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al reiniciar la emisión: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Genera el PDF base (plantilla digital) y la versión SIN_FIRMAS.
+     *
+     * @param  \Certificados\Models\Tramite  $tramite
+     * @return \Illuminate\Http\JsonResponse
+     */
+    protected function generarCertificadoBase(Tramite $tramite): JsonResponse
+    {
+        $alumno = $tramite->alumno;
+
+        if (!$alumno) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No se encontró el alumno asociado al trámite.'
+            ], 404);
+        }
+
+        // Obtener el número de certificado para el tipo correspondiente al semestre
+        $tipoCertificado = 'pregrado_version_nueva_' . $tramite->semestre;
+        $numero = Certificado::where('tipo', $tipoCertificado)->max('numero');
+        $numero = $numero ? $numero + 1 : 1;
+
+        // Obtener los cursos del alumno
+        $procedimiento = 'kw_certificado_show';
+        $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.' . $procedimiento . ' ?,?', [$alumno->alumno, $alumno->escuela->id]);
+        $cursos_all = $this->convierteConsultaAObjeto($cursos_all)->values();
+
+        // Dividir cursos en dos mitades para la impresión (primera columna: 37 cursos)
+        $cursos_all->map(function ($c, $i) {
+            if ($i < 37) {
+                return $c->mitad = true;
+            }
+            return $c->mitad = false;
+        });
+
+        $cursos = [
+            'primera_mitad' => $cursos_all->where('mitad', true),
+            'segunda_mitad' => $cursos_all->where('mitad', false)
+        ];
+
+        // Crear el certificado
+        $certificado = new Certificado();
+        $certificado->alumno_id = $alumno->id;
+        $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
+        $certificado->numero = $numero;
+        $certificado->tipo = $tipoCertificado;
+        $certificado->nivel = 'pregrado';
+        $certificado->anio = config('settings.anio');
+        $certificado->cursos = count($cursos_all);
+        $certificado->save();
+
+        // Generar el PDF (plantilla digital con espacios para las 3 firmas)
+        $pdf = PDF::loadView('certificados::app.pregrado.print_digital', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
+            ->setOption('margin-bottom', '5')->setPaper('A4');
+
+        // Guardar el PDF
+        $rutaArchivo = 'res/certificados/' . $certificado->uuid . '.pdf';
+        $pdf->save(public_path($rutaArchivo), true);
+
+        // Crear la versión inicial del certificado asociada al trámite
+        $version = new CertificadoVersion();
+        $version->tramite_id = $tramite->id;
+        $version->etapa = CertificadoVersion::ETAPA_SIN_FIRMAS;
+        $version->documento_url = $rutaArchivo;
+        $version->user_id = user()->id;
+        $version->user_type = get_class(user());
+        $version->fecha = Carbon::now();
+        $version->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Certificado generado exitosamente',
+            'certificado' => [
+                'id' => $certificado->id,
+                'uuid' => $certificado->uuid,
+                'numero' => $certificado->numero,
+                'url' => url($rutaArchivo)
+            ],
+            'version' => [
+                'id' => $version->id,
+                'etapa' => $version->etapa
+            ]
+        ]);
+    }
+
+    /**
+     * Descarga o visualiza el certificado generado para un trámite
+     *
+     * @param  \Illuminate\Http\Request  $request
      * @param  int  $tramiteId
      * @return \Illuminate\Http\Response
      */
-    public function descargarCertificado($tramiteId)
+    public function descargarCertificado(Request $request, $tramiteId)
     {
         $tramite = Tramite::findOrFail($tramiteId);
 
-        // Buscar la versión del certificado generada por DRCA
+        // Preferir versión base; si no existe, la más reciente
         $version = CertificadoVersion::where('tramite_id', $tramite->id)
-            ->where('etapa', CertificadoVersion::ETAPA_DRCA_FIRMADO)
+            ->where('etapa', CertificadoVersion::ETAPA_SIN_FIRMAS)
+            ->orderBy('fecha', 'desc')
             ->first();
+
+        if (!$version) {
+            $version = CertificadoVersion::where('tramite_id', $tramite->id)
+                ->orderBy('fecha', 'desc')
+                ->first();
+        }
 
         if (!$version) {
             abort(404, 'No se encontró el certificado generado para este trámite.');
@@ -292,6 +394,14 @@ class ListosCertificadoController extends Controller
         }
 
         $nombreArchivo = 'certificado_' . $tramite->alumno_id . '_' . $tramite->semestre . '.pdf';
+
+        // Vista en navegador/modal (inline) o descarga forzada
+        if ($request->get('inline') == '1' || $request->get('inline') === 'true') {
+            return response()->make(file_get_contents($rutaArchivo), 200, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="' . $nombreArchivo . '"',
+            ]);
+        }
 
         return response()->download($rutaArchivo, $nombreArchivo);
     }

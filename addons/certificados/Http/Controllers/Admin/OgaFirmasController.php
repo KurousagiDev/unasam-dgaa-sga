@@ -5,6 +5,7 @@ namespace Certificados\Http\Controllers\Admin;
 use App\Escuela;
 use App\Http\Controllers\Controller;
 use App\Traits\AsignaVariables;
+use Certificados\Http\Controllers\Admin\Concerns\FirmaEnLinea;
 use Certificados\Models\Tramite;
 use Certificados\Models\CertificadoVersion;
 use Carbon\Carbon;
@@ -20,6 +21,7 @@ use Illuminate\Support\Facades\Storage;
 class OgaFirmasController extends Controller
 {
     use AsignaVariables;
+    use FirmaEnLinea;
 
     /**
      * Muestra la bandeja de firmas de OGA
@@ -108,14 +110,15 @@ class OgaFirmasController extends Controller
     }
 
     /**
-     * Descarga el certificado para firma por OGA
+     * Descarga o visualiza el certificado para firma por OGA
      * 
      * OGA descarga el certificado firmado por DRCA - última versión con etapa DRCA_FIRMADO
      * 
+     * @param  \Illuminate\Http\Request  $request
      * @param  int  $tramiteId
      * @return \Illuminate\Http\Response
      */
-    public function descargar($tramiteId)
+    public function descargar(Request $request, $tramiteId)
     {
         $tramite = Tramite::findOrFail($tramiteId);
 
@@ -137,7 +140,7 @@ class OgaFirmasController extends Controller
 
         $nombreArchivo = 'certificado_firma_oga_' . $tramite->alumno_id . '_' . $tramite->semestre . '.pdf';
 
-        return response()->download($rutaArchivo, $nombreArchivo);
+        return $this->responderPdf($rutaArchivo, $nombreArchivo, $request);
     }
 
     /**
@@ -225,5 +228,23 @@ class OgaFirmasController extends Controller
                 'message' => 'Error al subir el certificado: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    /**
+     * Firma en línea (sello visual demostrativo) y crea versión OGA_FIRMADO.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $tramiteId
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function firmarEnLinea(Request $request, $tramiteId): JsonResponse
+    {
+        return $this->procesarFirmaEnLinea($request, $tramiteId, [
+            'etapa_origen' => CertificadoVersion::ETAPA_DRCA_FIRMADO,
+            'etapa_destino' => CertificadoVersion::ETAPA_OGA_FIRMADO,
+            'rol' => 'oga',
+            'carpeta' => 'oga',
+            'mensaje_sin_origen' => 'No se encontró el certificado firmado por DRCA para este trámite.',
+        ]);
     }
 }

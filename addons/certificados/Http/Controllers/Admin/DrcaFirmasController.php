@@ -5,6 +5,7 @@ namespace Certificados\Http\Controllers\Admin;
 use App\Escuela;
 use App\Http\Controllers\Controller;
 use App\Traits\AsignaVariables;
+use Certificados\Http\Controllers\Admin\Concerns\FirmaEnLinea;
 use Certificados\Models\Tramite;
 use Certificados\Models\CertificadoVersion;
 use Carbon\Carbon;
@@ -20,6 +21,7 @@ use Illuminate\Support\Facades\Storage;
 class DrcaFirmasController extends Controller
 {
     use AsignaVariables;
+    use FirmaEnLinea;
 
     /**
      * Muestra la bandeja de firmas de DRCA
@@ -108,14 +110,15 @@ class DrcaFirmasController extends Controller
     }
 
     /**
-     * Descarga el certificado para firma por DRCA
+     * Descarga o visualiza el certificado para firma por DRCA
      * 
-     * DRCA descarga el certificado base (sin firmas) - etapa DRCA_FIRMADO
+     * DRCA descarga el certificado base (sin firmas) - etapa SIN_FIRMAS
      * 
+     * @param  \Illuminate\Http\Request  $request
      * @param  int  $tramiteId
      * @return \Illuminate\Http\Response
      */
-    public function descargar($tramiteId)
+    public function descargar(Request $request, $tramiteId)
     {
         $tramite = Tramite::findOrFail($tramiteId);
 
@@ -137,7 +140,7 @@ class DrcaFirmasController extends Controller
 
         $nombreArchivo = 'certificado_firma_drca_' . $tramite->alumno_id . '_' . $tramite->semestre . '.pdf';
 
-        return response()->download($rutaArchivo, $nombreArchivo);
+        return $this->responderPdf($rutaArchivo, $nombreArchivo, $request);
     }
 
     /**
@@ -225,5 +228,23 @@ class DrcaFirmasController extends Controller
                 'message' => 'Error al subir el certificado: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    /**
+     * Firma en línea (sello visual demostrativo) y crea versión DRCA_FIRMADO.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $tramiteId
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function firmarEnLinea(Request $request, $tramiteId): JsonResponse
+    {
+        return $this->procesarFirmaEnLinea($request, $tramiteId, [
+            'etapa_origen' => CertificadoVersion::ETAPA_SIN_FIRMAS,
+            'etapa_destino' => CertificadoVersion::ETAPA_DRCA_FIRMADO,
+            'rol' => 'drca',
+            'carpeta' => 'drca',
+            'mensaje_sin_origen' => 'No se encontró el certificado base para este trámite.',
+        ]);
     }
 }

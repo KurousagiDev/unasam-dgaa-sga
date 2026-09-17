@@ -132,10 +132,9 @@
                                     v-if="props.row.tiene_certificado"
                                     color="primary"
                                     flat
-                                    icon="download"
-                                    label="Descargar"
-                                    @click="descargarCertificado(props.row)"
-                                    :loading="props.row.descargando"
+                                    icon="picture_as_pdf"
+                                    label="Ver"
+                                    @click="verCertificado(props.row)"
                                 ></q-btn>
 
                                 <q-btn
@@ -146,6 +145,16 @@
                                     label="Subir firmado"
                                     @click="abrirDialogSubir(props.row)"
                                     :loading="props.row.subiendo"
+                                ></q-btn>
+
+                                <q-btn
+                                    v-if="props.row.tiene_certificado"
+                                    color="deep-orange"
+                                    flat
+                                    icon="draw"
+                                    label="Firmar en línea"
+                                    @click="abrirDialogFirmar(props.row)"
+                                    :loading="props.row.firmando"
                                 ></q-btn>
 
                                 <q-btn
@@ -292,6 +301,92 @@
             </q-card-actions>
         </q-card>
     </q-dialog>
+
+    {{-- Dialog para firma en línea (demo visual) --}}
+    <q-dialog v-model="dialogFirmar">
+        <q-card style="min-width: 480px">
+            <q-card-section class="bg-deep-orange text-white">
+                <div class="text-h6">Firmar en línea</div>
+            </q-card-section>
+
+            <q-card-section v-if="tramiteParaFirmar">
+                <div class="q-mb-md">
+                    <p><strong>Alumno:</strong> @{{ tramiteParaFirmar.nombre_completo }}</p>
+                    <p><strong>Código:</strong> @{{ tramiteParaFirmar.alumno_id }}</p>
+                </div>
+
+                <q-banner dense class="bg-grey-2 q-mb-md">
+                    Se aplicará un sello visual demostrativo (escudo + texto) sobre el PDF.
+                    Esta opción no reemplaza una firma criptográfica real.
+                </q-banner>
+
+                <q-input
+                    v-model="passwordFirma"
+                    type="password"
+                    label="Contraseña del certificado digital"
+                    outlined
+                    dense
+                    autocomplete="off"
+                    @keyup.enter="firmarEnLinea"
+                >
+                    <template v-slot:prepend>
+                        <q-icon name="vpn_key"></q-icon>
+                    </template>
+                </q-input>
+
+                <div class="q-mt-sm text-caption text-grey">
+                    Demo: use la clave <strong>firma-demo</strong>
+                </div>
+            </q-card-section>
+
+            <q-separator></q-separator>
+            <q-card-actions align="right">
+                <q-btn flat label="Cancelar" color="grey" @click="cerrarDialogFirmar"></q-btn>
+                <q-btn
+                    flat
+                    label="Firmar"
+                    color="deep-orange"
+                    @click="firmarEnLinea"
+                    :loading="firmando"
+                    :disable="!passwordFirma"
+                ></q-btn>
+            </q-card-actions>
+        </q-card>
+    </q-dialog>
+
+    {{-- Dialog para ver certificado PDF --}}
+    <q-dialog v-model="dialogCertificado" maximized>
+        <q-card class="column full-height">
+            <q-card-section class="bg-primary text-white row items-center q-pb-sm">
+                <div class="text-h6">
+                    Certificado
+                    <span v-if="tramiteCertificado"> — @{{ tramiteCertificado.nombre_completo }} (@{{ tramiteCertificado.alumno_id }})</span>
+                </div>
+                <q-space></q-space>
+                <q-btn
+                    v-if="tramiteCertificado"
+                    flat
+                    dense
+                    icon="download"
+                    label="Descargar"
+                    color="white"
+                    class="q-mr-sm"
+                    :href="urlDescargaCertificado"
+                    target="_blank"
+                ></q-btn>
+                <q-btn flat dense round icon="close" color="white" v-close-popup></q-btn>
+            </q-card-section>
+
+            <q-card-section class="col q-pa-none" style="min-height: 0;">
+                <iframe
+                    v-if="urlVistaCertificado"
+                    :src="urlVistaCertificado"
+                    style="width: 100%; height: calc(100vh - 70px); border: 0;"
+                    title="Vista previa del certificado"
+                ></iframe>
+            </q-card-section>
+        </q-card>
+    </q-dialog>
 @endsection
 
 @section('js')
@@ -325,7 +420,28 @@
                 dialogSubir: false,
                 tramiteParaSubir: null,
                 archivoCertificado: null,
-                subiendo: false
+                subiendo: false,
+                dialogFirmar: false,
+                tramiteParaFirmar: null,
+                passwordFirma: '',
+                firmando: false,
+                dialogCertificado: false,
+                tramiteCertificado: null,
+                firmasBasePath: '/certificaciones/admin/firmas/sg'
+            },
+            computed: {
+                urlVistaCertificado: function() {
+                    if (!this.tramiteCertificado) {
+                        return '';
+                    }
+                    return this.firmasBasePath + '/' + this.tramiteCertificado.tramite_id + '/descargar?inline=1';
+                },
+                urlDescargaCertificado: function() {
+                    if (!this.tramiteCertificado) {
+                        return '';
+                    }
+                    return this.firmasBasePath + '/' + this.tramiteCertificado.tramite_id + '/descargar';
+                }
             },
             mounted: function() {
                 this.cargarTramites();
@@ -334,7 +450,7 @@
                 cargarTramites: function() {
                     this.cargando = true;
                     
-                    var url = '/certificaciones/admin/firmas/sg/tramites';
+                    var url = this.firmasBasePath + '/tramites';
                     var params = {
                         semestre: this.semestre
                     };
@@ -348,6 +464,7 @@
                         if (res.data.success) {
                             this.tramites = res.data.tramites.map(function(t) {
                                 t.descargando = false;
+                                t.firmando = false;
                                 return t;
                             });
                             this.total = res.data.total;
@@ -361,18 +478,17 @@
                         });
                     });
                 },
-                descargarCertificado: function(tramite) {
+                verCertificado: function(tramite) {
                     if (!tramite.tiene_certificado) {
                         this.$q.notify({
                             type: 'warning',
-                            message: 'No hay certificado disponible para descargar.',
+                            message: 'No hay certificado disponible para visualizar.',
                             position: 'top'
                         });
                         return;
                     }
-
-                    var url = '/certificaciones/admin/firmas/sg/' + tramite.tramite_id + '/descargar';
-                    window.open(url, '_blank');
+                    this.tramiteCertificado = tramite;
+                    this.dialogCertificado = true;
                 },
                 verDetalle: function(tramite) {
                     this.tramiteSeleccionado = tramite;
@@ -415,7 +531,7 @@
                     var formData = new FormData();
                     formData.append('certificado_firmado', this.archivoCertificado);
 
-                    var url = '/certificaciones/admin/firmas/sg/' + this.tramiteParaSubir.tramite_id + '/subir-firmado';
+                    var url = this.firmasBasePath + '/' + this.tramiteParaSubir.tramite_id + '/subir-firmado';
 
                     this.$http.post(url, formData, {
                         headers: {
@@ -465,6 +581,73 @@
                         message: 'El archivo debe ser un PDF y no exceder 10MB.',
                         position: 'top'
                     });
+                },
+                abrirDialogFirmar: function(tramite) {
+                    this.tramiteParaFirmar = tramite;
+                    this.passwordFirma = '';
+                    this.dialogFirmar = true;
+                },
+                cerrarDialogFirmar: function() {
+                    this.dialogFirmar = false;
+                    this.tramiteParaFirmar = null;
+                    this.passwordFirma = '';
+                },
+                firmarEnLinea: function() {
+                    if (!this.tramiteParaFirmar || !this.passwordFirma) {
+                        this.$q.notify({
+                            type: 'warning',
+                            message: 'Ingrese la contraseña del certificado digital.',
+                            position: 'top'
+                        });
+                        return;
+                    }
+
+                    this.firmando = true;
+                    this.tramiteParaFirmar.firmando = true;
+
+                    var url = this.firmasBasePath + '/' + this.tramiteParaFirmar.tramite_id + '/firmar-en-linea';
+
+                    this.$http.post(url, {
+                        password: this.passwordFirma
+                    }).then(function(res) {
+                        this.firmando = false;
+                        this.tramiteParaFirmar.firmando = false;
+
+                        if (res.data.success) {
+                            this.$q.notify({
+                                type: 'positive',
+                                message: res.data.message || 'Certificado firmado en línea',
+                                position: 'top',
+                                timeout: 3000
+                            });
+                            this.cerrarDialogFirmar();
+                            this.cargarTramites();
+                        } else {
+                            this.$q.notify({
+                                type: 'negative',
+                                message: res.data.message || 'Error al firmar',
+                                position: 'top',
+                                timeout: 5000
+                            });
+                        }
+                    }.bind(this)).catch(function(err) {
+                        this.firmando = false;
+                        if (this.tramiteParaFirmar) {
+                            this.tramiteParaFirmar.firmando = false;
+                        }
+
+                        var mensaje = 'Error al firmar en línea';
+                        if (err.response && err.response.data && err.response.data.message) {
+                            mensaje = err.response.data.message;
+                        }
+
+                        this.$q.notify({
+                            type: 'negative',
+                            message: mensaje,
+                            position: 'top',
+                            timeout: 5000
+                        });
+                    }.bind(this));
                 }
             }
         });

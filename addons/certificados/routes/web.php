@@ -37,6 +37,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
    Route::get('admin/listos-certificado', 'Admin\ListosCertificadoController@index')->name('admin.listos_certificado.index');
    Route::get('admin/listos-certificado/tramites', 'Admin\ListosCertificadoController@tramites')->name('admin.listos_certificado.tramites');
    Route::post('admin/listos-certificado/{tramite}/iniciar-emision', 'Admin\ListosCertificadoController@iniciarEmision')->name('admin.listos_certificado.iniciar_emision');
+   Route::post('admin/listos-certificado/{tramite}/reiniciar-emision', 'Admin\ListosCertificadoController@reiniciarEmision')->name('admin.listos_certificado.reiniciar_emision');
    Route::get('admin/listos-certificado/{tramite}/descargar-certificado', 'Admin\ListosCertificadoController@descargarCertificado')->name('admin.listos_certificado.descargar');
    
    // Rutas para bandejas de firmas - DRCA
@@ -44,18 +45,21 @@ Route::group(['middleware' => ['auth:admin']], function () {
    Route::get('admin/firmas/drca/tramites', 'Admin\DrcaFirmasController@tramites')->name('admin.firmas.drca.tramites');
    Route::get('admin/firmas/drca/{tramite}/descargar', 'Admin\DrcaFirmasController@descargar')->name('admin.firmas.drca.descargar');
    Route::post('admin/firmas/drca/{tramite}/subir-firmado', 'Admin\DrcaFirmasController@subirFirmado')->name('admin.firmas.drca.subir_firmado');
+   Route::post('admin/firmas/drca/{tramite}/firmar-en-linea', 'Admin\DrcaFirmasController@firmarEnLinea')->name('admin.firmas.drca.firmar_en_linea');
    
    // Rutas para bandejas de firmas - OGA
    Route::get('admin/firmas/oga', 'Admin\OgaFirmasController@index')->name('admin.firmas.oga.index');
    Route::get('admin/firmas/oga/tramites', 'Admin\OgaFirmasController@tramites')->name('admin.firmas.oga.tramites');
    Route::get('admin/firmas/oga/{tramite}/descargar', 'Admin\OgaFirmasController@descargar')->name('admin.firmas.oga.descargar');
    Route::post('admin/firmas/oga/{tramite}/subir-firmado', 'Admin\OgaFirmasController@subirFirmado')->name('admin.firmas.oga.subir_firmado');
+   Route::post('admin/firmas/oga/{tramite}/firmar-en-linea', 'Admin\OgaFirmasController@firmarEnLinea')->name('admin.firmas.oga.firmar_en_linea');
    
    // Rutas para bandejas de firmas - Secretaría General
    Route::get('admin/firmas/sg', 'Admin\SgFirmasController@index')->name('admin.firmas.sg.index');
    Route::get('admin/firmas/sg/tramites', 'Admin\SgFirmasController@tramites')->name('admin.firmas.sg.tramites');
    Route::get('admin/firmas/sg/{tramite}/descargar', 'Admin\SgFirmasController@descargar')->name('admin.firmas.sg.descargar');
    Route::post('admin/firmas/sg/{tramite}/subir-firmado', 'Admin\SgFirmasController@subirFirmado')->name('admin.firmas.sg.subir_firmado');
+   Route::post('admin/firmas/sg/{tramite}/firmar-en-linea', 'Admin\SgFirmasController@firmarEnLinea')->name('admin.firmas.sg.firmar_en_linea');
    
    // Rutas para bandeja de trámites completos
    Route::get('admin/completos', 'Admin\CompletosController@index')->name('admin.completos.index');

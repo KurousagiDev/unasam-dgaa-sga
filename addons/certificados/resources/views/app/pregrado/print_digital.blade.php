@@ -249,8 +249,8 @@
         <div class="row signatures-row">
             <div class="col-xs-8 text-center signature-box">
                 <div class="signature-space"></div>
-                <div class="signature-name"></div>
-                <div class="signature-role"></div>
+                <div class="signature-name">Mag. Yosselyn Angélica Flores Montalvo</div>
+                <div class="signature-role">Secretaria General de la UNASAM</div>
             </div>
             <div class="col-xs-4 text-right verification-box">
                 <div class="qr-wrap">

@@ -24,7 +24,7 @@ class CertificadosServiceProvider extends ServiceProvider
     */
    public function register()
    {
-      // Puedes hacer bindings o registrar clases aquí si deseas
+      $this->mergeConfigFrom(__DIR__ . '/config/firmas.php', 'certificados.firmas');
    }
 
    /**

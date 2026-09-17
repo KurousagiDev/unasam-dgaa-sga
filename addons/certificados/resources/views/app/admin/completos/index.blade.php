@@ -175,24 +175,27 @@
                                     flat
                                     round
                                     dense
-                                    icon="download"
+                                    icon="picture_as_pdf"
                                     color="blue"
                                     size="sm"
-                                    :href="'/certificaciones/admin/completos/' + props.row.tramite_id + '/descargar-certificado'"
-                                    target="_blank"
+                                    @click="verCertificado(props.row)"
                                 >
-                                    <q-tooltip>Descargar certificado final</q-tooltip>
+                                    <q-tooltip>Ver certificado final</q-tooltip>
                                 </q-btn>
 
                                 <q-btn
                                     v-if="props.row.estado !== 'EMITIDO'"
                                     color="green"
                                     flat
+                                    dense
+                                    round
+                                    size="sm"
                                     icon="check_circle"
-                                    label="Marcar como emitido"
                                     @click="marcarEmitido(props.row)"
                                     :loading="props.row.procesando"
-                                ></q-btn>
+                                >
+                                    <q-tooltip>Marcar como emitido</q-tooltip>
+                            </q-btn>
 
                                 <q-btn
                                     flat
@@ -382,6 +385,40 @@
             </q-card-actions>
         </q-card>
     </q-dialog>
+
+    {{-- Dialog para ver certificado PDF --}}
+    <q-dialog v-model="dialogCertificado" maximized>
+        <q-card class="column full-height">
+            <q-card-section class="bg-primary text-white row items-center q-pb-sm">
+                <div class="text-h6">
+                    Certificado final
+                    <span v-if="tramiteCertificado"> — @{{ tramiteCertificado.nombre_completo }} (@{{ tramiteCertificado.alumno_id }})</span>
+                </div>
+                <q-space></q-space>
+                <q-btn
+                    v-if="tramiteCertificado"
+                    flat
+                    dense
+                    icon="download"
+                    label="Descargar"
+                    color="white"
+                    class="q-mr-sm"
+                    :href="urlDescargaCertificado"
+                    target="_blank"
+                ></q-btn>
+                <q-btn flat dense round icon="close" color="white" v-close-popup></q-btn>
+            </q-card-section>
+
+            <q-card-section class="col q-pa-none" style="min-height: 0;">
+                <iframe
+                    v-if="urlVistaCertificado"
+                    :src="urlVistaCertificado"
+                    style="width: 100%; height: calc(100vh - 70px); border: 0;"
+                    title="Vista previa del certificado"
+                ></iframe>
+            </q-card-section>
+        </q-card>
+    </q-dialog>
 @endsection
 
 @section('js')
@@ -412,12 +449,36 @@
                     rowsPerPage: 15
                 },
                 dialogDetalle: false,
-                tramiteSeleccionado: null
+                tramiteSeleccionado: null,
+                dialogCertificado: false,
+                tramiteCertificado: null
+            },
+            computed: {
+                urlVistaCertificado: function() {
+                    if (!this.tramiteCertificado) {
+                        return '';
+                    }
+                    return '/certificaciones/admin/completos/'
+                        + this.tramiteCertificado.tramite_id
+                        + '/descargar-certificado?inline=1';
+                },
+                urlDescargaCertificado: function() {
+                    if (!this.tramiteCertificado) {
+                        return '';
+                    }
+                    return '/certificaciones/admin/completos/'
+                        + this.tramiteCertificado.tramite_id
+                        + '/descargar-certificado';
+                }
             },
             mounted: function() {
                 this.cargarTramites();
             },
             methods: {
+                verCertificado: function(tramite) {
+                    this.tramiteCertificado = tramite;
+                    this.dialogCertificado = true;
+                },
                 cargarTramites: function() {
                     this.cargando = true;
                     
