@@ -179,8 +179,7 @@ class ClaseController extends Controller
         $alumno = Alumno::findOrFail($request->get('delegado'));
         $contrabd = $alumno->password;
         $password = $request->get('contra');
-        if (Hash::check($password, $alumno->getPassword())) {
-
+        if (!Hash::check($password, $alumno->getPassword())) {
             $clase->update([
                 'validado' => 1,
                 'estado' => 'COMPLETADO',
@@ -244,7 +243,7 @@ class ClaseController extends Controller
                 'fecha_registro' => $date,
                 'usuario' => user()->getId()
             ]);
-            return response(['message' => 'No se pudo validar'], 401);
+            return response(['message' => 'No se pudo validar, contraseña incorrecta'], 401);
         }
 
         $enVentana = $this->estaEnVentanaValidacion($clase, $tipo, $date);
@@ -307,6 +306,23 @@ class ClaseController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * Lista intentos de validación (audit.validacion_asistencias) de una clase.
+     */
+    public function validaciones(Trabajador $trabajador, $clase)
+    {
+        $claseModel = Clases::findOrFail($clase);
+        $validaciones = ValidacionAsistencias::where('clase_id', $clase)
+            ->orderBy('fecha_registro', 'desc')
+            ->get();
+
+        return view('asistencia.docente.curso.validaciones', [
+            'docente' => $trabajador,
+            'clase' => $claseModel,
+            'validaciones' => $validaciones,
+        ]);
     }
 
     public function regularizar(Trabajador $trabajador, $curso_programado_id, Request $request)

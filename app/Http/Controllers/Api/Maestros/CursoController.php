@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers\Api\Maestros;
 
+use App\Ciclo;
 use App\Curso;
 use App\CursoProgramado;
-use App\CursoProgramadoGrupo;
-use DB;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
@@ -14,6 +13,13 @@ use Session;
 
 class CursoController extends Controller
 {
+    protected function cursoQueryConLlaveCompuesta(Request $request, $curso)
+    {
+        return Curso::where('Escuela', $request->get('escuela'))
+            ->where('Curricula', $request->get('curricula'))
+            ->where('Curso', $curso);
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -21,25 +27,49 @@ class CursoController extends Controller
      */
     public function index(Request $request)
     {
-        $cursos = Curso::where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))->get();
-        $cursos = $cursos->load('ciclo', 'escuela');
-        $cursos->map(function ($curso) {
-            $curso->Nombre = $curso->Nombre;
-            $curso->Mascara = encode($curso->Mascara);
-            $curso->nombre_equipo_especializado = encode($curso->nombre_equipo_especializado);
-
-            return $curso;
-        });
-
         if ($request->has('criterio')) {
             $criterio = $request->get('criterio');
             $cursos = CursoProgramado::programados()->where('Curso.Nombre', 'LIKE', '%' . $criterio . '%')
                 ->orWhere('Curso.Curso', 'LIKE', '%' . $criterio . '%')->orderBy('Semestre', 'Desc')->get();
+
+            return response([
+                'cursos' => $cursos
+            ], 200);
         }
 
+        $this->validate($request, [
+            'escuela' => 'required',
+            'curricula' => 'required'
+        ]);
+
+        $cursos = Curso::join('Ciclo', 'Ciclo.Ciclo', '=', 'Curso.Ciclo')
+            ->where('Curso.Escuela', $request->get('escuela'))
+            ->where('Curso.Curricula', $request->get('curricula'))
+            ->select(
+                'Curso.Escuela',
+                'Curso.Curricula',
+                'Curso.Curso',
+                'Curso.Nombre',
+                'Curso.Ciclo',
+                'Curso.NumeroCreditos',
+                'Curso.HorasTeoria',
+                'Curso.HorasPractica',
+                'Curso.HorasReales',
+                'Ciclo.Valor as ciclo_valor',
+                'Ciclo.id as ciclo_id'
+            )
+            ->orderBy('Ciclo.id')
+            ->orderBy('Curso.Curso')
+            ->get();
+
+        $cursos->map(function ($curso) {
+            $curso->Nombre = $curso->Nombre;
+            return $curso;
+        });
 
         return response([
-            'cursos' => $cursos
+            'cursos' => $cursos,
+            'ciclos' => Ciclo::orderBy('id')->get(['Ciclo', 'Valor', 'id'])
         ], 200);
     }
 
@@ -86,41 +116,32 @@ class CursoController extends Controller
      */
     public function show(Request $request, $curso)
     {
+        $this->validate($request, [
+            'escuela' => 'required',
+            'curricula' => 'required'
+        ]);
 
-        $curso = Curso::select('Escuela', 'Curricula', 'Curso', 'Nombre', 'NumeroCreditos', 'HorasTeoria', 'HorasPractica', 'Ciclo', 'TipoCurso')
-            ->where('Curso', $curso)->where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))
-            ->first();
+        $curso = $this->cursoQueryConLlaveCompuesta($request, $curso)
+            ->select(
+                'Escuela',
+                'Curricula',
+                'Curso',
+                'Nombre',
+                'Ciclo',
+                'NumeroCreditos',
+                'HorasTeoria',
+                'HorasPractica',
+                'HorasReales'
+            )
+            ->firstOrFail();
 
-        $curso->Nombre = encode($curso->Nombre);
-        $curso->seccion = CursoProgramado::where('Semestre', $request->get('semestre'))->where('Curso', $curso->Curso)
-            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)->where('Seccion', $request->get('seccion'))
-            ->first();
-        $curso->seleccion_horas = 'T';
-        if ($curso->seccion->TrabajadorTeoria) {
-            $curso->seccion->horario = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?",
-                [$curso->seccion->TrabajadorTeoria, $curso->seccion->Semestre]);
-        }
+        $curso->Nombre = $curso->Nombre;
 
-
-        $curso->seccion->grupos = CursoProgramadoGrupo::where('Semestre', $request->get('semestre'))->where('Curso', $curso->Curso)
-            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-            ->where('Seccion', $request->get('seccion'))->get();
-
-        $curso->seccion->grupos->map(function ($grupo) {
-            if ($grupo->Trabajador) {
-                return $grupo->horario = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?",
-                    [$grupo->Trabajador, $grupo->Semestre]);
-            }
-        });
-
-        if ($request->wantsJson() || $request->ajax()) {
-            return response([
-                'message' => 'Recibido correctamente',
-                'item' => $curso
-            ], 200);
-        }
-
-        return view('app.lugar.show', compact('lugar'));
+        return response([
+            'message' => 'Recibido correctamente',
+            'item' => $curso,
+            'ciclos' => Ciclo::orderBy('id')->get(['Ciclo', 'Valor', 'id'])
+        ], 200);
     }
 
     /**
@@ -155,23 +176,36 @@ class CursoController extends Controller
     public function update($id, Request $request)
     {
         $this->validate($request, [
-            'Curso' => 'required',
-            'Descripcion' => 'required',
-            'Activo' => 'required'
+            'escuela' => 'required',
+            'curricula' => 'required',
+            'item.Nombre' => 'required',
+            'item.Ciclo' => 'required',
+            'item.NumeroCreditos' => 'required|numeric',
+            'item.HorasTeoria' => 'required|numeric',
+            'item.HorasPractica' => 'required|numeric',
+            'item.HorasReales' => 'required|numeric'
         ]);
-        $requestData = $request->get('item');
 
-        $lugar = Curso::findOrFail($id);
-        $lugar->update($requestData);
+        $item = $request->get('item');
+        $curso = $this->cursoQueryConLlaveCompuesta($request, $id)->firstOrFail();
+
+        $curso->update([
+            'Nombre' => $item['Nombre'],
+            'Ciclo' => $item['Ciclo'],
+            'NumeroCreditos' => $item['NumeroCreditos'],
+            'HorasTeoria' => $item['HorasTeoria'],
+            'HorasPractica' => $item['HorasPractica'],
+            'HorasReales' => $item['HorasReales']
+        ]);
 
         if ($request->wantsJson() || $request->ajax()) {
             return response([
-                'message' => 'Recibido correctamente',
-                'item' => $lugar
+                'message' => 'Curso actualizado correctamente',
+                'item' => $curso
             ], 200);
         }
 
-        return redirect('lugar');
+        return redirect('cursos');
     }
 
     /**

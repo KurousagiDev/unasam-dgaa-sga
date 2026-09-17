@@ -77,6 +77,13 @@
         <div class="col-md-4">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
+                    <div class="panel-control">
+                        <a href="{{ route('asistencia.trabajador.clase.validaciones', [$docente->Trabajador, $clase_id]) }}"
+                           class="btn btn-xs btn-default"
+                           target="_blank">
+                            Ver intentos
+                        </a>
+                    </div>
                     <h3 class="panel-title">Validación</h3>
                 </div>
                 <div class="panel-body">

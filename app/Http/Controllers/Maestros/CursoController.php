@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Maestros;
 
+use App\Curso;
 use App\Curricula;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -11,14 +12,8 @@ use Session;
 
 class CursoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\View\View
-     */
-    public function index(Request $request)
+    protected function escuelasConCurriculas()
     {
-
         $escuelas = user()->escuelas()->orderBy('nombre')->get();
         $escuelas->map(function ($escuela) {
             $escuela->curriculas = Curricula::where('Escuela', $escuela->escuela_id)->get();
@@ -30,11 +25,35 @@ class CursoController extends Controller
             return $escuela;
         });
 
+        return $escuelas;
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\View\View
+     */
+    public function index(Request $request)
+    {
+        $escuelas = $this->escuelasConCurriculas();
+
         if ($request->has('escuela')) {
             $view = $request->get('escuela') == 1 ? 'escuela' : 'general';
             return view('app.curso.index.' . $view, compact('escuelas'));
         }
         return view('app.curso.index', compact('escuelas'));
+    }
+
+    public function gestionGeneral()
+    {
+        $escuelas = $this->escuelasConCurriculas();
+
+        return view('app.curso.general.index', compact('escuelas'));
+    }
+
+    public function horasReales()
+    {
+        return view('app.curso.general.horas_reales');
     }
 
     /**

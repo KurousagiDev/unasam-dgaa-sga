@@ -4,6 +4,9 @@
 
 Route::group(['middleware' => ['auth:admin']], function () {
 
+    Route::get('cursos/horas-reales', 'Api\Maestros\CursoHorasRealesController@index');
+    Route::post('cursos/horas-reales/corregir-nulos', 'Api\Maestros\CursoHorasRealesController@corregirNulos');
+
     Route::resource('cursos', 'Api\Maestros\CursoController');
     Route::resource('cursoprogramado', 'Api\Maestros\CursoProgramadoController');
     Route::resource('departamento.cursos', 'Api\Maestros\DepartamentoCursoController');

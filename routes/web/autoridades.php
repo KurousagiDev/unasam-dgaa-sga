@@ -89,6 +89,8 @@ require 'autoridades/asesoria_juridica.php';
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     Route::resource('cursos', 'Maestros\CursoController');
+    Route::get('procesos/general/cursos', 'Maestros\CursoController@gestionGeneral')->name('procesos.general.cursos');
+    Route::get('procesos/general/cursos/horas-reales', 'Maestros\CursoController@horasReales')->name('procesos.general.cursos.horas_reales');
     Route::resource('ambiente.horario', 'Web\Ambiente\HorarioController');
     Route::get('ambiente/horario/{semestre}', 'Web\Ambiente\HorarioController@show2');
     Route::get('escuela/{escuela}/ambiente/{semestre}', 'Web\Ambiente\HorarioController@show3');
