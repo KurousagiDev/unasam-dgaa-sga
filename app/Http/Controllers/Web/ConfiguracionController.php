@@ -24,7 +24,9 @@ class ConfiguracionController extends Controller
         $configuraciones = Configuracion::orderBy('semestre', 'Desc')->get();
 
         $semestres = Semestre::whereNotIn('Semestre', $configuraciones->pluck('semestre'))->orderBy('Semestre', 'Desc')->get();
-        return view('app.configuraciones.create', compact('semestres'));
+        $configuracion = Configuracion::orderBy('semestre', 'desc')->first() ?: new Configuracion();
+
+        return view('app.configuraciones.create', compact('semestres', 'configuracion'));
     }
 
     public function store(Request $request)

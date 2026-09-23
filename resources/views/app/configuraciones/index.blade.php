@@ -5,7 +5,7 @@
 @endsection
 @section('content')
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-md-12">
             <div class="panel">
                 <div class="panel-body table-responsive">
                     <div class="row">
@@ -20,10 +20,17 @@
                             <th>Semestre</th>
                             <th>Activo</th>
                             <th>Actas</th>
-                            <th>Matricula</th>
-                            <th>Monto de matrícula</th>
-                            <th>Cursos máximos</th>
-                            <th>Permitir adelantar cursos</th>
+                            <th>Prematrícula</th>
+                            <th>Matrícula</th>
+                            <th>Extemporánea</th>
+                            <th>Validación</th>
+                            <th>Monto</th>
+                            <th>Cursos máx.</th>
+                            <th>Adelantar</th>
+                            <th>Vouchers</th>
+                            <th>Subir vouchers</th>
+                            <th>Retiro materias</th>
+                            <th>Convalidación</th>
                             <th></th>
                         </tr>
                         </thead>
@@ -46,22 +53,65 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @if($configuracion->matrícula)
+                                    @if($configuracion->prematricula)
+                                        <div class="label label-success">Sí</div>
+                                    @else
+                                        <div class="label label-danger">No</div>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($configuracion->matricula)
+                                        <div class="label label-success">Sí</div>
+                                    @else
+                                        <div class="label label-danger">No</div>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($configuracion->matricula_extemporanea)
+                                        <div class="label label-success">Sí</div>
+                                    @else
+                                        <div class="label label-danger">No</div>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($configuracion->validacion_matricula)
                                         <div class="label label-success">Sí</div>
                                     @else
                                         <div class="label label-danger">No</div>
                                     @endif
                                 </td>
                                 <td class="text-right">S/ {{sprintf('%.2f',$configuracion->monto_matricula)}}</td>
+                                <td class="text-center">{{ $configuracion->numero_maximo_cursos }}</td>
                                 <td>
-                                    @if($configuracion->numero_maximo_cursos)
+                                    @if($configuracion->permitir_adelantar_cursos)
                                         <div class="label label-success">Sí</div>
                                     @else
                                         <div class="label label-danger">No</div>
                                     @endif
                                 </td>
                                 <td>
-                                    @if($configuracion->permitir_adelantar_cursos)
+                                    @if($configuracion->vouchers)
+                                        <div class="label label-success">Sí</div>
+                                    @else
+                                        <div class="label label-danger">No</div>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($configuracion->subir_vouchers)
+                                        <div class="label label-success">Sí</div>
+                                    @else
+                                        <div class="label label-danger">No</div>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($configuracion->retiro_materias)
+                                        <div class="label label-success">Sí</div>
+                                    @else
+                                        <div class="label label-danger">No</div>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($configuracion->convalidacion_forzar_proceso)
                                         <div class="label label-success">Sí</div>
                                     @else
                                         <div class="label label-danger">No</div>

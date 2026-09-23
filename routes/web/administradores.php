@@ -92,5 +92,14 @@ Route::group(['middleware' => ['auth:admin']], function () {
         ->name('ambientes.edit');
     Route::get('ambientes', 'Web\Maestros\AmbienteController@index')
         ->name('ambientes.index');
+
+    Route::resource('duraciones', 'Web\Maestros\DuracionController', [
+        'except' => ['show'],
+    ]);
+
+    Route::get('normalizar-matricula', 'Web\Maestros\NormalizarMatriculaController@index')
+        ->name('normalizar_matricula.index');
+    Route::post('normalizar-matricula', 'Web\Maestros\NormalizarMatriculaController@ejecutar')
+        ->name('normalizar_matricula.ejecutar');
 });
 

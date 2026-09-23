@@ -165,6 +165,16 @@
                         'text' => 'Asignación de ambientes'
                     ])
                     @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'duraciones_index',
+                        'url' => route('duraciones.index'),
+                        'text' => 'Duraciones de semestre'
+                    ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'normalizar_matricula_index',
+                        'url' => route('normalizar_matricula.index'),
+                        'text' => 'Normalizar matrícula'
+                    ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
                         'id' => 'alumno_transferencia_barranca_buscar',
                         'url' => route('alumno.transferencia_barranca.buscar'),
                         'text' => 'Transferencia de Barranca'

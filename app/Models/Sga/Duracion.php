@@ -10,10 +10,20 @@ class Duracion extends Model
     protected $connection = 'sqlsrv';
 
     protected $hidden = [
-        'created_at','updated_at'
+        'created_at', 'updated_at'
     ];
 
     protected $fillable = [
         'semestre', 'fecha_inicio', 'fecha_fin'
     ];
+
+    protected $casts = [
+        'fecha_inicio' => 'date',
+        'fecha_fin' => 'date',
+    ];
+
+    public function silabos()
+    {
+        return $this->hasMany(Silabo::class);
+    }
 }

@@ -146,10 +146,10 @@ class CambioGruposController extends Controller
             ], 403);
         }
         if (!user()->administrador()) {
-            /*return response([
+            return response([
                 'message' => 'Periodo de cambio de grupos terminado'
             ], 403);
-*/
+
             if (!$rendimiento->modificable) {
                 return response([
                     'message' => 'No se puede modificar, ya está validado'
@@ -191,7 +191,7 @@ class CambioGruposController extends Controller
     }
 
     /**
-     * @param $rendimiento
+     * @param $rendimiento  
      * @return mixed
      */
     private function revisaCruces($rendimiento, $seccion, $grupo)
