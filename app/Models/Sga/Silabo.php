@@ -20,7 +20,7 @@ class Silabo extends Model
     ];
 
     protected $fillable = [
-        'CursoProgramado', 'investigacion', 'responsabilidad', 'consejeria', 'duracion_id', 'sumilla_id'
+        'CursoProgramado', 'investigacion', 'responsabilidad', 'consejeria', 'duracion_id', 'sumilla_id', 'fecha_creacion', 'fecha_validacion'
     ];
 
     public function sumilla()

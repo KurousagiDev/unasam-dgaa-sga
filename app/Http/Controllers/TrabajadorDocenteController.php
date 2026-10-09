@@ -25,8 +25,24 @@ class TrabajadorDocenteController extends Controller
         if (!config('settings')->permitir_llenado_docente && !user()->administrador()){
             abort(403, 'No disponible');
         }
-        $docentes = Docente::where('trabajador', $trabajador->Trabajador)->orderBy('semestre','DESC')->get();
-        return view('pages.trabajador.docente.index')->withFichas($docentes)->withTrabajador($trabajador);
+        $semestreActual = config('settings')->semestre;
+        $fichas = Docente::where('trabajador', $trabajador->Trabajador)
+            ->with('departamento')
+            ->orderBy('semestre', 'DESC')
+            ->get();
+        $fichaActual = $fichas->first(function ($key, $ficha) use ($semestreActual) {
+            return $ficha->semestre == $semestreActual;
+        });
+        $historial = $fichas->filter(function ($ficha) use ($semestreActual) {
+            return $ficha->semestre != $semestreActual;
+        })->values();
+
+        return view('pages.trabajador.docente.index', [
+            'trabajador' => $trabajador,
+            'semestreActual' => $semestreActual,
+            'fichaActual' => $fichaActual,
+            'historial' => $historial,
+        ]);
     }
 
     /**
@@ -143,26 +159,34 @@ class TrabajadorDocenteController extends Controller
      */
     public function show(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
-        // Load all relationships for the PDF
         $docente->load([
-            'grados', 
-            'idiomas', 
-            'experienciasDocente', 
-            'experienciasNoDocente', 
-            'afiliaciones', 
-            'honores', 
-            'responsabilidadesSociales', 
-            'publicaciones', 
-            'desarrollosProfesionales'
+            'grados',
+            'idiomas',
+            'experienciasDocente',
+            'experienciasNoDocente',
+            'afiliaciones',
+            'honores',
+            'responsabilidadesSociales',
+            'publicaciones',
+            'desarrollosProfesionales',
+            'departamento'
         ]);
-        
-        $pdf = App::make('snappy.pdf.wrapper');
-        $pdf->loadView('pages.trabajador.docente.show', ['docente' => $docente])->setPaper('a4');
-        $filename = 'Ficha de datos - ' . $docente->nombre_completo() . ' - ' . $docente->semestre . '.pdf';
-        if ($request->get('op') == 'download') {
-            return $pdf->download($filename);
+
+        $op = $request->get('op');
+        if (in_array($op, ['pdf', 'download'], true)) {
+            $pdf = App::make('snappy.pdf.wrapper');
+            $pdf->loadView('pages.trabajador.docente.show_pdf', ['docente' => $docente])->setPaper('a4');
+            $filename = 'Ficha de datos - ' . $docente->nombre_completo() . ' - ' . $docente->semestre . '.pdf';
+            if ($op === 'download') {
+                return $pdf->download($filename);
+            }
+            return $pdf->inline($filename);
         }
-        return $pdf->inline($filename);
+
+        return view('pages.trabajador.docente.show', [
+            'trabajador' => $trabajador,
+            'docente' => $docente,
+        ]);
     }
 
     /**
@@ -174,10 +198,26 @@ class TrabajadorDocenteController extends Controller
      */
     public function edit(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
-        abort(403, 'No disponible');
-       // $trabajador->FechaNacimiento = Carbon::parse($trabajador->FechaNacimiento);
-        return view('pages.trabajador.docente.edit')->withDocente($docente->load('grados'))
-            ->withTrabajador($trabajador);
+        if (!config('settings')->permitir_llenado_docente && !user()->administrador()) {
+            abort(403, 'No disponible');
+        }
+        if ($docente->semestre != config('settings')->semestre) {
+            Session::flash('message', 'Solo se puede editar la ficha del semestre actual');
+            Session::flash('type', 'warning');
+            return redirect(route('trabajador.docente.index', $trabajador));
+        }
+
+        return view('pages.trabajador.docente.edit')->withDocente($docente->load([
+            'grados',
+            'idiomas',
+            'experienciasDocente',
+            'experienciasNoDocente',
+            'afiliaciones',
+            'honores',
+            'responsabilidadesSociales',
+            'publicaciones',
+            'desarrollosProfesionales'
+        ]))->withTrabajador($trabajador);
     }
     public function copy(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
@@ -211,10 +251,16 @@ class TrabajadorDocenteController extends Controller
      */
     public function update(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
-        abort(403, 'No disponible');
-        //  $docente->delete();
-        
-        $docente->update($request->get('docente'));
+        if (!config('settings')->permitir_llenado_docente && !user()->administrador()) {
+            return response(['message' => 'No disponible'], 403);
+        }
+        if ($docente->semestre != config('settings')->semestre) {
+            return response(['message' => 'Solo se puede editar la ficha del semestre actual'], 403);
+        }
+
+        $datos = $request->get('docente', []);
+        unset($datos['semestre'], $datos['trabajador']);
+        $docente->update($datos);
 
         $docente->titulos()->delete();
         $docente->idiomas()->delete();
@@ -226,61 +272,59 @@ class TrabajadorDocenteController extends Controller
         $docente->publicaciones()->delete();
         $docente->desarrollosProfesionales()->delete();
 
-        foreach ($request->get('grados') as $grado) {
+        $grados = $request->get('grados') ?: [];
+        foreach ($grados as $grado) {
             $docente->titulos()->create($grado);
         }
-        foreach ($request->get('idiomas') as $idioma) {
+
+        $idiomas = $request->get('idiomas') ?: [];
+        foreach ($idiomas as $idioma) {
             $docente->idiomas()->create($idioma);
         }
 
-        // Actualizar experiencias docente
         if ($request->has('experienciasDocente') && count($request->get('experienciasDocente')) > 0) {
             foreach ($request->get('experienciasDocente') as $experiencia) {
                 $docente->experienciasDocente()->create($experiencia);
             }
         }
 
-        // Actualizar experiencias no docente
         if ($request->has('experienciasNoDocente') && count($request->get('experienciasNoDocente')) > 0) {
             foreach ($request->get('experienciasNoDocente') as $experiencia) {
                 $docente->experienciasNoDocente()->create($experiencia);
             }
         }
 
-        // Actualizar afiliaciones
         if ($request->has('afiliaciones') && count($request->get('afiliaciones')) > 0) {
             foreach ($request->get('afiliaciones') as $afiliacion) {
                 $docente->afiliaciones()->create($afiliacion);
             }
         }
 
-        // Actualizar honores
         if ($request->has('honores') && count($request->get('honores')) > 0) {
             foreach ($request->get('honores') as $honor) {
                 $docente->honores()->create($honor);
             }
         }
 
-        // Actualizar responsabilidades sociales
         if ($request->has('responsabilidadesSociales') && count($request->get('responsabilidadesSociales')) > 0) {
             foreach ($request->get('responsabilidadesSociales') as $responsabilidad) {
                 $docente->responsabilidadesSociales()->create($responsabilidad);
             }
         }
 
-        // Actualizar publicaciones
         if ($request->has('publicaciones') && count($request->get('publicaciones')) > 0) {
             foreach ($request->get('publicaciones') as $publicacion) {
                 $docente->publicaciones()->create($publicacion);
             }
         }
 
-        // Actualizar desarrollos profesionales
         if ($request->has('desarrollosProfesionales') && count($request->get('desarrollosProfesionales')) > 0) {
             foreach ($request->get('desarrollosProfesionales') as $desarrollo) {
                 $docente->desarrollosProfesionales()->create($desarrollo);
             }
         }
+
+        return response(['message' => 'Actualizado correctamente'], 200);
     }
 
     /**

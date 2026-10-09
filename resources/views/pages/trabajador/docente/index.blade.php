@@ -1,112 +1,238 @@
-@extends('layout.principal')
+@extends('layouts.nifty3.app')
 @section('pagetitle', 'Fichas de datos del docente')
 
-{{-- Cabecera --}}
 @section('title')
-    <h1 class="page-header text-overflow">Mis fichas de datos</h1>
-@endsection
-@section('breadcrumb')
-    <li><a href="{{ url('/') }}">Inicio</a></li>
-    <li><a href="{{ route('docente.index') }}">Fichas</a></li>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('docente.index') }}">Fichas</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Mis fichas</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-0 mt-2">Mis fichas de datos</h1>
+    <p class="lead">
+        Ficha del semestre vigente y historial de legajos anteriores
+    </p>
 @endsection
 
-{{-- Content --}}
 @section('content')
-    <div class="row">
-        <div class="panel panel-colorful-primary panel-primary" id="app">
-            <div class="panel-heading">
-                <h3 class="panel-title">Mis fichas</h3>
-            </div>
-            <div class="panel-body">
-                <div class="row">
-                    <div class="form-group">
-                        <a href="{{ route('trabajador.docente.create', $trabajador) }}"
-                           class="btn btn-default btn-hover-primary btn-labeled fa fa-plus">
-                            Agregar nuevo
-                        </a>
+    <div class="row g-3" id="app">
+        {{-- Featured: semestre actual --}}
+        <div class="col-12">
+            <div class="card border-primary border-2">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <h5 class="card-title mb-0">
+                            <i class="pli-calendar-4 me-1"></i>
+                            Semestre actual
+                        </h5>
+                        <small class="text-muted">{{ $semestreActual }}</small>
                     </div>
+                    @if ($fichaActual)
+                        <span class="badge bg-success">Ficha registrada</span>
+                    @else
+                        <span class="badge bg-warning text-dark">Sin ficha</span>
+                    @endif
                 </div>
-                <div class="col-md-12 table-responsive">
-                    <table class="table table-bordered table-hover table-condensed" id="docentes_table"
-                           style="width: 100%">
-                        <thead>
-                            <tr>
-                                <th>Apellidos y nombres</th>
-                                <th>Dni</th>
-                                <th>Departamento Académico</th>
-                                <th>Email</th>
-                                <th>Semestre</th>
-                                <th>Control</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($fichas as $ficha)
+                <div class="card-body">
+                    @if ($fichaActual)
+                        <div class="row g-3 align-items-center">
+                            <div class="col-12 col-lg-7">
+                                <h4 class="mb-1">
+                                    {{ $fichaActual->apellido_paterno }} {{ $fichaActual->apellido_materno }} {{ $fichaActual->nombres }}
+                                </h4>
+                                <div class="row g-2 text-muted">
+                                    <div class="col-12 col-sm-6">
+                                        <small class="text-uppercase d-block">DNI</small>
+                                        <span class="text-dark">{{ $fichaActual->dni }}</span>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <small class="text-uppercase d-block">Email</small>
+                                        <span class="text-dark">{{ $fichaActual->email ?: '—' }}</span>
+                                    </div>
+                                    <div class="col-12">
+                                        <small class="text-uppercase d-block">Departamento académico</small>
+                                        <span class="text-dark">
+                                            {{ $fichaActual->departamento ? $fichaActual->departamento->nombre : 'No registrado' }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-5">
+                                <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                                    <a href="{{ route('trabajador.docente.show', [$fichaActual->trabajador, 'docente' => $fichaActual]) }}"
+                                       class="btn btn-outline-info"
+                                       target="_blank">
+                                        <i class="pli-eye me-1"></i> Ver
+                                    </a>
+                                    <a href="{{ route('trabajador.docente.show', [$fichaActual->trabajador, 'docente' => $fichaActual, 'op' => 'download']) }}"
+                                       class="btn btn-outline-secondary">
+                                        <i class="pli-download me-1"></i> Descargar
+                                    </a>
+                                    <a href="{{ route('trabajador.docente.edit', [$fichaActual->trabajador, $fichaActual]) }}"
+                                       class="btn btn-warning">
+                                        <i class="pli-pencil me-1"></i> Editar
+                                    </a>
+                                    <form action="{{ route('trabajador.docente.destroy', [$fichaActual->trabajador, $fichaActual]) }}"
+                                          method="POST"
+                                          class="d-inline"
+                                          onsubmit="return confirm('¿Eliminar esta ficha del semestre actual?');">
+                                        {{ csrf_field() }}
+                                        {{ method_field('DELETE') }}
+                                        <button type="submit" class="btn btn-outline-danger">
+                                            <i class="pli-trash me-1"></i> Eliminar
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    @else
+                        <div class="row g-4 align-items-center">
+                            <div class="col-12 col-lg-5">
+                                <h4 class="mb-2">Aún no hay ficha para {{ $semestreActual }}</h4>
+                                <p class="text-muted mb-0">
+                                    Puede copiar una ficha de un semestre anterior o crear una nueva desde cero.
+                                </p>
+                            </div>
+                            <div class="col-12 col-lg-7">
+                                @if ($historial->count())
+                                    <div class="row g-2 align-items-end mb-3">
+                                        <div class="col-12 col-sm-7">
+                                            <label for="semestre_origen" class="form-label mb-1">Copiar desde semestre</label>
+                                            <select id="semestre_origen" class="form-select" v-model="semestreOrigen">
+                                                <option v-for="item in historial" :key="item.id" :value="item.id"
+                                                        v-text="item.semestre + ' — ' + item.nombre"></option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-sm-5">
+                                            <a class="btn btn-primary w-100"
+                                               :href="urlCopia"
+                                               :class="{ disabled: !urlCopia }">
+                                                <i class="pli-file-copy me-1"></i> Copiar al semestre actual
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="text-muted small mb-3">o</div>
+                                @endif
+                                <a href="{{ route('trabajador.docente.create', $trabajador) }}"
+                                   class="btn btn-outline-primary">
+                                    <i class="pli-add me-1"></i> Crear ficha nueva
+                                </a>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        {{-- Historial --}}
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h5 class="card-title mb-0">Historial</h5>
+                            <small class="text-muted">Fichas de semestres anteriores</small>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover table-sm align-middle mb-0">
+                            <thead>
                                 <tr>
-                                    <td>{{ $ficha->apellido_paterno }} {{ $ficha->apellido_materno }} {{ $ficha->nombres }}</td>
-                                    <td>{{ $ficha->dni }}</td>
-                                    <td>{{ $ficha->departamento ? $ficha->departamento->nombre : 'No registrado' }}</td>
-                                    <td>{{ $ficha->email }}</td>
-                                    <td>{{ $ficha->semestre }}</td>
-                                    <td width="10%">
-                                        <form action="{{ route('trabajador.docente.destroy', [$ficha->trabajador, $ficha]) }}"
-                                              method="POST">
-                                            {{ csrf_field() }}
-                                            {{ method_field('DELETE') }}
-                                            <div class="btn-group">
-                                                <a href="{{ route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha]) }}"
-                                                   data-original-title="Ver ficha" target="_blank"
-                                                   class="add-tooltip btn btn-xs btn-default btn-hover-info btn-icon fa fa-search"></a>
-                                                <a href="{{ route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download']) }}"
-                                                   data-original-title="Descargar"
-                                                   class="add-tooltip btn btn-xs btn-default btn-hover-mint btn-icon fa fa-download"></a>
-                                                <a href="{{ route('trabajador.docente.copy', [$ficha->trabajador, $ficha]) }}"
-                                                   data-original-title="Copiar"
-                                                   class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-copy"></a>
-                                                
-                                            </div>
-                                            @if ($ficha->semestre == config('settings')->semestre)
-                                                <div class="btn-group">
-                                                    {{--<a href="{{ route('trabajador.docente.edit', [$ficha->trabajador, $ficha]) }}"
-                                                       data-original-title="Modificar"
-                                                       class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit"></a>
-                                                    --}}
-                                                    <button type="submit" data-original-title="Eliminar"
-                                                            class="add-tooltip btn btn-xs btn-default btn-hover-danger btn-icon fa fa-remove"></button>
-                                                </div>
-                                            @endif
-                                        </form>
-                                    </td>
+                                    <th class="text-center" width="12%">Semestre</th>
+                                    <th>Apellidos y nombres</th>
+                                    <th>DNI</th>
+                                    <th>Departamento Académico</th>
+                                    <th>Email</th>
+                                    <th class="text-center">Acciones</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                @forelse ($historial as $ficha)
+                                    <tr>
+                                        <td class="text-center fw-semibold">{{ $ficha->semestre }}</td>
+                                        <td>
+                                            {{ $ficha->apellido_paterno }} {{ $ficha->apellido_materno }} {{ $ficha->nombres }}
+                                        </td>
+                                        <td>{{ $ficha->dni }}</td>
+                                        <td>{{ $ficha->departamento ? $ficha->departamento->nombre : 'No registrado' }}</td>
+                                        <td>{{ $ficha->email }}</td>
+                                        <td class="text-center text-nowrap">
+                                            <a href="{{ route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha]) }}"
+                                               class="btn btn-sm btn-outline-info"
+                                               target="_blank"
+                                               data-bs-toggle="tooltip"
+                                               title="Ver ficha">
+                                                <i class="pli-eye me-1"></i> Ver
+                                            </a>
+                                            <a href="{{ route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download']) }}"
+                                               class="btn btn-sm btn-outline-secondary"
+                                               data-bs-toggle="tooltip"
+                                               title="Descargar">
+                                                <i class="pli-download me-1"></i> Descargar
+                                            </a>
+                                            @if (!$fichaActual)
+                                                <a href="{{ route('trabajador.docente.copy', [$ficha->trabajador, $ficha]) }}"
+                                                   class="btn btn-sm btn-outline-primary"
+                                                   data-bs-toggle="tooltip"
+                                                   title="Copiar al semestre actual">
+                                                    <i class="pli-file-copy me-1"></i> Copiar
+                                                </a>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            No hay fichas históricas registradas.
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 @endsection
-{{-- Custom Imports --}}
-@section('css')
-    <link rel="stylesheet" href="{{ asset('css/plugins/datatables.css') }}">
 
-@endsection
 @section('js')
-    <script src="{{ asset('js/plugins/datatables.js') }}"></script>
     <script>
-        $('#docentes_table').DataTable({
-            language: {
-                url: '//cdn.datatables.net/plug-ins/1.10.12/i18n/Spanish.json'
-            }
-        });
+        @if (!$fichaActual && $historial->count())
+            Vue.createApp({
+                data: function () {
+                    return {
+                        semestreOrigen: {{ $historial->first()->id }},
+                        historial: {!! json_encode($historial->map(function ($ficha) use ($trabajador) {
+                            return [
+                                'id' => $ficha->id,
+                                'semestre' => $ficha->semestre,
+                                'nombre' => trim($ficha->apellido_paterno . ' ' . $ficha->apellido_materno . ' ' . $ficha->nombres),
+                                'copyUrl' => route('trabajador.docente.copy', [$trabajador, $ficha]),
+                            ];
+                        })->values()->all()) !!}
+                    };
+                },
+                computed: {
+                    urlCopia: function () {
+                        var seleccionado = this.historial.find(function (item) {
+                            return item.id == this.semestreOrigen;
+                        }.bind(this));
+                        return seleccionado ? seleccionado.copyUrl : '#';
+                    }
+                }
+            }).mount('#app');
+        @endif
 
         @if (Session::has('message'))
-            $.niftyNoty({
-                type: '{{ Session::get('type') }}',
-                container: "floating",
+            Swal.fire({
+                icon: '{{ Session::get('type') == 'danger' ? 'error' : (Session::get('type') == 'warning' ? 'warning' : 'success') }}',
                 title: '',
-                message: '{{ Session::get('message') }}',
-                closeBtn: true,
-                timer: 3000
+                text: '{{ Session::get('message') }}',
+                timer: 3000,
+                showConfirmButton: false
             });
         @endif
     </script>

@@ -13,6 +13,8 @@ class Titulo extends Model
         'graduado' =>  'boolean'
     ];
     protected $fillable = [
-        'nivel', 'estudios_concluidos', 'graduado', 'titulo', 'mencion', 'universidad_titulo', 'pais_titulo', 'anio_graduacion'
+        'nivel', 'estudios_concluidos', 'graduado', 'titulo', 'mencion', 'universidad_titulo', 'pais_titulo', 'anio_graduacion',
+        // Campos usados por el formulario nifty3 (create/copy/edit)
+        'denominacion', 'universidad', 'ano',
     ];
 }

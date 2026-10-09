@@ -25,76 +25,83 @@
                 <input type="hidden" v-model="docente.departamento_academico" value="{{$docente->DepartamentoAcademico}}">
                 <input type="hidden" v-model="docente.trabajador" value="{{$docente->Trabajador}}">
 
-                {{-- Sección I: Información Personal --}}
-                <div class="card mb-4 border-success border-2">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">
-                            <i class="pli-male me-2"></i> Sección I: Información Personal
-                        </h5>
+                <div class="row g-3">
+                    <div class="col-12 col-md-3 order-1 order-md-2">
+                        @include('pages.trabajador.docente._secciones_nav')
                     </div>
-                    <div class="card-body">
-                        @include('pages.trabajador.docente.datos_personales')
-                        @include('pages.trabajador.docente.informacion_unasam')
-                    </div>
-                </div>
+                    <div class="col-12 col-md-9 order-2 order-md-1">
+                        {{-- Sección I: Información Personal --}}
+                        <div class="card mb-4 border-success border-2 ficha-seccion" id="seccion-personal">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="pli-male me-2"></i> Sección I: Información Personal
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                @include('pages.trabajador.docente.datos_personales')
+                                @include('pages.trabajador.docente.informacion_unasam')
+                            </div>
+                        </div>
 
-                {{-- Sección II: Formación Académica --}}
-                <div class="card mb-4 border-info border-2">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">
-                            <i class="pli-diploma me-2"></i> Sección II: Formación Académica
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        @include('pages.trabajador.docente.grados_titulos')
-                        @include('pages.trabajador.docente.idiomas')
-                    </div>
-                </div>
+                        {{-- Sección II: Formación Académica --}}
+                        <div class="card mb-4 border-info border-2 ficha-seccion" id="seccion-formacion">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="pli-diploma me-2"></i> Sección II: Formación Académica
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                @include('pages.trabajador.docente.grados_titulos')
+                                @include('pages.trabajador.docente.idiomas')
+                            </div>
+                        </div>
 
-                {{-- Sección III: Experiencia Profesional --}}
-                <div class="card mb-4 border-warning border-2">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">
-                            <i class="pli-suitcase me-2"></i> Sección III: Experiencia Profesional
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        @include('pages.trabajador.docente.experiencias_docente')
-                        @include('pages.trabajador.docente.experiencias_no_docente')
-                    </div>
-                </div>
+                        {{-- Sección III: Experiencia Profesional --}}
+                        <div class="card mb-4 border-warning border-2 ficha-seccion" id="seccion-experiencia">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="pli-suitcase me-2"></i> Sección III: Experiencia Profesional
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                @include('pages.trabajador.docente.experiencias_docente')
+                                @include('pages.trabajador.docente.experiencias_no_docente')
+                            </div>
+                        </div>
 
-                {{-- Sección IV: Actividades Académicas y Científicas --}}
-                <div class="card mb-4 border-danger border-2">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">
-                            <i class="pli-lab me-2"></i> Sección IV: Actividades Académicas y Científicas
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        @include('pages.trabajador.docente.publicaciones')
-                        @include('pages.trabajador.docente.desarrollos_profesionales')
-                        @include('pages.trabajador.docente.afiliaciones')
-                    </div>
-                </div>
+                        {{-- Sección IV: Actividades Académicas y Científicas --}}
+                        <div class="card mb-4 border-danger border-2 ficha-seccion" id="seccion-actividades">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="pli-lab me-2"></i> Sección IV: Actividades Académicas y Científicas
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                @include('pages.trabajador.docente.publicaciones')
+                                @include('pages.trabajador.docente.desarrollos_profesionales')
+                                @include('pages.trabajador.docente.afiliaciones')
+                            </div>
+                        </div>
 
-                {{-- Sección V: Reconocimientos y Responsabilidades --}}
-                <div class="card mb-4 border-primary border-2">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">
-                            <i class="pli-trophy me-2"></i> Sección V: Reconocimientos y Responsabilidades
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        @include('pages.trabajador.docente.honores')
-                        @include('pages.trabajador.docente.responsabilidades_sociales')
-                    </div>
-                </div>
+                        {{-- Sección V: Reconocimientos y Responsabilidades --}}
+                        <div class="card mb-4 border-primary border-2 ficha-seccion" id="seccion-reconocimientos">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="pli-trophy me-2"></i> Sección V: Reconocimientos y Responsabilidades
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                @include('pages.trabajador.docente.honores')
+                                @include('pages.trabajador.docente.responsabilidades_sociales')
+                            </div>
+                        </div>
 
-                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                    <button type="submit" class="btn btn-primary btn-lg">
-                        <i class="pli-disk me-2"></i>Guardar Ficha
-                    </button>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="pli-disk me-2"></i>Guardar Ficha
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </form>
         </div>
@@ -118,6 +125,24 @@
             color: #dc3545;
             font-size: 0.875rem;
             margin-top: 0.25rem;
+        }
+        .ficha-seccion {
+            scroll-margin-top: 1rem;
+        }
+        .ficha-secciones-nav {
+            top: 0.75rem;
+            z-index: 1020;
+        }
+        .ficha-secciones-nav__list {
+            -webkit-overflow-scrolling: touch;
+        }
+        .ficha-secciones-nav .nav-link {
+            font-size: 0.875rem;
+        }
+        @media (min-width: 768px) {
+            .ficha-secciones-nav .nav-link {
+                width: 100%;
+            }
         }
     </style>
 @endsection
