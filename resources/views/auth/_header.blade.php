@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-xs-3">
-        <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+        <img src="{{ public_path() .'/images/logo_frase.png'}}"
              width="250px" height="65px" alt="Unasam">
     </div>
     <div class="col-xs-6">

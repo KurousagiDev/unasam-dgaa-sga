@@ -61,13 +61,12 @@
                             <div class="col-12 col-lg-5">
                                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                                     <a href="{{ route('trabajador.docente.show', [$fichaActual->trabajador, 'docente' => $fichaActual]) }}"
-                                       class="btn btn-outline-info"
-                                       target="_blank">
+                                       class="btn btn-outline-info">
                                         <i class="pli-eye me-1"></i> Ver
                                     </a>
                                     <a href="{{ route('trabajador.docente.show', [$fichaActual->trabajador, 'docente' => $fichaActual, 'op' => 'download']) }}"
                                        class="btn btn-outline-secondary">
-                                        <i class="pli-download me-1"></i> Descargar
+                                        <i class="pli-download me-1"></i> Descargar PDF
                                     </a>
                                     <a href="{{ route('trabajador.docente.edit', [$fichaActual->trabajador, $fichaActual]) }}"
                                        class="btn btn-warning">
@@ -161,7 +160,6 @@
                                         <td class="text-center text-nowrap">
                                             <a href="{{ route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha]) }}"
                                                class="btn btn-sm btn-outline-info"
-                                               target="_blank"
                                                data-bs-toggle="tooltip"
                                                title="Ver ficha">
                                                 <i class="pli-eye me-1"></i> Ver
@@ -169,8 +167,8 @@
                                             <a href="{{ route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download']) }}"
                                                class="btn btn-sm btn-outline-secondary"
                                                data-bs-toggle="tooltip"
-                                               title="Descargar">
-                                                <i class="pli-download me-1"></i> Descargar
+                                               title="Descargar PDF">
+                                                <i class="pli-download me-1"></i> PDF
                                             </a>
                                             @if (!$fichaActual)
                                                 <a href="{{ route('trabajador.docente.copy', [$ficha->trabajador, $ficha]) }}"
