@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Inasistencia;
 
 use App\Models\Asistencia\Clases;
+use App\Models\Asistencia\Sesiones;
 use App\Traits\AsignaVariables;
 use BaconQrCode\Common\ReedSolomonCodec;
 use Carbon\Carbon;
@@ -218,7 +219,22 @@ class S02Controller extends Controller
             return $clase->sortBy('sesion_id');
         });
 
-        return view('asistencia.docente.reportes.regularizar', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
+        $fecha_inicio_default = $this->fechaInicioDuracion($curso->Semestre);
+        $tiene_sesiones = Sesiones::where('semestre', $curso->Semestre)
+            ->where('curso_programado_id', $curso_programado)
+            ->where('curso_programado_type', $tipo)
+            ->exists();
+
+        return view('asistencia.docente.reportes.regularizar', compact(
+            'cronogramas',
+            'curso',
+            'trabajador',
+            'clases',
+            'tipo',
+            'curso_programado',
+            'fecha_inicio_default',
+            'tiene_sesiones'
+        ));
     }
 
     public function s02_padre($curso_programado, $clase_id, Request $request)

@@ -3,6 +3,8 @@
 namespace App\Traits;
 
 use App\Models\Asistencia\Alumno;
+use App\Models\Asistencia\Sesiones;
+use App\Models\Sga\Duracion;
 use App\Semestre;
 
 trait AsignaVariables
@@ -285,5 +287,40 @@ trait AsignaVariables
         }
 
         return (substr($haystack, -$length) === $needle);
+    }
+
+    /**
+     * Marca cada curso con tiene_sesiones según asistencia.sesiones (morph + semestre).
+     */
+    public function marcarCursosConSesiones($cursos, $semestre)
+    {
+        $cursos = collect($cursos);
+        $ids = $cursos->pluck('curso_programado_id')->unique()->filter()->values()->all();
+
+        $existentes = [];
+        if (!empty($ids)) {
+            $sesiones = Sesiones::where('semestre', $semestre)
+                ->whereIn('curso_programado_id', $ids)
+                ->get(['curso_programado_id', 'curso_programado_type']);
+
+            foreach ($sesiones as $sesion) {
+                $existentes[$sesion->curso_programado_id . '|' . $sesion->curso_programado_type] = true;
+            }
+        }
+
+        return $cursos->map(function ($curso) use ($existentes) {
+            $key = $curso->curso_programado_id . '|' . $curso->curso_programado_type;
+            $curso->tiene_sesiones = isset($existentes[$key]);
+            return $curso;
+        });
+    }
+
+    public function fechaInicioDuracion($semestre)
+    {
+        $fecha = Duracion::where('semestre', $semestre)->value('fecha_inicio');
+        if (!$fecha) {
+            return null;
+        }
+        return $fecha instanceof \Carbon\Carbon ? $fecha->format('Y-m-d') : substr((string) $fecha, 0, 10);
     }
 }

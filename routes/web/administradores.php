@@ -16,6 +16,9 @@ Route::group(['middleware' => ['administrador']], function () {
     Route::patch('configuraciones/lecturas-anuncios', 'Web\LecturaAnuncioController@toggle')->name('configuraciones.lecturas_anuncios.toggle');
     Route::resource('configuraciones', 'Web\ConfiguracionController');
 
+    Route::get('documentos-normativa', 'Web\Admin\DocumentosNormativaController@index')->name('documentos_normativa.index');
+    Route::post('documentos-normativa', 'Web\Admin\DocumentosNormativaController@store')->name('documentos_normativa.store');
+
     Route::get('/apertura/semestre', 'AperturaSemestreController@semestre');
     Route::resource('trabajador.horario_disponible', 'Web\Trabajador\HorariosDisponiblesController');
 

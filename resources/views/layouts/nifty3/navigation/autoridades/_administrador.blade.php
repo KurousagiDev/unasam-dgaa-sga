@@ -179,6 +179,11 @@
                         'url' => route('alumno.transferencia_barranca.buscar'),
                         'text' => 'Transferencia de Barranca'
                     ])
+                    @include('layouts.nifty3.navigation._sidebar_item', [
+                        'id' => 'documentos_normativa_index',
+                        'url' => route('documentos_normativa.index'),
+                        'text' => 'Documentos normativa'
+                    ])
                 </ul>
             </li>
        @endif

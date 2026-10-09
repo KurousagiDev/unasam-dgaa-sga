@@ -95,10 +95,21 @@ class ReporteController extends Controller
             $semestre
         ]);
 
-        $cursos = $this->convierteConsultaAObjeto(collect($cursos));
+        $cursos = $this->marcarCursosConSesiones(
+            $this->convierteConsultaAObjeto(collect($cursos)),
+            $semestre
+        );
 
+        $fecha_inicio_default = $this->fechaInicioDuracion($semestre);
+        $cursos_programacion = $cursos;
 
-        return view('asistencia.docente.reportes.ant_regularizar', ['docente' => $trabajador, 'cursos' => $cursos, 'semestre' => $semestre]);
+        return view('asistencia.docente.reportes.ant_regularizar', [
+            'docente' => $trabajador,
+            'cursos' => $cursos,
+            'cursos_programacion' => $cursos_programacion,
+            'fecha_inicio_default' => $fecha_inicio_default,
+            'semestre' => $semestre,
+        ]);
     }
 
     public function asistencia_docente(Trabajador $trabajador, Request $request)

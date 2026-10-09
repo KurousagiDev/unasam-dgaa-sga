@@ -122,8 +122,9 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente', '
     Route::delete('trabajador/status/{sesion}', 'Inasistencia\StatusController@destroy')->name('asistencia.trabajador.status.destroy');
     Route::get('trabajador/{trabajador}/reparar', 'Inasistencia\TrabajadorController@reparar')->name('asistencia.trabajador.reparar');
     Route::get('trabajador/{trabajador}/reiniciar', 'Inasistencia\TrabajadorController@reiniciar')->name('asistencia.trabajador.reiniciar');
-   
-   
+    Route::post('curso/{curso_programado}/programar-sesiones', 'Inasistencia\TrabajadorController@programarSesiones')->name('asistencia.curso.programar-sesiones');
+    Route::post('curso/{curso_programado}/consolidar-duplicados', 'Inasistencia\TrabajadorController@consolidarDuplicados')->name('asistencia.curso.consolidar-duplicados');
+
    // Route::resource('trabajador.curso', 'Inasistencia\CursoController');
 
     Route::get('trabajador/{trabajador}/clase/{curso}/reprogramar', 'Inasistencia\ClaseController@regularizar')->name('asistencia.trabajador.clase.regularizar');

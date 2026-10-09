@@ -1,102 +1,80 @@
-@extends('layout.principal')
-@section('title')
-    <h1 class="page-header text-overflow">Registro de asistencia de estudiantes</small>
-    </h1>
-@endsection
-@section('content')
-    <div class="row" id="app">
-        <div class="col-sm-8">
+@extends('layouts.nifty3.app')
+@section('pagetitle', 'Registro de asistencia')
 
-            <div class="row">
-                @foreach ($cursos->whereInLoose('tipo', ['P', 'N']) as $curso)
-                    <div class="col-sm-6">
-                        <div class="panel pos-rel  panel-bordered-primary">
-                            <div class="pad-all">
-                                <div class="media pad-ver">
-                                    <div class="media-left">
-                                        <a href="#" class="box-inline">
-                                            <div
-                                                class="icon-wrap icon-wrap-xs icon-circle {{ $curso->tipo_sesion == 'P' ? 'bg-success' : 'bg-danger' }}">
-                                                <span class="text-2x">&nbsp;{{ $curso->tipo_sesion }}&nbsp;</span>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="media-body pad-top">
-                                        <a href="#" class="box-inline">
-                                            <span class="text-lg text-semibold text-main">{{ $curso->nombre_curso }}</span>
-                                            <p class="text-sm">{{ $curso->nombre_escuela }}</p>
-                                        </a>
+@section('title')
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="#">Docentes</a></li>
+            <li class="breadcrumb-item"><a
+                   href="{{ route('trabajador.show', $docente) }}">{{ $docente->NombreCompleto }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Asistencia</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-0 mt-2">Registro de asistencia de estudiantes</h1>
+    <p class="lead">
+        Seleccione el curso con clase en este momento para registrar la asistencia.
+    </p>
+@endsection
+
+@section('content')
+    <div class="row g-3">
+        <div class="{{ user()->administrador() ? 'col-lg-8' : 'col-12' }}">
+            <div class="row g-3">
+                @forelse ($cursos->whereInLoose('tipo', ['P', 'N']) as $curso)
+                    <div class="col-md-6">
+                        <div class="card h-100 border-primary border-opacity-25">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start gap-3 mb-2">
+                                    <span
+                                        class="badge rounded-pill {{ $curso->tipo_sesion == 'P' ? 'bg-success' : 'bg-danger' }}">
+                                        {{ $curso->tipo_sesion }}
+                                    </span>
+                                    <div class="min-w-0">
+                                        <div class="fw-semibold">{{ $curso->nombre_curso }}</div>
+                                        <div class="small text-muted">{{ $curso->nombre_escuela }}</div>
                                     </div>
                                 </div>
-                                <p class="pad-btm bord-bt text-sm">Código: {{ $curso->curso_id }}<br> Seccion:
-                                    {{ $curso->seccion }}
+                                <p class="small text-muted mb-3">
+                                    Código: {{ $curso->curso_id }} · Sección: {{ $curso->seccion }}
                                 </p>
-                                <div class="text-center pad-to">
-                                    <div class="btn-group">
-                                        @if ($curso->estado == 'pendiente' || $curso->estado == 'COMPLETADO')
-                                            <a href="{{ route('asistencia.trabajador.clase.edit', [
-                                                $docente->Trabajador,
-                                                $curso->curso_programado_id,
-                                                'curso_programado_type' => $curso->curso_programado_type,
-                                                'clase_id' => $curso->id,
-                                                'tipo' => $curso->tipo,
-                                            ]) }}"
-                                                class="btn btn-sm btn-default btn-hover-primary">
-                                                <i class="pli-consulting icon-lg icon-fw"></i>Registrar asistencia</a>
-                                        @else
-                                            <div class="alert-danger" style="border-radius: 5px">
-                                                {{ decode($curso->estado) }}
-                                            </div>
-                                        @endif
-                                    </div>
+                                <div class="text-center">
+                                    @if ($curso->estado == 'pendiente' || $curso->estado == 'COMPLETADO')
+                                        <a href="{{ route('asistencia.trabajador.clase.edit', [
+                                            $docente->Trabajador,
+                                            $curso->curso_programado_id,
+                                            'curso_programado_type' => $curso->curso_programado_type,
+                                            'clase_id' => $curso->id,
+                                            'tipo' => $curso->tipo,
+                                        ]) }}"
+                                           class="btn btn-sm btn-primary">
+                                            Registrar asistencia
+                                        </a>
+                                    @else
+                                        <div class="alert alert-danger py-2 mb-0">
+                                            {{ decode($curso->estado) }}
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                         </div>
-                        <!---------------------------------->
-
-
                     </div>
-                @endforeach
+                @empty
+                    <div class="col-12">
+                        <div class="alert alert-info mb-0">No hay cursos con clase en este momento.</div>
+                    </div>
+                @endforelse
             </div>
         </div>
+
         @if (user()->administrador())
-        <div class="col-sm-4">
-            <div class="panel">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Información</h3>
-                </div>
-                <div class="panel-body">
-                    <p>En esta sección se muestra los cursos que tiene a cargo, para registrar la asistencia de los
-                        estudiantes.</p>
-                    <p>Seleccione el curso que desea registrar la asistencia. Solo aparecerán los cursos en los que
-                        tiene
-                        clases en este momento.</p>
-                    <hr>
-                    <h4>Corrección detallada</h4>
-                     <a href="{{ route('asistencia.trabajador.status.index', $docente->Trabajador) }}">
-                        <button class="btn btn-primary">Ir a detalles</button>
-                    </a>
-                    <hr>
-                    <h4>¿Problemas?</h4>
-                    <p>Si tiene problemas al acceder al registro de asistencia, y no puede abrir el módulo, haga click
-                        en el
-                        botón reparar para intentar corregir el problema.</p>
-                   
-                        <a href="{{ route('asistencia.trabajador.reparar', $docente->Trabajador) }}">
-                            <button class="btn btn-primary">Reparar</button>
-                        </a>
-                    <p class="mar-top">Si no está corregido, es posible que necesite reiniciar la asistencia del
-                        docente. Esto eliminará cualquier asistencia registrada y volverá a programar el registro de
-                        asistencia para el docente</p>
-                    <form action="{{ route('asistencia.trabajador.reiniciar', $docente->Trabajador) }}"
-                        onsubmit="return confirm('¿Realmente quiere reiniciar?')">
-                        <label for="">Fecha de inicio de semestre</label>
-                        <input type="date" class="form-control" name="fecha_inicio">
-                        <button type="submit" class="btn btn-danger">Reiniciar</button>
-                    </form>
-                </div>
+            <div class="col-lg-4">
+                @include('asistencia.docente.partials._programar_sesiones')
             </div>
-        </div>
-    @endif
+        @endif
     </div>
+@endsection
+
+@section('css')
+@endsection
+@section('js')
 @endsection
