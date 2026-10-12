@@ -13,17 +13,15 @@ class Formula extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada', 'id',
-        'valor', 'nota', 'sustituible'
+        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada',
+        'modificable_hasta', 'id', 'valor', 'nota', 'sustituible'
     ];
 
     protected $hidden = [
         'created_at', 'updated_at'
     ];
 
-    protected $dates = [
-        'modificable_hasta'
-    ];
+    protected $dates = [];
     protected $appends = [
         'es_en_el_futuro'
     ];
@@ -84,16 +82,122 @@ class Formula extends Model
     }
 
     /**
-     * Formatea fechas para su salida de la BD
+     * Consistencia de tipo:
+     * - tipo 1 = hoja (sin subvariables; recibe notas)
+     * - tipo 0 = contenedor (tiene subvariables; no recibe notas)
+     */
+    public function sincronizarTipoPorHijos()
+    {
+        $hijos = static::where('variable_id', $this->id)->count();
+        $tipoEsperado = $hijos > 0 ? 0 : 1;
+
+        if ((int) $this->tipo !== $tipoEsperado) {
+            $this->tipo = $tipoEsperado;
+            $this->save();
+        }
+
+        return $tipoEsperado;
+    }
+
+    public function esContenedor()
+    {
+        return (int) $this->tipo === 0;
+    }
+
+    public function esHoja()
+    {
+        return (int) $this->tipo === 1;
+    }
+
+    /**
+     * Días posteriores a fecha_programada en que la variable sigue siendo editable.
+     */
+    const DIAS_MODIFICABLE = 7;
+
+    /**
+     * Formatea fechas para su salida de la BD y sincroniza modificable_hasta.
      */
     public function setFechaProgramadaAttribute($value)
     {
-        $this->attributes['fecha_programada'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+        // Acepta d/m/Y (UI) o Y-m-d (BD / bulk)
+        if (preg_match('/^\d{4}-\d{2}-\d{2}/', $value)) {
+            $fecha = Carbon::parse($value);
+        } else {
+            $fecha = Carbon::createFromFormat('d/m/Y', $value);
+        }
+        $this->attributes['fecha_programada'] = $fecha->format('Y-m-d');
+        $this->attributes['modificable_hasta'] = $fecha->copy()->addDays(static::DIAS_MODIFICABLE)->format('Y-m-d');
     }
-
 
     public function getFechaProgramadaAttribute($value)
     {
         return Carbon::parse($value)->format('d/m/Y');
+    }
+
+    /**
+     * Fecha límite efectiva de edición (corrige default histórico 2100-01-01).
+     */
+    public function modificableHastaEfectivo()
+    {
+        $rawHasta = isset($this->attributes['modificable_hasta']) ? $this->attributes['modificable_hasta'] : null;
+        $rawFecha = isset($this->attributes['fecha_programada']) ? $this->attributes['fecha_programada'] : null;
+
+        if ($rawFecha && (!$rawHasta || Carbon::parse($rawHasta)->year >= 2100)) {
+            return Carbon::parse($rawFecha)->addDays(static::DIAS_MODIFICABLE)->startOfDay();
+        }
+
+        return $rawHasta ? Carbon::parse($rawHasta)->startOfDay() : null;
+    }
+
+    /**
+     * Accesor: fecha efectiva como Carbon (corrige default 2100).
+     * Para JSON de arrays usar normalizarArrayModificable().
+     */
+    public function getModificableHastaAttribute($value)
+    {
+        return $this->modificableHastaEfectivo();
+    }
+
+    /**
+     * Recalcula y persiste modificable_hasta desde fecha_programada.
+     */
+    public function recalcularModificableHasta()
+    {
+        $raw = isset($this->attributes['fecha_programada']) ? $this->attributes['fecha_programada'] : null;
+        if (!$raw) {
+            return false;
+        }
+        $hasta = Carbon::parse($raw)->addDays(static::DIAS_MODIFICABLE)->format('Y-m-d');
+        return static::where($this->getKeyName(), $this->getKey())->update([
+            'modificable_hasta' => $hasta
+        ]) > 0;
+    }
+
+    /**
+     * Normaliza un array (p.ej. toArray de detalle) para UI/JSON de notas.
+     */
+    public static function normalizarArrayModificable(array $item)
+    {
+        $fecha = isset($item['fecha_programada']) ? $item['fecha_programada'] : null;
+        $hasta = isset($item['modificable_hasta']) ? $item['modificable_hasta'] : null;
+
+        if ($fecha && (!$hasta || strpos((string) $hasta, '2100') === 0)) {
+            try {
+                if (preg_match('/^\d{4}-\d{2}-\d{2}/', $fecha)) {
+                    $base = Carbon::parse($fecha);
+                } else {
+                    $base = Carbon::createFromFormat('d/m/Y', substr($fecha, 0, 10));
+                }
+                $item['modificable_hasta'] = $base->addDays(static::DIAS_MODIFICABLE)->format('Y-m-d');
+            } catch (\Exception $e) {
+                // deja el valor original
+            }
+        } elseif ($hasta instanceof Carbon) {
+            $item['modificable_hasta'] = $hasta->format('Y-m-d');
+        } elseif (is_array($hasta) && isset($hasta['date'])) {
+            $item['modificable_hasta'] = Carbon::parse($hasta['date'])->format('Y-m-d');
+        }
+
+        return $item;
     }
 }

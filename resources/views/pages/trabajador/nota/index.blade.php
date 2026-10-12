@@ -1,157 +1,246 @@
-@extends('layout.principal')
+@extends('layouts.nifty3.app')
 @section('pagetitle', 'Ingreso de notas')
 
-{{--Cabecera--}}
 @section('title')
-    <h1 class="page-header text-overflow">Ingreso de notas - {{$trabajador->NombreCompleto}}</h1>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}">Inicio</a></li>
+            <li class="breadcrumb-item">
+                <a href="{{ route('trabajador.show', $trabajador) }}">{{ encode($trabajador->NombreCompleto) }}</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Notas</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-0 mt-2">Ingreso de notas</h1>
+    <p class="lead">
+        Seleccione un curso para ver la preacta o registrar notas
+    </p>
 @endsection
-{{--Content--}}
+
 @section('content')
-    <div class="row">
-        <div class="panel panel-colorful-primary panel-primary" id="app">
-            <div class="panel-heading">
-                <h3 class="panel-title">Cursos</h3>
-            </div>
-            <div class="panel-body">
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <label for="semestres" class="control-label">Semestre: </label>
-                            <select class="form-control" id="semestres" v-model="semestre"
-                                    v-on:change="showCursos(semestre)">
-                                <option value="{{config('settings.semestre')}}" selected>{{config('settings.semestre')}}</option>
-                                @foreach($semestres as $key => $semestre)
-                                    @if(config('settings.semestre') != $semestre)
-                                     <option value="{{$semestre}}">{{$semestre}}</option>
-                                    @endif
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-4">
-
-                        <div class="list-group">
-                            <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
-                                <span v-if="!curso.notas.length > 0 && curso.tiene_acta != 2"
-                                      class="badge badge-danger">Faltan notas</span>
-                                <span v-if="!curso.variables.length > 0 && curso.tiene_acta != 2"
-                                      class="badge badge-warning">Falta fórmula</span>
-                                <span v-if="curso.notas.length > 0 && curso.tiene_acta != 2"
-                                      class="badge badge-success">Notas ingresadas</span>
-                                <span v-if="curso.tiene_acta == 2" class="badge badge-mint">Validado</span>
-                                @{{ curso.nombre_curso }} - Sección @{{ curso.seccion }}
-                                <br>
-                                @{{ curso.nombre_escuela }}
-                            </a>
-                        </div>
-                    </div>
-                    <hr>
-                    <h4 class="text-danger">
-
-                    </h4>
-
-                    <div class="col-md-8" v-if="curso">
-                        <div class="row">
-                            <h4 class="panel-title">@{{curso.nombre_escuela}}
-                                <br>
-                                <small>@{{ curso.nombre_curso }}</small>
-                            </h4>
-                            <div class="col-md-12">
-                                <a :href="'/nota/' + curso.curso_programado_id" target="_blank"
-                                   class="btn btn-mint btn-labeled fa fa-external-link">
-                                    Ver mi Preacta
-                                </a>
-                                <a :href="'/nota/' + curso.curso_programado_id + '/edit'" target="_blank"
-                                   class="btn btn-info btn-labeled fa fa-external-link"
-                                   v-if="curso.tiene_acta !=2">
-                                    Ingresar notas
-                                </a>
-                                <a :href="'/sustitorio/' + curso.curso_programado_id + '/edit'" target="_blank"
-                                   class="btn btn-primary btn-labeled fa fa-external-link"
-                                   v-if="curso.tiene_acta != 2">
-                                    Sustiturios y aplazados
-                                </a>
-                                <br>
-                                <br>
-                                <br>
-                                <a :href="'/actas/' + curso.curso_programado_id + '/edit'" target="_blank"
-                                   class="btn btn-success btn-labeled fa fa-check"
-                                   v-if="curso.tiene_acta !=2">
-                                    VALIDACIÓN DE ACTAS
-                                </a>
-                                @if(user()->administrador())
-                                    <a :href="'/actas/' + curso.curso_programado_id + '/edit'" target="_blank"
-                                       class="btn btn-success btn-labeled fa fa-check"
-                                       v-if="curso.tiene_acta ==2">
-                                        REVALIDACIÓN DE ACTAS - ADMINISTRADORES
-                                    </a>
-                                    <button @click="quitarValidacion(curso.acta.id)" target="_blank"
-                                    class="btn btn-danger btn-labeled fa fa-remove"
-                                    v-if="curso.tiene_acta == 2 && curso.acta">
-                                    Quitar validación de actas
-                                    </button>
+    <div class="row g-3" id="app">
+        <div class="col-12 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="semestres" class="form-label">Semestre</label>
+                        <select class="form-select" id="semestres" v-model="semestre" @change="showCursos(semestre)">
+                            <option value="{{ config('settings.semestre') }}">{{ config('settings.semestre') }}</option>
+                            @foreach($semestres as $sem)
+                                @if(config('settings.semestre') != $sem)
+                                    <option value="{{ $sem }}">{{ $sem }}</option>
                                 @endif
-                                <hr>
-                                <div class="form-group">
-                                    <p class="text-bold">
-                                        ¿Al imprimir su Preacta aparecen los alumnos de ambas secciones?</p>
-                                    <a :href="'/nota/' + curso.curso_programado_id + '/repair'"
-                                       class="btn btn-warning btn-labeled fa fa-wrench">
-                                        Reparar mi Preacta
-                                    </a>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="list-group list-group-flush nota-curso-list">
+                        <a v-for="item in cursos" :key="item.curso_programado_id"
+                           href="#"
+                           class="list-group-item list-group-item-action"
+                           :class="{ active: curso && curso.curso_programado_id === item.curso_programado_id }"
+                           @click.prevent="showCurso(item)">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <div class="fw-semibold" v-text="item.nombre_curso + ' — Sección ' + item.seccion"></div>
+                                    <small class="text-muted" v-text="item.nombre_escuela"></small>
+                                </div>
+                                <div class="text-end">
+                                    <span v-if="!item.notas.length && item.tiene_acta != 2"
+                                          class="badge bg-danger">Faltan notas</span>
+                                    <span v-if="!item.variables.length && item.tiene_acta != 2"
+                                          class="badge bg-warning text-dark">Falta fórmula</span>
+                                    <span v-if="item.notas.length && item.tiene_acta != 2"
+                                          class="badge bg-success">Notas ingresadas</span>
+                                    <span v-if="item.tiene_acta == 2" class="badge bg-info">Validado</span>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
                 </div>
-                <input type="hidden" id="cursos" value="{{$cursos}}">
-
             </div>
+        </div>
 
+        <div class="col-12 col-lg-8" v-if="curso && curso.curso_programado_id">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-1" v-text="curso.nombre_escuela"></h5>
+                    <p class="text-muted mb-3" v-text="curso.nombre_curso + ' — Sección ' + curso.seccion"></p>
+
+                    <div class="nota-acciones">
+                        <section class="nota-acciones__grupo">
+                            <h6 class="nota-acciones__titulo">Ingreso de notas</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a v-if="curso.tiene_acta != 2"
+                                   :href="notaBaseUrl + '/' + curso.curso_programado_id + '/edit'"
+                                   class="btn btn-primary">
+                                    <i class="pli-pen-2 me-1"></i>
+                                    Ingresar notas
+                                </a>
+                                <a v-if="curso.tiene_acta != 2"
+                                   :href="'/sustitorio/' + curso.curso_programado_id + '/edit'"
+                                   target="_blank"
+                                   class="btn btn-outline-primary">
+                                    <i class="pli-recycling me-1"></i>
+                                    Sustitutorios y aplazados
+                                </a>
+                                <p v-if="curso.tiene_acta == 2" class="text-muted small mb-0">
+                                    El acta está validada; el ingreso está bloqueado.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section class="nota-acciones__grupo">
+                            <h6 class="nota-acciones__titulo">Reportes</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a :href="notaBaseUrl + '/' + curso.curso_programado_id"
+                                   target="_blank"
+                                   class="btn btn-outline-success">
+                                    <i class="pli-printer me-1"></i>
+                                    Ver mi Preacta
+                                </a>
+                            </div>
+                        </section>
+
+                        <section class="nota-acciones__grupo">
+                            <h6 class="nota-acciones__titulo">Validación</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a v-if="curso.tiene_acta != 2"
+                                   :href="'/actas/' + curso.curso_programado_id + '/edit'"
+                                   target="_blank"
+                                   class="btn btn-success">
+                                    <i class="pli-yes me-1"></i>
+                                    Validación de actas
+                                </a>
+                                @if(user()->administrador())
+                                    <a v-if="curso.tiene_acta == 2"
+                                       :href="'/actas/' + curso.curso_programado_id + '/edit'"
+                                       target="_blank"
+                                       class="btn btn-outline-success">
+                                        <i class="pli-yes me-1"></i>
+                                        Revalidación de actas
+                                    </a>
+                                    <button v-if="curso.tiene_acta == 2 && curso.acta"
+                                            type="button"
+                                            class="btn btn-outline-danger"
+                                            @click.prevent="quitarValidacion(curso.acta.id)">
+                                        <i class="pli-trash me-1"></i>
+                                        Quitar validación
+                                    </button>
+                                @endif
+                                @unless(user()->administrador())
+                                    <p v-if="curso.tiene_acta == 2" class="text-muted small mb-0">
+                                        Acta validada.
+                                    </p>
+                                @endunless
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-8" v-else>
+            <div class="card">
+                <div class="card-body text-muted">
+                    Seleccione un curso del listado para continuar.
+                </div>
+            </div>
         </div>
     </div>
-
 @endsection
-{{--Custom Imports--}}
+
 @section('css')
-
+    <style>
+        .nota-curso-list {
+            max-height: 520px;
+            overflow-y: auto;
+        }
+        .nota-acciones__grupo + .nota-acciones__grupo {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--bs-border-color, #dee2e6);
+        }
+        .nota-acciones__titulo {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--bs-secondary-color, #6c757d);
+            margin-bottom: 0.65rem;
+        }
+    </style>
 @endsection
+
 @section('js')
     <script>
-        new Vue({
-            el: '#app',
-            data: {
-                cursos: [],
-                semestre: '{{config('settings')->semestre}}',
-                curso: ''
-            },
-            ready: function () {
-                this.cursos = JSON.parse($('#cursos').val());
+        var notaBaseUrl = '{{ url("trabajador/" . $trabajador->Trabajador . "/nota") }}';
+        var token = document.head.querySelector('meta[name="token"]');
+        if (token) {
+            axios.defaults.headers.common['X-CSRF-TOKEN'] = token.getAttribute('value');
+        }
+        axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+        Vue.createApp({
+            data: function () {
+                return {
+                    cursos: {!! $cursos->values()->toJson() !!},
+                    semestre: {!! json_encode(config('settings')->semestre) !!},
+                    curso: null,
+                    notaBaseUrl: notaBaseUrl
+                };
             },
             methods: {
-                showCursos: function (semestre) {
-                    this.$http.get('', {
-                        semestre: semestre
-                    }).then(function (response) {
-                        // console.log(response.data);
-                        this.cursos = response.data;
+                notify: function (icon, title, text) {
+                    Swal.fire({
+                        icon: icon === 'danger' ? 'error' : icon,
+                        title: title,
+                        text: text,
+                        timer: icon === 'success' ? 2500 : undefined,
+                        showConfirmButton: icon !== 'success'
                     });
                 },
-                showFormula: function (curso) {
-                    if (!curso.variables.length > 0) {
+                showCursos: function (semestre) {
+                    var self = this;
+                    axios.get(self.notaBaseUrl, { params: { semestre: semestre } })
+                        .then(function (response) {
+                            self.cursos = response.data;
+                            self.curso = null;
+                        })
+                        .catch(function () {
+                            self.notify('error', 'Error', 'No se pudieron cargar los cursos');
+                        });
+                },
+                showCurso: function (curso) {
+                    if (!curso.variables || !curso.variables.length) {
                         this.notify('warning', 'Cuidado', 'Falta ingresar la fórmula de este curso');
                         return;
                     }
                     this.curso = curso;
                 },
-                quitarValidacion: function (curso) {
-                    this.$http.delete('/actas/' + curso).then(function (response) {
-                        this.showCursos(this.semestre);
+                quitarValidacion: function (actaId) {
+                    var self = this;
+                    Swal.fire({
+                        title: '¿Quitar validación de actas?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Sí, quitar',
+                        cancelButtonText: 'Cancelar'
+                    }).then(function (result) {
+                        if (!result.isConfirmed) {
+                            return;
+                        }
+                        axios.delete('/actas/' + actaId)
+                            .then(function () {
+                                self.showCursos(self.semestre);
+                                self.notify('success', 'Listo', 'Validación eliminada');
+                            })
+                            .catch(function () {
+                                self.notify('error', 'Error', 'No se pudo quitar la validación');
+                            });
                     });
                 }
             }
-        });
+        }).mount('#app');
     </script>
 @endsection

@@ -37,9 +37,14 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function 
 
     /**
      * Fórmulas
+     * /formula* = legacy (UI docente/admin migrada a trabajador.formula)
      */
     Route::post('formula/{formula}/criterio', 'FormulaController@guardarCriterio');
     Route::resource('formula', 'FormulaController');
+    Route::post('trabajador/{trabajador}/formula/{curso}/criterio', 'TrabajadorFormulaController@guardarCriterio')
+        ->name('trabajador.formula.criterio');
+    Route::post('trabajador/{trabajador}/formula/{curso}/corregir', 'TrabajadorFormulaController@corregir')
+        ->name('trabajador.formula.corregir');
     Route::resource('trabajador.formula', 'TrabajadorFormulaController');
 
     /**

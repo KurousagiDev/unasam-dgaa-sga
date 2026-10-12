@@ -1,247 +1,240 @@
-@extends('layout.principal')
-@section('pagetitle', 'Formulas')
+@extends('layouts.nifty3.app')
+@section('pagetitle', 'Fórmulas')
 
-{{--Cabecera--}}
 @section('title')
-    <h1 class="page-header text-overflow">Registrar nueva fórmula</h1>
-@endsection
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}">Inicio</a></li>
+            <li class="breadcrumb-item">
+                <a href="{{ route('trabajador.show', $trabajador) }}">{{ encode($trabajador->NombreCompleto) }}</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Fórmulas</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-0 mt-2">Registrar fórmulas</h1>
+    <p class="lead">
+        Defina las fórmulas de evaluación por curso
+    </p>
 @endsection
 
-{{--Content--}}
 @section('content')
-    <div class="panel panel-bordered-primary panel-primary" id="app">
-        <div class="panel-heading">
-            <h3 class="panel-title">
-                Fórmulas
-            </h3>
-        </div>
-        <div class="panel-body">
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="form-group">
-                        <label for="semestres" class="control-label">Semestre: </label>
-                        <select class="form-control" id="semestres" v-model="semestre"
-                                v-on:change="showCursos(semestre)">
-                            @foreach($semestres as $key => $semestre)
-                                <option value="{{$semestre}}" {{$key == 0?'selected':''}}>{{$semestre}}</option>
+    <div class="row g-3" id="app">
+        <div class="col-12 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="semestres" class="form-label">Semestre</label>
+                        <select class="form-select" id="semestres" v-model="semestre" @change="showCursos(semestre)">
+                            @foreach($semestres as $key => $sem)
+                                <option value="{{ $sem }}" {{ $key == 0 ? 'selected' : '' }}>{{ $sem }}</option>
                             @endforeach
                         </select>
                     </div>
+
+                    <div class="list-group list-group-flush formula-curso-list">
+                        <a v-for="item in cursos" :key="item.curso_programado_id"
+                           href="#"
+                           class="list-group-item list-group-item-action"
+                           :class="{ active: curso && curso.curso_programado_id === item.curso_programado_id }"
+                           @click.prevent="showFormula(item)">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <div class="fw-semibold" v-text="item.nombre_curso + ' — Sección ' + item.seccion"></div>
+                                    <small class="text-muted" v-text="item.nombre_escuela"></small>
+                                </div>
+                                <span class="badge" :class="item.nuevo ? 'bg-danger' : 'bg-success'"
+                                      v-text="item.nuevo ? 'Falta fórmula' : 'Correcto'"></span>
+                            </div>
+                        </a>
+                        <div v-if="!cursos.length" class="text-muted text-center py-3">
+                            No hay cursos para este semestre.
+                        </div>
+                    </div>
+
+                    <div v-if="curso && curso.curso_programado_id" class="mt-3 pt-3 border-top">
+                        <div v-if="curso.nuevo" class="mb-3">
+                            <p class="text-center fw-semibold mb-1">
+                                <span v-text="getFormulaText(curso.variables)"></span>
+                            </p>
+                            <p class="text-center text-muted mb-0" v-text="sumarPesosVariable(curso.variables)"></p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button v-if="curso.nuevo && variables.length > 0"
+                                    type="button"
+                                    class="btn btn-primary"
+                                    @click="guardarFormulas()">
+                                <i class="pli-disk me-1"></i>
+                                Guardar
+                            </button>
+                            <button v-if="!curso.nuevo"
+                                    type="button"
+                                    class="btn btn-outline-danger"
+                                    @click="guardarFormulas()">
+                                <i class="pli-disk me-1"></i>
+                                Eliminar y guardar
+                            </button>
+                            <a v-if="!curso.nuevo"
+                               :href="'{{ url('trabajador/' . $trabajador->Trabajador . '/formula') }}/' + curso.curso_programado_id + '/edit'"
+                               class="btn btn-outline-primary">
+                                <i class="pli-pencil me-1"></i>
+                                Editar
+                            </a>
+                        </div>
+                        <p v-if="curso.nuevo" class="text-danger small mt-2 mb-0">
+                            Asegúrese de que la fórmula ingresada sea la correcta.
+                        </p>
+                    </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-4">
-                    <input type="hidden" id="cursos" value="{{$cursos}}">
+        </div>
 
-                    <div class="list-group">
-                        <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
-                            <span v-if="curso.nuevo" class="badge badge-danger">Falta fórmula</span>
-                            <span v-if="curso.nuevo == false || !curso.nuevo"
-                                  class="badge badge-success">Correcto</span>
-                            @{{ curso.nombre_curso }} - Sección @{{ curso.seccion }}
-                            <br>
-                            @{{ curso.nombre_escuela }}
-                        </a>
+        <div class="col-12 col-lg-8" v-if="curso && curso.curso_programado_id">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <h5 class="card-title mb-0" v-text="curso.nombre_escuela"></h5>
+                            <small class="text-muted" v-text="curso.nombre_curso"></small>
+                        </div>
+                        <button type="button"
+                                class="btn btn-sm btn-outline-secondary btn-icon"
+                                @click.prevent="addCriterio()"
+                                data-bs-toggle="tooltip"
+                                title="Agregar criterio">
+                            <i class="pli-add"></i>
+                        </button>
                     </div>
-                    <div v-if="curso" class="row">
-                        <div class="col-md-8" v-if="curso && curso.nuevo">
-                            <div class="row">
-                                <p class="text-center text-bold">
-                                    <ins> @{{ getFormulaText(curso.variables) }}</ins>
-                                    <br>
-                                    @{{ sumarPesosVariable(curso.variables) }}
-                                </p>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <p v-for="variable in curso.variables" class="text-center">
-                                        <span class="text-bold"> @{{ variable.variable }}
-                                            : @{{ variable.descripcion }}</span><br>
-                                        <ins> @{{ getFormulaText(variable.detalles) }}</ins>
-                                        <br>
-                                        <span v-if="variable.detalles.length > 0">@{{ sumarPesosVariable(variable.detalles) }}</span>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-7" v-if="curso && !curso.nuevo">
-                            <button
-                                    class="btn btn-default btn-hover-danger btn-labeled fa fa-save"
-                                    v-on:click="guardarFormulas()">
-                                Eliminar y Guardar
-                            </button>
-                        </div>
-                        <div class="col-md-4 pull-right">
-                            <div class="form-group">
-                                <button v-if="curso.nuevo && curso && variables.length > 0"
-                                        class="btn btn-primary btn-labeled fa fa-save"
-                                        v-on:click="guardarFormulas()">
-                                    Guardar
-                                </button>
-                                {{--<p v-if="!curso.nuevo" class="text-danger">Volver a guardar una fórmula ya guardada <b>eliminará todas las notas ya ingresadas.</b> La modificación de fórmulas se habilitará a partir del día 29/06/2016</p>
-                               --}}
-                                <p v-if="curso.nuevo" class="text-red">Asegurese que su fórmula ingresada sea la
-                                    correcta.</p>
-                                <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
-                                   class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a>
 
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-8" v-if="curso">
-                    <div class="row">
-                        <h4 class="panel-title">@{{curso.nombre_escuela}}
-                            <br>
-                            <small>@{{ curso.nombre_curso }}</small>
-                            <button class="pull-right btn btn-default btn-hover-mint btn-labeled fa fa-plus"
-                                    v-on:click.prevent="addCriterio()">
-                                Agregar criterio
-                            </button>
-                        </h4>
-                    </div>
-                    <form id="form">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <table class="table table-bordered">
-                                    <thead class="bg-gray">
-                                    <tr class="text-bold">
-                                        <td width="10%">Variable</td>
-                                        <td width="45%">Descripción</td>
-                                        <td width="10%">Peso</td>
-                                        <td width="20%">Fecha</td>
-                                        <td width="15%">Control</td>
+                    <form id="form" @submit.prevent>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th width="10%">Variable</th>
+                                        <th width="40%">Descripción</th>
+                                        <th width="10%">Peso</th>
+                                        <th width="20%">Fecha</th>
+                                        <th width="20%" class="text-center">Control</th>
                                     </tr>
-                                    </thead>
-                                    <tbody>
-                                    <template v-for="variable in variables">
+                                </thead>
+                                <tbody>
+                                    <template v-for="(variable, vIndex) in variables" :key="'v-' + vIndex">
                                         <tr>
-                                            <td class="pad-no">
-                                                <input type="text" class="form-control mar-no input-sm"
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm"
                                                        v-model="variable.variable"
                                                        placeholder="Variable" maxlength="4" required>
                                             </td>
-                                            <td class="pad-no">
-                                                <input type="text" class="form-control mar-no input-sm"
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm"
                                                        v-model="variable.descripcion"
-                                                       placeholder="Descripcion" required>
+                                                       placeholder="Descripción" required>
                                             </td>
-                                            <td class="pad-no">
-                                                <input type="number" class="form-control mar-no input-sm"
+                                            <td>
+                                                <input type="number" class="form-control form-control-sm"
                                                        v-model="variable.peso"
-                                                        {{--   :readonly="variable.detalles.length > 0"
-                                                        :value="sumarPesosVariable(variable.detalles)" --}}
                                                        placeholder="Peso" min="0" step="0.01" required>
                                             </td>
-                                            <td class="pad-no">
-                                                <input style="height: 30px;margin: 2px 2px 2px 2px"
-                                                       type="text"{{-- v-if="variable.detalles.length < 1" --}}
-                                                       class="datepicker form-control"
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm datepicker"
                                                        v-model="variable.fecha_programada"
-                                                       placeholder="Fecha programada" required>
+                                                       placeholder="dd/mm/yyyy" required>
                                             </td>
-                                            <td class="pad-no">
-                                                <button data-original-title="Eliminar" data-toggle="tooltip"
-                                                        v-on:click.prevent="destroy(variable)"
-                                                        class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
+                                            <td class="text-nowrap text-center">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-outline-danger btn-icon"
+                                                        @click.prevent="destroy(vIndex)"
+                                                        data-bs-toggle="tooltip"
+                                                        title="Eliminar">
+                                                    <i class="pli-trash"></i>
                                                 </button>
-                                                <button data-original-title="Ver detalles" data-toggle="tooltip"
-                                                        v-on:click.prevent="toggleDetalles(variable)"
-                                                        class="add-tooltip btn btn-default btn-hover-primary btn-icon fa fa-list"
-                                                        :class="{'btn-default' : !variable.visible, 'btn-info' : variable.visible, 'btn-success': !variable.visible && variable.detalles.length > 0}">
-                                                </button>
-                                            </td>
-                                        </tr>
-                                        <tr class="bg-primary mar-no pad-no" v-show="variable.visible">
-                                            <td colspan="3">
-                                                <p class="mar-no text-bold">Composición de la variable</p>
-                                            </td>
-                                            <td colspan="2">
-                                                <button v-on:click.prevent="addDetalle(variable)"
-                                                        class="mar-no add-tooltip btn btn-xs btn-labeled btn-default btn-hover-mint fa fa-plus">
-                                                    Añadir componente
+                                                <button type="button"
+                                                        class="btn btn-sm btn-icon"
+                                                        :class="variable.visible ? 'btn-info' : (variable.detalles.length > 0 ? 'btn-success' : 'btn-outline-secondary')"
+                                                        @click.prevent="toggleDetalles(variable)"
+                                                        data-bs-toggle="tooltip"
+                                                        title="Ver composición">
+                                                    <i class="pli-list-view"></i>
                                                 </button>
                                             </td>
                                         </tr>
-                                        <tr
-                                            v-show="variable.visible && variable.detalles.length>0">
-                                            <td colspan="5">
-                                                <table class="table">
-                                                    <tbody>
-                                                    <tr v-for="detalle in variable.detalles">
-                                                        <td width="10%" class="pad-no">
-                                                            <input type="text" class="form-control input-sm"
-                                                                   v-model="detalle.variable"
-                                                                   placeholder="Variable" maxlength="4" required>
-                                                        </td>
-                                                        <td width="45%" class="pad-no">
-                                                            <input type="text" class="form-control  input-sm"
-                                                                   v-model="detalle.descripcion"
-                                                                   placeholder="Descripcion" required>
-                                                        </td>
-                                                        <td width="10%" class="pad-no">
-                                                            <input type="number" class="form-control input-sm"
-                                                                   v-model="detalle.peso"
-                                                                   placeholder="Peso" min="0" step="0.01" required>
-                                                        </td>
-                                                        <td width="20%" class="pad-no">
-                                                            <input style="height: 30px;" type="text"
-                                                                   class="datepicker form-control"
-                                                                   v-model="detalle.fecha_programada"
-                                                                   placeholder="Fecha programada" required>
-                                                        </td>
-
-                                                        <td class="pad-no">
-                                                            <button data-original-title="Eliminar" data-toggle="tooltip"
-                                                                    v-on:click.prevent="destroyDetalle(variable.detalles, detalle)"
-                                                                    class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                    </tbody>
-                                                </table>
-                                            </td>
-                                        </tr>
-                                        <tr class="bg-primary mar-no pad-no"
-                                            v-if="variable.visible && variable.detalles.length>0">
-                                            <td colspan="5">
+                                        <tr v-show="variable.visible">
+                                            <td colspan="5" class="p-0 border-0">
+                                                <div class="formula-composicion">
+                                                    <div class="formula-composicion__header d-flex justify-content-between align-items-center gap-2">
+                                                        <span class="fw-semibold">
+                                                            <i class="pli-indent-first-line me-1"></i>
+                                                            Composición de la variable
+                                                            <span class="text-muted fw-normal" v-if="variable.variable"
+                                                                  v-text="'(' + variable.variable + ')'"></span>
+                                                        </span>
+                                                        <button type="button"
+                                                                class="btn btn-sm btn-outline-primary btn-icon"
+                                                                @click.prevent="addDetalle(variable)"
+                                                                data-bs-toggle="tooltip"
+                                                                title="Añadir componente">
+                                                            <i class="pli-add"></i>
+                                                        </button>
+                                                    </div>
+                                                    <div class="formula-composicion__body"
+                                                         v-if="variable.detalles.length > 0">
+                                                        <table class="table table-sm table-bordered mb-0 bg-white">
+                                                            <tbody>
+                                                                <tr v-for="(detalle, dIndex) in variable.detalles"
+                                                                    :key="'d-' + vIndex + '-' + dIndex">
+                                                                    <td width="10%">
+                                                                        <input type="text" class="form-control form-control-sm"
+                                                                               v-model="detalle.variable"
+                                                                               placeholder="Variable" maxlength="4" required>
+                                                                    </td>
+                                                                    <td width="40%">
+                                                                        <input type="text" class="form-control form-control-sm"
+                                                                               v-model="detalle.descripcion"
+                                                                               placeholder="Descripción" required>
+                                                                    </td>
+                                                                    <td width="10%">
+                                                                        <input type="number" class="form-control form-control-sm"
+                                                                               v-model="detalle.peso"
+                                                                               placeholder="Peso" min="0" step="0.01" required>
+                                                                    </td>
+                                                                    <td width="20%">
+                                                                        <input type="text" class="form-control form-control-sm datepicker"
+                                                                               v-model="detalle.fecha_programada"
+                                                                               placeholder="dd/mm/yyyy" required>
+                                                                    </td>
+                                                                    <td width="20%" class="text-center">
+                                                                        <button type="button"
+                                                                                class="btn btn-sm btn-outline-danger btn-icon"
+                                                                                @click.prevent="destroyDetalle(variable.detalles, dIndex)"
+                                                                                data-bs-toggle="tooltip"
+                                                                                title="Eliminar">
+                                                                            <i class="pli-trash"></i>
+                                                                        </button>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <p v-else class="text-muted small mb-0 mt-2">
+                                                        Sin componentes. Use el botón + para añadir.
+                                                    </p>
+                                                </div>
                                             </td>
                                         </tr>
                                     </template>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <div class="row">
-
-                            </div>
-                            <div class="row">
-
-                            </div>
+                                </tbody>
+                            </table>
                         </div>
                     </form>
-                    <div class="col-md-12">
-                        <div class="row">
-                            <p class="text-center text-bold text-2x">
-                                <ins> @{{ getFormulaText(curso.variables, false) }}</ins>
-                                <br>
-                                @{{ sumarPesosVariable(curso.variables) }}
-                            </p>
-                        </div>
-                        <div class="row">
-                            <p v-for="variable in curso.variables">
-                                <span class="text-bold text-center">
-                                    @{{ variable.variable }}: @{{ variable.descripcion }}
-                                </span><br>
-                                <ins> @{{ getFormulaText(variable.detalles, true) }}</ins>
-                                <br>
-                                <span class="text-center"
-                                      v-if="variable.detalles.length > 0">@{{ 100*sumarPesosVariable(variable.detalles)/sumarPesosVariable(variable.detalles) }}
-                                    %</span>
-                            </p>
+
+                    <div class="mt-3 pt-3 border-top text-center" v-if="curso.variables">
+                        <p class="fw-semibold mb-1">
+                            <span v-text="getFormulaText(curso.variables, false)"></span>
+                        </p>
+                        <p class="text-muted" v-text="sumarPesosVariable(curso.variables)"></p>
+                        <div v-for="(variable, index) in curso.variables" :key="'sum-' + index" class="mb-2">
+                            <div class="fw-semibold" v-text="variable.variable + ': ' + variable.descripcion"></div>
+                            <div v-text="getFormulaText(variable.detalles, true)"></div>
                         </div>
                     </div>
                 </div>
@@ -249,228 +242,252 @@
         </div>
     </div>
 @endsection
-{{--Custom Imports--}}
+
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/plugins/bootstrap-datepicker.css') }}">
     <style>
+        .formula-curso-list {
+            max-height: 420px;
+            overflow-y: auto;
+        }
+        .btn-icon {
+            width: 2rem;
+            height: 2rem;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .formula-composicion {
+            margin: 0.5rem 0.75rem 1rem;
+            padding: 0.85rem 1rem;
+            border-left: 4px solid #0d6efd;
+            background: #f3f7ff;
+            border-radius: 0.35rem;
+            box-shadow: inset 0 0 0 1px rgba(13, 110, 253, 0.12);
+        }
+        .formula-composicion__header {
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed rgba(13, 110, 253, 0.35);
+        }
+        .formula-composicion__body {
+            background: #fff;
+            border-radius: 0.25rem;
+        }
         input::-webkit-outer-spin-button,
         input::-webkit-inner-spin-button {
-            /* display: none; <- Crashes Chrome on hover */
             -webkit-appearance: none;
-            margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
-        }
-
-        table {
-            color: #131014 !important;
-        }
-
-        th, td {
-            vertical-align: middle !important;
-            text-align: center !important;
-        }
-
-        tr, td, th, table {
-            border-color: #251f27 !important;
-        }
-
-        td {
-            margin: 1px 1px 1px 1px !important;
+            margin: 0;
         }
     </style>
 @endsection
+
 @section('js')
-    <script src="{{asset('js/plugins/lodash.js')}}"></script>
-    <script src="{{asset('js/plugins/bootstrap-datepicker.js')}}"></script>
-    <script src="{{asset('js/plugins/bootbox.js')}}"></script>
+    <script src="{{ asset('js/plugins/lodash.js') }}"></script>
+    <script src="{{ asset('js/plugins/bootstrap-datepicker.js') }}"></script>
     <script>
-        var variables = [
-            {variable: 'EP', descripcion: 'Examen parcial', peso: 2, detalles: []},
-            {variable: 'EF', descripcion: 'Examen final', peso: 2, detalles: []},
-            {variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1, detalles: []},
-            {variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1, detalles: []}
-        ];
+        var formulaBaseUrl = '{{ url('trabajador/' . $trabajador->Trabajador . '/formula') }}';
+        var token = document.head.querySelector('meta[name="token"]');
+        if (token) {
+            axios.defaults.headers.common['X-CSRF-TOKEN'] = token.getAttribute('value');
+        }
+        axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
-    </script>
-    <script>
-        new Vue({
-            el: '#app',
-            data: {
-                cursos: [],
-                semestre: '',
-                curso: {},
-                variables: [
-                    {
-                        variable: 'UD1', descripcion: 'Unidad didáctica 1', peso: 1,
-                        detalles: [], visible: false
-                    },
-                    {
-                        variable: 'UD2', descripcion: 'Unidad didáctica 2', peso: 1,
-                        detalles: [], visible: false
-                    },
-                    {
-                        variable: 'UD3', descripcion: 'Unidad didáctica 3', peso: 1,
-                        detalles: [], visible: false
-                    },
-                    {
-                        variable: 'UD4', descripcion: 'Unidad didáctica 4', peso: 1,
-                        detalles: [], visible: false
-                    },
-                ]
+        function defaultVariables() {
+            return [
+                { variable: 'UD1', descripcion: 'Unidad didáctica 1', peso: 1, detalles: [], visible: false },
+                { variable: 'UD2', descripcion: 'Unidad didáctica 2', peso: 1, detalles: [], visible: false },
+                { variable: 'UD3', descripcion: 'Unidad didáctica 3', peso: 1, detalles: [], visible: false },
+                { variable: 'UD4', descripcion: 'Unidad didáctica 4', peso: 1, detalles: [], visible: false }
+            ];
+        }
+
+        function initDatepickers() {
+            setTimeout(function () {
+                if (window.jQuery && jQuery.fn.datepicker) {
+                    jQuery('.datepicker').datepicker({
+                        format: 'dd/mm/yyyy',
+                        autoclose: true
+                    });
+                }
+            }, 300);
+        }
+
+        function refreshTooltips() {
+            setTimeout(function () {
+                document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+                    var existing = bootstrap.Tooltip.getInstance(el);
+                    if (existing) {
+                        existing.dispose();
+                    }
+                    new bootstrap.Tooltip(el);
+                });
+            }, 150);
+        }
+
+        Vue.createApp({
+            data: function () {
+                return {
+                    cursos: {!! $cursos->values()->toJson() !!},
+                    semestre: {!! json_encode(isset($semestres[0]) ? $semestres[0] : '') !!},
+                    curso: {},
+                    variables: defaultVariables()
+                };
             },
-            ready: function () {
-
-
-                this.cursos = JSON.parse($('#cursos').val());
+            mounted: function () {
                 this.prepareCursos();
-                this.showFormula(this.cursos[0]);
+                if (this.cursos.length) {
+                    this.showFormula(this.cursos[0]);
+                }
+                refreshTooltips();
             },
             methods: {
-                prepareCursos: function () {
-                    for (var curso in this.cursos) {
-                        if (this.tieneVariables(curso)) {
-                            this.cursos[curso].variables = [
-                                {
-                                    variable: 'UD1', descripcion: 'Unidad didáctica 1', peso: 1,
-                                    detalles: [], visible: false
-                                },
-                                {
-                                    variable: 'UD2', descripcion: 'Unidad didáctica 2', peso: 1,
-                                    detalles: [], visible: false
-                                },
-                                {
-                                    variable: 'UD3', descripcion: 'Unidad didáctica 3', peso: 1,
-                                    detalles: [], visible: false
-                                },
-                                {
-                                    variable: 'UD4', descripcion: 'Unidad didáctica 4', peso: 1,
-                                    detalles: [], visible: false
-                                },
-                            ];
-                            if(this.cursos[curso])
-                            this.cursos[curso].nuevo = true;
-                        }
-                    }
-                },
-
-                showCursos: function (semestre) {
-
-                    this.$http.get('../formula', {
-                        semestre: semestre
-                    }).then(function (response) {
-                        this.cursos = response.data;
-                        this.prepareCursos();
-                        this.showFormula(this.cursos[0]);
+                notify: function (icon, title, text) {
+                    Swal.fire({
+                        icon: icon === 'danger' ? 'error' : icon,
+                        title: title,
+                        text: text,
+                        timer: icon === 'success' ? 2500 : undefined,
+                        showConfirmButton: icon !== 'success'
                     });
+                },
+                prepareCursos: function () {
+                    var self = this;
+                    this.cursos.forEach(function (curso) {
+                        if (!curso.variables || !curso.variables.length) {
+                            curso.variables = defaultVariables();
+                            curso.nuevo = true;
+                        } else if (typeof curso.nuevo === 'undefined') {
+                            curso.nuevo = false;
+                        }
+                        curso.variables.forEach(function (variable) {
+                            if (!variable.detalles) {
+                                variable.detalles = [];
+                            }
+                            if (typeof variable.visible === 'undefined') {
+                                variable.visible = false;
+                            }
+                        });
+                    });
+                },
+                showCursos: function (semestre) {
+                    var self = this;
+                    axios.get(formulaBaseUrl, { params: { semestre: semestre } })
+                        .then(function (response) {
+                            self.cursos = response.data;
+                            self.prepareCursos();
+                            if (self.cursos.length) {
+                                self.showFormula(self.cursos[0]);
+                            } else {
+                                self.curso = {};
+                                self.variables = defaultVariables();
+                            }
+                        })
+                        .catch(function () {
+                            self.notify('error', 'Error', 'No se pudieron cargar los cursos');
+                        });
                 },
                 showFormula: function (curso) {
-                    this.setFecha(curso, function () {
-                        setTimeout(function () {
-                            $(".datepicker").datepicker();
-                        }, 500);
-                    });
-
-
-                },
-                setFecha: function (curso, callback) {
                     this.curso = curso;
-                    if(this.curso)
-                    this.variables = curso.variables;
-
-                    callback();
+                    this.variables = curso.variables || defaultVariables();
+                    initDatepickers();
+                    refreshTooltips();
                 },
-                destroy: function (variable) {
-                    this.variables.$remove(variable);
+                destroy: function (index) {
+                    this.variables.splice(index, 1);
+                    refreshTooltips();
                 },
-                destroyDetalle: function (variable, detalle) {
-                    variable.$remove(detalle);
+                destroyDetalle: function (detalles, index) {
+                    detalles.splice(index, 1);
+                    refreshTooltips();
                 },
                 addDetalle: function (variable) {
                     variable.detalles.push({
-                        variable: '', descripcion: '', peso: 1
+                        variable: '', descripcion: '', peso: 1, fecha_programada: ''
                     });
-                    setTimeout(function () {
-                        $(".datepicker").datepicker();
-                    }, 500);
+                    initDatepickers();
+                    refreshTooltips();
                 },
                 toggleDetalles: function (variable) {
                     variable.visible = !variable.visible;
-                },
-                tieneVariables: function (curso) {
-                    return !this.cursos[curso].variables || this.cursos[curso].variables.length == 0;
+                    if (variable.visible) {
+                        initDatepickers();
+                    }
+                    refreshTooltips();
                 },
                 guardarFormulas: function () {
                     var self = this;
-
-                    if (!$('#form')[0].checkValidity()) {
-                        this.notify('warning', 'No guardado', 'Esta intentando guardar variables vacías.');
-                        $('<input type="submit">').hide().appendTo('#form').click().remove();
+                    var form = document.getElementById('form');
+                    if (form && !form.checkValidity()) {
+                        this.notify('warning', 'No guardado', 'Está intentando guardar variables vacías.');
+                        form.reportValidity();
                         return;
                     }
 
-                    bootbox.confirm("¿Está seguro de que desea guardar los cambios? Esto eliminará cualquier nota ya ingresada en este curso.", function (result) {
-                        if (result) {
-                            self.$http.post('/formula', {
-                                curso_programado_id: self.curso.curso_programado_id,
-                                variables: self.curso.variables
-                            }).then(function () {
-                                if(self.curso)
-                                    self.curso.nuevo = false;
-
-                                self.notify('success', 'Completado', 'Formula guardada');
-                            });
-                        }
-                        else {
+                    Swal.fire({
+                        title: '¿Guardar fórmula?',
+                        text: 'Esto eliminará cualquier nota ya ingresada en este curso.',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Sí, guardar',
+                        cancelButtonText: 'Cancelar'
+                    }).then(function (result) {
+                        if (!result.isConfirmed) {
                             self.notify('warning', 'No guardado', 'Cancelado');
+                            return;
                         }
+                        axios.post(formulaBaseUrl, {
+                            curso_programado_id: self.curso.curso_programado_id,
+                            variables: self.curso.variables
+                        }).then(function () {
+                            self.curso.nuevo = false;
+                            self.notify('success', 'Completado', 'Fórmula guardada');
+                        }).catch(function (error) {
+                            var message = (error.response && error.response.data && error.response.data.message)
+                                ? error.response.data.message
+                                : 'No se pudo guardar la fórmula';
+                            self.notify('error', 'Error', message);
+                        });
                     });
                 },
                 addCriterio: function () {
                     this.variables.push({
                         variable: '', descripcion: '', peso: 1,
-                        detalles: [], visible: false
+                        detalles: [], visible: false, fecha_programada: ''
                     });
-                    setTimeout(function () {
-                        $(".datepicker").datepicker();
-                    }, 500);
+                    initDatepickers();
+                    refreshTooltips();
                 },
                 sumarPesosVariable: function (variables) {
+                    if (!variables || !variables.length) {
+                        return '0.00';
+                    }
                     var suma = _.sumBy(variables, function (o) {
-                        return parseFloat(o.peso);
+                        return parseFloat(o.peso) || 0;
                     });
                     return suma.toFixed(2);
                 },
                 getFormulaText: function (variables, bool) {
+                    if (!variables || !variables.length) {
+                        return '';
+                    }
                     var formula = '';
-                    var porcentaje = this.sumarPesosVariable(variables);
-                    for (index in variables) {
-                        var curso = variables[index];
+                    for (var index in variables) {
+                        if (!variables.hasOwnProperty(index)) continue;
+                        var item = variables[index];
                         var peso;
-                        if (curso.peso % 1 != 0) {
-                            peso = parseFloat(curso.peso).toFixed(2);
+                        if (item.peso % 1 != 0) {
+                            peso = parseFloat(item.peso).toFixed(2);
+                        } else {
+                            peso = item.peso;
                         }
-                        else {
-                            peso = curso.peso
-                        }
-                        if (bool) {
-                            if (index == 0) {
-                                formula = formula + '(' + curso.variable + ')';
-                            }
-                            else {
-                                formula = formula + ' + ' + '(' + curso.variable + ')';
-                            }
-                        }
-                        else {
-                            if (index == 0) {
-                                formula = formula + peso + '(' + curso.variable + ')';
-                            }
-                            else {
-                                formula = formula + ' + ' + peso + '(' + curso.variable + ')';
-                            }
-                        }
+                        var piece = bool ? '(' + item.variable + ')' : (peso + '(' + item.variable + ')');
+                        formula = formula === '' ? piece : (formula + ' + ' + piece);
                     }
                     return formula;
                 }
             }
-        });
+        }).mount('#app');
     </script>
 @endsection

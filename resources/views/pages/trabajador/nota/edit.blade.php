@@ -1,197 +1,175 @@
-@extends('layout.principal')
-@section('pagetitle', $curso->datoscurso->Nombre . ' - Ingreso de notas')
+@extends('layouts.nifty3.app')
+@section('pagetitle', 'Ingreso de notas')
 
-{{--Cabecera--}}
 @section('title')
-    <h1 class="page-header text-overflow">Ingreso de notas</h1>
-@endsection
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}">Inicio</a></li>
+            <li class="breadcrumb-item">
+                <a href="{{ route('trabajador.show', $trabajador) }}">{{ encode($trabajador->NombreCompleto) }}</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{{ route('trabajador.nota.index', $trabajador) }}">Notas</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ encode(isset($curso->nombre_curso) ? $curso->nombre_curso : ($curso->datoscurso ? $curso->datoscurso->Nombre : 'Editar')) }}
+                @if(!empty($curso->seccion))
+                    — Sec. {{ $curso->seccion }}
+                @endif
+            </li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-0 mt-2">Ingreso de notas</h1>
+    <p class="lead mb-0">
+        {{ isset($curso->nombre_escuela) ? $curso->nombre_escuela : '' }}
+    </p>
 @endsection
 
-{{--Content--}}
 @section('content')
-    <div class="panel panel-bordered-primary" id="app">
-        <div class="panel-heading">
-            {{--  <div class="panel-control">
-                Ordenar por: @{{ criterio=='alumno'?'Código':'Nombres y apellidos' }}
-                <div class="btn-group">
-                    <button data-toggle="dropdown" class="dropdown-toggle btn btn-hover-mint btn-success"
-                            aria-expanded="false">
-                        <i class="fa fa-gear fa-lg"></i>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-right">
-                          <li><a href="#" v-on:click="setCriterioOrden('nombre_alumno')">Nombres</a></li>
-                          <li><a href="#" v-on:click="setCriterioOrden('alumno')">Códigos</a></li>
-                      </ul>
-                </div>
-            </div>--}}
-            @if(user()->administrador())
-            <div class="panel-control">
-                Todo modificable
-                <div class="btn-group">
-                   <input type="checkbox" v-model="modificable_admin">
+    <div class="row g-3" id="app">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    @if(user()->administrador())
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="modificableAdmin" v-model="modificable_admin">
+                            <label class="form-check-label" for="modificableAdmin">Todo modificable</label>
+                        </div>
+                    @endif
+                    <form action="{{ route('trabajador.nota.update', [$trabajador, $curso->CursoProgramado]) }}"
+                          method="POST"
+                          id="form_notas"
+                          @submit.prevent="saveNotas">
+                        {{ method_field('PUT') }}
+                        <input type="hidden" id="variables" value="{{ $variables }}">
+                        <input type="hidden" id="notas" value="{{ $notas }}">
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm align-middle mb-3" id="table_notas_edit">
+                                <thead class="table-light">
+                                <tr>
+                                    <th rowspan="2">Código</th>
+                                    <th rowspan="2">Alumno</th>
+                                    <template v-for="(variable, vIdx) in variables" :key="'vh-' + vIdx">
+                                        <th v-if="variable.detalles && variable.detalles.length > 0"
+                                            :colspan="variable.detalles.length"
+                                            class="text-center small"
+                                            v-text="variable.descripcion"></th>
+                                        <th rowspan="2" class="text-center">
+                                            <span v-text="variable.variable"></span>
+                                        </th>
+                                    </template>
+                                    <th rowspan="2" class="text-center">P.Final</th>
+                                </tr>
+                                <tr>
+                                    <template v-for="(variable, vIdx) in variables" :key="'vd-' + vIdx">
+                                        <th v-for="(detalle, dIdx) in variable.detalles"
+                                            :key="'dd-' + vIdx + '-' + dIdx"
+                                            class="text-center text-nowrap small"
+                                            v-text="detalle.variable"></th>
+                                    </template>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr v-for="(nota, nIdx) in notas"
+                                    :key="'n-' + nota.alumno"
+                                    :class="{ 'table-success': getPromedioFinal(nota) >= 10.5 }">
+                                    <td class="small" v-text="nota.alumno"></td>
+                                    <td class="small text-nowrap" v-text="nota.nombre_alumno"></td>
+                                    <template v-for="(variable, vIdx) in nota.variables" :key="'nv-' + nIdx + '-' + vIdx">
+                                        <td v-for="(detalle, dIdx) in variable.detalles"
+                                            :key="'nd-' + nIdx + '-' + vIdx + '-' + dIdx"
+                                            class="p-1">
+                                            <input v-if="detalle.tipo == 1"
+                                                   type="number"
+                                                   class="form-control form-control-sm text-end"
+                                                   v-model="detalle.valor"
+                                                   :disabled="nota.inhabilitado && !modificable_admin"
+                                                   min="0" step="0.01" max="20">
+                                        </td>
+                                        <td class="p-1 bg-light">
+                                            <input v-if="variable.tipo == 1"
+                                                   type="number"
+                                                   class="form-control form-control-sm text-end"
+                                                   v-model="variable.valor"
+                                                   :disabled="nota.inhabilitado && !modificable_admin"
+                                                   min="0" step="0.01" max="20">
+                                            <p v-else class="text-end fw-semibold mb-0 small px-1">
+                                                @{{ promedioVariable(variable.detalles).toFixed(2) }}
+                                            </p>
+                                        </td>
+                                    </template>
+                                    <td class="text-end fw-semibold small text-nowrap bg-secondary-subtle">
+                                        @{{ getPromedioFinal(nota).toFixed(2) }}
+                                        | @{{ Math.round(getPromedioFinal(nota)) }}
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" :disabled="saving">
+                            <i class="pli-disk me-1"></i>
+                            Guardar
+                        </button>
+                    </form>
                 </div>
             </div>
-            @endif
-            <h3 class="panel-title">
-                Curso: {{$curso->datoscurso->Nombre}}
-                <small>Escuela: {{$curso->datoscurso->escuela->nombre}}</small>
-            </h3>
-
-        </div>
-        <div class="panel-body">
-            <form action="{{route('nota.update', $curso)}}" method="POST" id="form_notas">
-                {{method_field('PUT')}}
-                <input type="hidden" id="variables" value="{{$variables}}">
-
-                <input type="hidden" id="notas" value="{{$notas}}">
-
-                <div class="table table-responsive">
-                    <table class="table table-bordered table-hover pad-no mar-no" id="table_notas_edit">
-                        <thead>
-                        <tr class="text-bold bg-gray-dark">
-                            <th style="font-size:13px;" rowspan="2">Código</th>
-                            <th style="font-size:13px;" rowspan="2">Alumno</th>
-                            <template v-for="variable in variables">
-                                <th :colspan="variable.detalles.length"
-                                    style="font-size:11px; padding: 2px; vertical-align: middle"
-                                    v-if="variable.detalles.length>0">@{{variable.descripcion}}
-                                </th>
-                                <th rowspan="2">@{{variable.variable}}
-                                    <a v-if="variable.tipo==1" href="#"
-                                       class="add-tooltip fa fa-question-circle fa-lg unselectable"
-                                       data-html="true"
-                                       data-title="<h4>@{{ variable.descripcion }}</h4><p style='width:150px'>Modificable hasta:
-                                   <br> @{{ variable.modificable_hasta }}
-                                       @{{ fechaPasada(variable.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
-                                               </p>"
-                                       data-original-title="" title=""></a>
-                                </th>
-                            </template>
-                            <th rowspan="2" style="font-size:13px;">P.Final</th>
-                        </tr>
-                        <tr class="text-bold bg-gray">
-
-                            <template v-for="variable in variables">
-                                <th v-for="detalle in variable.detalles" width="45px"
-                                    style="white-space: nowrap; font-size: 13px">
-                                    @{{detalle.variable}}
-                                    <a href="#" class="add-tooltip fa fa-question-circle fa-lg unselectable"
-                                       data-html="true"
-                                       data-title="<h4>@{{ detalle.descripcion }}</h4><p style='width:150px'>Modificable hasta:
-                                   <br> @{{ detalle.modificable_hasta }}
-                                       @{{ fechaPasada(detalle.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
-                                               </p>"
-                                       data-original-title="" title=""></a>
-                                </th>
-                                {{--  <th rowspan="2">@{{variable.descripcion}}
-                                        <a v-if="variable.tipo==1" href="#"
-                                           class="add-tooltip fa fa-question-circle fa-lg unselectable"
-                                           data-html="true"
-                                           data-title="<h4>@{{ variable.descripcion }}</h4><p style='width:150px'>Modificable hasta:
-                                       <br> @{{ variable.modificable_hasta }}
-                                           @{{ fechaPasada(variable.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
-                                                   </p>"
-                                           data-original-title="" title=""></a>
-                                    </th>--}}
-                            </template>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <template v-for="nota in notas">
-                            <tr :class="{'success': getPromedioFinal(nota)>=10.5}">
-                                <td style="font-size: 10px; padding: 0 3px 0 3px; vertical-align: middle">@{{ nota.alumno }}</td>
-                                <td style="font-size: 10px; padding: 0 3px 0 3px; vertical-align: middle; white-space: nowrap">@{{ nota.nombre_alumno }}</td>
-                                <template v-for="variable in nota.variables">
-                                    <td class="pad-no" v-for="detalle in variable.detalles">
-                                        <div class="form-group mar-no pad-no" v-if="detalle.tipo == 1">
-                                            <input type="number" class="form-control pad-no" v-model="detalle.valor"
-                                                   :value="detalle.valor >= 21?'':detalle.valor"
-                                                   :disabled="nota.inhabilitado && !modificable_admin"
-                                                   style="text-align: right;" width="45px"
-                                                   min="0" step="0.01" max="20"
-                                                   title="Valor"></div>
-                                    </td>
-                                    <td class="bg-gray pad-no">
-                                        <div class="form-group mar-no pad-no" v-if="variable.tipo == 1">
-                                            <input type="number" class="form-control pad-no" v-model="variable.valor"
-                                                   :value="variable.valor >= 21?'No ingresado':variable.valor"
-                                                   :disabled="nota.inhabilitado && !modificable_admin"
-                                                   width="45px"
-                                                   style="text-align: right;"
-                                                   :placeholder="variable.variable" min="0" max="20" step="0.01">
-                                        </div>
-                                        <p v-else class="text-right text-bold mar-no" style="padding: 0 0 0 10px">
-                                            @{{ promedioVariable(variable.detalles).toFixed(2) }}
-                                        </p>
-                                    </td>
-                                </template>
-                                <td style="padding-top: 1px; padding-bottom: 1px;white-space: nowrap;"
-                                    class="bg-gray-dark pad-no">
-                                    <p class="text-right text-bold  mar-no" style="padding: 0 0 0 10px">
-                                        @{{ getPromedioFinal(nota).toFixed(2) }}
-                                        | @{{ Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
-                                </td>
-                            </tr>
-                        </template>
-                        </tbody>
-                    </table>
-                </div>
-                <button type="submit" id="submitButton" class="btn btn-primary btn-labeled fa fa-save"
-                        @click.prevent="saveNotas()"
-                        data-target="#app">Guardar
-                </button>
-            </form>
         </div>
     </div>
 @endsection
-{{--Custom Imports--}}
+
 @section('css')
-    <style> 
+    <style>
         input::-webkit-outer-spin-button,
         input::-webkit-inner-spin-button {
-            /* display: none; <- Crashes Chrome on hover */
             -webkit-appearance: none;
-            margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+            margin: 0;
         }
-
-        table {
-            color: #131014 !important;
-        }
-
-        th {
-            vertical-align: middle !important;
-            text-align: center !important;
-        }
-
-        tr, td, th, table {
-            border-color: #251f27 !important;
+        #table_notas_edit th {
+            vertical-align: middle;
+            text-align: center;
         }
     </style>
 @endsection
+
 @section('js')
     <script>
+        var token = document.head.querySelector('meta[name="token"]');
+        if (token) {
+            axios.defaults.headers.common['X-CSRF-TOKEN'] = token.getAttribute('value');
+        }
+        axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
-        new Vue({
-            el: '#app',
-            data: {
-                variables: [],
-                //  alumnos: [],
-                notas: [],
-                criterio: 'nombre_alumno',
-                modificable_admin: false
+        Vue.createApp({
+            data: function () {
+                return {
+                    variables: [],
+                    notas: [],
+                    modificable_admin: false,
+                    saving: false,
+                    updateUrl: '{{ route('trabajador.nota.update', [$trabajador, $curso->CursoProgramado]) }}'
+                };
             },
-            ready: function () {
-                this.variables = JSON.parse($('#variables').val());
-                //    this.alumnos = JSON.parse($('#alumnos').val());
-                this.notas = JSON.parse($('#notas').val());
-
-                $('#variables').remove();
-                $('#notas').remove();
-                $('#submitButton').niftyOverlay();
-
-
+            mounted: function () {
+                var variablesEl = document.getElementById('variables');
+                var notasEl = document.getElementById('notas');
+                this.variables = JSON.parse(variablesEl.value);
+                this.notas = JSON.parse(notasEl.value);
+                this.notas.forEach(function (nota) {
+                    (nota.variables || []).forEach(function (variable) {
+                        if (variable.tipo == 1 && parseFloat(variable.valor) >= 21) {
+                            variable.valor = '';
+                        }
+                        (variable.detalles || []).forEach(function (detalle) {
+                            if (parseFloat(detalle.valor) >= 21) {
+                                detalle.valor = '';
+                            }
+                        });
+                    });
+                });
+                variablesEl.remove();
+                notasEl.remove();
             },
             methods: {
                 promedioVariable: function (variable) {
@@ -199,55 +177,41 @@
                     var valor = 0;
                     for (var i in variable) {
                         peso = parseFloat(variable[i].peso) + peso;
-                        valor = valor + (variable[i].peso * variable[i].valor)
+                        valor = valor + (variable[i].peso * (parseFloat(variable[i].valor) || 0));
+                    }
+                    if (!peso) {
+                        return 0;
                     }
                     return valor / peso;
                 },
-                fechaPasada: function (variable) {
-                    var current_date = new Date();
-                    var date = Date.parse(variable.modificable_hasta);
-                    console.log(date < current_date || variable.modificable == 0);
-                    return (date < current_date && variable.modificable == 0);
-
-                },
                 getPromedioFinal: function (nota) {
                     var variables = nota.variables;
-                    for (var i in nota.variables) {
-                        // console.log(promedioVariable(variables[i].detalles));
-                        if (variables[i].tipo == 1) {
-                        }
-                        else {
+                    for (var i in variables) {
+                        if (variables[i].tipo != 1) {
                             variables[i].valor = this.promedioVariable(variables[i].detalles);
                         }
                     }
-                    return this.promedioVariable(nota.variables);
-                },
-                setCriterioOrden: function (criterio) {
-                    this.criterio = criterio;
-                },
-                submit: function () {
-                    $('#submitButton').niftyOverlay('show');
-                },
-                reset: function () {
-                    $('#submitButton').niftyOverlay('hide');
-                },
-                error: function () {
-                    $('#submitButton').niftyOverlay('hide');
+                    return this.promedioVariable(variables);
                 },
                 saveNotas: function () {
-                    $('#submitButton').niftyOverlay('show');
-
-                    this.$http.put($("#form_notas").attr('action'), this.$data)
-                            .then(function () {
-                                swal('Correcto', 'Notas guardadas', 'success');
-                                $('#submitButton').niftyOverlay('hide');
-                            })
-                            .catch(function () {
-                                $('#submitButton').niftyOverlay('hide');
-                                swal('Error', 'No se pudo guardar', 'error')
-                            });
+                    var self = this;
+                    self.saving = true;
+                    axios.put(self.updateUrl, { notas: self.notas })
+                        .then(function (response) {
+                            var message = (response.data && response.data.message) ? response.data.message : 'Notas guardadas';
+                            Swal.fire({ icon: 'success', title: 'Correcto', text: message, timer: 2500, showConfirmButton: false });
+                        })
+                        .catch(function (error) {
+                            var message = (error.response && error.response.data && (error.response.data.message || error.response.data[0]))
+                                ? (error.response.data.message || error.response.data[0])
+                                : 'No se pudo guardar';
+                            Swal.fire({ icon: 'error', title: 'Error', text: message });
+                        })
+                        .finally(function () {
+                            self.saving = false;
+                        });
                 }
             }
-        });
+        }).mount('#app');
     </script>
 @endsection

@@ -78,7 +78,7 @@
                     </span>
                 </a>
                 {{-- Formulas --}}
-                <a target="_blank" href="{{ route('formula.create') }}"
+                <a target="_blank" href="{{ route('trabajador.formula.create', $trabajador->Trabajador) }}"
                    class="list-group-item action-link">
                     <span class="action-link__icon icon-success"><i class="pli-formula"></i></span>
                     <span class="action-link__text">
@@ -88,7 +88,7 @@
                 </a>
 
                 {{-- Notas --}}
-                <a target="_blank" href="{{ route('nota.index') }}"
+                <a target="_blank" href="{{ route('trabajador.nota.index', $trabajador->Trabajador) }}"
                    class="list-group-item action-link">
                     <span class="action-link__icon icon-info"><i class="pli-function"></i></span>
                     <span class="action-link__text">

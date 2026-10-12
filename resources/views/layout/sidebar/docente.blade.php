@@ -36,7 +36,7 @@
         </a>
     </li>
     <li id="formula_index">
-        <a href="{{route('formula.create')}}">
+        <a href="{{route('trabajador.formula.create', user()->getId())}}">
             <i class="fa fa-subscript"></i>
             <span class="menu-title">
               Registrar fórmulas
@@ -44,7 +44,7 @@
         </a>
     </li>
     <li id="nota_index">
-        <a href="{{route('nota.index')}}">
+        <a href="{{route('trabajador.nota.index', user()->getId())}}">
             <i class="fa fa-sort-numeric-desc"></i>
             <span class="menu-title">
               Ingresar notas

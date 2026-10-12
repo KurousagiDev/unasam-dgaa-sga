@@ -77,13 +77,18 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta',
 
     /**
      * Fórmulas
+     * /formula* = legacy (UI docente/admin migrada a trabajador.formula)
      */
     Route::post('formula/{formula}/criterio', 'FormulaController@guardarCriterio');
     Route::resource('formula', 'FormulaController');
+    Route::post('trabajador/{trabajador}/formula/{curso}/criterio', 'TrabajadorFormulaController@guardarCriterio')
+        ->name('trabajador.formula.criterio');
+    Route::post('trabajador/{trabajador}/formula/{curso}/corregir', 'TrabajadorFormulaController@corregir')
+        ->name('trabajador.formula.corregir');
     Route::resource('trabajador.formula', 'TrabajadorFormulaController');
 
     /**
-     * Repara problemas
+     * Repara problemas (legacy)
      */
     Route::get('nota/{curso}/repair', 'NotaController@repairSecciones');
     Route::get('nota/{curso}/repair/alumnos', 'NotaController@repairNumeroAlumnos');
@@ -91,14 +96,14 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta',
 
     /**
      * Notas
-     * TODO
-     * show2, normalizar
+     * /nota* = legacy (UI docente/admin migrada a trabajador.nota)
      */
-
     Route::get('nota/{curso}/show2', 'NotaController@show2');
     Route::get('sustitorio/{curso}/final', 'SustitutorioController@notaFinal');
     Route::resource('sustitorio', 'SustitutorioController');
     Route::resource('nota', 'NotaController');
+    Route::get('trabajador/{trabajador}/nota/{curso}/show2', 'TrabajadorNotaController@show2')
+        ->name('trabajador.nota.show2');
     Route::resource('trabajador.nota', 'TrabajadorNotaController');
 
 

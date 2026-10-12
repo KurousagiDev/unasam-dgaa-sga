@@ -69,7 +69,7 @@
                                     <i class="pli-clipboard-list fs-1 text-info mb-3 d-block"></i>
                                     <h5>Revisar Notas</h5>
                                     <p class="text-muted">Verifique sus notas ingresadas en el sistema</p>
-                                    <a href="{{ route('nota.index') }}" 
+                                    <a href="{{ route('trabajador.nota.index', user()->getId()) }}"
                                        class="btn btn-info w-100">
                                         <i class="pli-list me-2"></i> Ver Mis Notas
                                     </a>

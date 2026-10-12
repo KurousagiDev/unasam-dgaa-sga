@@ -32,7 +32,7 @@
     <div class="col-md-6 col-lg-6">
         <div class="panel media pad-all">
             <div class="media-left">
-                <a href="{{route('formula.create')}}">
+                <a href="{{route('trabajador.formula.create', user()->getId())}}">
 				<span class="icon-wrap icon-wrap-sm icon-bar bg-mint">
 					<i class="fa fa-subscript fa-2x"></i>
 				</span>
@@ -47,7 +47,7 @@
     <div class="col-md-6 col-lg-6">
         <div class="panel media pad-all">
             <div class="media-left">
-                <a href="{{route('nota.index')}}">
+                <a href="{{route('trabajador.nota.index', user()->getId())}}">
                   <span class="icon-wrap icon-wrap-sm icon-bar bg-warning">
                       <i class="fa fa-sort-numeric-desc fa-2x"></i>
                   </span>

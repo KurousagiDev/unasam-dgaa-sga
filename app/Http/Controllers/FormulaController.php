@@ -12,6 +12,10 @@ use App\Acta;
 
 use App\Http\Requests;
 
+/**
+ * Legacy: la UI docente/admin de fórmulas fue migrada a TrabajadorFormulaController
+ * (rutas trabajador.formula.*). Este controlador se conserva por compatibilidad.
+ */
 class FormulaController extends Controller
 {
     /**

@@ -335,7 +335,9 @@ class NotaController extends Controller
         }
 
         $notas = json_encode($this->getNotas($alumnos, $variables, $notas_bd));
-        return view('pages.trabajador.nota.edit', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
+        $semestre = $curso->Semestre;
+        // Legacy UI; la UI activa está en trabajador.nota
+        return view('pages.nota.edit', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
     }
 
     /**

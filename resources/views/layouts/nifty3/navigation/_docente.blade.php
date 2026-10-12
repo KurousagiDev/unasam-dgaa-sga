@@ -81,13 +81,13 @@
         ])
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'formula_index',
-            'url' => route('formula.create'),
+            'url' => route('trabajador.formula.create', user()->getId()),
             'icon' => 'pli-formula',
             'text' => 'Registrar fórmulas',
         ])
         @include('layouts.nifty3.navigation._sidebar_item', [
             'id' => 'nota_index',
-            'url' => route('nota.index'),
+            'url' => route('trabajador.nota.index', user()->getId()),
             'icon' => 'pli-pen-2',
             'text' => 'Ingresar notas',
         ])
