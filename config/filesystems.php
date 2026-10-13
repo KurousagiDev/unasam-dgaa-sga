@@ -52,6 +52,10 @@ return [
             'driver' => 'local',
             'root' => public_path('res/silabos'),
         ],
+        'habilitar_formulas' => [
+            'driver' => 'local',
+            'root' => public_path('res/habilitar_formulas'),
+        ],
         'fotos' => [
             'driver' => 'local',
             'root' => public_path('res/fotos'),

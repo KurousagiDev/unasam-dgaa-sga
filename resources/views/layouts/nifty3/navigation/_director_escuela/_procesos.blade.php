@@ -11,6 +11,7 @@
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_matricula.index', user()->escuelas->first()), 'icon' => 'pli-check-2','text' => 'Validación de matrículas'])
         
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos'])
+        @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_habilitar_formulas_index', 'url' => route('escuela.habilitar_formulas.index', user()->escuelas->first()), 'icon' => 'pli-unlock','text' => 'Habilitar fórmulas vencidas'])
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'new' => false])
         
     </ul>

@@ -111,6 +111,7 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cuadro_meritos_index', 'url' => route('escuela.cuadro_meritos.index', user()->escuelas->first()),'text' => 'Reporte de cuadro de méritos'])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_equivalencias_index', 'url' => route('escuela.equivalencias.index', user()->escuelas->first()), 'text' => 'Reportes curriculares'])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()), 'text' => 'Impresión de preactas'])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_habilitar_formulas_index', 'url' => route('escuela.habilitar_formulas.index', user()->escuelas->first()), 'text' => 'Habilitar fórmulas vencidas'])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cambio_grupos_index', 'url' => route('escuela.cambio_grupos.index', user()->escuelas->first()), 'text' => 'Cambio de grupos'])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.alumnos.index', user()->escuelas->first()), 'text' => 'Reporte de matriculados'])
 

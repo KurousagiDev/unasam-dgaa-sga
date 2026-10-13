@@ -47,6 +47,14 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::resource('escuela.s03', 'Web\Escuela\ReporteS03Controller');
     Route::get('escuela.cursoprogramado', 'Web\Escuela\ValidacionSilaboController@ver_recomendacion')->name('escuela.ver_recomendacion');
 
+    /**
+     * Habilitar fórmulas vencidas (reapertura de ingreso de notas)
+     */
+    Route::get('escuela/{escuela}/habilitar_formulas', 'Web\Escuela\HabilitarFormulasController@index')
+        ->name('escuela.habilitar_formulas.index');
+    Route::post('escuela/{escuela}/habilitar_formulas/{cursoProgramado}', 'Web\Escuela\HabilitarFormulasController@store')
+        ->name('escuela.habilitar_formulas.store');
+
 
     Route::resource('escuela.no_presenciales', 'Web\Escuela\NoPresencialesController');
     Route::resource('escuela.virtuales', 'Web\Escuela\CursosVirtualesController');

@@ -64,37 +64,16 @@
                 <span class="nav-label ms-1">Escuelas</span>
             </a>
             <ul class="mininav-content nav collapse">
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]), 'text' => 'Solicitud de cursos'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher','text' => 'Validación de váuchers'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/validacion_matricula','text' => 'Validación de matrícula'])
-        
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_planes_index', 'url' => '/escuela/verplanes', 'text' => 'Planes actualizados'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_carga_create', 'url' => route('escuela.carga.create', user()->escuelas->first()), 'text' => 'Programación de carga'])
-        
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_curso_semestre_index', 'url' => route('escuela.curso_semestre.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'text' => 'Oferta de cursos'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_criticos_virtuales_index', 'url' => '/escuelas/'.user()->escuelas->first()->id.'/criticos_virtuales', 'text' => 'Cursos críticos'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'text' => 'Requerimiento de cursos'])
-        
-                {{--Escuelas--}}
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_index', 'url' => route('escuela.index'), 'text' => 'Índice'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_egresados_index', 'url' => route('escuela.egresados.index', user()->escuelas->first()),'text' => 'Egresados'])
-        
-                {{--Plan Curricular--}}
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.reporte.consolidado.index', [user()->escuelas->first(),'semestre'=>'2019-1']), 'text' => 'Reporte consolidado'])
-        
-                {{--planes de estudios actualizados--}}
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'plan_calidad', 'url' => route('plan_calidad'), 'text' => 'Ver planes'])
-        
-                {{--Horarios--}}
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_convalidacion_interna_index', 'url' => route('escuela.convalidacion_interna.index', user()->escuelas->first()), 'text' => 'Convalidaciones internas'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_cuadro_meritos_index', 'url' => route('escuela.cuadro_meritos.index', user()->escuelas->first()),'text' => 'Reporte de cuadro de méritos'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_equivalencias_index', 'url' => route('escuela.equivalencias.index', user()->escuelas->first()), 'text' => 'Reportes curriculares'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()), 'text' => 'Impresión de preactas'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_cambio_grupos_index', 'url' => route('escuela.cambio_grupos.index', user()->escuelas->first()), 'text' => 'Cambio de grupos'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_encuestas_index', 'url' => route('escuela.encuesta.index', user()->escuelas->first()),'text' => 'Encuestas por alumno'])
-                @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'escuela_reportes_orden_merito', 'url' => route('app.escuela.reportes.orden_merito', user()->escuelas->first()), 'text' => 'Costancia de rendimiento académico'])
+                @include('layouts.nifty3.navigation._sidebar_item', [
+                    'id' => 'escuelas_accesos_index',
+                    'url' => route('escuelas.accesos.index'),
+                    'text' => 'Panel de accesos'
+                ])
+                @include('layouts.nifty3.navigation._sidebar_item', [
+                    'id' => 'escuelas_formulas_vencidas_index',
+                    'url' => route('escuelas.formulas_vencidas.index'),
+                    'text' => 'Fórmulas vencidas por escuela'
+                ])
             </ul>
         </li>
         <li  class="nav-item has-sub">

@@ -78,6 +78,10 @@ Route::get('reportes/rci', 'Reportes\RciController@index');
 Route::post('reportes/rci', 'Reportes\RciController@printRci')->name('reportes.rci');
 
 Route::group(['middleware' => ['auth:admin']], function () {
+    Route::get('escuelas/accesos', 'Web\Admin\EscuelaAccesosController@index')
+        ->name('escuelas.accesos.index');
+    Route::get('escuelas/formulas-vencidas', 'Web\Admin\FormulasVencidasReporteController@index')
+        ->name('escuelas.formulas_vencidas.index');
     Route::get('escuelas/validacion_horario', 'Web\Escuela\ValidacionHorarioEscuelasController@index')
         ->name('escuelas.validacion_horario.index');
     Route::get('escuelas/procesos', 'Web\Escuela\EscuelaProcesosController@index')

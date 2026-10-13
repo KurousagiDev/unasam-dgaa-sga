@@ -6,6 +6,7 @@ use App\Acta;
 use App\Formula;
 use App\CursoProgramado;
 use App\Nota;
+use App\Models\Sga\Silabo;
 use App\Rendimiento;
 use App\Trabajador;
 use Carbon\Carbon;
@@ -15,6 +16,24 @@ use App\Http\Requests;
 
 class TrabajadorFormulaController extends Controller
 {
+    const MENSAJE_SILABO_VALIDO = 'No se puede modificar la fórmula porque el curso ya tiene un sílabo validado';
+
+    /**
+     * Indica si el curso programado tiene un sílabo válido, lo que bloquea la edición de la fórmula.
+     * Los administradores pueden modificar siempre.
+     *
+     * @param int $cursoProgramadoId
+     * @return bool
+     */
+    protected function tieneSilaboValido($cursoProgramadoId)
+    {
+        if (user()->administrador()) {
+            return false;
+        }
+
+        return Silabo::where('CursoProgramado', $cursoProgramadoId)->where('valido', 1)->exists();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -153,6 +172,10 @@ class TrabajadorFormulaController extends Controller
             return response(['message' => 'No se puede modificar la fórmula porque ya tiene una acta aprobada'], 403);
         }
 
+        if ($this->tieneSilaboValido($request->get('curso_programado_id'))) {
+            return response(['message' => self::MENSAJE_SILABO_VALIDO], 403);
+        }
+
         $curso = CursoProgramado::findOrFail($request->get('curso_programado_id'));
         if (guard() == 'docente' && $curso->TrabajadorTeoria != user()->getId()) {
             return response(['message' => 'No puede acceder'], 403);
@@ -250,6 +273,10 @@ class TrabajadorFormulaController extends Controller
             abort(403, 'No se puede modificar la fórmula porque ya tiene una acta aprobada');
         }
 
+        if ($this->tieneSilaboValido($formula)) {
+            abort(403, self::MENSAJE_SILABO_VALIDO);
+        }
+
         $curso = CursoProgramado::select(
             'CursoProgramado', 'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
             'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id'
@@ -303,6 +330,10 @@ class TrabajadorFormulaController extends Controller
             return response(['message' => 'No se puede modificar la fórmula porque ya tiene una acta aprobada'], 403);
         }
 
+        if ($this->tieneSilaboValido($formula->curso_programado_id)) {
+            return response(['message' => self::MENSAJE_SILABO_VALIDO], 403);
+        }
+
         $curso = CursoProgramado::findOrFail($formula->curso_programado_id);
         if (guard() == 'docente' && $curso->TrabajadorTeoria != user()->getId()) {
             return response(['message' => 'No puede acceder'], 403);
@@ -341,6 +372,10 @@ class TrabajadorFormulaController extends Controller
         $tiene_acta = Acta::where('curso_programado_id', $curso)->where('aprobado', 1)->first();
         if ($tiene_acta) {
             return response(['message' => 'No se puede modificar la fórmula porque ya tiene una acta aprobada'], 403);
+        }
+
+        if ($this->tieneSilaboValido($curso)) {
+            return response(['message' => self::MENSAJE_SILABO_VALIDO], 403);
         }
 
         $variable = $request->get('variable');
@@ -447,6 +482,10 @@ class TrabajadorFormulaController extends Controller
     {
         if (user()->esConsultas()) {
             abort(403);
+        }
+
+        if ($this->tieneSilaboValido($formula->curso_programado_id)) {
+            return response(['message' => self::MENSAJE_SILABO_VALIDO], 403);
         }
 
         $curso = CursoProgramado::find($formula->curso_programado_id);
