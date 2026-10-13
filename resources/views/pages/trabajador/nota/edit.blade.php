@@ -57,6 +57,11 @@
                                             v-text="variable.descripcion"></th>
                                         <th rowspan="2" class="text-center">
                                             <span v-text="variable.variable"></span>
+                                            <i v-if="variable.tipo == 1"
+                                               class="pli-information ms-1"
+                                               data-bs-toggle="tooltip"
+                                               data-bs-html="true"
+                                               :title="tooltipModificable(variable)"></i>
                                         </th>
                                     </template>
                                     <th rowspan="2" class="text-center">P.Final</th>
@@ -65,8 +70,13 @@
                                     <template v-for="(variable, vIdx) in variables" :key="'vd-' + vIdx">
                                         <th v-for="(detalle, dIdx) in variable.detalles"
                                             :key="'dd-' + vIdx + '-' + dIdx"
-                                            class="text-center text-nowrap small"
-                                            v-text="detalle.variable"></th>
+                                            class="text-center text-nowrap small">
+                                            <span v-text="detalle.variable"></span>
+                                            <i class="pli-information ms-1"
+                                               data-bs-toggle="tooltip"
+                                               data-bs-html="true"
+                                               :title="tooltipModificable(detalle)"></i>
+                                        </th>
                                     </template>
                                 </tr>
                                 </thead>
@@ -84,7 +94,7 @@
                                                    type="number"
                                                    class="form-control form-control-sm text-end"
                                                    v-model="detalle.valor"
-                                                   :disabled="nota.inhabilitado && !modificable_admin"
+                                                   :disabled="celdaBloqueada(nota, detalle)"
                                                    min="0" step="0.01" max="20">
                                         </td>
                                         <td class="p-1 bg-light">
@@ -92,7 +102,7 @@
                                                    type="number"
                                                    class="form-control form-control-sm text-end"
                                                    v-model="variable.valor"
-                                                   :disabled="nota.inhabilitado && !modificable_admin"
+                                                   :disabled="celdaBloqueada(nota, variable)"
                                                    min="0" step="0.01" max="20">
                                             <p v-else class="text-end fw-semibold mb-0 small px-1">
                                                 @{{ promedioVariable(variable.detalles).toFixed(2) }}
@@ -170,8 +180,93 @@
                 });
                 variablesEl.remove();
                 notasEl.remove();
+                this.$nextTick(function () {
+                    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+                        var existing = bootstrap.Tooltip.getInstance(el);
+                        if (existing) {
+                            existing.dispose();
+                        }
+                        new bootstrap.Tooltip(el);
+                    });
+                });
             },
             methods: {
+                /**
+                 * Bloquea si modificable_hasta ya pasó y la nota no tiene excepción (modificable).
+                 * Coincide con updateNotas en el backend.
+                 */
+                /**
+                 * Límite efectivo: si BD tiene 2100 (default), usa fecha_programada + 7 días.
+                 */
+                limiteModificable: function (item) {
+                    if (!item) {
+                        return null;
+                    }
+                    var hasta = item.modificable_hasta;
+                    var esDefault = !hasta || String(hasta).indexOf('2100') === 0;
+                    if (esDefault && item.fecha_programada) {
+                        var fp = String(item.fecha_programada);
+                        var d;
+                        if (/^\d{4}-\d{2}-\d{2}/.test(fp)) {
+                            d = new Date(fp.substring(0, 10) + 'T00:00:00');
+                        } else {
+                            var p = fp.split(/[\/\-]/);
+                            if (p.length >= 3) {
+                                // d/m/Y
+                                d = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
+                            }
+                        }
+                        if (d && !isNaN(d.getTime())) {
+                            d.setDate(d.getDate() + 7);
+                            return d;
+                        }
+                    }
+                    if (!hasta) {
+                        return null;
+                    }
+                    if (typeof hasta === 'object' && hasta.date) {
+                        return new Date(hasta.date);
+                    }
+                    var parsed = Date.parse(hasta);
+                    return isNaN(parsed) ? null : new Date(parsed);
+                },
+                fechaPasada: function (item) {
+                    var limite = this.limiteModificable(item);
+                    if (!limite) {
+                        return false;
+                    }
+                    // Fin del día límite
+                    limite.setHours(23, 59, 59, 999);
+                    // == 0: incluye 0, '0', null/undefined (misma regla que el edit legacy)
+                    return limite < new Date() && item.modificable == 0;
+                },
+                celdaBloqueada: function (nota, item) {
+                    if (this.modificable_admin) {
+                        return false;
+                    }
+                    if (nota && nota.inhabilitado) {
+                        return true;
+                    }
+                    return this.fechaPasada(item);
+                },
+                tooltipModificable: function (item) {
+                    if (!item) {
+                        return '';
+                    }
+                    var limite = this.limiteModificable(item);
+                    var limiteTxt = '—';
+                    if (limite) {
+                        var dd = ('0' + limite.getDate()).slice(-2);
+                        var mm = ('0' + (limite.getMonth() + 1)).slice(-2);
+                        limiteTxt = dd + '/' + mm + '/' + limite.getFullYear();
+                    }
+                    var html = '<strong>' + (item.descripcion || item.variable || '') + '</strong>'
+                        + '<br>Modificable hasta:<br>' + limiteTxt;
+                    if (this.fechaPasada(item)) {
+                        html += '<br><br>Si desea modificar estas notas, solicite autorización de su director de escuela.';
+                    }
+                    return html;
+                },
                 promedioVariable: function (variable) {
                     var peso = 0;
                     var valor = 0;

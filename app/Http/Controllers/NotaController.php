@@ -523,7 +523,9 @@ class NotaController extends Controller
                 if ($variable['tipo'] == 1) {
                     $nota = Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->first();
                     if ($nota) {
-                        if ($vars->whereLoose('id', $variable['id'])->first()->modificable_hasta->isFuture() || $nota->modificable) {
+                        $formulaVar = $vars->whereLoose('id', $variable['id'])->first();
+                        $hasta = $formulaVar ? $formulaVar->modificableHastaEfectivo() : null;
+                        if (($hasta && $hasta->isFuture()) || $nota->modificable) {
                             $nota->update([
                                 'valor' => $variable['valor'] != '' ? $variable['valor'] : '21'
                             ]);
@@ -556,7 +558,9 @@ class NotaController extends Controller
                 foreach ($variable['detalles'] as $nota) {
                     $detalle = Nota::where('alumno', $variables['alumno'])->where('formula_id', $nota['id'])->first();
 
-                    if ($vars->whereLoose('id', $nota['id'])->first()->modificable_hasta->isFuture() || $detalle->modificable) {
+                    $formulaDet = $vars->whereLoose('id', $nota['id'])->first();
+                    $hastaDet = $formulaDet ? $formulaDet->modificableHastaEfectivo() : null;
+                    if (($hastaDet && $hastaDet->isFuture()) || ($detalle && $detalle->modificable)) {
                         if ($detalle) {
                             $detalle->update([
                                 'valor' => $nota['valor'] != '' ? $nota['valor'] : '21'

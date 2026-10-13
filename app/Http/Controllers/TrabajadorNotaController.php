@@ -291,7 +291,21 @@ class TrabajadorNotaController extends Controller
 
         $variables = Formula::where('curso_programado_id', $cursoProgramado)->where('variable_id', 0)->get();
         $variables->map(function ($variable) {
-            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
+            $detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
+            // Persistir fechas efectivas si aún tienen el default 2100
+            foreach ($detalles as $det) {
+                $raw = isset($det->getAttributes()['modificable_hasta']) ? $det->getAttributes()['modificable_hasta'] : null;
+                if (!$raw || \Carbon\Carbon::parse($raw)->year >= 2100) {
+                    $det->recalcularModificableHasta();
+                }
+            }
+            $rawPadre = isset($variable->getAttributes()['modificable_hasta']) ? $variable->getAttributes()['modificable_hasta'] : null;
+            if (!$rawPadre || \Carbon\Carbon::parse($rawPadre)->year >= 2100) {
+                $variable->recalcularModificableHasta();
+            }
+            $variable->detalles = array_map(function ($row) {
+                return Formula::normalizarArrayModificable($row);
+            }, $detalles->toArray());
         });
 
         if ($notas_bd->count() == 0) {
@@ -419,7 +433,13 @@ class TrabajadorNotaController extends Controller
             }
 
             foreach ($variables as $key2 => $variable) {
-                array_push($nota['variables'], $variable->toArray());
+                $arr = Formula::normalizarArrayModificable($variable->toArray());
+                if (!empty($arr['detalles']) && is_array($arr['detalles'])) {
+                    $arr['detalles'] = array_map(function ($d) {
+                        return Formula::normalizarArrayModificable($d);
+                    }, $arr['detalles']);
+                }
+                array_push($nota['variables'], $arr);
             }
 
             array_push($notas, $nota);
@@ -467,7 +487,9 @@ class TrabajadorNotaController extends Controller
                 if ($variable['tipo'] == 1) {
                     $nota = Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->first();
                     if ($nota) {
-                        if ($vars->whereLoose('id', $variable['id'])->first()->modificable_hasta->isFuture() || $nota->modificable) {
+                        $formulaVar = $vars->whereLoose('id', $variable['id'])->first();
+                        $hasta = $formulaVar ? $formulaVar->modificableHastaEfectivo() : null;
+                        if (($hasta && $hasta->isFuture()) || $nota->modificable) {
                             $nota->update([
                                 'valor' => $variable['valor'] != '' ? $variable['valor'] : '21'
                             ]);
@@ -500,7 +522,9 @@ class TrabajadorNotaController extends Controller
                 foreach ($variable['detalles'] as $nota) {
                     $detalle = Nota::where('alumno', $variables['alumno'])->where('formula_id', $nota['id'])->first();
 
-                    if ($vars->whereLoose('id', $nota['id'])->first()->modificable_hasta->isFuture() || $detalle->modificable) {
+                    $formulaDet = $vars->whereLoose('id', $nota['id'])->first();
+                    $hastaDet = $formulaDet ? $formulaDet->modificableHastaEfectivo() : null;
+                    if (($hastaDet && $hastaDet->isFuture()) || ($detalle && $detalle->modificable)) {
                         if ($detalle) {
                             $detalle->update([
                                 'valor' => $nota['valor'] != '' ? $nota['valor'] : '21'

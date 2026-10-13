@@ -128,6 +128,7 @@ class FormulaController extends Controller
                 'peso' => $variable['peso'],
                 'descripcion' => $variable['descripcion'],
                 'fecha_programada' => $variable['fecha_programada'],
+                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(7)->toDateString(),
                 'tipo' => !$variable['detalles'] ? 1 : 0,
                 'variable_id' => 0
             ]);
@@ -142,6 +143,7 @@ class FormulaController extends Controller
                     'peso' => $detalle['peso'] * $formula->peso / $peso,
                     'descripcion' => $detalle['descripcion'],
                     'fecha_programada' => $detalle['fecha_programada'],
+                    'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $detalle['fecha_programada'])->addDays(7)->toDateString(),
                     'tipo' => 1,
                     'variable_id' => $formula->id
                 ]);
@@ -275,7 +277,7 @@ class FormulaController extends Controller
             $var = Formula::create([
                 'curso_programado_id' => $id, 'variable' => $variable['variable'], 'descripcion' => $variable['descripcion'],
                 'peso' => $variable['peso'], 'fecha_programada' => $variable['fecha_programada'], 'tipo' => 1,
-                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
+                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(7)->toDateString(),
                 'variable_id' => $request->get('padre')
             ]);
             Formula::where('id', ($request->get('padre')))->first()->update([
@@ -301,7 +303,7 @@ class FormulaController extends Controller
             $var = Formula::create([
                 'curso_programado_id' => $id, 'variable' => $variable['variable'], 'descripcion' => $variable['descripcion'],
                 'peso' => $variable['peso'], 'fecha_programada' => $variable['fecha_programada'], 'tipo' => count($variable['detalles']) > 0 ? 0 : 1,
-                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
+                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(7)->toDateString(),
                 'modificado' => 0,
                 'variable_id' => 0
             ]);
@@ -330,6 +332,7 @@ class FormulaController extends Controller
                     'peso' => $detalle['peso'] * $var->peso / $peso,
                     'descripcion' => $detalle['descripcion'],
                     'fecha_programada' => $detalle['fecha_programada'],
+                    'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $detalle['fecha_programada'])->addDays(7)->toDateString(),
                     'tipo' => 1,
                     'variable_id' => $var->id
                 ]);

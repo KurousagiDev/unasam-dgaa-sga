@@ -173,6 +173,7 @@ class TrabajadorFormulaController extends Controller
                 'peso' => $variable['peso'],
                 'descripcion' => $variable['descripcion'],
                 'fecha_programada' => $variable['fecha_programada'],
+                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(7)->toDateString(),
                 'tipo' => !$variable['detalles'] ? 1 : 0,
                 'variable_id' => 0
             ]);
@@ -187,6 +188,7 @@ class TrabajadorFormulaController extends Controller
                     'peso' => $detalle['peso'] * $formula->peso / $peso,
                     'descripcion' => $detalle['descripcion'],
                     'fecha_programada' => $detalle['fecha_programada'],
+                    'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $detalle['fecha_programada'])->addDays(7)->toDateString(),
                     'tipo' => 1,
                     'variable_id' => $formula->id
                 ]);
@@ -308,6 +310,7 @@ class TrabajadorFormulaController extends Controller
 
         $datos = $request->get('variable', []);
         // tipo / variable_id se mantienen por reglas de negocio, no por el payload del cliente
+        // fecha_programada dispara mutator que también fija modificable_hasta (+7 días)
         $formula->update([
             'variable' => isset($datos['variable']) ? $datos['variable'] : $formula->variable,
             'descripcion' => isset($datos['descripcion']) ? $datos['descripcion'] : $formula->descripcion,
@@ -358,7 +361,7 @@ class TrabajadorFormulaController extends Controller
             $var = Formula::create([
                 'curso_programado_id' => $curso, 'variable' => $variable['variable'], 'descripcion' => $variable['descripcion'],
                 'peso' => $variable['peso'], 'fecha_programada' => $variable['fecha_programada'], 'tipo' => 1,
-                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
+                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(7)->toDateString(),
                 'variable_id' => $padre->id
             ]);
 
@@ -380,7 +383,7 @@ class TrabajadorFormulaController extends Controller
             'curso_programado_id' => $curso, 'variable' => $variable['variable'], 'descripcion' => $variable['descripcion'],
             'peso' => $variable['peso'], 'fecha_programada' => $variable['fecha_programada'],
             'tipo' => count($variable['detalles']) > 0 ? 0 : 1,
-            'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
+            'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(7)->toDateString(),
             'modificado' => 0,
             'variable_id' => 0
         ]);
@@ -410,6 +413,7 @@ class TrabajadorFormulaController extends Controller
                 'peso' => $detalle['peso'] * $var->peso / $peso,
                 'descripcion' => $detalle['descripcion'],
                 'fecha_programada' => $detalle['fecha_programada'],
+                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $detalle['fecha_programada'])->addDays(7)->toDateString(),
                 'tipo' => 1,
                 'variable_id' => $var->id
             ]);
@@ -498,6 +502,30 @@ class TrabajadorFormulaController extends Controller
         ])->lists('Alumno');
 
         $correcciones = [];
+
+        // Recalcular modificable_hasta (corrige default histórico 2100-01-01)
+        $todas = Formula::where('curso_programado_id', $curso)->get();
+        $recalcFechas = 0;
+        foreach ($todas as $f) {
+            $rawHasta = isset($f->getAttributes()['modificable_hasta']) ? $f->getAttributes()['modificable_hasta'] : null;
+            $rawFecha = isset($f->getAttributes()['fecha_programada']) ? $f->getAttributes()['fecha_programada'] : null;
+            if (!$rawFecha) {
+                continue;
+            }
+            $esperado = \Carbon\Carbon::parse($rawFecha)->addDays(Formula::DIAS_MODIFICABLE)->format('Y-m-d');
+            $actual = $rawHasta ? \Carbon\Carbon::parse($rawHasta)->format('Y-m-d') : null;
+            if ($actual !== $esperado) {
+                $f->recalcularModificableHasta();
+                $recalcFechas++;
+            }
+        }
+        if ($recalcFechas > 0) {
+            $correcciones[] = [
+                'motivo' => 'Se recalcularon ' . $recalcFechas . ' fecha(s) modificable_hasta (fecha_programada + '
+                    . Formula::DIAS_MODIFICABLE . ' días)'
+            ];
+        }
+
         $raices = Formula::where('curso_programado_id', $curso)->where('variable_id', 0)->get();
 
         foreach ($raices as $raiz) {

@@ -88,9 +88,10 @@
                                                        placeholder="Peso" min="0" step="0.01" required>
                                             </td>
                                             <td>
-                                                <input type="text" class="form-control form-control-sm datepicker"
-                                                       v-model="variable.fecha_programada"
-                                                       placeholder="dd/mm/yyyy" required>
+                                                <input type="date" class="form-control form-control-sm"
+                                                       :value="toIsoDate(variable.fecha_programada)"
+                                                       @input="variable.fecha_programada = fromIsoDate($event.target.value)"
+                                                       required>
                                             </td>
                                             <td class="text-nowrap text-center">
                                                 <button type="button"
@@ -172,9 +173,10 @@
                                                                                placeholder="Peso" min="0" step="0.01" required>
                                                                     </td>
                                                                     <td width="18%">
-                                                                        <input type="text" class="form-control form-control-sm datepicker"
-                                                                               v-model="detalle.fecha_programada"
-                                                                               placeholder="dd/mm/yyyy" required>
+                                                                        <input type="date" class="form-control form-control-sm"
+                                                                               :value="toIsoDate(detalle.fecha_programada)"
+                                                                               @input="detalle.fecha_programada = fromIsoDate($event.target.value)"
+                                                                               required>
                                                                     </td>
                                                                     <td width="22%" class="text-nowrap text-center">
                                                                         <button type="button"
@@ -229,7 +231,6 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset('css/plugins/bootstrap-datepicker.css') }}">
     <style>
         .btn-icon {
             width: 2rem;
@@ -261,7 +262,6 @@
 
 @section('js')
     <script src="{{ asset('js/plugins/lodash.js') }}"></script>
-    <script src="{{ asset('js/plugins/bootstrap-datepicker.js') }}"></script>
     <script>
         var formulaBaseUrl = '{{ url('trabajador/' . $trabajador->Trabajador . '/formula') }}';
         var token = document.head.querySelector('meta[name="token"]');
@@ -270,15 +270,30 @@
         }
         axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
-        function initDatepickers() {
-            setTimeout(function () {
-                if (window.jQuery && jQuery.fn.datepicker) {
-                    jQuery('.datepicker').datepicker({
-                        format: 'dd/mm/yyyy',
-                        autoclose: true
-                    });
-                }
-            }, 300);
+        /** d/m/Y (API) ↔ Y-m-d (input type=date) */
+        function toIsoDate(value) {
+            if (!value) {
+                return '';
+            }
+            var s = String(value);
+            if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+                return s.substring(0, 10);
+            }
+            var p = s.split(/[\/\-]/);
+            if (p.length >= 3) {
+                return p[2] + '-' + ('0' + p[1]).slice(-2) + '-' + ('0' + p[0]).slice(-2);
+            }
+            return '';
+        }
+        function fromIsoDate(value) {
+            if (!value) {
+                return '';
+            }
+            var p = String(value).substring(0, 10).split('-');
+            if (p.length !== 3) {
+                return '';
+            }
+            return p[2] + '/' + p[1] + '/' + p[0];
         }
 
         function refreshTooltips() {
@@ -311,10 +326,11 @@
                         variable.visible = false;
                     }
                 });
-                initDatepickers();
                 refreshTooltips();
             },
             methods: {
+                toIsoDate: toIsoDate,
+                fromIsoDate: fromIsoDate,
                 notify: function (icon, title, text) {
                     Swal.fire({
                         icon: icon === 'danger' ? 'error' : icon,
@@ -406,13 +422,11 @@
                         estado: 'No guardado',
                         class: 'label-danger'
                     });
-                    initDatepickers();
                     refreshTooltips();
                 },
                 toggleDetalles: function (variable) {
                     variable.visible = !variable.visible;
                     if (variable.visible) {
-                        initDatepickers();
                     }
                     refreshTooltips();
                 },
@@ -427,7 +441,6 @@
                         estado: 'No guardado',
                         class: 'label-danger'
                     });
-                    initDatepickers();
                     refreshTooltips();
                 },
                 corregirTipos: function () {
@@ -460,7 +473,6 @@
                                     });
                                 }
                                 self.notify('success', 'Corrección', response.data.message);
-                                initDatepickers();
                                 refreshTooltips();
                             })
                             .catch(function (error) {
@@ -514,7 +526,6 @@
                                 self.curso.variables.push(response.data.variable);
                             }
                             self.notify('success', 'Guardado', response.data.message);
-                            initDatepickers();
                             refreshTooltips();
                         }).catch(function (error) {
                             var message = (error.response && error.response.data && error.response.data.message)
