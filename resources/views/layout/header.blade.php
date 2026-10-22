@@ -136,6 +136,9 @@
                                 <li>
                                     <a href="{{ route('configuraciones.lecturas_anuncios') }}"><i class="pli-checked icon-lg icon-fw"></i> Lectura de anuncios</a>
                                 </li>
+                                <li>
+                                    <a href="{{ route('configuraciones.certificado_firmantes') }}"><i class="pli-id-3 icon-lg icon-fw"></i> Firmantes de certificados</a>
+                                </li>
                             @endif
                             <li>
                                 <a href="/logout"><i class="pli-unlock icon-lg icon-fw"></i> Salir</a>

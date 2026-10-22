@@ -196,6 +196,30 @@
                  * Coincide con updateNotas en el backend.
                  */
                 /**
+                 * Parsea Y-m-d / d/m/Y / objeto Carbon como fecha LOCAL (evita Date.parse UTC).
+                 */
+                parseFechaLocal: function (valor) {
+                    if (!valor) {
+                        return null;
+                    }
+                    if (valor instanceof Date) {
+                        return isNaN(valor.getTime()) ? null : valor;
+                    }
+                    if (typeof valor === 'object' && valor.date) {
+                        valor = String(valor.date);
+                    }
+                    var s = String(valor);
+                    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+                    if (m) {
+                        return new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+                    }
+                    m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+                    if (m) {
+                        return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+                    }
+                    return null;
+                },
+                /**
                  * Límite efectivo: si BD tiene 2100 (default), usa fecha_programada + 7 días.
                  */
                 limiteModificable: function (item) {
@@ -203,42 +227,28 @@
                         return null;
                     }
                     var hasta = item.modificable_hasta;
-                    var esDefault = !hasta || String(hasta).indexOf('2100') === 0;
+                    var esDefault = !hasta || String(hasta).indexOf('2100') === 0
+                        || (typeof hasta === 'object' && hasta.date && String(hasta.date).indexOf('2100') === 0);
                     if (esDefault && item.fecha_programada) {
-                        var fp = String(item.fecha_programada);
-                        var d;
-                        if (/^\d{4}-\d{2}-\d{2}/.test(fp)) {
-                            d = new Date(fp.substring(0, 10) + 'T00:00:00');
-                        } else {
-                            var p = fp.split(/[\/\-]/);
-                            if (p.length >= 3) {
-                                // d/m/Y
-                                d = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
-                            }
-                        }
-                        if (d && !isNaN(d.getTime())) {
+                        var d = this.parseFechaLocal(item.fecha_programada);
+                        if (d) {
                             d.setDate(d.getDate() + 7);
                             return d;
                         }
                     }
-                    if (!hasta) {
-                        return null;
-                    }
-                    if (typeof hasta === 'object' && hasta.date) {
-                        return new Date(hasta.date);
-                    }
-                    var parsed = Date.parse(hasta);
-                    return isNaN(parsed) ? null : new Date(parsed);
+                    return this.parseFechaLocal(hasta);
                 },
                 fechaPasada: function (item) {
                     var limite = this.limiteModificable(item);
                     if (!limite) {
                         return false;
                     }
-                    // Fin del día límite
-                    limite.setHours(23, 59, 59, 999);
+                    // Inclusivo: el día de modificable_hasta aún permite editar (cierra al día siguiente).
+                    var diaLimite = new Date(limite.getFullYear(), limite.getMonth(), limite.getDate());
+                    var hoy = new Date();
+                    hoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
                     // == 0: incluye 0, '0', null/undefined (misma regla que el edit legacy)
-                    return limite < new Date() && item.modificable == 0;
+                    return diaLimite < hoy && item.modificable == 0;
                 },
                 celdaBloqueada: function (nota, item) {
                     if (this.modificable_admin) {

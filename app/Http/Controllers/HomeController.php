@@ -66,14 +66,20 @@ class HomeController extends Controller
         }
 
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 63)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }  
+            if (user()->Escuela == 25) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 65)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
+            } else {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 64)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
+            }
             return redirect(route('alumno.show', user()->getId()));
         }
 
         if (guard() == 'docente') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 57)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 58)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             return redirect(route('trabajador.show', user()));
@@ -185,7 +191,6 @@ class HomeController extends Controller
             $alumno->encriptado = true;
             $alumno->save();
         }
-
     }
     public function docentesCrypt()
     {
@@ -225,7 +230,7 @@ class HomeController extends Controller
      * Divide un CSV en partes de 2 500 líneas (cabecera + 2 499 filas de datos) y devuelve un ZIP.
      */
     public function procesaCSV(Request $request)
-    {   
+    {
         if ($request->isMethod('get')) {
             return view('test.procesa_csv');
         }

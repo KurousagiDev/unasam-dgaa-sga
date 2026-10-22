@@ -204,7 +204,7 @@ class ClaseController extends Controller
     }
 
     /**
-     * Valida inicio o fin de clase, guarda el tema y marca si ocurrió dentro de la ventana (±10 min).
+     * Valida inicio o fin de clase, guarda el tema y marca si ocurrió dentro de la ventana (±15 min).
      */
     protected function registrarValidacion(Request $request, Clases $clase, Carbon $date)
     {
@@ -282,11 +282,11 @@ class ClaseController extends Controller
     }
 
     /**
-     * Ventana de ±10 minutos respecto a fecha_inicio (inicio) o fecha_fin (fin).
+     * Ventana de ±15 minutos respecto a fecha_inicio (inicio) o fecha_fin (fin).
      */
     protected function estaEnVentanaValidacion(Clases $clase, $tipo, Carbon $now)
     {
-        $holguraMinutos = 10;
+        $holguraMinutos = 15;
         $referencia = $tipo === 'inicio'
             ? Carbon::parse($clase->fecha_inicio)
             : Carbon::parse($clase->fecha_fin);

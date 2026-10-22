@@ -14,6 +14,8 @@ Route::group(['middleware' => ['administrador']], function () {
     Route::patch('configuraciones/activar/horarios/{id}', 'Web\ConfiguracionController@togglePermisoUsuario')->name('configuraciones.activar_horarios.toggle');
     Route::get('configuraciones/lecturas-anuncios', 'Web\LecturaAnuncioController@index')->name('configuraciones.lecturas_anuncios');
     Route::patch('configuraciones/lecturas-anuncios', 'Web\LecturaAnuncioController@toggle')->name('configuraciones.lecturas_anuncios.toggle');
+    Route::get('configuraciones/firmantes-certificados', 'Web\CertificadoFirmantesController@index')->name('configuraciones.certificado_firmantes');
+    Route::patch('configuraciones/firmantes-certificados', 'Web\CertificadoFirmantesController@update')->name('configuraciones.certificado_firmantes.update');
     Route::resource('configuraciones', 'Web\ConfiguracionController');
 
     Route::get('documentos-normativa', 'Web\Admin\DocumentosNormativaController@index')->name('documentos_normativa.index');

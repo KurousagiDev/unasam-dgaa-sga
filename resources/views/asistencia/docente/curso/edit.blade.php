@@ -667,7 +667,7 @@
                     if (ref === null) {
                         return false;
                     }
-                    var holguraMs = 10 * 60 * 1000;
+                    var holguraMs = 15 * 60 * 1000;
                     var ahora = this.ahora;
                     return ahora >= (ref - holguraMs) && ahora <= (ref + holguraMs);
                 },

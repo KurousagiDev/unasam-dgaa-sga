@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Docente;
 use App\Http\Requests\StoreDocenteRequest;
+use App\Titulo;
 use App\Trabajador;
 use PDF;
 use Illuminate\Http\Request;
@@ -87,15 +88,10 @@ class TrabajadorDocenteController extends Controller
             ], 403);
         }
         $docente = Docente::create($docente);
-        if (count($request->get('grados')) > 0) {
-            foreach ($request->get('grados') as $grado) {
-                $docente->titulos()->create($grado);
-            }
-        }
-        if (count($request->get('idiomas')) > 0) {
-            foreach ($request->get('idiomas') as $idioma) {
-                $docente->idiomas()->create($idioma);
-            }
+        $this->guardarGrados($docente, $request->get('grados'));
+        $idiomas = $request->get('idiomas') ?: [];
+        foreach ($idiomas as $idioma) {
+            $docente->idiomas()->create($idioma);
         }
 
         // Guardar experiencias docente
@@ -272,10 +268,7 @@ class TrabajadorDocenteController extends Controller
         $docente->publicaciones()->delete();
         $docente->desarrollosProfesionales()->delete();
 
-        $grados = $request->get('grados') ?: [];
-        foreach ($grados as $grado) {
-            $docente->titulos()->create($grado);
-        }
+        $this->guardarGrados($docente, $request->get('grados'));
 
         $idiomas = $request->get('idiomas') ?: [];
         foreach ($idiomas as $idioma) {
@@ -342,7 +335,7 @@ class TrabajadorDocenteController extends Controller
             Session::flash('type', 'danger');
             return redirect(route('docente.index'))->with(['message', 'type']);
         }
-        $docente->grados()->delete();
+        $docente->titulos()->delete();
         $docente->idiomas()->delete();
         $docente->experienciasDocente()->delete();
         $docente->experienciasNoDocente()->delete();
@@ -355,5 +348,19 @@ class TrabajadorDocenteController extends Controller
         Session::flash('message', 'Eliminado. Ya puede registrar una nueva ficha de datos');
         Session::flash('type', 'success');
         return redirect(route('trabajador.docente.index', $trabajador))->with(['message', 'type']);
+    }
+
+    /**
+     * Persiste estudios adicionales (docente_titulos) desde el payload nifty3.
+     */
+    protected function guardarGrados(Docente $docente, $grados)
+    {
+        $grados = is_array($grados) ? $grados : [];
+        foreach ($grados as $grado) {
+            if (!is_array($grado) || Titulo::esFilaVacia($grado)) {
+                continue;
+            }
+            $docente->titulos()->create(Titulo::atributosDesdeFormulario($grado));
+        }
     }
 }

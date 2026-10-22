@@ -153,11 +153,20 @@
                     return valor / peso;
                 },
                 fechaPasada: function (variable) {
-                    var current_date = new Date();
-                    var date = Date.parse(variable.modificable_hasta);
-                    console.log(date < current_date || variable.modificable == 0);
-                    return (date < current_date && variable.modificable == 0);
-
+                    // Inclusivo: el día de modificable_hasta aún permite editar.
+                    var raw = variable.modificable_hasta;
+                    if (!raw) {
+                        return false;
+                    }
+                    var parsed = (typeof raw === 'object' && raw.date) ? Date.parse(raw.date) : Date.parse(raw);
+                    if (isNaN(parsed)) {
+                        return false;
+                    }
+                    var limite = new Date(parsed);
+                    var diaLimite = new Date(limite.getFullYear(), limite.getMonth(), limite.getDate());
+                    var hoy = new Date();
+                    hoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+                    return diaLimite < hoy && variable.modificable == 0;
                 },
                 getPromedioFinal: function (nota) {
                     var variables = nota.variables;

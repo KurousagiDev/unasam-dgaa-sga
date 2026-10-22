@@ -1,5 +1,6 @@
 @extends('print.layout')
 @section('content')
+    <?php $firmantes = \App\CertificadoFirmante::mapa(); ?>
     <div class="container">
         <div class="row">
             <div class="col-xs-12">
@@ -128,7 +129,7 @@
             </div>
             <div class="col-xs-5 text-right">
                 {{--{{Carbon::now()->formatLocalized('%d de %B de %Y')}}--}}
-                <p>Huaraz, {{Carbon::now()->format('d/m/Y')}}</p>
+                <p>Huaraz, {{ config('certificados.firmas.fecha_emision_dinamica') ? Carbon::now()->format('d/m/Y') : config('certificados.firmas.fecha_emision_estatica') }}</p>
             </div>
         </div>
         <div class="row">
@@ -141,8 +142,8 @@
         </div>
         <div class="row" style="margin-top: 55px">
             <div class="col-xs-5 text-center" style="border-top: 1px solid">
-                Mag. Walter Junior Medina López
-                <br> <span class="signature-subtitle">Director de la Dirección General de Asuntos Académicos</span>
+                {{ $firmantes['dgaa']->nombre }}
+                <br> <span class="signature-subtitle">{{ $firmantes['dgaa']->cargo }}</span>
             </div>
             <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
                 Ms. Erick Giovanny Flores Chacón
@@ -152,9 +153,9 @@
                 <h4>V°B°</h4>
             </div>
             <div class="col-xs-5 text-center" style="border-top: 1px solid">
-                Mag. Victoria Miriam Garro Condezo
+                {{ $firmantes['drca']->nombre }}
                 <br> <span
-                        class="signature-subtitle">Directora de Registro y Certificación Académica</span>
+                        class="signature-subtitle">{{ $firmantes['drca']->cargo }}</span>
             </div>
         </div>
         <div class="row" style="margin-top: 30px" style="vertical-align: middle">
@@ -174,8 +175,8 @@
                     </div>
                     <div class="col-xs-6 mar-no pad-no text-center">
                         <div style="border-top: 1px solid">
-                            Mag. Yosselyn Angélica Flores Montalvo
-                            <br> <span class="signature-subtitle">Secretaria General de la UNASAM</span>
+                            {{ $firmantes['sg']->nombre }}
+                            <br> <span class="signature-subtitle">{{ $firmantes['sg']->cargo }}</span>
                         </div>
                     </div>
                 </div>

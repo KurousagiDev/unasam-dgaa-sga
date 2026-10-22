@@ -4,6 +4,7 @@
 
 @section('content')
     @php
+        $firmantes = \App\CertificadoFirmante::mapa();
         $imagesPath = public_path() . '/images/';
         $verificacionUrl = config('app.url') . '/certificaciones/verificar/' . $certificado->uuid;
         $totalCreditos = $cursos_all->sum('numerocreditos');
@@ -225,7 +226,7 @@
             <div class="col-xs-4">
                 <div class="summary-item">
                     <span class="summary-label">Fecha de emisión</span>
-                    <span class="summary-value">Huaraz, {{ Carbon::now()->format('d/m/Y') }}</span>
+                    <span class="summary-value">Huaraz, {{ config('certificados.firmas.fecha_emision_dinamica') ? Carbon::now()->format('d/m/Y') : config('certificados.firmas.fecha_emision_estatica') }}</span>
                 </div>
             </div>
         </div>
@@ -233,24 +234,24 @@
         <div class="row signatures-row">
             <div class="col-xs-5 text-center signature-box">
                 <div class="signature-space"></div>
-                <div class="signature-name">Mag. Walter Junior Medina López</div>
-                <div class="signature-role">Director de la Dirección General de Asuntos Académicos</div>
+                <div class="signature-name">{{ $firmantes['dgaa']->nombre }}</div>
+                <div class="signature-role">{{ $firmantes['dgaa']->cargo }}</div>
             </div>
             <div class="col-xs-2 text-center signature-vb">
                 <span class="vb-mark">V°B°</span>
             </div>
             <div class="col-xs-5 text-center signature-box">
                 <div class="signature-space"></div>
-                <div class="signature-name">Mag. Victoria Miriam Garro Condezo</div>
-                <div class="signature-role">Directora de Registro y Certificación Académica</div>
+                <div class="signature-name">{{ $firmantes['drca']->nombre }}</div>
+                <div class="signature-role">{{ $firmantes['drca']->cargo }}</div>
             </div>
         </div>
 
         <div class="row signatures-row">
             <div class="col-xs-8 text-center signature-box">
                 <div class="signature-space"></div>
-                <div class="signature-name">Mag. Yosselyn Angélica Flores Montalvo</div>
-                <div class="signature-role">Secretaria General de la UNASAM</div>
+                <div class="signature-name">{{ $firmantes['sg']->nombre }}</div>
+                <div class="signature-role">{{ $firmantes['sg']->cargo }}</div>
             </div>
             <div class="col-xs-4 text-right verification-box">
                 <div class="qr-wrap">

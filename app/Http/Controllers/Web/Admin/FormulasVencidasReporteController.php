@@ -49,8 +49,7 @@ class FormulasVencidasReporteController extends Controller
                     ->get();
 
                 foreach ($formulas as $formula) {
-                    $efectivo = $formula->modificableHastaEfectivo();
-                    if (!$efectivo || $efectivo->gte($hoy)) {
+                    if (!$formula->estaVencida($hoy)) {
                         continue;
                     }
                     $escuelaId = isset($cursoAEscuela[$formula->curso_programado_id])

@@ -488,8 +488,7 @@ class TrabajadorNotaController extends Controller
                     $nota = Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->first();
                     if ($nota) {
                         $formulaVar = $vars->whereLoose('id', $variable['id'])->first();
-                        $hasta = $formulaVar ? $formulaVar->modificableHastaEfectivo() : null;
-                        if (($hasta && $hasta->isFuture()) || $nota->modificable) {
+                        if (($formulaVar && $formulaVar->sigueModificable()) || $nota->modificable) {
                             $nota->update([
                                 'valor' => $variable['valor'] != '' ? $variable['valor'] : '21'
                             ]);
@@ -523,8 +522,7 @@ class TrabajadorNotaController extends Controller
                     $detalle = Nota::where('alumno', $variables['alumno'])->where('formula_id', $nota['id'])->first();
 
                     $formulaDet = $vars->whereLoose('id', $nota['id'])->first();
-                    $hastaDet = $formulaDet ? $formulaDet->modificableHastaEfectivo() : null;
-                    if (($hastaDet && $hastaDet->isFuture()) || ($detalle && $detalle->modificable)) {
+                    if (($formulaDet && $formulaDet->sigueModificable()) || ($detalle && $detalle->modificable)) {
                         if ($detalle) {
                             $detalle->update([
                                 'valor' => $nota['valor'] != '' ? $nota['valor'] : '21'

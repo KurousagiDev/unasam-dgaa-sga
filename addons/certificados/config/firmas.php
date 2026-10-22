@@ -58,4 +58,12 @@ return [
         'drca' => 'DRCA',
         'sg' => 'Secretaría General',
     ],
+
+    /**
+     * Fecha de emisión impresa en certificados.
+     * - fecha_emision_dinamica = true  → usa la fecha del día (Carbon::now)
+     * - fecha_emision_dinamica = false → usa fecha_emision_estatica (temporal)
+     */
+    'fecha_emision_dinamica' => false,
+    'fecha_emision_estatica' => '13/10/2026',
 ];

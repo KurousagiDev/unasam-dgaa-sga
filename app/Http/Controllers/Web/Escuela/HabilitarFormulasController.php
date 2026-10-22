@@ -51,11 +51,11 @@ class HabilitarFormulasController extends Controller
             $vencidasPorCurso = [];
 
             foreach ($formulas as $formula) {
-                $efectivo = $formula->modificableHastaEfectivo();
-                // Misma regla que notas: vencida cuando pasó modificable_hasta (sin días extra).
-                if (!$efectivo || $efectivo->gte($hoy)) {
+                // Plazo inclusivo: vencida solo después del día de modificable_hasta.
+                if (!$formula->estaVencida($hoy)) {
                     continue;
                 }
+                $efectivo = $formula->modificableHastaEfectivo();
                 $cid = $formula->curso_programado_id;
                 if (!isset($vencidasPorCurso[$cid])) {
                     $vencidasPorCurso[$cid] = [];
@@ -185,9 +185,8 @@ class HabilitarFormulasController extends Controller
             ], 403);
         }
 
-        $hoy = Carbon::today()->startOfDay();
         $efectivo = $formula->modificableHastaEfectivo();
-        if (!$efectivo || $efectivo->gte($hoy)) {
+        if (!$formula->estaVencida()) {
             return response([
                 'message' => 'La fórmula no está vencida; no requiere habilitación.'
             ], 422);

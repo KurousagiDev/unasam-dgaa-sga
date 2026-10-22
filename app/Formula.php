@@ -150,6 +150,37 @@ class Formula extends Model
     }
 
     /**
+     * Plazo inclusivo: el día de modificable_hasta aún permite ingresar/editar notas.
+     * Ej.: si el límite es 02/10, el 02/10 sigue abierto; cierra desde el 03/10.
+     *
+     * @param \Carbon\Carbon|string|null $referencia Fecha de comparación (default: hoy)
+     * @return bool
+     */
+    public function sigueModificable($referencia = null)
+    {
+        $hasta = $this->modificableHastaEfectivo();
+        if (!$hasta) {
+            return false;
+        }
+        $dia = $referencia
+            ? Carbon::parse($referencia)->startOfDay()
+            : Carbon::today()->startOfDay();
+
+        return $hasta->gte($dia);
+    }
+
+    /**
+     * Inversa de sigueModificable(): ya pasó el día límite inclusivo.
+     *
+     * @param \Carbon\Carbon|string|null $referencia
+     * @return bool
+     */
+    public function estaVencida($referencia = null)
+    {
+        return !$this->sigueModificable($referencia);
+    }
+
+    /**
      * Accesor: fecha efectiva como Carbon (corrige default 2100).
      * Para JSON de arrays usar normalizarArrayModificable().
      */

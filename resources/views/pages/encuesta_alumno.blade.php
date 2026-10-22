@@ -52,14 +52,26 @@
                         </div>
                     </div>
                     <form action="{{ route('lectura.store') }}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="63">
+                        
+                        @if(user()->Escuela == 25)
+                        <input type="hidden" name="anuncio_id" value="65">
                         {{ csrf_field() }}
                         <div class="row">
                             <div class="col-12">
-                                <iframe src="https://forms.cloud.microsoft/pages/responsepage.aspx?id=CTvSxQGv7EqrdHpdHaAQhATanZYXgBJHs-WzhWzK_XtUMVBQMFlLTlFZVTdXWjQ0Uk4zVUlFSUtGNS4u" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScW-PTKRjMD-Ddk7zJxE7rBeRseKvRUgF67w1DRE9qSBW0qWw/viewform" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                                 <!--iframe src="https://unmsm.online/redcap/surveys/?s=AF8LTTHDRH8JYMCN" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</!--iframe-->
                             </div>
                         </div>
+                        @else
+                          <input type="hidden" name="anuncio_id" value="64">
+                        {{ csrf_field() }}
+                        <div class="row">
+                            <div class="col-12">
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSedVijDteQ_vCycjsgbbb6dLPBSeVtoqlwcy3LCygjiaPp-xQ/viewform" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <!--iframe src="https://unmsm.online/redcap/surveys/?s=AF8LTTHDRH8JYMCN" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</!--iframe-->
+                            </div>
+                        </div>
+                        @endif
                         <hr>
                         <div class="row">
                             <div class="col-12 text-center">

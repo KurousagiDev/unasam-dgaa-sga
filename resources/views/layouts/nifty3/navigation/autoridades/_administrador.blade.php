@@ -247,6 +247,7 @@
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'user_index', 'url' => route('user.index'), 'icon' => 'pli-male-female', 'text' => 'Usuarios'])
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'activar_horarios_index', 'url' => route('configuraciones.activar_horarios'), 'icon' => 'pli-calendar-4', 'text' => 'Activar carga y horarios'])
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'lecturas_anuncios_index', 'url' => route('configuraciones.lecturas_anuncios'), 'icon' => 'pli-checked', 'text' => 'Lectura de anuncios'])
+        @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'certificado_firmantes_index', 'url' => route('configuraciones.certificado_firmantes'), 'icon' => 'pli-id-3', 'text' => 'Firmantes de certificados'])
         {{--Roles--}}
         @include('layouts.nifty3.navigation._sidebar_item', ['id' => 'role_index', 'url' => route('rol.index'), 'icon' => 'pli-id-3', 'text' => 'Roles'])
         {{--Permisos--}}
