@@ -15,7 +15,7 @@
         <div class="row" style="margin-top: 10px">
             <div class="col-xs-8">
                 <p>La Dirección General de Asuntos Académicos CERTIFICA:</p>
-                <p>Que, don (a): <b>{{$alumno->persona->nombre_completo}}</b><br>
+                <p>Que, don (a): <b>{{$alumno->persona->nombre_completo}}</b>@if($con_dni ?? false) <small>DNI: {{$alumno->persona->dni}}</small>@endif<br>
                     Alumno (a) de la Escuela de Posgrado,  {{$alumno->curricula->programa->nivel_id === 1?'de la Maestría':'del Doctorado'}} en: <b>{{strtoupper($alumno->curricula->programa->nombre)}}</b>
                     @if($alumno->curricula->programa->nivel_id === 1)
                         <br>Mención: <b>{{$alumno->curricula->programa->mencion}}</b>

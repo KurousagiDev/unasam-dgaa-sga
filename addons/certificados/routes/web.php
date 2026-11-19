@@ -87,6 +87,15 @@ Route::group(['middleware' => ['auth:admin']], function () {
    Route::get('alumnos/{alumno}/certificado/imprimir-digital', 'PregradoController@imprimirDigital')->name('pregrado.certificado.imprimir_digital'); // Imprime certificado de pregrado (versión digital)
    Route::get('alumnos/{alumno}/certificado', 'PregradoController@show'); // Muestra certificado de pregrado
 
+   // Reimpresión de certificados históricos (dbo.Certificado)
+   Route::get('historicos', 'HistoricosController@index')->name('historicos.index');
+   Route::get('historicos/emitidos', 'HistoricosController@emitidos')->name('historicos.emitidos');
+   Route::get('historicos/semestres', 'HistoricosController@getSemestres')->name('historicos.semestres');
+   Route::get('historicos/certificados', 'HistoricosController@getCertificados')->name('historicos.certificados');
+   Route::get('historicos/{numero}/{alumno}/vista-previa', 'HistoricosController@vistaPrevia')->name('historicos.vista_previa');
+   Route::get('historicos/{numero}/{alumno}/imprimir', 'HistoricosController@imprimir')->name('historicos.imprimir');
+   Route::get('historicos/{numero}/{alumno}', 'HistoricosController@show')->name('historicos.show');
+
    // Rutas para gestionar certificados individuales de posgrado
    Route::get('alumnos/{alumno}/posgrado/imprimir', 'PosgradoController@imprimir'); // Imprime certificado de posgrado
    Route::get('alumnos/{alumno}/posgrado', 'PosgradoController@show'); // Muestra certificado de posgrado

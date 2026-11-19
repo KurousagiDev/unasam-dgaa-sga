@@ -30,6 +30,10 @@
                 <q-item-label header>Posgrado</q-item-label>
                 @include('layouts.tutoria.menubar._list_item', ['title' => 'Certificados emitidos','icon' => 'list', 'route' => '/certificaciones/posgrado'])
                 @include('layouts.tutoria.menubar._list_item', ['title' => 'Emisión de certificados','icon' => 'mdi-karate', 'route' => '/certificaciones/posgrado/buscar'])
+
+                <q-item-label header>Certificados Históricos</q-item-label>
+                @include('layouts.tutoria.menubar._list_item', ['title' => 'Certificados emitidos','icon' => 'list', 'route' => '/certificaciones/historicos/emitidos'])
+                @include('layouts.tutoria.menubar._list_item', ['title' => 'Reimpresión / búsqueda','icon' => 'history', 'route' => '/certificaciones/historicos'])
                     
                 @if(user()->administrador())
                     <q-item-label header>Nuevo proceso</q-item-label>

@@ -51,6 +51,10 @@
                                                class="btn btn-sm btn-outline-secondary">
                                                 Reprogramación
                                             </a>
+                                            <a href="{{ route('asistencia.curso.s02.diagnostico', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type]) }}"
+                                               class="btn btn-sm btn-outline-primary">
+                                                Diagnóstico / editar clases
+                                            </a>
                                         @endif
                                         <a href="{{ route('asistencia.curso.s02.regularizar', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type]) }}"
                                            class="btn btn-sm btn-primary">

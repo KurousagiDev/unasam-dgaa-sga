@@ -20,7 +20,6 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Models\Sga\Constancia;
-use Illuminate\Support\Facades\Storage;
 
 class MatriculaController extends Controller
 {
@@ -170,26 +169,57 @@ class MatriculaController extends Controller
         $cursos = collect($this->convierteConsultaAObjeto($cursos));
         $estado_alumno = $alumno->estado()->where('semestre', $semestre->Semestre)->first();
         $validacion = $alumno->matriculas()->where('semestre', $semestre->Semestre)->first();
+        $matricula = $validacion;
 
-        if (!$validacion) {
-            return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
+        $matriculado = !$cursos->isEmpty();
+        $validacion_sin_matricula = (bool) ($validacion && !$matriculado);
+        $cursos_distintos = $validacion
+            && $matriculado
+            && !is_null($validacion->cursos)
+            && (int) $validacion->cursos !== $cursos->count();
+
+        $constancia = null;
+        $archivo_constancia = null;
+        if ($validacion && $validacion->uuid) {
+            $constancia = Constancia::where('uuid', $validacion->uuid)->first();
+            if ($constancia) {
+                $archivo_constancia = storage_path('app/public/constancias/' . $constancia->tipo . '/' . $constancia->codigo . '.pdf');
+            }
+        }
+        $constancia_disponible = $archivo_constancia && is_file($archivo_constancia);
+
+        if ($request->has('constancia')) {
+            if (!$constancia_disponible) {
+                return redirect()->route('alumno.matricula.show', [$alumno, $semestre->Semestre]);
+            }
+
+            return response()->file($archivo_constancia);
         }
 
-        $constancia_generada = !is_null($alumno->matriculas()->where('semestre', $semestre->Semestre)->first()->uuid);
-        if ($constancia_generada) {
-            $constancia = Constancia::where('uuid', $validacion->uuid)->firstOrFail();
-            $archivo = storage_path('app/public/constancias/' . $constancia->tipo . '/' . $constancia->codigo . '.pdf');
-            return response()->file($archivo);
-            if (Storage::exists($archivo))
-                return response()->file($archivo);
-            else
-                return 'Necesita revalidar esta ficha de matrícula';
-            //  return redirect('/constancias/verificar/' . $validacion->uuid);
+        if ($request->has('pdf')) {
+            if (!$matriculado) {
+                return redirect()->route('alumno.matricula.show', [$alumno, $semestre->Semestre]);
+            }
+
+            if ($constancia_disponible && !$cursos_distintos) {
+                return response()->file($archivo_constancia);
+            }
+
+            return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))
+                ->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
         }
-        return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula', 'estado_alumno', 'validacion'))->stream('Ficha de matricula - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
 
-
-        // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
+        return view('app.alumno.matricula.ver', compact(
+            'cursos',
+            'alumno',
+            'semestre',
+            'estado_alumno',
+            'validacion',
+            'matriculado',
+            'validacion_sin_matricula',
+            'cursos_distintos',
+            'constancia_disponible'
+        ));
     }
 
 

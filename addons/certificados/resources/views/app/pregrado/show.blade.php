@@ -11,16 +11,17 @@
     <q-card>
         <q-card-actions align="end">
             <q-input outlined name="numero" v-model="numero"></q-input>
-            <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?numero=' + numero + '&con_equivalencias=' + con_equivalencias" label="Emitir certificado"
+            <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?numero=' + numero + '&con_equivalencias=' + con_equivalencias + '&con_dni=' + con_dni" label="Emitir certificado"
                    color="primary" flat icon="print"></q-btn>
             <q-space></q-space>
             @if (user()->administrador())
-                <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir-digital?numero=' + numero + '&con_equivalencias=' + con_equivalencias"
+                <q-btn size="sm" type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir-digital?numero=' + numero + '&con_equivalencias=' + con_equivalencias + '&con_dni=' + con_dni"
                    label="Emitir certificado digital" color="pink" outline icon="print"></q-btn>
-                <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?con_horas=1&numero=' + numero + '&con_equivalencias=' + con_equivalencias"
-                        label="Emitir certificado con horas" color="indigo" outline icon="print"></q-btn>
             @endif
-            <q-checkbox v-model="con_equivalencias" label="Con equivalencias" color="primary" class="q-ma-sm"></q-checkbox>
+            <q-btn size="sm" type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{ $alumno->alumno }}/certificado/imprimir?con_horas=1&numero=' + numero + '&con_equivalencias=' + con_equivalencias + '&con_dni=' + con_dni"
+                    label="Emitir certificado con horas" color="indigo" outline icon="print"></q-btn>
+            <q-checkbox size="sm" v-model="con_equivalencias" label="Con equivalencias" color="primary" class="q-ma-sm"></q-checkbox>
+            <q-checkbox size="sm" v-model="con_dni" label="Con DNI" color="primary" class="q-ma-sm"></q-checkbox>
         </q-card-actions>
         <q-separator></q-separator>
         <q-card-section>
@@ -89,6 +90,7 @@
             el: '#app',
             data: {
                 con_equivalencias: false,
+                con_dni: false,
                 activo: true,
                 loading: false,
                 numero: '{{ $numero }}'

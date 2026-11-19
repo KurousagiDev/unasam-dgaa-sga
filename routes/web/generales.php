@@ -74,6 +74,8 @@ Route::get('/sobre-nosotros', function () {
     return view('landing.about');
 });
 
+Route::get('/comunicado', ['as' => 'comunicado', 'uses' => 'PagesController@comunicado']);
+
 Route::get('/licenciamiento-reportes', 'PagesController@reportes');
 
  Route::get('/gracias', function () {

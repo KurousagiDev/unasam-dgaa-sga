@@ -63,6 +63,15 @@
                 </div>
             </div>
 
+            @if (user()->administrador())
+                <div class="mt-3">
+                    <a href="{{ route('asistencia.curso.s02.diagnostico', [$curso_programado, 'tipo' => $tipo]) }}"
+                       class="btn btn-outline-primary btn-sm">
+                        Diagnóstico / editar clases
+                    </a>
+                </div>
+            @endif
+
             <div class="card mt-3">
                 <div class="card-body">
                     <h5 class="card-title">Programación de clases</h5>

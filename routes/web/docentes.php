@@ -104,6 +104,12 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta',
     Route::resource('nota', 'NotaController');
     Route::get('trabajador/{trabajador}/nota/{curso}/show2', 'TrabajadorNotaController@show2')
         ->name('trabajador.nota.show2');
+    Route::get('trabajador/{trabajador}/nota/{curso}/diagnostico', 'TrabajadorNotaController@diagnostico')
+        ->name('trabajador.nota.diagnostico');
+    Route::post('trabajador/{trabajador}/nota/{curso}/diagnostico/corregir', 'TrabajadorNotaController@corregirModificable')
+        ->name('trabajador.nota.diagnostico.corregir');
+    Route::post('trabajador/{trabajador}/nota/{curso}/diagnostico/abrir', 'TrabajadorNotaController@abrirCeldasBloqueadas')
+        ->name('trabajador.nota.diagnostico.abrir');
     Route::resource('trabajador.nota', 'TrabajadorNotaController');
 
 
@@ -147,6 +153,10 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente', '
     Route::resource('curso.reprogramacion', 'Inasistencia\ReprogramacionController');
     Route::resource('curso.s01', 'Inasistencia\S01Controller');
     Route::get('curso/{curso}/s02/reprogramar', 'Inasistencia\S02Controller@regularizar')->name('asistencia.curso.s02.regularizar');
+    Route::get('curso/{curso}/s02/diagnostico', 'Inasistencia\DiagnosticoClaseController@index')->name('asistencia.curso.s02.diagnostico');
+    Route::get('curso/{curso}/clase/{clase}/editar', 'Inasistencia\DiagnosticoClaseController@edit')->name('asistencia.curso.clase.edit');
+    Route::put('curso/{curso}/clase/{clase}', 'Inasistencia\DiagnosticoClaseController@update')->name('asistencia.curso.clase.update');
+    Route::delete('curso/{curso}/clase/{clase}', 'Inasistencia\DiagnosticoClaseController@destroy')->name('asistencia.curso.clase.destroy');
     Route::get('trabajador/{trabajador}/clase/{curso}/reporte', 'Inasistencia\S02Controller@s02_padre')->name('asistencia.curso.s02_padre');
     Route::get('curso/{curso}', 'Inasistencia\S02Controller@s02_all')->name('asistencia.curso.s02_all');
 

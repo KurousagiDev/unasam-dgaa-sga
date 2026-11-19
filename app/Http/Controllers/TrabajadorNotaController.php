@@ -690,9 +690,13 @@ class TrabajadorNotaController extends Controller
 
         Nota::whereIn('formula_id', $formulas)->whereIn('alumno', $alumnosNoMatriculados)->delete();
 
+        if (count($alumnosMatriculadosSinNotas) === 0) {
+            return;
+        }
+
         $notas = [];
         foreach ($formulas as $formula) {
-            foreach ($alumnosMatriculados as $alumno) {
+            foreach ($alumnosMatriculadosSinNotas as $alumno) {
                 array_push($notas, [
                     'valor' => 21,
                     'alumno' => $alumno,
@@ -703,6 +707,428 @@ class TrabajadorNotaController extends Controller
                 ]);
             }
         }
-        Nota::insert($notas);
+        if (count($notas)) {
+            Nota::insert($notas);
+        }
+    }
+
+    /**
+     * Diagnóstico, por alumno, de la excepción notas.modificable.
+     * Solo administradores. No repara ni inserta filas.
+     */
+    public function diagnostico(Trabajador $trabajador, $cursoProgramado)
+    {
+        $curso = $this->cursoParaDiagnostico($cursoProgramado);
+        $diagnostico = $this->armarDiagnosticoNotas($curso);
+
+        return view('pages.trabajador.nota.diagnostico', compact('trabajador', 'curso', 'diagnostico'));
+    }
+
+    /**
+     * Quita la excepción de todas las notas del curso: modificable = 0.
+     * No cambia valores ni fechas máximas.
+     */
+    public function corregirModificable(Trabajador $trabajador, $cursoProgramado)
+    {
+        $curso = $this->cursoParaDiagnostico($cursoProgramado);
+        $formulaIds = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
+
+        $afectadas = 0;
+        if (count($formulaIds)) {
+            $afectadas = Nota::whereIn('formula_id', $formulaIds)
+                ->where('modificable', 1)
+                ->update(['modificable' => 0]);
+        }
+
+        return redirect()
+            ->route('trabajador.nota.diagnostico', [$trabajador, $curso->CursoProgramado])
+            ->with('status', 'Se marcaron ' . $afectadas . ' nota(s) como no modificables. Los valores y las fechas máximas no cambiaron.')
+            ->with('alert', 'success');
+    }
+
+    /**
+     * Abre celdas bloqueadas por fila duplicada vacía.
+     * Elimina duplicadas vacías y marca modificable la fila que usa el ingreso si está vacía y cerrada.
+     */
+    public function abrirCeldasBloqueadas(Trabajador $trabajador, $cursoProgramado)
+    {
+        $curso = $this->cursoParaDiagnostico($cursoProgramado);
+        $resultado = $this->aplicarAperturaCeldasBloqueadas($curso);
+
+        $mensaje = 'Se abrieron ' . $resultado['abiertas']
+            . ' celda(s) y se eliminaron ' . $resultado['eliminadas']
+            . ' fila(s) duplicada(s) vacía(s).';
+        if ($resultado['omitidos'] > 0) {
+            $mensaje .= ' Se omitieron ' . $resultado['omitidos']
+                . ' grupo(s) porque una fila duplicada tiene nota.';
+        }
+        $mensaje .= ' Los valores y las fechas máximas no cambiaron.';
+
+        return redirect()
+            ->route('trabajador.nota.diagnostico', [$trabajador, $curso->CursoProgramado])
+            ->with('status', $mensaje)
+            ->with('alert', 'success');
+    }
+
+    /**
+     * @param mixed $cursoProgramado
+     * @return CursoProgramado
+     */
+    private function cursoParaDiagnostico($cursoProgramado)
+    {
+        if (!user() || !user()->administrador()) {
+            abort(403, 'Solo administradores pueden ver este diagnóstico');
+        }
+
+        $curso = CursoProgramado::findOrFail($cursoProgramado);
+        $curso->nombre_curso = $curso->datoscurso ? encode($curso->datoscurso->Nombre) : '';
+        $curso->nombre_escuela = $curso->escuela ? $curso->escuela->nombre : '';
+        $curso->seccion = $curso->Seccion;
+
+        return $curso;
+    }
+
+    /**
+     * @param CursoProgramado $curso
+     * @return array
+     */
+    private function armarDiagnosticoNotas(CursoProgramado $curso)
+    {
+        $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->orderBy('id')->get();
+        $porId = [];
+        foreach ($formulas as $formula) {
+            $porId[$formula->id] = $formula;
+        }
+
+        $evaluaciones = [];
+        $hojaIds = [];
+        foreach ($formulas as $formula) {
+            if ((int) $formula->tipo !== 1) {
+                continue;
+            }
+            $rawFecha = isset($formula->getAttributes()['fecha_programada']) ? $formula->getAttributes()['fecha_programada'] : null;
+            $rawHasta = isset($formula->getAttributes()['modificable_hasta']) ? $formula->getAttributes()['modificable_hasta'] : null;
+            $hasta = $formula->modificableHastaEfectivo();
+            $padre = ($formula->variable_id && isset($porId[$formula->variable_id])) ? $porId[$formula->variable_id] : null;
+            $fechaProgramada = '—';
+            if ($rawFecha) {
+                try {
+                    $fechaProgramada = Carbon::parse($rawFecha)->format('d/m/Y');
+                } catch (\Exception $e) {
+                    $fechaProgramada = (string) $rawFecha;
+                }
+            }
+            $evaluaciones[] = [
+                'id' => $formula->id,
+                'variable' => $formula->variable,
+                'descripcion' => $formula->descripcion,
+                'padre' => $padre ? $padre->variable : null,
+                'padre_descripcion' => $padre ? $padre->descripcion : null,
+                'fecha_programada' => $fechaProgramada,
+                'fecha_maxima' => $hasta ? $hasta->format('d/m/Y') : '—',
+                'vigente' => $formula->sigueModificable(),
+                'fecha_default' => !$rawHasta || Carbon::parse($rawHasta)->year >= 2100,
+                'excepciones' => 0,
+                'a_abrir' => 0,
+            ];
+            $hojaIds[] = $formula->id;
+        }
+
+        $rendimientos = Rendimiento::select('Alumno', 'Rendimiento')->where([
+            'Curso' => $curso->Curso,
+            'Seccion' => $curso->Seccion,
+            'Escuela' => $curso->Escuela,
+            'Curricula' => $curso->Curricula,
+            'Semestre' => $curso->Semestre,
+            'TipoAprobado' => 'M',
+        ])->get();
+
+        $inhabilitados = collect(DB::connection('sqlsrv')->table('asistencia.alumnos_inhabilitados')
+            ->whereIn('rendimiento_id', $rendimientos->pluck('Rendimiento')->toArray())
+            ->whereNull('deleted_at')
+            ->get());
+
+        $alumnos = Alumno::whereIn('Alumno', $rendimientos->pluck('Alumno')->toArray())
+            ->orderBy('NombreCompleto')
+            ->get();
+
+        $notas = count($hojaIds)
+            ? Nota::whereIn('formula_id', $hojaIds)->orderBy('id')->get()
+            : collect();
+
+        $notasPorAlumno = [];
+        $filasModificables = 0;
+        foreach ($notas as $nota) {
+            $esModificable = $this->notaMarcadaModificable($nota->modificable);
+            if ($esModificable) {
+                $filasModificables++;
+            }
+            $clave = $this->claveAlumno($nota->alumno);
+            if (!isset($notasPorAlumno[$clave])) {
+                $notasPorAlumno[$clave] = [];
+            }
+            if (!isset($notasPorAlumno[$clave][$nota->formula_id])) {
+                $notasPorAlumno[$clave][$nota->formula_id] = [];
+            }
+            $notasPorAlumno[$clave][$nota->formula_id][] = [
+                'id' => $nota->id,
+                'valor' => $this->textoValorNota($nota->valor),
+                'vacio' => $this->notaVacia($nota->valor),
+                'modificable' => $esModificable,
+                'created_at' => $nota->created_at ? Carbon::parse($nota->created_at)->format('d/m/Y') : '—',
+            ];
+        }
+
+        $filasDuplicadas = 0;
+        foreach ($notasPorAlumno as $porFormula) {
+            foreach ($porFormula as $grupoNotas) {
+                if (count($grupoNotas) > 1) {
+                    $filasDuplicadas += count($grupoNotas) - 1;
+                }
+            }
+        }
+
+        $clavesMatricula = [];
+        $filas = [];
+        $alumnosConExcepcion = 0;
+        $celdasAAbrir = 0;
+        $duplicadasEliminables = 0;
+        $gruposOmitidos = 0;
+        foreach ($alumnos as $alumno) {
+            $clave = $this->claveAlumno($alumno->getId());
+            $clavesMatricula[$clave] = true;
+            $rendimiento = $rendimientos->whereLoose('Alumno', $alumno->alumno)->first();
+            if (!$rendimiento) {
+                $rendimiento = $rendimientos->whereLoose('Alumno', $alumno->getId())->first();
+            }
+            $inhabilitado = $rendimiento
+                ? (bool) $inhabilitados->whereLoose('rendimiento_id', $rendimiento->Rendimiento)->first()
+                : false;
+
+            $celdas = [];
+            $tieneExcepcion = false;
+            foreach ($evaluaciones as $idx => $evaluacion) {
+                $grupo = isset($notasPorAlumno[$clave][$evaluacion['id']])
+                    ? $notasPorAlumno[$clave][$evaluacion['id']]
+                    : [];
+                $alguna = false;
+                foreach ($grupo as $filaNota) {
+                    if ($filaNota['modificable']) {
+                        $alguna = true;
+                        break;
+                    }
+                }
+                if ($alguna) {
+                    $tieneExcepcion = true;
+                    $evaluaciones[$idx]['excepciones']++;
+                }
+                $usada = count($grupo) ? $grupo[0] : null;
+                $analisis = $this->analizarGrupoDuplicado($grupo);
+                if ($analisis['omitido']) {
+                    $gruposOmitidos++;
+                }
+                if ($analisis['se_abre']) {
+                    $celdasAAbrir++;
+                    $evaluaciones[$idx]['a_abrir']++;
+                }
+                $duplicadasEliminables += $analisis['eliminables'];
+                $celdas[] = [
+                    'filas' => $grupo,
+                    'usada' => $usada,
+                    'alguna_modificable' => $alguna,
+                    'duplicadas' => count($grupo) > 1,
+                    'se_abre' => $analisis['se_abre'],
+                    'omitido' => $analisis['omitido'],
+                ];
+            }
+            if ($tieneExcepcion) {
+                $alumnosConExcepcion++;
+            }
+            $filas[] = [
+                'codigo' => $alumno->getId(),
+                'nombre' => encode($alumno->NombreCompleto),
+                'inhabilitado' => $inhabilitado,
+                'excepcion' => $tieneExcepcion,
+                'celdas' => $celdas,
+            ];
+        }
+
+        $fuera = [];
+        foreach ($notasPorAlumno as $clave => $porFormula) {
+            if (isset($clavesMatricula[$clave])) {
+                continue;
+            }
+            $fuera[] = [
+                'codigo' => $clave,
+                'evaluaciones' => count($porFormula),
+            ];
+        }
+
+        return [
+            'evaluaciones' => $evaluaciones,
+            'filas' => $filas,
+            'fuera' => $fuera,
+            'alumnos' => count($filas),
+            'filas_modificables' => $filasModificables,
+            'alumnos_con_excepcion' => $alumnosConExcepcion,
+            'filas_duplicadas' => $filasDuplicadas,
+            'celdas_a_abrir' => $celdasAAbrir,
+            'duplicadas_eliminables' => $duplicadasEliminables,
+            'grupos_omitidos' => $gruposOmitidos,
+            'acta_aprobada' => $curso->acta && $curso->acta->aprobado,
+        ];
+    }
+
+    /**
+     * Aplica la apertura de celdas bloqueadas por duplicados vacíos.
+     *
+     * @param CursoProgramado $curso
+     * @return array
+     */
+    private function aplicarAperturaCeldasBloqueadas(CursoProgramado $curso)
+    {
+        $hojaIds = Formula::where('curso_programado_id', $curso->CursoProgramado)
+            ->where('tipo', 1)
+            ->lists('id');
+
+        $abiertas = 0;
+        $eliminadas = 0;
+        $omitidos = 0;
+
+        if (!count($hojaIds)) {
+            return compact('abiertas', 'eliminadas', 'omitidos');
+        }
+
+        $notas = Nota::whereIn('formula_id', $hojaIds)->orderBy('id')->get();
+        $grupos = [];
+        foreach ($notas as $nota) {
+            $clave = $this->claveAlumno($nota->alumno) . '|' . $nota->formula_id;
+            if (!isset($grupos[$clave])) {
+                $grupos[$clave] = [];
+            }
+            $grupos[$clave][] = $nota;
+        }
+
+        DB::transaction(function () use ($grupos, &$abiertas, &$eliminadas, &$omitidos) {
+            foreach ($grupos as $grupo) {
+                if (count($grupo) < 2) {
+                    continue;
+                }
+
+                $usada = $grupo[0];
+                $extrasConNota = false;
+                $extrasVacios = [];
+                for ($i = 1; $i < count($grupo); $i++) {
+                    if ($this->notaVacia($grupo[$i]->valor)) {
+                        $extrasVacios[] = $grupo[$i];
+                    } else {
+                        $extrasConNota = true;
+                    }
+                }
+
+                if ($extrasConNota) {
+                    $omitidos++;
+                    continue;
+                }
+
+                foreach ($extrasVacios as $extra) {
+                    $extra->delete();
+                    $eliminadas++;
+                }
+
+                if ($this->notaVacia($usada->valor) && !$this->notaMarcadaModificable($usada->modificable)) {
+                    Nota::where('id', $usada->id)->update(['modificable' => 1]);
+                    $abiertas++;
+                }
+            }
+        });
+
+        return compact('abiertas', 'eliminadas', 'omitidos');
+    }
+
+    /**
+     * @param array $grupo Filas de nota del diagnóstico (orden por id)
+     * @return array
+     */
+    private function analizarGrupoDuplicado(array $grupo)
+    {
+        if (count($grupo) < 2) {
+            return [
+                'se_abre' => false,
+                'omitido' => false,
+                'eliminables' => 0,
+            ];
+        }
+
+        $usada = $grupo[0];
+        $extrasConNota = false;
+        $eliminables = 0;
+        for ($i = 1; $i < count($grupo); $i++) {
+            if (!empty($grupo[$i]['vacio'])) {
+                $eliminables++;
+            } else {
+                $extrasConNota = true;
+            }
+        }
+
+        if ($extrasConNota) {
+            return [
+                'se_abre' => false,
+                'omitido' => true,
+                'eliminables' => 0,
+            ];
+        }
+
+        $abreUsada = !empty($usada['vacio']) && empty($usada['modificable']);
+
+        return [
+            'se_abre' => $abreUsada || $eliminables > 0,
+            'omitido' => false,
+            'eliminables' => $eliminables,
+        ];
+    }
+
+    /**
+     * @param mixed $valor
+     * @return bool
+     */
+    private function notaMarcadaModificable($valor)
+    {
+        return $valor === true || $valor === 1 || $valor === '1';
+    }
+
+    /**
+     * @param mixed $codigo
+     * @return string
+     */
+    private function claveAlumno($codigo)
+    {
+        return trim((string) $codigo);
+    }
+
+    /**
+     * 21 (o más) es el vacío que usa el ingreso de notas.
+     *
+     * @param mixed $valor
+     * @return string
+     */
+    private function textoValorNota($valor)
+    {
+        if ($this->notaVacia($valor)) {
+            return '—';
+        }
+        return (string) $valor;
+    }
+
+    /**
+     * @param mixed $valor
+     * @return bool
+     */
+    private function notaVacia($valor)
+    {
+        if ($valor === null || $valor === '') {
+            return true;
+        }
+        return is_numeric($valor) && (float) $valor >= 21;
     }
 }

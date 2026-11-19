@@ -11,7 +11,8 @@
     <q-card>
         <q-card-actions align="end">
             <q-input outlined name="numero" v-model="numero"></q-input>
-            <q-btn type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{$alumno->id}}/posgrado/imprimir?numero='+numero" label="Emitir certificado" color="primary" flat icon="print"></q-btn>
+            <q-btn size="sm" type="a" @click="loading = true" :loading="loading" :href="'/certificaciones/alumnos/{{$alumno->id}}/posgrado/imprimir?numero='+numero+'&con_dni='+con_dni" label="Emitir certificado" color="primary" flat icon="print"></q-btn>
+            <q-checkbox v-model="con_dni" label="Con DNI" color="primary" class="q-ma-sm"></q-checkbox>
         </q-card-actions>
         <q-separator></q-separator>
         <q-card-section>
@@ -81,6 +82,7 @@
             data: {
                 activo: true,
                 loading: false,
+                con_dni: false,
                 numero: '{{$numero}}'
             },
             mounted: function(){

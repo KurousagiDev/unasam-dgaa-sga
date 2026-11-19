@@ -15,7 +15,7 @@
         <div class="row" style="margin-top: 10px">
             <div class="col-xs-8">
                 <p>La Dirección General de Asuntos Académicos CERTIFICA:</p>
-                <p>Que, don (a): <b>{{$alumno->NombreCompleto}}</b><br>
+                <p>Que, don (a): <b>{{$alumno->NombreCompleto}}</b>@if($con_dni ?? false) <small>DNI: {{$alumno->Dni}}</small>@endif<br>
                 Alumno (a) de la facultad de: <b>{{$alumno->escuela->facultad->nombre}}</b><br>
                     Escuela profesional: <b>{{$alumno->escuela->nombre}}</b></p>
             </div>
@@ -89,8 +89,8 @@
                             <td  style="width: 500px !important">{{$curso->nombre}} <small class="text-muted" style="font-size: 7px; white-space: normal  !important">{{$curso->descripcion}}</small></td>
                             <td class="text-center">{{$curso->ciclo}}</td>
                             <td class="text-center">{{$curso->numerocreditos}}</td>
-                            <td class="text-center">{{$curso->horasteoria}}</td>
-                            <td class="text-center">{{$curso->horaspractica}}</td>
+                            <td class="text-center">{{$curso->horasteoria * 16}}</td>
+                            <td class="text-center">{{$curso->horaspractica * 16}}</td>
                             <td>{{$curso->promedio}} ({{$curso->valor}})</td>
                             <td class="text-center">{{$curso->semestre}}</td>
                             <td>{{$curso->observacion}}</td>

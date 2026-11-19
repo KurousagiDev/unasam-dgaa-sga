@@ -134,6 +134,7 @@ class PosgradoController extends Controller
     public function imprimir(Alumno $alumno, Request $request)
     {
         $numero = $request->get('numero');
+        $con_dni = $request->get('con_dni') == 'true';
 
         $notas = collect(DB::connection('posgrado')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
         $letras = new NumerosEnLetras();
@@ -165,7 +166,7 @@ class PosgradoController extends Controller
         $certificado->cursos = $cursos->count();
         $certificado->save();
 
-        $pdf = PDF::loadView('certificados::app.posgrado.print', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all', 'resumen'))
+        $pdf = PDF::loadView('certificados::app.posgrado.print', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all', 'resumen', 'con_dni'))
             ->setOption('margin-bottom', '5')->setPaper('A4');
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
 

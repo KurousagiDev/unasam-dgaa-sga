@@ -31,9 +31,16 @@
             <div class="card">
                 <div class="card-body">
                     @if(user()->administrador())
-                        <div class="form-check form-switch mb-3">
-                            <input class="form-check-input" type="checkbox" id="modificableAdmin" v-model="modificable_admin">
-                            <label class="form-check-label" for="modificableAdmin">Todo modificable</label>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="modificableAdmin" v-model="modificable_admin">
+                                <label class="form-check-label" for="modificableAdmin">Todo modificable</label>
+                            </div>
+                            <a href="{{ route('trabajador.nota.diagnostico', [$trabajador, $curso->CursoProgramado]) }}"
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="pli-information"></i>
+                                Diagnóstico de modificables
+                            </a>
                         </div>
                     @endif
                     <form action="{{ route('trabajador.nota.update', [$trabajador, $curso->CursoProgramado]) }}"

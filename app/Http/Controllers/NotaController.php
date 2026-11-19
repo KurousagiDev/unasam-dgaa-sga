@@ -731,9 +731,13 @@ class NotaController extends Controller
 
         Nota::whereIn('formula_id', $formulas)->whereIn('alumno', $alumnosNoMatriculados)->delete();
 
+        if (count($alumnosMatriculadosSinNotas) === 0) {
+            return;
+        }
+
         $notas = [];
         foreach ($formulas as $formula) {
-            foreach ($alumnosMatriculados as $alumno) {
+            foreach ($alumnosMatriculadosSinNotas as $alumno) {
                 array_push($notas, [
                     'valor' => 21,
                     'alumno' => $alumno,
@@ -744,7 +748,9 @@ class NotaController extends Controller
                 ]);
             }
         }
-        Nota::insert($notas);
+        if (count($notas)) {
+            Nota::insert($notas);
+        }
     }
 
     private function restoreNotasEliminadas($curso)

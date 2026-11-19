@@ -81,6 +81,7 @@ class AuthController extends Controller
             Session::put('guard', 'docente');
             $usuario = Trabajador::where('Dni', $request->get('usuario'))->first();
         } else {
+            
             $auth = auth()->guard('admin');
             Auth::guard('admin');
             Session::put('guard', 'admin');

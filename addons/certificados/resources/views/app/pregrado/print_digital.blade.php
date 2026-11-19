@@ -64,7 +64,7 @@
                         <p class="certifica-text">
                             La Dirección General de Asuntos Académicos <strong>certifica</strong> que:
                         </p>
-                        <div class="student-name">{{ $alumno->NombreCompleto }}</div>
+                        <div class="student-name">{{ $alumno->NombreCompleto }}@if($con_dni ?? false) <small>DNI: {{ $alumno->Dni }}</small>@endif</div>
                     </div>
                     <div class="col-xs-5">
                         {{-- Código y plan de estudios: siempre 1 línea, se muestran aparte entre el
@@ -443,6 +443,11 @@
             font-weight: bold;
             color: rgb(29, 97, 181);
             margin-bottom: 14px;
+        }
+
+        .student-name small {
+            font-weight: normal;
+            color: rgb(108, 104, 119);
         }
 
         .student-details {

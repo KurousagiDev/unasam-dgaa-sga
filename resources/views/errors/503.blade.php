@@ -1,437 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Mantenimiento — SGA UNASAM</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <style>
-        body,
-        html {
-            padding: 0;
+        * { box-sizing: border-box; }
+        html, body {
             margin: 0;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 400;
+            padding: 0;
+            min-height: 100%;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #0b1f38 url('/images/bg/bg-img-8.jpg') center / cover fixed no-repeat;
+            color: #1a2b3c;
+        }
+        .overlay {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            background: rgba(8, 24, 48, 0.55);
+        }
+        .card {
+            width: 100%;
+            max-width: 720px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
             overflow: hidden;
         }
-
-        .writing {
-            width: 320px;
-            height: 200px;
-            background-color: #3f3f3f;
-            border: 1px solid #bbbbbb;
-            border-radius: 6px 6px 4px 4px;
-            position: relative;
-        }
-
-        .writing .topbar {
-            position: absolute;
-            width: 100%;
-            height: 12px;
-            background-color: #f1f1f1;
-            border-top-left-radius: 4px;
-            border-top-right-radius: 4px;
-        }
-
-        .writing .topbar div {
-            height: 6px;
-            width: 6px;
-            border-radius: 50%;
-            margin: 3px;
-            float: left;
-        }
-
-        .writing .topbar div.green {
-            background-color: #60d060;
-        }
-
-        .writing .topbar div.red {
-            background-color: red;
-        }
-
-        .writing .topbar div.yellow {
-            background-color: #e6c015;
-        }
-
-        .writing .code {
-            padding: 15px;
-        }
-
-        .writing .code ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .writing .code ul li {
-            background-color: #9e9e9e;
-            width: 0;
-            height: 7px;
-            border-radius: 6px;
-            margin: 10px 0;
-        }
-
-        .container {
-            display: -webkit-box;
-            display: -ms-flexbox;
-            display: flex;
-            -webkit-box-align: center;
-            -ms-flex-align: center;
-            align-items: center;
-            -webkit-box-pack: center;
-            -ms-flex-pack: center;
-            justify-content: center;
-            height: 100vh;
-            width: 100%;
-            -webkit-transition: -webkit-transform .5s;
-            transition: -webkit-transform .5s;
-            transition: transform .5s;
-            transition: transform .5s, -webkit-transform .5s;
-        }
-
-        .stack-container {
-            position: relative;
-            width: 420px;
-            height: 210px;
-            -webkit-transition: width 1s, height 1s;
-            transition: width 1s, height 1s;
-        }
-
-        .pokeup {
-            -webkit-transition: all .3s ease;
-            transition: all .3s ease;
-        }
-
-        .pokeup:hover {
-            -webkit-transform: translateY(-10px);
-            transform: translateY(-10px);
-            -webkit-transition: .3s ease;
-            transition: .3s ease;
-        }
-
-
-        .error {
-            width: 400px;
-            padding: 40px;
+        .card header {
+            padding: 1rem 1.25rem 0.75rem;
             text-align: center;
+            border-bottom: 1px solid #e8eef5;
         }
-
-        .error h1 {
-            font-size: 125px;
-            padding: 0;
-            margin: 0;
+        .card header img.logo {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+        }
+        .card header h1 {
+            margin: 0.6rem 0 0.25rem;
+            font-size: 1.15rem;
             font-weight: 700;
+            color: #0f3a6d;
         }
-
-        .error h2 {
-            margin: -30px 0 0 0;
-            padding: 0px;
-            font-size: 47px;
-            letter-spacing: 12px;
+        .card header p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #5a6b7d;
         }
-
-        .perspec {
-            -webkit-perspective: 1000px;
-            perspective: 1000px;
+        .aviso {
+            display: block;
+            padding: 0.75rem;
         }
-
-        .writeLine {
-            -webkit-animation: writeLine .4s linear forwards;
-            animation: writeLine .4s linear forwards;
+        .aviso img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
         }
-
-        .explode {
-            -webkit-animation: explode .5s ease-in-out forwards;
-            animation: explode .5s ease-in-out forwards;
+        .card footer {
+            padding: 0.85rem 1.25rem 1.15rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5a6b7d;
+            border-top: 1px solid #e8eef5;
         }
-
-        .card {
-            -webkit-animation: tiltcard .5s ease-in-out 1s forwards;
-            animation: tiltcard .5s ease-in-out 1s forwards;
-            position: absolute;
-        }
-
-        @-webkit-keyframes tiltcard {
-            0% {
-                -webkit-transform: rotateY(0deg);
-                transform: rotateY(0deg);
-            }
-
-            100% {
-                -webkit-transform: rotateY(-30deg);
-                transform: rotateY(-30deg);
-            }
-        }
-
-        @keyframes tiltcard {
-            0% {
-                -webkit-transform: rotateY(0deg);
-                transform: rotateY(0deg);
-            }
-
-            100% {
-                -webkit-transform: rotateY(-30deg);
-                transform: rotateY(-30deg);
-            }
-        }
-
-        @-webkit-keyframes explode {
-            0% {
-                -webkit-transform: translate(0, 0) scale(1);
-                transform: translate(0, 0) scale(1);
-            }
-
-            100% {
-                -webkit-transform: translate(var(--spreaddist), var(--vertdist)) scale(var(--scaledist));
-                transform: translate(var(--spreaddist), var(--vertdist)) scale(var(--scaledist));
-            }
-        }
-
-        @keyframes explode {
-            0% {
-                -webkit-transform: translate(0, 0) scale(1);
-                transform: translate(0, 0) scale(1);
-            }
-
-            100% {
-                -webkit-transform: translate(var(--spreaddist), var(--vertdist)) scale(var(--scaledist));
-                transform: translate(var(--spreaddist), var(--vertdist)) scale(var(--scaledist));
-            }
-        }
-
-        @-webkit-keyframes writeLine {
-            0% {
-                width: 0;
-            }
-
-            100% {
-                width: var(--linelength);
-            }
-        }
-
-        @keyframes writeLine {
-            0% {
-                width: 0;
-            }
-
-            100% {
-                width: var(--linelength);
-            }
-        }
-
-        @media screen and (max-width: 1000px) {
-            .container {
-                -webkit-transform: scale(.85);
-                transform: scale(.85);
-            }
-        }
-
-        @media screen and (max-width: 850px) {
-            .container {
-                -webkit-transform: scale(.75);
-                transform: scale(.75);
-            }
-        }
-
-        @media screen and (max-width: 775px) {
-            .container {
-                -ms-flex-wrap: wrap-reverse;
-                flex-wrap: wrap-reverse;
-                -webkit-box-align: inherit;
-                -ms-flex-align: inherit;
-                align-items: inherit;
-            }
-        }
-
-        @media screen and (max-width: 370px) {
-            .container {
-                -webkit-transform: scale(.6);
-                transform: scale(.6);
-            }
+        .card footer strong {
+            color: #0f3a6d;
         }
     </style>
 </head>
-
 <body>
-    <div class="container">
-        <div class="error">
-            <h1>500</h1>
-            <h2>error</h2>
-            <p>Se ha producido un error en el sistema. Por favor, inténtelo de nuevo más tarde.</p>
-        </div>
-        <div class="stack-container">
-            <div class="card-container">
-                <div class="perspec" style="--spreaddist: 125px; --scaledist: .75; --vertdist: -25px;">
-                    <div class="card">
-                        <div class="writing">
-                            <div class="topbar">
-                                <div class="red"></div>
-                                <div class="yellow"></div>
-                                <div class="green"></div>
-                            </div>
-                            <div class="code">
-                                <ul>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card-container">
-                <div class="perspec" style="--spreaddist: 100px; --scaledist: .8; --vertdist: -20px;">
-                    <div class="card">
-                        <div class="writing">
-                            <div class="topbar">
-                                <div class="red"></div>
-                                <div class="yellow"></div>
-                                <div class="green"></div>
-                            </div>
-                            <div class="code">
-                                <ul>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card-container">
-                <div class="perspec" style="--spreaddist:75px; --scaledist: .85; --vertdist: -15px;">
-                    <div class="card">
-                        <div class="writing">
-                            <div class="topbar">
-                                <div class="red"></div>
-                                <div class="yellow"></div>
-                                <div class="green"></div>
-                            </div>
-                            <div class="code">
-                                <ul>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card-container">
-                <div class="perspec" style="--spreaddist: 50px; --scaledist: .9; --vertdist: -10px;">
-                    <div class="card">
-                        <div class="writing">
-                            <div class="topbar">
-                                <div class="red"></div>
-                                <div class="yellow"></div>
-                                <div class="green"></div>
-                            </div>
-                            <div class="code">
-                                <ul>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card-container">
-                <div class="perspec" style="--spreaddist: 25px; --scaledist: .95; --vertdist: -5px;">
-                    <div class="card">
-                        <div class="writing">
-                            <div class="topbar">
-                                <div class="red"></div>
-                                <div class="yellow"></div>
-                                <div class="green"></div>
-                            </div>
-                            <div class="code">
-                                <ul>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card-container">
-                <div class="perspec" style="--spreaddist: 0px; --scaledist: 1; --vertdist: 0px;">
-                    <div class="card">
-                        <div class="writing">
-                            <div class="topbar">
-                                <div class="red"></div>
-                                <div class="yellow"></div>
-                                <div class="green"></div>
-                            </div>
-                            <div class="code">
-                                <ul>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="overlay">
+        <div class="card">
+            <header>
+                <img class="logo" src="/images/logo_frase.png" alt="UNASAM">
+                <h1>Servicio temporalmente no disponible</h1>
+                <p>El SGA y el SVA se encuentran en mantenimiento preventivo.</p>
+            </header>
 
+            <a class="aviso" href="/images/bg/comunicado_mantenimiento_2026-2.jpg" target="_blank" rel="noopener"
+               title="Ver comunicado completo">
+                <img src="/images/bg/comunicado_mantenimiento_2026-2.jpg"
+                     alt="Comunicado: suspensión temporal de los servicios del SGA y SVA. Inicio: viernes 23 de octubre de 2026, 4:00 p. m. Restablecimiento previsto: sábado 24 de octubre de 2026, 7:00 a. m. Dirección General de Asuntos Académicos.">
+            </a>
+
+            <footer>
+                Restablecimiento previsto:
+                <strong>viernes 23 de octubre de 2026, 7:00 a.&nbsp;m.</strong>
+            </footer>
+        </div>
     </div>
-    <script>
-        const stackContainer = document.querySelector('.stack-container');
-        const cardNodes = document.querySelectorAll('.card-container');
-        const perspecNodes = document.querySelectorAll('.perspec');
-        const perspec = document.querySelector('.perspec');
-        const card = document.querySelector('.card');
-
-        let counter = stackContainer.children.length;
-
-        //function to generate random number
-        function randomIntFromInterval(min, max) {
-            return Math.floor(Math.random() * (max - min + 1) + min);
-        }
-
-        //after tilt animation, fire the explode animation
-        card.addEventListener('animationend', function() {
-            perspecNodes.forEach(function(elem, index) {
-                elem.classList.add('explode');
-            });
-        });
-
-        //after explode animation do a bunch of stuff
-        perspec.addEventListener('animationend', function(e) {
-            if (e.animationName === 'explode') {
-                cardNodes.forEach(function(elem, index) {
-
-                    //add hover animation class
-                    elem.classList.add('pokeup');
-
-                    //add event listner to throw card on click
-                    elem.addEventListener('click', function() {
-                        let updown = [800, -800]
-                        let randomY = updown[Math.floor(Math.random() * updown.length)];
-                        let randomX = Math.floor(Math.random() * 10a00) - 1000;
-                        elem.style.transform = `translate(${randomX}px, ${randomY}px) rotate(-540deg)`
-                        elem.style.transition = "transform 1s ease, opacity 2s";
-                        elem.style.opacity = "0";
-                        counter--;
-                        if (counter === 0) {
-                            stackContainer.style.width = "0";
-                            stackContainer.style.height = "0";
-                        }
-                    });
-
-                    //generate random number of lines of code between 4 and 10 and add to each card
-                    let numLines = randomIntFromInterval(5, 10);
-
-                    //loop through the lines and add them to the DOM
-                    for (let index = 0; index < numLines; index++) {
-                        let lineLength = randomIntFromInterval(25, 97);
-                        var node = document.createElement("li");
-                        node.classList.add('node-' + index);
-                        elem.querySelector('.code ul').appendChild(node).setAttribute('style', '--linelength: ' + lineLength + '%;');
-
-                        //draw lines of code 1 by 1
-                        if (index == 0) {
-                            elem.querySelector('.code ul .node-' + index).classList.add('writeLine');
-                        } else {
-                            elem.querySelector('.code ul .node-' + (index - 1)).addEventListener('animationend', function(e) {
-                                elem.querySelector('.code ul .node-' + index).classList.add('writeLine');
-                            });
-                        }
-                    }
-                });
-            }
-        });
-    </script>
 </body>
-
 </html>

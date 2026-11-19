@@ -83,11 +83,13 @@ class PregradoController extends Controller
      *                        - numero: Número del certificado
      *                        - con_equivalencias: Si se deben incluir equivalencias
      *                        - con_horas: Si se debe incluir horas de clase
+     *                        - con_dni: Si se debe imprimir el DNI
      * @return \Illuminate\Http\Response PDF del certificado
      */
     public function imprimir(Alumno $alumno, Request $request)
     {
         $numero = $request->get('numero');
+        $con_dni = $request->get('con_dni') == 'true';
 
         $procedimiento = 'kw_certificado_show';
 
@@ -125,7 +127,7 @@ class PregradoController extends Controller
             $view = 'print_horas';
         }
 
-        $pdf = PDF::loadView('certificados::app.pregrado.' . $view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
+        $pdf = PDF::loadView('certificados::app.pregrado.' . $view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all', 'con_dni'))
             ->setOption('margin-bottom', '5')->setPaper('A4');
 
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
@@ -140,11 +142,13 @@ class PregradoController extends Controller
      * @param Request $request La solicitud HTTP que puede contener:
      *                        - numero: Número del certificado
      *                        - con_equivalencias: Si se deben incluir equivalencias
+     *                        - con_dni: Si se debe imprimir el DNI
      * @return \Illuminate\Http\Response PDF del certificado
      */
     public function imprimirDigital(Alumno $alumno, Request $request)
     {
         $numero = $request->get('numero');
+        $con_dni = $request->get('con_dni') == 'true';
 
         $procedimiento = 'kw_certificado_show';
 
@@ -176,7 +180,7 @@ class PregradoController extends Controller
         $certificado->cursos = count($cursos);
         $certificado->save();
 
-        $pdf = PDF::loadView('certificados::app.pregrado.print_digital', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
+        $pdf = PDF::loadView('certificados::app.pregrado.print_digital', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all', 'con_dni'))
             ->setOption('margin-bottom', '5')->setPaper('A4');
 
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
