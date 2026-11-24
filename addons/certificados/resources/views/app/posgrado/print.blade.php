@@ -9,7 +9,7 @@
         </div>
         <div class="row" style="margin-top: 50px">
             <div class="col-xs-12 text-center">
-                <h3>CERTIFICADO DE ESTUDIOS N° CP26 - {{sprintf('%04d',$numero)}}</h3>
+                <h3>CERTIFICADO DE ESTUDIOS N° CP{{substr(config('settings.anio'), -2)}} - {{sprintf('%04d',$numero)}}</h3>
             </div>
         </div>
         <div class="row" style="margin-top: 10px">

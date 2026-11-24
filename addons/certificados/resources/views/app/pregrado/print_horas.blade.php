@@ -9,7 +9,7 @@
         </div>
         <div class="row" style="margin-top: 50px">
             <div class="col-xs-12 text-center">
-                <h3>CERTIFICADO DE ESTUDIOS N° C2026 - {{sprintf('%04d',$numero)}}</h3>
+                <h3>CERTIFICADO DE ESTUDIOS N° C{{$certificado->anio}} - {{sprintf('%04d',$numero)}}</h3>
             </div>
         </div>
         <div class="row" style="margin-top: 10px">
@@ -55,8 +55,8 @@
                             <td  style="width: 500px !important">{{$curso->nombre}} <small class="text-muted" style="font-size: 7px; white-space: normal  !important">{{$curso->descripcion}}</small></td>
                             <td class="text-center">{{$curso->ciclo}}</td>
                             <td class="text-center">{{$curso->numerocreditos}}</td>
-                            <td class="text-center">{{$curso->horasteoria}}</td>
-                            <td class="text-center">{{$curso->horaspractica}}</td>
+                            <td class="text-center">{{$curso->horasteoria * 16}}</td>
+                            <td class="text-center">{{$curso->horaspractica * 16}}</td>
                             <td>{{$curso->promedio}} ({{$curso->valor}})</td>
                             <td class="text-center">{{$curso->semestre}}</td>
                             <td>{{$curso->observacion}}</td>

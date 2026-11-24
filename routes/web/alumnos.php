@@ -117,6 +117,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
 
   /**  Matrícula y Prematrícula */
     Route::get('alumno/{alumno}/matricula/eliminadas', 'Web\Alumno\MatriculaController@verEliminadas')->name('alumno.matricula.eliminadas');
+    Route::post('alumno/{alumno}/matricula/{semestre}/revalidar', 'Web\Alumno\MatriculaController@revalidar')->name('alumno.matricula.revalidar');
     Route::get('alumno/{alumno}/matricula/crear', 'Web\Alumno\MatriculaController@create2');
     // TEMPORAL_MATRICULA_ESPECIAL
     Route::get('alumno/{alumno}/matricula_especial', 'Web\Alumno\MatriculaController@createEspecial')->name('alumno.matricula_especial.create');

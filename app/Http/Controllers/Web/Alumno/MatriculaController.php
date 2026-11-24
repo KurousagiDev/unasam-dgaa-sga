@@ -18,6 +18,7 @@ use Illuminate\Http\Request;
 
 
 use App\Http\Requests;
+use App\Http\Controllers\Api\Escuela\ValidacionMatriculaController;
 use App\Http\Controllers\Controller;
 use App\Models\Sga\Constancia;
 
@@ -187,6 +188,11 @@ class MatriculaController extends Controller
             }
         }
         $constancia_disponible = $archivo_constancia && is_file($archivo_constancia);
+        $puede_revalidar = $matriculado
+            && $semestre->Semestre == config('settings.semestre')
+            && guard() == 'admin'
+            && config('settings.validacion_matricula')
+            && user()->escuelas->contains('escuela_id', $alumno->Escuela);
 
         if ($request->has('constancia')) {
             if (!$constancia_disponible) {
@@ -218,8 +224,35 @@ class MatriculaController extends Controller
             'matriculado',
             'validacion_sin_matricula',
             'cursos_distintos',
-            'constancia_disponible'
+            'constancia_disponible',
+            'puede_revalidar'
         ));
+    }
+
+    public function revalidar(Alumno $alumno, $semestre, Request $request)
+    {
+        $semestre = Semestre::findOrFail($semestre);
+        $this->authorizeForUser(user(), 'validarMatricula', [$alumno, $semestre->Semestre]);
+
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_show ?, ?', [$alumno->codigo, $semestre->Semestre]);
+        $cursos = collect($this->convierteConsultaAObjeto($cursos));
+        if ($cursos->isEmpty()) {
+            return redirect()->route('alumno.matricula.show', [$alumno, $semestre->Semestre])
+                ->with('status', 'No se puede revalidar porque el alumno no tiene cursos matriculados.')
+                ->with('alert', 'danger');
+        }
+
+        $validacion = $alumno->matriculas()->where('semestre', $semestre->Semestre)->first();
+        $request->merge(array(
+            'semestre' => $semestre->Semestre,
+            'exonerado' => $validacion ? $validacion->exonerado : $request->get('exonerado'),
+        ));
+
+        app(ValidacionMatriculaController::class)->validar($alumno->id, $request);
+
+        return redirect()->route('alumno.matricula.show', [$alumno, $semestre->Semestre])
+            ->with('status', 'La matrícula fue revalidada.')
+            ->with('alert', 'success');
     }
 
 

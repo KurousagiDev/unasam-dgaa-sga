@@ -22,6 +22,17 @@
         </div>
         <div class="align-self-center">
             <div class="d-inline-flex justify-content-end pt-xl-5 gap-2 ms-auto">
+                @if ($puede_revalidar)
+                    <form method="POST" action="{{ route('alumno.matricula.revalidar', [$alumno, $semestre->Semestre]) }}"
+                          onsubmit="return confirm('Se generará una nueva constancia con los cursos actuales. ¿Continuar?');">
+                        {{ csrf_field() }}
+                        <button type="submit" class="btn btn-success hstack gap-2">
+                            <i class="pli-check-2 icon-2x fs-4"></i>
+                            <span class="vr"></span>
+                            {{ $validacion ? 'Revalidar' : 'Validar' }}
+                        </button>
+                    </form>
+                @endif
                 @if ($matriculado)
                     <a href="{{ route('alumno.matricula.show', [$alumno, $semestre->Semestre]) }}?pdf=1"
                        class="btn btn-primary hstack gap-2" target="_blank">
@@ -45,6 +56,11 @@
 @section('content')
     <div class="row g-3">
         <div class="col-12 col-xl-10 offset-xl-1">
+            @if (session('status'))
+                <div class="alert alert-{{ session('alert') ? session('alert') : 'success' }}">
+                    {{ session('status') }}
+                </div>
+            @endif
             @if ($validacion_sin_matricula)
                 <div class="alert alert-danger">
                     <h4 class="alert-heading mb-2">Validación sin matrícula vigente</h4>
