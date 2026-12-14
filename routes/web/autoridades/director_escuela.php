@@ -30,6 +30,32 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::resource('carta', 'CartaController');
 
 
+    Route::get('escuela/{escuela}/generador/sql', 'Web\Escuela\GeneradorHorariosController@sql')
+        ->name('escuela.generador.sql');
+    Route::get('escuela/{escuela}/generador/sql/mock', 'Web\Escuela\GeneradorHorariosController@sqlMock')
+        ->name('escuela.generador.sql.mock');
+    Route::post('escuela/{escuela}/generador/sql/mock/warmup', 'Web\Escuela\GeneradorHorariosController@sqlMockWarmup')
+        ->name('escuela.generador.sql.mock.warmup');
+    Route::post('escuela/{escuela}/generador/sql/mock/programar', 'Web\Escuela\GeneradorHorariosController@sqlMockProgramar')
+        ->name('escuela.generador.sql.mock.programar');
+    Route::get('escuela/{escuela}/generador/ml', 'Web\Escuela\GeneradorHorariosController@ml')
+        ->name('escuela.generador.ml');
+    Route::post('escuela/{escuela}/generador/ml/warmup', 'Web\Escuela\GeneradorHorariosController@mlWarmup')
+        ->name('escuela.generador.ml.warmup');
+    Route::post('escuela/{escuela}/generador/ml/inferir', 'Web\Escuela\GeneradorHorariosController@mlInferir')
+        ->name('escuela.generador.ml.inferir');
+    Route::get('escuela/{escuela}/generador/plantilla', 'Web\Escuela\GeneradorHorariosController@plantilla')
+        ->name('escuela.generador.plantilla');
+    Route::post('escuela/{escuela}/generador/plantilla/warmup', 'Web\Escuela\GeneradorHorariosController@plantillaWarmup')
+        ->name('escuela.generador.plantilla.warmup');
+    Route::post('escuela/{escuela}/generador/plantilla/aplicar', 'Web\Escuela\GeneradorHorariosController@plantillaAplicar')
+        ->name('escuela.generador.plantilla.aplicar');
+    Route::get('escuela/{escuela}/generador/csp', 'Web\Escuela\GeneradorHorariosController@csp')
+        ->name('escuela.generador.csp');
+    Route::post('escuela/{escuela}/generador/csp/warmup', 'Web\Escuela\GeneradorHorariosController@cspWarmup')
+        ->name('escuela.generador.csp.warmup');
+    Route::post('escuela/{escuela}/generador/csp/resolver', 'Web\Escuela\GeneradorHorariosController@cspResolver')
+        ->name('escuela.generador.csp.resolver');
     Route::resource('escuela.generador', 'Web\Escuela\GeneradorHorariosController');
     Route::resource('escuela.matricula', 'Web\Escuela\MatriculaController');
     // Route::resource('escuela.matriculados_general', 'Web\Escuela\MatriculadosGeneralController');

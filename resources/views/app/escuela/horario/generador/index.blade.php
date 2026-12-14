@@ -1,6 +1,6 @@
 @extends('layouts.nifty3.app')
 
-@section('pagetitle', 'Generador de horarios - ' . $escuela->abreviatura)
+@section('pagetitle', 'Generación digital de horarios - ' . $escuela->abreviatura)
 
 @section('breadcrumb')
     <nav aria-label="breadcrumb">
@@ -10,273 +10,171 @@
             <li class="breadcrumb-item">
                 <a href="{{ url('/escuela/' . $escuela->id) }}" class="text-decoration-none">{{ $escuela->nombre }}</a>
             </li>
-            <li class="breadcrumb-item active" aria-current="page">Generador de horarios</li>
+            <li class="breadcrumb-item">
+                <a href="{{ route('escuela.horario.index', $escuela) }}" class="text-decoration-none">Programación de horarios</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Generación digital</li>
         </ol>
     </nav>
-    <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Generación de horarios</h1>
+    <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Generar digitalmente los horarios</h1>
     <p class="lead">{{ $escuela->nombre }}</p>
 @endsection
 
 @section('content')
-    @if(user()->administrador())
-        <div class="row" id="app">
-            <div class="col-lg-8">
-                <div class="card border">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">Generación de horarios</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="row align-items-center g-3">
-                            <div class="col-md-8">
-                                <p class="mb-2">
-                                    Está a punto de generar horarios según el siguiente detalle, por favor revise si
-                                    todos los datos son correctos:
-                                </p>
-                                <h5 class="mb-0">Por favor <strong>NO CIERRE</strong> esta página hasta que el proceso termine.</h5>
-                            </div>
-                            <div class="col-md-4 text-md-center">
-                                <button type="button"
-                                        class="btn btn-outline-success rounded-pill"
-                                        @click="iniciarProgramacion()">
-                                    Iniciar Programación
-                                </button>
-                            </div>
-                            <input type="hidden" id="cursos" value='{!! json_encode($cursos) !!}'>
-                        </div>
-
-                        <hr>
-
-                        <h5 class="mb-3">Cursos</h5>
-                        <div class="table-responsive">
-                            <table class="table table-sm table-bordered align-middle" style="font-size: 11px">
-                                <thead class="table-light">
-                                <tr>
-                                    <th>Código</th>
-                                    <th>Curso</th>
-                                    <th>Ciclo</th>
-                                    <th>Sec.</th>
-                                    <th>Gru.</th>
-                                    <th>Tipo Hora</th>
-                                    <th>Ambientes</th>
-                                    <th>Estado</th>
-                                    <th></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr v-for="(curso, key) in cursos" :key="key">
-                                    <td>@{{ curso.curso_id }}</td>
-                                    <td>@{{ curso.curso }}</td>
-                                    <td>@{{ curso.ciclo }}</td>
-                                    <td>@{{ curso.seccion }}</td>
-                                    <td>@{{ curso.grupo }}</td>
-                                    <td>@{{ curso.tipo_hora }}</td>
-                                    <td>
-                                        <span class="badge bg-danger"
-                                              role="button"
-                                              @click="verAmbientes(curso)"
-                                              v-if="curso.ambientes && curso.enforzar_ambiente">@{{ curso.ambientes }}</span>
-                                        <span class="badge bg-success"
-                                              role="button"
-                                              @click="verAmbientes(curso)"
-                                              v-if="curso.ambientes && !curso.enforzar_ambiente">@{{ curso.ambientes }}</span>
-                                        <span class="badge bg-info"
-                                              v-if="!curso.ambientes">Sin restricción</span>
-                                    </td>
-                                    <td>
-                                        <span v-if="curso.estado" class="badge bg-success">Programado</span>
-                                        <span v-else class="badge bg-danger">No programado</span>
-                                    </td>
-                                    <td class="text-center">
-                                        <button type="button"
-                                                class="btn btn-sm btn-success rounded-pill"
-                                                v-if="!curso.estado"
-                                                @click="programarIndividual(key)"
-                                                :disabled="programando !== ''">
-                                            Programar
-                                        </button>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4">
-                <div class="card border">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">
-                            Generación automática de horarios
-                            <small class="text-muted d-block">{{ $escuela->nombre }}</small>
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        <h5 class="mb-3">Sobre la generación de horarios</h5>
-                        <p>
-                            Este horario autogenerado solo será válido y apto para su publicación, si usted
-                            concluye satisfactoriamente con el proceso de la validación de horarios. Siendo esta
-                            una propuesta opcional que los directores de escuela pueden optar para evitar
-                            inconvenientes a la hora de programar los horarios.
-                        </p>
-                        <p class="fw-bold text-uppercase mb-2">Atención</p>
-                        <h5>
-                            La función de generación de horarios es experimental y OPCIONAL, al aceptar la
-                            generación de horarios usted acepta tener conocimiento de estas restricciones.
-                        </h5>
-                        <hr>
-                        @if(user()->administrador())
-                            <div class="mb-3">
-                                <label for="ciclo" class="form-label">Ciclo</label>
-                                <input type="text" class="form-control" id="ciclo" v-model="ciclo"
-                                       placeholder="Ciclo">
-                            </div>
-                        @endif
-                    </div>
-                </div>
-            </div>
-            <teleport to="body">
-                @include('app.escuela.horario.generador.index.modal_ambientes')
-            </teleport>
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <p class="mb-0 text-muted">
+                El sistema buscará la mejor distribución respetando las reglas de la directiva de implementación del semestre.
+                El resultado es <strong>una propuesta</strong> que usted podrá modificar o aceptar según su preferencia.
+                Elija el método de generación con el que desea continuar.
+            </p>
         </div>
-    @else
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card border">
-                    <div class="card-body">
-                        <div class="alert alert-warning mb-0" role="alert">
-                            <strong>La programación de horarios ha terminado</strong>, ya no puede hacer uso de esta opción.
-                        </div>
+    </div>
+
+    {{-- ========== Demos / exploración ========== --}}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h2 class="h5 mb-1 ">Métodos en demostración</h2>
+            <p class="text-muted small mb-0">
+                Flujos exploratorios para evaluar enfoques alternativos. No sustituyen la generación en producción.
+            </p>
+        </div>
+        <span class="badge bg-secondary">4 demos</span>
+    </div>
+
+    <div class="row g-3 mb-5">
+        <div class="col-md-6 col-xl-3">
+            <div class="card border h-100 border-secondary-subtle">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-start justify-content-between mb-2 gap-2">
+                        <h5 class="card-title mb-0">SQL (demo)</h5>
+                        <span class="badge bg-secondary">Demo</span>
                     </div>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        Simula el flujo de procedimientos almacenados con mensajes de éxito y error típicos,
+                        sin escribir horarios reales.
+                    </p>
+                    <a href="{{ route('escuela.generador.sql.mock', $escuela) }}" class="btn btn-outline-secondary mt-auto">
+                        Abrir demo
+                    </a>
                 </div>
             </div>
         </div>
-    @endif
-@endsection
 
-@section('css')
-    <link rel="stylesheet" href="{{ asset('css/plugins/select2.css') }}">
-@endsection
+        <div class="col-md-6 col-xl-3">
+            <div class="card border h-100 border-secondary-subtle">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-start justify-content-between mb-2 gap-2">
+                        <h5 class="card-title mb-0">Programación por ML</h5>
+                        <span class="badge bg-secondary">Demo</span>
+                    </div>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        Inferencia por modelo entrenado con historial: predice ambiente, bloque y confianza
+                        por curso.
+                    </p>
+                    <a href="{{ route('escuela.generador.ml', $escuela) }}" class="btn btn-outline-secondary mt-auto">
+                        Abrir demo
+                    </a>
+                </div>
+            </div>
+        </div>
 
-@section('js')
-    @if(user()->administrador())
-    <script src="{{ asset('js/plugins/select2.js') }}"></script>
-    <script>
-        (function () {
-            if (!document.getElementById('app')) {
-                return;
-            }
+        <div class="col-md-6 col-xl-3">
+            <div class="card border h-100 border-secondary-subtle">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-start justify-content-between mb-2 gap-2">
+                        <h5 class="card-title mb-0">Plantilla semestre anterior</h5>
+                        <span class="badge bg-secondary">Demo</span>
+                    </div>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        Clona la carga lectiva del semestre previo, reutiliza bloques válidos y marca
+                        conflictos o cursos nuevos.
+                    </p>
+                    <a href="{{ route('escuela.generador.plantilla', $escuela) }}" class="btn btn-outline-secondary mt-auto">
+                        Abrir demo
+                    </a>
+                </div>
+            </div>
+        </div>
 
-            const token = document.head.querySelector('meta[name="csrf-token"]');
-            if (token) {
-                axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
-            }
-            axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+        <div class="col-md-6 col-xl-3">
+            <div class="card border h-100 border-secondary-subtle">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-start justify-content-between mb-2 gap-2">
+                        <h5 class="card-title mb-0">Restricciones (CSP)</h5>
+                        <span class="badge bg-secondary">Demo</span>
+                    </div>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        Solver por restricciones duras y suaves: cruces, cupos, bloques prohibidos y
+                        preferencias.
+                    </p>
+                    <a href="{{ route('escuela.generador.csp', $escuela) }}" class="btn btn-outline-secondary mt-auto">
+                        Abrir demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-            const escuelaId = {{ $escuela->id }};
+    <hr class="mb-4">
 
-            Vue.createApp({
-                data() {
-                    return {
-                        cursos: [],
-                        curso: {},
-                        ciclo: 0,
-                        programando: '',
-                        progreso: 0,
-                        ambientes: [],
-                        ambientes_programados: []
-                    };
-                },
-                mounted() {
-                    const cursosEl = document.getElementById('cursos');
-                    if (cursosEl && cursosEl.value) {
-                        try {
-                            this.cursos = JSON.parse(cursosEl.value);
-                        } catch (e) {
-                            this.cursos = [];
-                        }
-                        cursosEl.remove();
-                    }
-                },
-                methods: {
-                    iniciarProgramacion() {
-                        this.programa(Number(this.ciclo) || 0);
-                    },
-                    programarIndividual(index) {
-                        if (this.programando !== '') {
-                            return;
-                        }
-                        this.programando = index;
-                        axios.post('/escuela/' + escuelaId + '/generador', {
-                            curso: this.cursos[index]
-                        }).then(() => {
-                            this.cursos[index].estado = true;
-                            this.programando = '';
-                        }).catch(() => {
-                            this.programando = '';
-                            alert('Falló');
-                        });
-                    },
-                    programa(curso) {
-                        if (curso >= this.cursos.length) {
-                            return;
-                        }
-                        axios.post('/escuela/' + escuelaId + '/generador', {
-                            curso: this.cursos[curso]
-                        }).then(() => {
-                            this.cursos[curso].estado = true;
-                            this.$nextTick(() => {
-                                this.programa(curso + 1);
-                            });
-                        }).catch(() => {
-                            alert('Falló');
-                        });
-                    },
-                    getProgreso() {
-                        return this.cursos.filter(function (curso) {
-                            return !!curso.estado;
-                        }).length;
-                    },
-                    initSelectAmbientes() {
-                        const $sel = $('#ambientes_programados');
-                        if ($sel.hasClass('select2-hidden-accessible')) {
-                            $sel.off('change.vue').select2('destroy');
-                        }
-                        $sel.select2({
-                            width: '100%',
-                            dropdownParent: $('#agregar_ambiente_modal')
-                        });
-                        $sel.val(this.ambientes_programados).trigger('change');
-                        $sel.off('change.vue').on('change.vue', () => {
-                            this.ambientes_programados = $sel.val() || [];
-                        });
-                    },
-                    verAmbientes(curso) {
-                        axios.get('/escuela/' + escuelaId + '/generador/' + curso.id + '/edit')
-                            .then((response) => {
-                                this.ambientes = response.data.ambientes;
-                                this.ambientes_programados = response.data.ambientes_programados;
-                                this.curso = curso;
-                                this.$nextTick(() => {
-                                    this.initSelectAmbientes();
-                                    bootstrap.Modal.getOrCreateInstance(
-                                        document.getElementById('agregar_ambiente_modal')
-                                    ).show();
-                                });
-                            });
-                    },
-                    guardarAmbientes(curso) {
-                        axios.put('/escuela/' + escuelaId + '/generador/' + curso.id, {
-                            ambientes: this.ambientes_programados
-                        }).then(() => {
-                            bootstrap.Modal.getOrCreateInstance(
-                                document.getElementById('agregar_ambiente_modal')
-                            ).hide();
-                            curso.ambientes = this.ambientes_programados;
-                        });
-                    }
-                }
-            }).mount('#app');
-        })();
-    </script>
-    @endif
+    {{-- ========== Producción ========== --}}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h2 class="h5 mb-1">Método en producción</h2>
+            <p class="text-muted small mb-0">
+                Generación operativa del sistema. Escribe y actualiza la carga lectiva real de la escuela.
+            </p>
+        </div>
+        <span class="badge bg-success">Producción</span>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6 col-xl-4">
+            <div class="card border h-100 border-primary">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-start justify-content-between mb-2 gap-2">
+                        <h5 class="card-title mb-0">Método SQL</h5>
+                        <span class="badge bg-success">Producción</span>
+                    </div>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        Generación basada en procedimientos almacenados de SQL Server.
+                        Distribuye cursos, ambientes y docentes según las reglas programadas
+                        y persiste la propuesta en la base de datos.
+                    </p>
+                    <a href="{{ route('escuela.generador.sql', $escuela) }}" class="btn btn-primary mt-auto">
+                        Usar método SQL
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card border h-100 border-primary opacity-75">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-start justify-content-between mb-2 gap-2">
+                        <h5 class="card-title mb-0">Programación por ML</h5>
+                    </div>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        Generación asistida por un modelo de aprendizaje automático entrenado con
+                        historial de programaciones. Predice ambientes, bloques y distribución semanal
+                        con nivel de confianza.
+                    </p>
+                    <button type="button" class="btn btn-primary mt-auto" disabled>
+                        Usar programación por ML
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-info mb-0" role="alert">
+                <strong>Atención:</strong> la generación digital de horarios es experimental y opcional.
+                Debe concluir el proceso de validación de horarios antes de publicar.
+                Use las demos solo para exploración; para programar de forma efectiva utilice el método en producción.
+            </div>
+        </div>
+    </div>
 @endsection

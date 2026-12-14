@@ -39,30 +39,22 @@
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <h6 class="fw-bold">Programar los horarios</h6>
-                                <p class="text-muted small mb-0">
+                                <p class="text-muted small mb-2">
                                     Para comenzar con el proceso de programación de horarios, haga click en el siguiente botón.
                                     En este módulo podrá comenzar a seleccionar sus cursos y ambientes, y realizar su programación de horarios.
                                 </p>
-                            </div>
-                            @if(user()->administrador())
-                                <div class="col-md-6">
-                                    <h6 class="fw-bold">Generar digitalmente los horarios</h6>
-                                    <p class="text-muted small mb-0">
-                                        O puede generar digitalmente sus horarios, el sistema buscará la mejor distribución respetando las reglas de la directiva de implementación del semestre.
-                                        Este horario opcional <strong>es una propuesta</strong> que usted podrá modificar o aceptar según sea su preferencia.
-                                    </p>
-                                </div>
-                            @endif
-                        </div>
-                        <div class="row mb-3">
-                            <div class="col-md-6 text-center">
                                 <a :href="'/escuela/{{ $escuela->id }}/horario/' + semestre + '/edit'" target="_blank" class="btn btn-primary">
                                     Programar horarios
                                 </a>
                             </div>
                             @if(user()->administrador())
-                                <div class="col-md-6 text-center">
-                                    <a href="{{ url('/escuela/' . $escuela->id . '/generador') }}" target="_blank" class="btn btn-outline-primary">
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold">Generar digitalmente los horarios</h6>
+                                    <p class="text-muted small mb-2">
+                                        O puede generar digitalmente sus horarios. Elija el método de generación en la siguiente página;
+                                        el resultado es <strong>una propuesta</strong> que usted podrá modificar o aceptar.
+                                    </p>
+                                    <a href="{{ route('escuela.generador.index', $escuela) }}" class="btn btn-outline-primary">
                                         Generar horarios digitalmente
                                     </a>
                                 </div>
