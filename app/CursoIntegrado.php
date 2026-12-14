@@ -12,19 +12,22 @@ class CursoIntegrado extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        /* Curso Padre */
         'Sede',
         'Escuela',
         'Curricula',
         'Curso',
         'Semestre',
         'Seccion',
-        'CursoIntegrado',
+        /* Curso Hijo */
         'Sedei',
         'Escuelai',
         'Curriculai',
         'Cursoi',
         'Semestrei',
         'Seccioni',
+        /* Otros datos */
+        'CursoIntegrado',
         'totalpadre',
         'totalhijo',
     ];

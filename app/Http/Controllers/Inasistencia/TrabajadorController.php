@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Inasistencia;
 
+use App\CursoProgramado;
 use App\Models\Asistencia\Clases;
 use App\Trabajador;
 use App\Http\Requests\TrabajadorRequest as Request;
@@ -128,6 +129,38 @@ class TrabajadorController extends Controller
             'EXEC asistencia.usako_asistencia_programar_clases_individual ?, ?, ?, ?, ?',
             [$semestre, $fechaInicio, $curso_programado, $type, $numSemanas]
         );
+
+        $cursoPadre = CursoProgramado::find($curso_programado);
+
+        if ($cursoPadre) {
+            $cursosHijos = CursoProgramado::join('CursoIntegrado', function ($join) {
+                $join->on('CursoProgramado.Sede', '=', 'CursoIntegrado.Sedei')
+                    ->on('CursoProgramado.Escuela', '=', 'CursoIntegrado.Escuelai')
+                    ->on('CursoProgramado.Curricula', '=', 'CursoIntegrado.Curriculai')
+                    ->on('CursoProgramado.Curso', '=', 'CursoIntegrado.Cursoi')
+                    ->on('CursoProgramado.Semestre', '=', 'CursoIntegrado.Semestrei')
+                    ->on('CursoProgramado.Seccion', '=', 'CursoIntegrado.Seccioni');
+            })
+                ->where('CursoIntegrado.Sede', $cursoPadre->Sede)
+                ->where('CursoIntegrado.Escuela', $cursoPadre->Escuela)
+                ->where('CursoIntegrado.Curricula', $cursoPadre->Curricula)
+                ->where('CursoIntegrado.Curso', $cursoPadre->Curso)
+                ->where('CursoIntegrado.Semestre', $cursoPadre->Semestre)
+                ->where('CursoIntegrado.Seccion', $cursoPadre->Seccion)
+                ->pluck('CursoProgramado.CursoProgramado')
+                ->unique();
+
+            foreach ($cursosHijos as $cursoHijoId) {
+                if ((int) $cursoHijoId === (int) $curso_programado) {
+                    continue;
+                }
+
+                DB::connection('sqlsrv')->insert(
+                    'EXEC asistencia.usako_asistencia_programar_clases_individual ?, ?, ?, ?, ?',
+                    [$semestre, $fechaInicio, $cursoHijoId, $type, $numSemanas]
+                );
+            }
+        }
 
         return back()->with('flash_message', 'Sesiones programadas correctamente.');
     }

@@ -18,7 +18,7 @@ class DiagnosticoClaseController extends Controller
 {
     public function index($curso_programado, Request $request)
     {
-        if (!user()->administrador()) {
+        if (!user()->puedeRegularizarAsistencia()) {
             abort(403);
         }
 
@@ -40,7 +40,7 @@ class DiagnosticoClaseController extends Controller
 
     public function edit($curso_programado, $clase, Request $request)
     {
-        if (!user()->administrador()) {
+        if (!user()->puedeRegularizarAsistencia()) {
             abort(403);
         }
 
@@ -63,7 +63,7 @@ class DiagnosticoClaseController extends Controller
 
     public function update($curso_programado, $clase, Request $request)
     {
-        if (!user()->administrador()) {
+        if (!user()->puedeRegularizarAsistencia()) {
             abort(403);
         }
 
@@ -72,7 +72,7 @@ class DiagnosticoClaseController extends Controller
             'fecha_inicio' => 'required|date',
             'fecha_fin' => 'required|date|after:fecha_inicio',
             'estado' => 'required|in:pendiente,COMPLETADO,RECUPERADO',
-            'ambiente' => 'nullable|string|max:100',
+            'ambiente' => 'string|max:100',
             'numero_semana' => 'required|integer|min:1|max:52',
         ]);
 
@@ -95,7 +95,7 @@ class DiagnosticoClaseController extends Controller
 
     public function destroy($curso_programado, $clase, Request $request)
     {
-        if (!user()->administrador()) {
+        if (!user()->puedeRegularizarAsistencia()) {
             abort(403);
         }
 

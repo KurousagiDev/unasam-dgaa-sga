@@ -20,7 +20,7 @@
 
 @section('content')
     <div class="row g-3">
-        <div class="{{ user()->administrador() ? 'col-lg-8' : 'col-12' }}">
+        <div class="{{ user()->puedeRegularizarAsistencia() ? 'col-lg-8' : 'col-12' }}">
             <div class="card">
                 <div class="card-body">
                     <h5 class="card-title">Datos del curso</h5>
@@ -63,7 +63,7 @@
                 </div>
             </div>
 
-            @if (user()->administrador())
+            @if (user()->puedeRegularizarAsistencia())
                 <div class="mt-3">
                     <a href="{{ route('asistencia.curso.s02.diagnostico', [$curso_programado, 'tipo' => $tipo]) }}"
                        class="btn btn-outline-primary btn-sm">
@@ -154,7 +154,7 @@
                     @else
                         <div class="alert alert-warning mb-0">
                             No hay clases programadas para este curso.
-                            @if (user()->administrador())
+                            @if (user()->puedeRegularizarAsistencia())
                                 Use el panel <strong>Programar sesiones</strong> para generarlas.
                             @endif
                         </div>
@@ -163,7 +163,7 @@
             </div>
         </div>
 
-        @if (user()->administrador())
+        @if (user()->puedeRegularizarAsistencia())
             <div class="col-lg-4">
                 @include('asistencia.docente.partials._programar_sesion_curso', [
                     'trabajador' => $trabajador,

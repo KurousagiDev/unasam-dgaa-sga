@@ -135,6 +135,17 @@ class User extends Authenticatable
      *
      * @return mixed
      */
+    public function puedeRegularizarAsistencia()
+    {
+        return $this->id === 204 || $this->administrador();
+
+    }
+
+    /**
+     * Retorna si el modelo es personal de bienestar
+     *
+     * @return mixed
+     */
     public function esPersonalBienestar()
     {
         return $this->roles->contains('id', '1');

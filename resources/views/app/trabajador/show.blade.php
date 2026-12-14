@@ -15,7 +15,7 @@
             <div class="col-12 col-xl-4">
                 @include('app.trabajador/_show/reportes', ['trabajador' => $trabajador])
             </div>
-            @if (user()->getId() == $trabajador->Trabajador || user()->administrador() || user()->id === 53)
+            @if (user()->getId() == $trabajador->Trabajador || user()->administrador() || in_array(user()->id, [53, 204]))
                 <div class="col-12 col-xl-4">
                     @include('app.trabajador/_show/procesos', ['trabajador' => $trabajador])
                 </div>

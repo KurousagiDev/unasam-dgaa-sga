@@ -162,7 +162,7 @@ class HabilitarFormulasController extends Controller
         $rules = [
             'formula_id' => 'required|integer',
             'justificacion' => 'required|string|min:10',
-            'documento' => 'nullable|mimes:pdf|max:5120',
+            'documento' => 'mimes:pdf|max:5120',
             'semestre' => 'required|string',
         ];
         if ($esAdmin) {

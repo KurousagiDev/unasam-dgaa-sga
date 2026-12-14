@@ -117,7 +117,7 @@ class AlumnoConvalidacionesController extends Controller
             'resolucion' => 'required|string|max:100',
             'tipo_resolucion' => 'required|in:TI,TX,CX',
             'promedio' => 'required|numeric|min:0|max:20',
-            'observaciones' => 'nullable|string|max:500',
+            'observaciones' => 'string|max:500',
 
             'hasta.curso' => 'required|string|max:20',
 

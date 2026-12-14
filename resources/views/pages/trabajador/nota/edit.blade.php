@@ -99,7 +99,7 @@
                                             class="p-1">
                                             <input v-if="detalle.tipo == 1"
                                                    type="number"
-                                                   class="form-control form-control-sm text-end"
+                                                   class="form-control form-control-sm text-center"
                                                    v-model="detalle.valor"
                                                    :disabled="celdaBloqueada(nota, detalle)"
                                                    min="0" step="0.01" max="20">
@@ -107,7 +107,7 @@
                                         <td class="p-1 bg-light">
                                             <input v-if="variable.tipo == 1"
                                                    type="number"
-                                                   class="form-control form-control-sm text-end"
+                                                   class="form-control form-control-sm text-center"
                                                    v-model="variable.valor"
                                                    :disabled="celdaBloqueada(nota, variable)"
                                                    min="0" step="0.01" max="20">
@@ -146,6 +146,11 @@
         #table_notas_edit th {
             vertical-align: middle;
             text-align: center;
+        }
+
+        input[type="number"] {
+            padding: 2px;
+            min-width: 32px;
         }
     </style>
 @endsection

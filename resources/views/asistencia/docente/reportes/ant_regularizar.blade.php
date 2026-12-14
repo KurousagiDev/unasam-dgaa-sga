@@ -18,7 +18,7 @@
 
 @section('content')
     <div class="row g-3">
-        <div class="{{ user()->administrador() ? 'col-lg-8' : 'col-12' }}">
+        <div class="{{ user()->puedeRegularizarAsistencia() ? 'col-lg-8' : 'col-12' }}">
             <div class="row g-3">
                 @forelse ($cursos as $curso)
                     <div class="col-md-6">
@@ -46,7 +46,7 @@
                                 @endif
                                 <div class="d-flex flex-wrap gap-2">
                                     @if ($curso->tipo_integracion != 'H')
-                                        @if (user()->administrador())
+                                        @if (user()->puedeRegularizarAsistencia())
                                             <a href="{{ route('asistencia.curso.reprogramacion.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type, 'tipo_sesion' => $curso->tipo]) }}"
                                                class="btn btn-sm btn-outline-secondary">
                                                 Reprogramación
@@ -61,9 +61,25 @@
                                             Regularizar asistencia
                                         </a>
                                     @else
-                                        <p class="small text-muted mb-0">
-                                            No puede regularizar las asistencias de un curso hijo. Regularícelas en el curso padre.
-                                        </p>
+                                        <div class="w-100">
+                                            <p class="small text-muted mb-0">
+                                                No puede regularizar las asistencias de un curso hijo. Regularícelas en el curso padre.
+                                            </p>
+                                            @if (user()->puedeRegularizarAsistencia())
+                                                <div class="d-flex flex-wrap gap-1 mt-2">
+                                                    <a href="{{ route('asistencia.curso.s02.diagnostico', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type]) }}"
+                                                       class="btn btn-sm btn-outline-primary py-0 px-2"
+                                                       style="font-size: 0.75rem;">
+                                                        Diagnóstico / editar clases
+                                                    </a>
+                                                    <a href="{{ route('asistencia.curso.s02.regularizar', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type]) }}"
+                                                       class="btn btn-sm btn-primary py-0 px-2"
+                                                       style="font-size: 0.75rem;">
+                                                        Regularizar asistencia
+                                                    </a>
+                                                </div>
+                                            @endif
+                                        </div>
                                     @endif
                                 </div>
                             </div>
@@ -77,7 +93,7 @@
             </div>
         </div>
 
-        @if (user()->administrador())
+        @if (user()->puedeRegularizarAsistencia())
             <div class="col-lg-4">
                 @include('asistencia.docente.partials._programar_sesiones')
             </div>

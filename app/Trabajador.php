@@ -482,4 +482,10 @@ class Trabajador extends Authenticatable
     {
         return $this->two_factor_required;
     }
+
+
+    public function puedeRegularizarAsistencia()
+    {
+        return $this->true;
+    }
 }
