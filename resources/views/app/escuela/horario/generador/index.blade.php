@@ -1,39 +1,55 @@
-@extends('layout.principal')
+@extends('layouts.nifty3.app')
+
+@section('pagetitle', 'Generador de horarios - ' . $escuela->abreviatura)
+
+@section('breadcrumb')
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a href="{{ url('/') }}" class="text-decoration-none">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ url('/escuela') }}" class="text-decoration-none">Escuela</a></li>
+            <li class="breadcrumb-item">
+                <a href="{{ url('/escuela/' . $escuela->id) }}" class="text-decoration-none">{{ $escuela->nombre }}</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Generador de horarios</li>
+        </ol>
+    </nav>
+    <h1 class="page-title mb-1 mt-3 display-6 fw-bold">Generación de horarios</h1>
+    <p class="lead">{{ $escuela->nombre }}</p>
+@endsection
+
 @section('content')
     @if(user()->administrador())
         <div class="row" id="app">
-            <div class="col-md-8">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Generación de horarios</h3>
+            <div class="col-lg-8">
+                <div class="card border">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Generación de horarios</h5>
                     </div>
-                    <div class="panel-body">
-                        <div class="row">
+                    <div class="card-body">
+                        <div class="row align-items-center g-3">
                             <div class="col-md-8">
-                                <p>Está a punto de generar horarios según el siguiente detalle, por favor revise si
-                                    todos
-                                    los datos son correctos:</p>
-                                <h4>Por favor <b>NO CIERRE</b> esta página hasta que el proceso termine.</h4>
+                                <p class="mb-2">
+                                    Está a punto de generar horarios según el siguiente detalle, por favor revise si
+                                    todos los datos son correctos:
+                                </p>
+                                <h5 class="mb-0">Por favor <strong>NO CIERRE</strong> esta página hasta que el proceso termine.</h5>
                             </div>
-                            <div class="col-md-4 text-center" style="vertical-align: middle">
-                                <button class="btn btn-bordered-mint btn-hover-mint btn-rounded"
-                                        v-on:click="iniciarProgramacion()">Iniciar Programación
+                            <div class="col-md-4 text-md-center">
+                                <button type="button"
+                                        class="btn btn-outline-success rounded-pill"
+                                        @click="iniciarProgramacion()">
+                                    Iniciar Programación
                                 </button>
                             </div>
-                            <input type="hidden" id="cursos" value="{{$cursos}}">
+                            <input type="hidden" id="cursos" value='{!! json_encode($cursos) !!}'>
                         </div>
-                        <div class="row">
-
-                        </div>
-
 
                         <hr>
-                        <div class="row">
-                            <h4>Cursos</h4>
-                        </div>
-                        <div class="row">
-                            <table class="table table-condensed table-bordered" style="font-size: 11px">
-                                <thead>
+
+                        <h5 class="mb-3">Cursos</h5>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered align-middle" style="font-size: 11px">
+                                <thead class="table-light">
                                 <tr>
                                     <th>Código</th>
                                     <th>Curso</th>
@@ -43,28 +59,41 @@
                                     <th>Tipo Hora</th>
                                     <th>Ambientes</th>
                                     <th>Estado</th>
+                                    <th></th>
                                 </tr>
                                 </thead>
-                                <tbody class="table">
-                                <tr v-for="(key, curso) in cursos">
-                                    <td>   @{{curso.curso_id}} </td>
-                                    <td>   @{{curso.curso}} </td>
-                                    <td>   @{{curso.ciclo}} </td>
-                                    <td>   @{{curso.seccion}} </td>
-                                    <td>   @{{curso.grupo}} </td>
-                                    <td>@{{curso.tipo_hora}}</td>
+                                <tbody>
+                                <tr v-for="(curso, key) in cursos" :key="key">
+                                    <td>@{{ curso.curso_id }}</td>
+                                    <td>@{{ curso.curso }}</td>
+                                    <td>@{{ curso.ciclo }}</td>
+                                    <td>@{{ curso.seccion }}</td>
+                                    <td>@{{ curso.grupo }}</td>
+                                    <td>@{{ curso.tipo_hora }}</td>
                                     <td>
-                                        <span class="label label-danger" v-on:click="verAmbientes(curso)"
-                                              v-if="curso.ambientes&& curso.enforzar_ambiente">@{{curso.ambientes}}</span>
-                                        <span class="label label-mint" v-on:click="verAmbientes(curso)"
-                                              v-if="curso.ambientes && !curso.enforzar_ambiente">@{{curso.ambientes}}</span>
-                                            <span class="label label-info"
-                                                  v-if="!curso.ambientes">Sin restricción</span>
+                                        <span class="badge bg-danger"
+                                              role="button"
+                                              @click="verAmbientes(curso)"
+                                              v-if="curso.ambientes && curso.enforzar_ambiente">@{{ curso.ambientes }}</span>
+                                        <span class="badge bg-success"
+                                              role="button"
+                                              @click="verAmbientes(curso)"
+                                              v-if="curso.ambientes && !curso.enforzar_ambiente">@{{ curso.ambientes }}</span>
+                                        <span class="badge bg-info"
+                                              v-if="!curso.ambientes">Sin restricción</span>
                                     </td>
                                     <td>
-                                            <span v-if="curso.estado"
-                                                  class="label label-bordered-success">Programado</span>
-                                        <span v-else class="label label-bordered-danger">No programado</span>
+                                        <span v-if="curso.estado" class="badge bg-success">Programado</span>
+                                        <span v-else class="badge bg-danger">No programado</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button"
+                                                class="btn btn-sm btn-success rounded-pill"
+                                                v-if="!curso.estado"
+                                                @click="programarIndividual(key)"
+                                                :disabled="programando !== ''">
+                                            Programar
+                                        </button>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -73,132 +102,181 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="panel panel-bordered-primary" id="app">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Generación automática de horarios
-                            <small>{{$escuela->nombre}}</small>
-                        </h3>
+            <div class="col-lg-4">
+                <div class="card border">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            Generación automática de horarios
+                            <small class="text-muted d-block">{{ $escuela->nombre }}</small>
+                        </h5>
                     </div>
-                    <div class="collapse-in panel-overlay-wrap">
-                        <div class="panel-body">
-                            <div class="row">
-                                <h4>Sobre la generación de horarios</h4>
+                    <div class="card-body">
+                        <h5 class="mb-3">Sobre la generación de horarios</h5>
+                        <p>
+                            Este horario autogenerado solo será válido y apto para su publicación, si usted
+                            concluye satisfactoriamente con el proceso de la validación de horarios. Siendo esta
+                            una propuesta opcional que los directores de escuela pueden optar para evitar
+                            inconvenientes a la hora de programar los horarios.
+                        </p>
+                        <p class="fw-bold text-uppercase mb-2">Atención</p>
+                        <h5>
+                            La función de generación de horarios es experimental y OPCIONAL, al aceptar la
+                            generación de horarios usted acepta tener conocimiento de estas restricciones.
+                        </h5>
+                        <hr>
+                        @if(user()->administrador())
+                            <div class="mb-3">
+                                <label for="ciclo" class="form-label">Ciclo</label>
+                                <input type="text" class="form-control" id="ciclo" v-model="ciclo"
+                                       placeholder="Ciclo">
                             </div>
-                            <div class="row">
-                                <p>
-                                    Este horario autogenerado solo será valido y apto para su publicación, si usted
-                                    concluye satisfactoriamente con el proceso de la validación de horarios. Siendo esta
-                                    una
-                                    propuesta opcional que los directores de escuela pueden optar para evitar
-                                    inconvenientes a la hora de programar los horarios.
-
-                                </p>
-                                ATENCIÓN
-                                <h4>
-                                    La función de generación de horarios es experimental y OPCIONAL, al aceptar la
-                                    generación de horarios usted acepta tener conocimiento de estas restriciones.
-                                </h4>
-                            </div>
-                            <hr>
-                            @if(user()->administrador())
-                                <div class="form-group">
-                                    <label for="ciclo" class="control-label">Ciclo: </label>
-                                    <input type="text" class="form-control" id="ciclo" v-model="ciclo"
-                                           placeholder="Ciclo">
-                                </div>
-                            @endif
-                        </div>
+                        @endif
                     </div>
                 </div>
             </div>
-            @include('app.escuela.horario.generador.index.modal_ambientes')
+            <teleport to="body">
+                @include('app.escuela.horario.generador.index.modal_ambientes')
+            </teleport>
         </div>
     @else
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-body">
-                        <div class="col-md-12">
-                            <h4><i class="fa fa-warning fa-2x"></i>
-                                La programación de horarios ha terminado, ya no puedehacer uso de esta opción...
-                            </h4>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card border">
+                    <div class="card-body">
+                        <div class="alert alert-warning mb-0" role="alert">
+                            <strong>La programación de horarios ha terminado</strong>, ya no puede hacer uso de esta opción.
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     @endif
 @endsection
+
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/select2.min.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/plugins/select2.css') }}">
 @endsection
+
 @section('js')
-    <script src='{{asset('js/plugins/lodash.js')}}'></script>
-    <script src="{{asset('js/select2.min.js')}}"></script>
+    @if(user()->administrador())
+    <script src="{{ asset('js/plugins/select2.js') }}"></script>
     <script>
-        new Vue({
-            el: '#app',
-            data: {
-                cursos: [],
-                curso: {},
-                ciclo: 0,
-                programando: '',
-                progreso: 0,
-                ambientes: [],
-                ambientes_programados: []
-            },
-            ready: function () {
-                var cursos = $("#cursos");
-                this.cursos = JSON.parse(cursos.val());
-                cursos.remove();
-            },
-            methods: {
-                iniciarProgramacion: function () {
-                    var curso = this.ciclo;
-                    this.programa(curso);
-                },
-                programa: function (curso) {
-                    //if (ciclo < 2) {
-                    var self = this;
-                    this.$http.post('/escuela/{{$escuela->id}}/generador', {
-                        curso: this.cursos[curso]
-                    }).then(function (response) {
-                        Vue.nextTick(function () {
-                            self.programa(curso + 1);
-                            self.cursos[curso].estado = true;
-                        });
-                    }).catch(function () {
-                        alert('Falló');
-                    })
-                    // }
-                },
-                getProgreso: function () {
-                    var total = 0;
-                    var valor = parseInt(_.countBy(this.cursos, function (curso) {
-                        return curso.estado ? true : false;
-                    }).true);
-                    total = total + valor > 0 ? valor : 0;
-                    return total;
-                },
-                verAmbientes: function (curso) {
-                    this.$http.get('/escuela/{{$escuela->id}}/generador/' + curso.id + '/edit').then(function (response) {
-                        $("#agregar_ambiente_modal").modal('show');
-                        this.ambientes = response.data.ambientes;
-                        this.ambientes_programados = response.data.ambientes_programados;
-                        this.curso = curso;
-                    });
-                },
-                guardarAmbientes: function (curso) {
-                    this.$http.put('/escuela/{{$escuela->id}}/generador/' + curso.id, {
-                        ambientes: this.ambientes_programados
-                    }).then(function (response) {
-                        $("#agregar_ambiente_modal").modal('hide');
-                        curso.ambientes = this.ambientes_programados;
-                    });
-                }
+        (function () {
+            if (!document.getElementById('app')) {
+                return;
             }
-        });
+
+            const token = document.head.querySelector('meta[name="csrf-token"]');
+            if (token) {
+                axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
+            }
+            axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+            const escuelaId = {{ $escuela->id }};
+
+            Vue.createApp({
+                data() {
+                    return {
+                        cursos: [],
+                        curso: {},
+                        ciclo: 0,
+                        programando: '',
+                        progreso: 0,
+                        ambientes: [],
+                        ambientes_programados: []
+                    };
+                },
+                mounted() {
+                    const cursosEl = document.getElementById('cursos');
+                    if (cursosEl && cursosEl.value) {
+                        try {
+                            this.cursos = JSON.parse(cursosEl.value);
+                        } catch (e) {
+                            this.cursos = [];
+                        }
+                        cursosEl.remove();
+                    }
+                },
+                methods: {
+                    iniciarProgramacion() {
+                        this.programa(Number(this.ciclo) || 0);
+                    },
+                    programarIndividual(index) {
+                        if (this.programando !== '') {
+                            return;
+                        }
+                        this.programando = index;
+                        axios.post('/escuela/' + escuelaId + '/generador', {
+                            curso: this.cursos[index]
+                        }).then(() => {
+                            this.cursos[index].estado = true;
+                            this.programando = '';
+                        }).catch(() => {
+                            this.programando = '';
+                            alert('Falló');
+                        });
+                    },
+                    programa(curso) {
+                        if (curso >= this.cursos.length) {
+                            return;
+                        }
+                        axios.post('/escuela/' + escuelaId + '/generador', {
+                            curso: this.cursos[curso]
+                        }).then(() => {
+                            this.cursos[curso].estado = true;
+                            this.$nextTick(() => {
+                                this.programa(curso + 1);
+                            });
+                        }).catch(() => {
+                            alert('Falló');
+                        });
+                    },
+                    getProgreso() {
+                        return this.cursos.filter(function (curso) {
+                            return !!curso.estado;
+                        }).length;
+                    },
+                    initSelectAmbientes() {
+                        const $sel = $('#ambientes_programados');
+                        if ($sel.hasClass('select2-hidden-accessible')) {
+                            $sel.off('change.vue').select2('destroy');
+                        }
+                        $sel.select2({
+                            width: '100%',
+                            dropdownParent: $('#agregar_ambiente_modal')
+                        });
+                        $sel.val(this.ambientes_programados).trigger('change');
+                        $sel.off('change.vue').on('change.vue', () => {
+                            this.ambientes_programados = $sel.val() || [];
+                        });
+                    },
+                    verAmbientes(curso) {
+                        axios.get('/escuela/' + escuelaId + '/generador/' + curso.id + '/edit')
+                            .then((response) => {
+                                this.ambientes = response.data.ambientes;
+                                this.ambientes_programados = response.data.ambientes_programados;
+                                this.curso = curso;
+                                this.$nextTick(() => {
+                                    this.initSelectAmbientes();
+                                    bootstrap.Modal.getOrCreateInstance(
+                                        document.getElementById('agregar_ambiente_modal')
+                                    ).show();
+                                });
+                            });
+                    },
+                    guardarAmbientes(curso) {
+                        axios.put('/escuela/' + escuelaId + '/generador/' + curso.id, {
+                            ambientes: this.ambientes_programados
+                        }).then(() => {
+                            bootstrap.Modal.getOrCreateInstance(
+                                document.getElementById('agregar_ambiente_modal')
+                            ).hide();
+                            curso.ambientes = this.ambientes_programados;
+                        });
+                    }
+                }
+            }).mount('#app');
+        })();
     </script>
+    @endif
 @endsection

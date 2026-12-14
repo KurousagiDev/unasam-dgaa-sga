@@ -12,6 +12,6 @@ class Curso extends Model
 
     public function ambientes()
     {
-       return $this->belongsToMany(Ambiente::class, 'horarios.ambiente_curso');
+       return $this->belongsToMany(Ambiente::class, 'horarios.ambiente_curso', 'curso_id', 'curso_id');
     }
 }

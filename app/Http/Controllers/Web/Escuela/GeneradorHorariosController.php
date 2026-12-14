@@ -10,6 +10,7 @@ use App\Models\Maestros\AmbienteSemestre;
 use App\Traits\AsignaVariables;
 use App\Http\Requests\EscuelaRequest as Request;
 use DB;
+use App\Models\Horario\AmbienteCurso;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -44,7 +45,6 @@ class GeneradorHorariosController extends Controller
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_escuela_obtener_cursos_programados_con_restricciones ?,?', [
             $escuela->escuela_id, $semestre
         ]));
-
         $cursos->map(function ($curso) {
             $curso->curso = encode($curso->curso);
             $curso->estado = $curso->programar == 0 ? false : true;
@@ -52,6 +52,31 @@ class GeneradorHorariosController extends Controller
             $curso->enforzar_horario = $curso->enforzar_horario == 1 ? true : false;
             return $curso;
         });
+
+        // Unir filas T y P del mismo curso en un solo registro T-P (datos del de teoría).
+        $cursos = $cursos
+            ->groupBy(function ($curso) {
+                return implode('|', [
+                    $curso->curso_id ?? '',
+                    $curso->curricula ?? '',
+                    $curso->ciclo ?? '',
+                    $curso->seccion ?? '',
+                    $curso->grupo ?? '',
+                ]);
+            })
+            ->map(function ($grupo) {
+                $teoria = $grupo->where('tipo_hora', 'T')->first();
+                $practica = $grupo->where('tipo_hora', 'P')->first();
+
+                if ($teoria && $practica) {
+                    $teoria->tipo_hora = 'T-P';
+                    return collect([$teoria]);
+                }
+
+                return $grupo->values();
+            })
+            ->flatten(1)
+            ->values();
 
         return view('app.escuela.horario.generador.index', compact('cursos', 'escuela'));
     }
@@ -88,7 +113,7 @@ class GeneradorHorariosController extends Controller
             $curso->id, $semestre
         ]))->first();
         if (!$ambiente || !$seccion || $grupos->count() == 0) {
-            return;
+            return 'vacio';
         }
         $ambiente = $ambiente->ambiente_id;
 
@@ -132,6 +157,7 @@ class GeneradorHorariosController extends Controller
             foreach ($distribuciones as $distribucion) {
                 if ($curso->tipo_hora == 'T') {
                     $trabajador = $seccion->TrabajadorTeoria;
+                   
                     $horario = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?,?,?,?', [
                         '01', $distribucion->Escuela, $distribucion->Curricula, $distribucion->Curso, $semestre,
                         $trabajador, $distribucion->Seccion, $distribucion->Horas, 'T'
@@ -208,9 +234,10 @@ class GeneradorHorariosController extends Controller
     public function edit(Escuela $escuela, $curso, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $curso = Curso::findOrFail($curso);
-        $ambientes_programados = $curso->ambientes()->select('Ambiente')->pluck('Ambiente');
-
+        $curso = Curso::where('curso_id', $curso)->first();
+       
+        $ambientes_programados = AmbienteCurso::where('curso_id', $curso->curso_id)
+        ->select('ambiente_id as Ambiente')->pluck('Ambiente');
         $ambientes = AmbienteSemestre::select('AmbienteSemestre.Ambiente as codigo', 'Ambiente.Descripcion as nombre', 'Ambiente.Capacidad as capacidad')
             ->join('Ambiente', 'AmbienteSemestre.Ambiente', '=', 'Ambiente.Ambiente')
             ->where('AmbienteSemestre.Escuela', $escuela->escuela_id)->where('AmbienteSemestre.Semestre', $semestre)
@@ -234,10 +261,17 @@ class GeneradorHorariosController extends Controller
      */
     public function update(Escuela $escuela, $curso, Request $request)
     {
-        $curso = Curso::findOrFail($curso);
+        $curso = Curso::where('curso_id', $curso)->first();
         $datos = $request->get('ambientes');
 
-        $curso->ambientes()->sync($datos);
+        AmbienteCurso::where('curso_id', $curso->curso_id)->delete();
+        foreach ($datos as $ambiente) {
+            AmbienteCurso::create([
+                'curso_id' => $curso->curso_id,
+                'ambiente_id' => $ambiente
+            ]);
+        }
+
     }
 
     /**
