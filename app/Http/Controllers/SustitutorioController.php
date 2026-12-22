@@ -89,9 +89,7 @@ class SustitutorioController extends Controller
 
     public function edit($curso)
     {
-        if (!user()->administrador()){
-            return response('No puede acceder, sustiturios no están activos', 403);
-        }
+    
         $curso = CursoProgramado::findOrFail($curso);
         $curso->justificacion_no_presencial = encode($curso->justificacion_no_presencial);
         if ($curso->acta) {
@@ -189,9 +187,7 @@ class SustitutorioController extends Controller
     {
         // return;
         $curso = CursoProgramado::findOrFail($curso);
-        if (!user()->administrador()){
-            return response('No puede acceder, sustitutorio no está activo', 403);
-        }
+     
         if (guard() == 'docente') {
             //   return;
             if ($curso->TrabajadorTeoria != user()->getId()) {

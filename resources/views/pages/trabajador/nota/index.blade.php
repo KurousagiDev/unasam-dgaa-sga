@@ -77,7 +77,6 @@
                                     <i class="pli-pen-2 me-1"></i>
                                     Ingresar notas
                                 </a>
-                                @if(user()->administrador())
                                 <a v-if="curso.tiene_acta != 2"
                                    :href="'/sustitorio/' + curso.curso_programado_id + '/edit'"
                                    target="_blank"
@@ -85,7 +84,6 @@
                                     <i class="pli-recycling me-1"></i>
                                     Sustitutorios y aplazados
                                 </a>
-                                @endif
                                 <p v-if="curso.tiene_acta == 2" class="text-muted small mb-0">
                                     El acta está validada; el ingreso está bloqueado.
                                 </p>
