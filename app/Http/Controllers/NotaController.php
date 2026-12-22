@@ -526,7 +526,7 @@ class NotaController extends Controller
                         $formulaVar = $vars->whereLoose('id', $variable['id'])->first();
                         if (($formulaVar && $formulaVar->sigueModificable()) || $nota->modificable) {
                             $nota->update([
-                                'valor' => $variable['valor'] != '' ? $variable['valor'] : '21'
+                                'valor' => ($variable['valor'] === null || $variable['valor'] === '') ? '21' : $variable['valor']
                             ]);
                             array_push($ids, $variable['id']);
                         }
@@ -561,7 +561,7 @@ class NotaController extends Controller
                     if (($formulaDet && $formulaDet->sigueModificable()) || ($detalle && $detalle->modificable)) {
                         if ($detalle) {
                             $detalle->update([
-                                'valor' => $nota['valor'] != '' ? $nota['valor'] : '21'
+                                'valor' => ($nota['valor'] === null || $nota['valor'] === '') ? '21' : $nota['valor']
                             ]);
                             array_push($ids, $nota['id']);
                         } else {

@@ -490,7 +490,7 @@ class TrabajadorNotaController extends Controller
                         $formulaVar = $vars->whereLoose('id', $variable['id'])->first();
                         if (($formulaVar && $formulaVar->sigueModificable()) || $nota->modificable) {
                             $nota->update([
-                                'valor' => $variable['valor'] != '' ? $variable['valor'] : '21'
+                                'valor' => $this->valorParaGuardar($variable['valor'])
                             ]);
                             array_push($ids, $variable['id']);
                         }
@@ -525,7 +525,7 @@ class TrabajadorNotaController extends Controller
                     if (($formulaDet && $formulaDet->sigueModificable()) || ($detalle && $detalle->modificable)) {
                         if ($detalle) {
                             $detalle->update([
-                                'valor' => $nota['valor'] != '' ? $nota['valor'] : '21'
+                                'valor' => $this->valorParaGuardar($nota['valor'])
                             ]);
                             array_push($ids, $nota['id']);
                         }
@@ -1130,5 +1130,19 @@ class TrabajadorNotaController extends Controller
             return true;
         }
         return is_numeric($valor) && (float) $valor >= 21;
+    }
+
+    /**
+     * El 0 es una nota válida. Solo null y '' se guardan como 21 (vacío).
+     *
+     * @param mixed $valor
+     * @return mixed
+     */
+    private function valorParaGuardar($valor)
+    {
+        if ($valor === null || $valor === '') {
+            return '21';
+        }
+        return $valor;
     }
 }

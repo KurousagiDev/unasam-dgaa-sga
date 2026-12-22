@@ -55,6 +55,7 @@
                             <table class="table table-bordered table-sm align-middle mb-3" id="table_notas_edit">
                                 <thead class="table-light">
                                 <tr>
+                                    <th rowspan="2" class="text-center col-nro">N°</th>
                                     <th rowspan="2">Código</th>
                                     <th rowspan="2">Alumno</th>
                                     <template v-for="(variable, vIdx) in variables" :key="'vh-' + vIdx">
@@ -91,6 +92,7 @@
                                 <tr v-for="(nota, nIdx) in notas"
                                     :key="'n-' + nota.alumno"
                                     :class="{ 'table-success': getPromedioFinal(nota) >= 10.5 }">
+                                    <td class="small text-center col-nro" v-text="nIdx + 1"></td>
                                     <td class="small" v-text="nota.alumno"></td>
                                     <td class="small text-nowrap" v-text="nota.nombre_alumno"></td>
                                     <template v-for="(variable, vIdx) in nota.variables" :key="'nv-' + nIdx + '-' + vIdx">
@@ -146,6 +148,10 @@
         #table_notas_edit th {
             vertical-align: middle;
             text-align: center;
+        }
+        #table_notas_edit .col-nro {
+            width: 2.5rem;
+            white-space: nowrap;
         }
 
         input[type="number"] {
