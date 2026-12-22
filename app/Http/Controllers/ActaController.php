@@ -185,7 +185,9 @@ class ActaController extends Controller
             if (date('Y-m-d') > '2025-03-03') {
                // return response(['message' => 'Proceso de validación finalizada'], 403);
             }
-
+            if (!config('settings.actas_validables')) {
+                return abort(403, 'No puede acceder, periodo de validación de actas finalizado');
+            }
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }

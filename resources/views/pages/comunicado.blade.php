@@ -56,10 +56,10 @@
                 <div class="col-12 col-lg-7 col-xl-7">
                     <div class="card shadow-lg border-0">
                         <div class="card-body p-2 p-md-3">
-                            <a class="comunicado-link" href="{{ asset('images/bg/comunicado_mantenimiento_2026-2.jpg') }}"
+                            <a class="comunicado-link" href="{{ asset('images/bg/bg_notas_2026-2.jpeg') }}"
                                target="_blank" rel="noopener" title="Ver imagen completa">
                                 <img class="comunicado-img"
-                                     src="{{ asset('images/bg/comunicado_mantenimiento_2026-2.jpg') }}"
+                                     src="{{ asset('images/bg/bg_notas_2026-2.jpeg') }}"
                                      alt="Comunicado: suspensión temporal de los servicios del SGA y SVA. Inicio: viernes 23 de octubre de 2026, 4:00 p. m. Restablecimiento previsto: sábado 24 de octubre de 2026, 7:00 a. m.">
                             </a>
                         </div>
