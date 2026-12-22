@@ -54,11 +54,11 @@
                     <form action="{{ route('lectura.store') }}" method="POST">
                         
                        
-                          <input type="hidden" name="anuncio_id" value="66">
+                          <input type="hidden" name="anuncio_id" value="67">
                         {{ csrf_field() }}
                         <div class="row">
                             <div class="col-12">
-                                <iframe src="https://forms.cloud.microsoft/pages/responsepage.aspx?id=CTvSxQGv7EqrdHpdHaAQhIFgBnGTfutJuR2WQkR2rc9UN05NRzVOVVo0Q0VBTDJIVDNPM0wzMVIxNy4u" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <iframe src="https://forms.cloud.microsoft/pages/responsepage.aspx?id=CTvSxQGv7EqrdHpdHaAQhCwqXdh8-thNnIeChVMefMJUQkNWUk1ZRUhGTkFGSU1DSkI3TVFETUZGRS4u" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                                 <!--iframe src="https://unmsm.online/redcap/surveys/?s=AF8LTTHDRH8JYMCN" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</!--iframe-->
                             </div>
                         </div>
