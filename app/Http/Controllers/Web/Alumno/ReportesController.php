@@ -310,10 +310,7 @@ class ReportesController extends Controller
     {
         $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
-        $datos = $this->armarAvanceNotas($alumno, $semestre);
-        $this->redondearNotaFinalAvance($datos);
-
-        return PDF::loadView('app.alumno.reportes.avance_notas.print', $datos)
+        return PDF::loadView('app.alumno.reportes.avance_notas.print', $this->armarAvanceNotas($alumno, $semestre))
             ->setPaper('a4')
             ->stream('Avance de notas - ' . $alumno->getId() . '.pdf');
     }
@@ -614,8 +611,10 @@ class ReportesController extends Controller
             })
             ->values();
         $tablero = $this->armarTableroAvance($cursos, $semestre);
+        $datos = compact('semestre', 'alumno', 'cursos', 'tablero');
+        $this->redondearNotaFinalAvance($datos);
 
-        return compact('semestre', 'alumno', 'cursos', 'tablero');
+        return $datos;
     }
 
     /**
@@ -630,8 +629,10 @@ class ReportesController extends Controller
         $filas = [];
         $creditosAvance = 0;
         $sumaAvance = 0;
+        $sumaAvanceRedondeado = 0;
         $creditosCierre = 0;
         $sumaCierre = 0;
+        $sumaCierreRedondeado = 0;
         $evaluacionesIngresadas = 0;
         $evaluacionesTotal = 0;
         $cursosConAvance = 0;
@@ -672,8 +673,12 @@ class ReportesController extends Controller
             $ingresadas = max(0, (int) $avance['total_hojas'] - (int) $avance['pendientes']);
             $totalHojas = (int) $avance['total_hojas'];
             $fila['visible'] = true;
-            $fila['avance'] = $avance['promedio_avance'];
-            $fila['cierre'] = $avance['promedio_cierre'];
+            $fila['avance'] = isset($avance['promedio_avance_redondeado'])
+                ? $avance['promedio_avance_redondeado']
+                : $avance['promedio_avance'];
+            $fila['cierre'] = isset($avance['promedio_cierre_redondeado'])
+                ? $avance['promedio_cierre_redondeado']
+                : $avance['promedio_cierre'];
             $fila['ingresadas'] = $ingresadas;
             $fila['total_hojas'] = $totalHojas;
             $fila['pct_ingresadas'] = $totalHojas > 0 ? round($ingresadas * 100 / $totalHojas, 1) : 0;
@@ -686,13 +691,19 @@ class ReportesController extends Controller
                 $sumaAvance += $avance['promedio_avance'] * $creditos;
                 $creditosAvance += $creditos;
                 $cursosConAvance++;
-                if ($avance['promedio_avance'] >= 11) {
+            }
+            if ($fila['avance'] !== null && $creditos > 0) {
+                $sumaAvanceRedondeado += $fila['avance'] * $creditos;
+                if ($fila['avance'] >= 11) {
                     $cursosAprobatorios++;
                 }
             }
             if ($avance['promedio_cierre'] !== null && $creditos > 0) {
                 $sumaCierre += $avance['promedio_cierre'] * $creditos;
                 $creditosCierre += $creditos;
+            }
+            if ($fila['cierre'] !== null && $creditos > 0) {
+                $sumaCierreRedondeado += $fila['cierre'] * $creditos;
             }
             if ($avance['pendientes'] > 0) {
                 $cursosEnCurso++;
@@ -707,6 +718,8 @@ class ReportesController extends Controller
             'filas' => $filas,
             'promedio_avance' => $creditosAvance > 0 ? round($sumaAvance / $creditosAvance, 2) : null,
             'promedio_cierre' => $creditosCierre > 0 ? round($sumaCierre / $creditosCierre, 2) : null,
+            'promedio_avance_redondeado' => $creditosAvance > 0 ? round($sumaAvanceRedondeado / $creditosAvance, 2) : null,
+            'promedio_cierre_redondeado' => $creditosCierre > 0 ? round($sumaCierreRedondeado / $creditosCierre, 2) : null,
             'evaluaciones_ingresadas' => $evaluacionesIngresadas,
             'evaluaciones_total' => $evaluacionesTotal,
             'pct_evaluaciones' => $evaluacionesTotal > 0 ? round($evaluacionesIngresadas * 100 / $evaluacionesTotal, 1) : null,
@@ -718,8 +731,8 @@ class ReportesController extends Controller
     }
 
     /**
-     * En el PDF de avance, la nota final del curso se redondea a entero.
-     * 10.5 pasa a 11 y ese valor alimenta promedios y gráficos.
+     * Conserva la nota calculada y agrega la versión redondeada a entero.
+     * 10.5 pasa a 11. Los gráficos usan solo el redondeado.
      *
      * @param array $datos
      * @return void
@@ -733,20 +746,23 @@ class ReportesController extends Controller
 
             $avance = $curso->avance;
             foreach (['promedio_avance', 'promedio_cierre', 'promedio_sustituido'] as $campo) {
-                if ($avance[$campo] !== null) {
-                    $avance[$campo] = round($avance[$campo]);
-                }
+                $avance[$campo . '_redondeado'] = $avance[$campo] !== null ? round($avance[$campo]) : null;
             }
 
+            $avance['promedio_final_calculado'] = null;
             if ($avance['promedio_final'] !== null) {
                 $baseFinal = $avance['promedio_sustituido'] !== null
                     ? $avance['promedio_sustituido']
                     : $avance['promedio_cierre'];
-                if ($avance['aplazado_nota'] === null && $baseFinal !== null) {
-                    $avance['promedio_final'] = $baseFinal;
+                if ($avance['aplazado_nota'] !== null && $baseFinal !== null
+                    && $baseFinal >= AvanceNotasCalculator::NOTA_MINIMA_APLAZADO) {
+                    $avance['promedio_final_calculado'] = $avance['aplazado_nota'];
                 } else {
-                    $avance['promedio_final'] = round($avance['promedio_final']);
+                    $avance['promedio_final_calculado'] = $baseFinal;
                 }
+                $avance['promedio_final'] = $avance['promedio_final_calculado'] !== null
+                    ? round($avance['promedio_final_calculado'])
+                    : round($avance['promedio_final']);
                 $avance['aprobado'] = $avance['promedio_final'] >= AvanceNotasCalculator::NOTA_APROBATORIA;
             }
 

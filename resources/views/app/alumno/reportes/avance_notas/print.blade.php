@@ -47,8 +47,8 @@
                 <th class="text-center" width="12%">Código</th>
                 <th>Curso</th>
                 <th class="text-center" width="8%">Créd.</th>
-                <th class="text-center" width="8%">Avance</th>
-                <th class="text-center" width="8%">Cierre</th>
+                <th class="text-center" width="10%">Avance<br><small>Calc. / Red.</small></th>
+                <th class="text-center" width="10%">Cierre<br><small>Calc. / Red.</small></th>
                 <th class="text-center" width="8%">Pendientes</th>
                 <th class="text-center" width="12%">Estado</th>
             </tr>
@@ -77,16 +77,26 @@
                         <td>Encuesta pendiente</td>
                     @else
                         <td class="text-center text-bold">
-                            {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 0, '.', '') : '—'}}
+                            @if($avance['promedio_avance'] !== null)
+                                {{number_format($avance['promedio_avance'], 2, '.', '')}}
+                                <div class="nota-redondeada">{{number_format($avance['promedio_avance_redondeado'], 0, '.', '')}}</div>
+                            @else
+                                —
+                            @endif
                         </td>
                         <td class="text-center">
-                            {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 0, '.', '') : '—'}}
+                            @if($avance['promedio_cierre'] !== null)
+                                {{number_format($avance['promedio_cierre'], 2, '.', '')}}
+                                <div class="nota-redondeada">{{number_format($avance['promedio_cierre_redondeado'], 0, '.', '')}}</div>
+                            @else
+                                —
+                            @endif
                         </td>
                         <td class="text-center">{{$avance['pendientes']}} de {{$avance['total_hojas']}}</td>
                         <td class="text-center">
                             @if($avance['completo'] && $avance['promedio_final'] !== null)
                                 {{$avance['aprobado'] ? 'Aprobado' : 'Desaprobado'}}
-                                ({{$avance['promedio_final']}})
+                                ({{number_format($avance['promedio_final_calculado'], 2, '.', '')}} / {{$avance['promedio_final']}})
                             @elseif($avance['pendientes'] > 0)
                                 En curso
                             @else
@@ -104,6 +114,8 @@
             Las notas finales se pueden consultar en la Boleta de notas, después de que el docente valide su preacta.
             <br>
             El promedio de avance usa solo las evaluaciones ya ingresadas.
+            En el resumen y el detalle se muestra el valor calculado y el redondeado.
+            Los gráficos usan solo el valor redondeado.
         </p>
         <div class="tablero-avance">
             <table class="tablero-kpis">
@@ -112,11 +124,17 @@
                         <div class="kpi-valor">
                             {{$tablero['promedio_avance'] !== null ? number_format($tablero['promedio_avance'], 2, '.', '') : '—'}}
                         </div>
+                        <div class="kpi-redondeado">
+                            Redondeado {{$tablero['promedio_avance_redondeado'] !== null ? number_format($tablero['promedio_avance_redondeado'], 2, '.', '') : '—'}}
+                        </div>
                         <div class="kpi-etiqueta">Promedio ponderado de avance</div>
                     </td>
                     <td class="kpi-cierre">
                         <div class="kpi-valor">
                             {{$tablero['promedio_cierre'] !== null ? number_format($tablero['promedio_cierre'], 2, '.', '') : '—'}}
+                        </div>
+                        <div class="kpi-redondeado">
+                            Redondeado {{$tablero['promedio_cierre_redondeado'] !== null ? number_format($tablero['promedio_cierre_redondeado'], 2, '.', '') : '—'}}
                         </div>
                         <div class="kpi-etiqueta">Promedio ponderado de cierre</div>
                     </td>
@@ -347,14 +365,24 @@
                         <tr>
                             <td colspan="3" class="text-right text-bold">Promedio de avance</td>
                             <td class="text-right text-bold">
-                                {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 0, '.', '') : '—'}}
+                                @if($avance['promedio_avance'] !== null)
+                                    {{number_format($avance['promedio_avance'], 2, '.', '')}}
+                                    <div class="nota-redondeada">{{number_format($avance['promedio_avance_redondeado'], 0, '.', '')}}</div>
+                                @else
+                                    —
+                                @endif
                             </td>
                             <td>Solo ingresadas</td>
                         </tr>
                         <tr>
                             <td colspan="3" class="text-right text-bold">Promedio de cierre</td>
                             <td class="text-right text-bold">
-                                {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 0, '.', '') : '—'}}
+                                @if($avance['promedio_cierre'] !== null)
+                                    {{number_format($avance['promedio_cierre'], 2, '.', '')}}
+                                    <div class="nota-redondeada">{{number_format($avance['promedio_cierre_redondeado'], 0, '.', '')}}</div>
+                                @else
+                                    —
+                                @endif
                             </td>
                             <td>Pendientes = 0</td>
                         </tr>
@@ -371,7 +399,12 @@
                             <tr>
                                 <td colspan="3" class="text-right text-bold">Promedio sustituido</td>
                                 <td class="text-right text-bold">
-                                    {{$avance['promedio_sustituido'] !== null ? number_format($avance['promedio_sustituido'], 0, '.', '') : '—'}}
+                                    @if($avance['promedio_sustituido'] !== null)
+                                        {{number_format($avance['promedio_sustituido'], 2, '.', '')}}
+                                        <div class="nota-redondeada">{{number_format($avance['promedio_sustituido_redondeado'], 0, '.', '')}}</div>
+                                    @else
+                                        —
+                                    @endif
                                 </td>
                                 <td></td>
                             </tr>
@@ -390,7 +423,10 @@
                         @if($avance['promedio_final'] !== null)
                             <tr>
                                 <td colspan="3" class="text-right text-bold">Promedio final</td>
-                                <td class="text-right text-bold">{{$avance['promedio_final']}}</td>
+                                <td class="text-right text-bold">
+                                    {{number_format($avance['promedio_final_calculado'], 2, '.', '')}}
+                                    <div class="nota-redondeada">{{$avance['promedio_final']}}</div>
+                                </td>
                                 <td>{{$avance['aprobado'] ? 'Aprobado' : 'Desaprobado'}}</td>
                             </tr>
                         @endif
@@ -534,6 +570,13 @@
             font-size: 8px;
             color: #555;
             margin-top: 2px;
+        }
+
+        .kpi-redondeado,
+        .nota-redondeada {
+            font-size: 8px;
+            color: #555;
+            font-weight: normal;
         }
 
         .grafico-bloque {
