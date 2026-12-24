@@ -95,6 +95,14 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::patch('preferencias', 'Web\ConfiguracionController@updatePreferencias');
     Route::patch('preferencias/tema', 'Web\ConfiguracionController@updatePreferenciasTema');
 
+    Route::get('ejemplos/chartjs', function () {
+        return view('pages.ejemplos.chartjs');
+    })->name('ejemplos.chartjs');
+
+    Route::get('ejemplos/chartjs-2', function () {
+        return view('pages.ejemplos.chartjs_2');
+    })->name('ejemplos.chartjs2');
+
     Route::get('dashboard/admin', 'Web\DashboardController@admin')->name('dashboard.admin');
     Route::get('dashboard/jefe_oci', 'Web\DashboardController@jefe_oci')->name('dashboard.jefe_oci');
     Route::get('dashboard/jefatura', 'Web\DashboardController@jefatura')->name('dashboard.jefatura');

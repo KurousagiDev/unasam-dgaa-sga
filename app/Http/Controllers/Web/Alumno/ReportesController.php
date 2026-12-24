@@ -293,7 +293,10 @@ class ReportesController extends Controller
         $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
         $detalle = $this->boletaDeNotasDetalle('01', $alumno->Escuela, $semestre->Semestre, $alumno->getId());
-        return PDF::loadView('app.alumno.reportes.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))->stream('Boleta de notas - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
+        $pdf = PDF::loadView('app.alumno.reportes.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))
+            ->setPaper('a4');
+
+        return  $pdf->stream('Boleta de notas - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
     }
 
     public function avance_notas(Alumno $alumno, Semestre $semestre, Request $request)
@@ -468,65 +471,114 @@ class ReportesController extends Controller
         if (user()->esConsultas()) {
           //  abort(403);
         }
-        $cursos = DB::connection('sqlsrv')->select("spIT_CAFichaMatriculaImpresion ?,?,?,?,?", array($sede, $escuela, $semestre, 'I', $alumno));
+        $cursos = $this->consultarCursosBoleta($escuela, $semestre, $alumno);
         $dni = '';
         $facultad = '';
         $cant = count($cursos);
-        if (!is_null($cursos) and $cant > 0) {
+        if ($cant > 0) {
             $dni = $cursos[0]->dni;
             $facultad = $cursos[0]->nombrefacultad;
         }
 
-        $table = "<table style='width:100%' class='table table-bordered table-condensed'>
-                <tr style='page-break-inside: avoid'>
-                    <th style='width:10%'>Código</th>
-                    <th style='width:6%'>Grupo</th>
-                    <th>Nombre del Curso</th>
-                    <th style='width:10%'>Créditos</th>
-                    <th style='width:10%'>Promedio</th>
-                </tr>";
-
         $totalCreditos = 0;
         $creditosAprobados = 0;
         $notas = 0;
-        $total = 0;
 
         if ($cant > 0) {
             foreach ($cursos as $curso) {
                 $totalCreditos += $curso->numerocreditos;
                 $notas += $curso->promedio * $curso->numerocreditos;
-                if ($curso->promedio >= 11)
+                if ($curso->promedio >= 11) {
                     $creditosAprobados += $curso->numerocreditos;
-
-                $table .= "<tr style='page-break-inside: avoid'>";
-                $table .= "<td>" . $curso->curricula . '&nbsp;' . $curso->curso . "</td>";
-                $table .= "<td>" . $curso->seccion . "</td>";
-                $table .= "<td style='text-align:left'>" . encode($curso->nombre) . "</td>";
-                $table .= "<td>" . $curso->numerocreditos . "</td>";
-                $table .= "<td>" . $curso->promedio . "</td>";
-                $table .= "</tr>";
+                }
             }
         }
-        $table .= "<tr class='bold'>";
-        $table .= "<td colspan='2'></td>";
-        $table .= "<td colspan='2' style='text-align: right'>Promedio Semestre: </td>";
-        $table .= "<td colspan='2'>" . ($totalCreditos != 0 ? round($notas / $totalCreditos, 2) : 0) . "</td>";
-        $table .= "</tr>";
-        $table .= "<tr class='bold'>";
-        $table .= "<td colspan='2'></td>";
-        $table .= "<td colspan='2' style='text-align: right'>Créditos Aprobados: </td>";
-        $table .= "<td colspan='2'>" . $creditosAprobados . "</td>";
-        $table .= "</tr>";
-        $table .= "<tr class='bold'>";
-        $table .= "<td colspan='2'></td>";
-        $table .= "<td colspan='2' style='text-align: right'>Total Créditos: </td>";
-        $table .= "<td colspan='2'>" . $totalCreditos . "</td>";
-        $table .= "</tr>";
 
-        $table .= "</table>";
+        return array(
+            'facultad' => $facultad,
+            'dni' => $dni,
+            'cursos' => $cursos ? $cursos : [],
+            'promedio_semestre' => $totalCreditos != 0 ? round($notas / $totalCreditos, 2) : 0,
+            'creditos_aprobados' => $creditosAprobados,
+            'total_creditos' => $totalCreditos,
+        );
+    }
 
+    /**
+     * Cursos matriculados del alumno en el semestre, con datos de boleta.
+     * Equivale a spIT_CAFichaMatriculaImpresion con tipo I.
+     *
+     * @param string $escuela
+     * @param string $semestre
+     * @param string $alumno
+     * @return array
+     */
+    private function consultarCursosBoleta($escuela, $semestre, $alumno)
+    {
+        $filas = DB::connection('sqlsrv')
+            ->table('Rendimiento as r')
+            ->join('Alumno as a', 'r.Alumno', '=', 'a.Alumno')
+            ->join('Curso as c', function ($join) {
+                $join->on('r.Escuela', '=', 'c.Escuela')
+                    ->on('r.Curricula', '=', 'c.Curricula')
+                    ->on('r.Curso', '=', 'c.Curso');
+            })
+            ->join('Ciclo as ci', 'c.Ciclo', '=', 'ci.Ciclo')
+            ->join('Escuela as e', 'e.Escuela', '=', 'r.Escuela')
+            ->join('Facultad as f', 'f.Facultad', '=', 'e.Facultad')
+            ->leftJoin('CursoProgramado as cp', function ($join) {
+                $join->on('cp.Escuela', '=', 'r.Escuela')
+                    ->on('cp.Curricula', '=', 'r.Curricula')
+                    ->on('cp.Curso', '=', 'r.Curso')
+                    ->on('cp.Semestre', '=', 'r.Semestre')
+                    ->on('cp.Seccion', '=', 'r.Seccion');
+            })
+            ->leftJoin('Trabajador as tt', 'tt.Trabajador', '=', 'cp.TrabajadorTeoria')
+            ->leftJoin('Trabajador as tc', 'tc.Trabajador', '=', 'cp.Trabajador')
+            ->where('r.Escuela', $escuela)
+            ->where('r.TipoAprobado', 'M')
+            ->where('r.Semestre', $semestre)
+            ->where('r.Alumno', $alumno)
+            ->orderBy('a.NombreCompleto')
+            ->orderBy('ci.Numero')
+            ->orderBy('c.Mascara')
+            ->select(
+                'r.Alumno as alumno',
+                'a.NombreCompleto as nombrecompleto',
+                'a.Dni as dni',
+                'c.Curso as curso',
+                'r.Curricula as curricula',
+                'c.Nombre as nombre',
+                'c.NumeroCreditos as numerocreditos',
+                'ci.Numero as ciclo',
+                'c.Mascara as correlativo',
+                'r.Seccion as seccion',
+                'r.Grupo as grupo',
+                'r.Semestre as semestre',
+                'r.Promedio as promedio',
+                'r.Escuela as escuela',
+                'e.Descripcion as nombreescuela',
+                'f.Descripcion as nombrefacultad',
+                'cp.Nombredocente as nombredocente',
+                'tt.NombreCompleto as nombreteoria',
+                'tc.NombreCompleto as nombrecarga'
+            )
+            ->get();
 
-        return array('facultad' => $facultad, 'dni' => $dni, 'table' => $table);
+        $cursos = [];
+        foreach ($filas as $fila) {
+            $nombreDocente = trim((string) $fila->nombredocente);
+            if ($nombreDocente === '') {
+                $nombreDocente = trim((string) $fila->nombreteoria);
+            }
+            if ($nombreDocente === '') {
+                $nombreDocente = trim((string) $fila->nombrecarga);
+            }
+            $fila->docente = $nombreDocente !== '' ? $nombreDocente : '—';
+            $cursos[] = $fila;
+        }
+
+        return $cursos;
     }
 
     /**
@@ -553,7 +605,11 @@ class ReportesController extends Controller
             )
             ->distinct()->get();
 
-        $cursos = $this->obtenFormulas($cursos_matriculados, $semestre);
+        $cursos = $this->obtenFormulas($cursos_matriculados, $semestre)
+            ->sortBy(function ($curso) {
+                return trim((string) $curso->Curso);
+            })
+            ->values();
         $tablero = $this->armarTableroAvance($cursos, $semestre);
 
         return compact('semestre', 'alumno', 'cursos', 'tablero');

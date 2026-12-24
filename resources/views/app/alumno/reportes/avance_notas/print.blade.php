@@ -50,7 +50,7 @@
                 <th class="text-center" width="8%">Avance</th>
                 <th class="text-center" width="8%">Cierre</th>
                 <th class="text-center" width="8%">Pendientes</th>
-                <th class="text-center" width="8%">Estado</th>
+                <th class="text-center" width="12%">Estado</th>
             </tr>
             </thead>
             <tbody>
