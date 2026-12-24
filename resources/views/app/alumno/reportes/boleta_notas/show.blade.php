@@ -96,7 +96,7 @@
         @if(count($detalle['cursos']) > 0)
             <div class="grafico-boleta">
                 <div class="grafico-titulo">Promedio por curso</div>
-                <div class="grafico-ayuda">Escala 0–20. Cada barra usa el color del curso. La línea marca la nota aprobatoria 11.</div>
+                <div class="grafico-ayuda">Escala 0–20. La línea marca la nota aprobatoria 11.</div>
                 <table class="grafico-tabla">
                     @foreach($detalle['cursos'] as $indice => $curso)
                         <tr>

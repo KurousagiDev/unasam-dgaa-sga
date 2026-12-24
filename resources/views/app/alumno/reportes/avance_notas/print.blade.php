@@ -104,8 +104,6 @@
             Las notas finales se pueden consultar en la Boleta de notas, después de que el docente valide su preacta.
             <br>
             El promedio de avance usa solo las evaluaciones ya ingresadas.
-            El promedio de cierre trata las pendientes como 0, igual que el acta.
-            Una nota pendiente no es un cero.
         </p>
         <div class="tablero-avance">
             <table class="tablero-kpis">
