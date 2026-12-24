@@ -182,7 +182,9 @@
                                     @endif
                                 </p>
                             </div>
-                            @if($avance && !empty($avance['formula_texto']))
+                            @if($avance && !empty($avance['formula_mathml']))
+                                <div class="small text-muted text-md-end formula-math-wrap">Fórmula: {!! $avance['formula_mathml'] !!}</div>
+                            @elseif($avance && !empty($avance['formula_texto']))
                                 <div class="small text-muted text-md-end">Fórmula: {{ $avance['formula_texto'] }}</div>
                             @endif
                         </div>
@@ -215,7 +217,9 @@
                                             <td>{{ $criterio['variable'] }}</td>
                                             <td>
                                                 {{ $criterio['descripcion'] }}
-                                                @if(!empty($criterio['formula_texto']))
+                                                @if(!empty($criterio['formula_mathml']))
+                                                    <div class="small text-muted formula-math-wrap">{!! $criterio['formula_mathml'] !!}</div>
+                                                @elseif(!empty($criterio['formula_texto']))
                                                     <div class="small text-muted">{{ $criterio['formula_texto'] }}</div>
                                                 @endif
                                             </td>
@@ -489,6 +493,11 @@
 
 @section('css')
     <style>
+        .formula-math-wrap math {
+            font-size: 1em;
+            vertical-align: middle;
+        }
+
         .celda-codigo,
         .badge-curso,
         .tabla-notas thead th,

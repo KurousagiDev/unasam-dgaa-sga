@@ -39,11 +39,16 @@ class AvanceNotasCalculator
         $pendientes = 0;
         $totalHojas = 0;
         $partesFormula = [];
+        $partesMathml = [];
 
         foreach ($criterios as $i => $criterio) {
             $peso = $criterio['peso'];
             $pesoCurso += $peso;
             $partesFormula[] = $this->formatoPeso($peso) . '(' . $criterio['variable'] . ')';
+            $partesMathml[] = [
+                'peso' => $peso,
+                'variable' => $criterio['variable'],
+            ];
 
             $totalHojas += $criterio['total_hojas'];
             $pendientes += $criterio['pendientes'];
@@ -92,6 +97,7 @@ class AvanceNotasCalculator
         return [
             'criterios' => $criterios,
             'formula_texto' => implode(' + ', $partesFormula),
+            'formula_mathml' => $this->formulaMathml($partesMathml),
             'peso_total' => $pesoCurso,
             'promedio_avance' => $this->redondear($promedioAvance),
             'promedio_cierre' => $this->redondear($promedioCierre),
@@ -196,6 +202,7 @@ class AvanceNotasCalculator
                 'pendientes' => $resumen['pendientes'],
                 'total_hojas' => $resumen['total_hojas'],
                 'formula_texto' => $resumen['formula_texto'],
+                'formula_mathml' => $resumen['formula_mathml'],
             ];
         }
 
@@ -207,6 +214,7 @@ class AvanceNotasCalculator
         $hoja['pendientes'] = $hoja['nota'] === null ? 1 : 0;
         $hoja['total_hojas'] = 1;
         $hoja['formula_texto'] = '';
+        $hoja['formula_mathml'] = '';
         $hoja['peso'] = $peso;
         return $hoja;
     }
@@ -246,10 +254,15 @@ class AvanceNotasCalculator
         $pesoCierre = 0;
         $pendientes = 0;
         $partes = [];
+        $partesMathml = [];
 
         foreach ($hojas as $hoja) {
             $peso = $hoja['peso'];
             $partes[] = $this->formatoPeso($peso) . '(' . $hoja['variable'] . ')';
+            $partesMathml[] = [
+                'peso' => $peso,
+                'variable' => $hoja['variable'],
+            ];
             if ($peso <= 0) {
                 if ($hoja['nota'] === null) {
                     $pendientes++;
@@ -283,6 +296,7 @@ class AvanceNotasCalculator
             'pendientes' => $pendientes,
             'total_hojas' => $total,
             'formula_texto' => implode(' + ', $partes),
+            'formula_mathml' => $this->formulaMathml($partesMathml),
         ];
     }
 
@@ -373,5 +387,29 @@ class AvanceNotasCalculator
             return (string) (int) round($peso);
         }
         return rtrim(rtrim(number_format($peso, 2, '.', ''), '0'), '.');
+    }
+
+    /**
+     * Representa la fórmula ponderada en MathML para la vista previa.
+     *
+     * @param array $partes Cada parte: peso, variable
+     * @return string
+     */
+    private function formulaMathml(array $partes)
+    {
+        if (empty($partes)) {
+            return '';
+        }
+
+        $nodos = [];
+        foreach ($partes as $parte) {
+            $peso = htmlspecialchars($this->formatoPeso($parte['peso']), ENT_QUOTES, 'UTF-8');
+            $variable = htmlspecialchars(isset($parte['variable']) ? $parte['variable'] : '', ENT_QUOTES, 'UTF-8');
+            $nodos[] = '<mn>' . $peso . '</mn><mo>(</mo><mi>' . $variable . '</mi><mo>)</mo>';
+        }
+
+        return '<math xmlns="http://www.w3.org/1998/Math/MathML" class="formula-math"><mrow>'
+            . implode('<mo>+</mo>', $nodos)
+            . '</mrow></math>';
     }
 }
