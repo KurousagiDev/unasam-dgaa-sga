@@ -77,10 +77,10 @@
                         <td>Encuesta pendiente</td>
                     @else
                         <td class="text-center text-bold">
-                            {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 2, '.', '') : '—'}}
+                            {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 0, '.', '') : '—'}}
                         </td>
                         <td class="text-center">
-                            {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 2, '.', '') : '—'}}
+                            {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 0, '.', '') : '—'}}
                         </td>
                         <td class="text-center">{{$avance['pendientes']}} de {{$avance['total_hojas']}}</td>
                         <td class="text-center">
@@ -156,7 +156,7 @@
                             </td>
                             <td class="grafico-valor">
                                 @if($fila['visible'] && $fila['avance'] !== null)
-                                    {{number_format($fila['avance'], 2, '.', '')}}
+                                    {{number_format($fila['avance'], 0, '.', '')}}
                                 @else
                                     —
                                 @endif
@@ -196,9 +196,9 @@
                             </td>
                             <td class="grafico-valor grafico-valor-doble">
                                 @if($fila['visible'])
-                                    {{$fila['avance'] !== null ? number_format($fila['avance'], 2, '.', '') : '—'}}
+                                    {{$fila['avance'] !== null ? number_format($fila['avance'], 0, '.', '') : '—'}}
                                     <br>
-                                    {{$fila['cierre'] !== null ? number_format($fila['cierre'], 2, '.', '') : '—'}}
+                                    {{$fila['cierre'] !== null ? number_format($fila['cierre'], 0, '.', '') : '—'}}
                                 @else
                                     —
                                 @endif
@@ -347,14 +347,14 @@
                         <tr>
                             <td colspan="3" class="text-right text-bold">Promedio de avance</td>
                             <td class="text-right text-bold">
-                                {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 2, '.', '') : '—'}}
+                                {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 0, '.', '') : '—'}}
                             </td>
                             <td>Solo ingresadas</td>
                         </tr>
                         <tr>
                             <td colspan="3" class="text-right text-bold">Promedio de cierre</td>
                             <td class="text-right text-bold">
-                                {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 2, '.', '') : '—'}}
+                                {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 0, '.', '') : '—'}}
                             </td>
                             <td>Pendientes = 0</td>
                         </tr>
@@ -371,7 +371,7 @@
                             <tr>
                                 <td colspan="3" class="text-right text-bold">Promedio sustituido</td>
                                 <td class="text-right text-bold">
-                                    {{$avance['promedio_sustituido'] !== null ? number_format($avance['promedio_sustituido'], 2, '.', '') : '—'}}
+                                    {{$avance['promedio_sustituido'] !== null ? number_format($avance['promedio_sustituido'], 0, '.', '') : '—'}}
                                 </td>
                                 <td></td>
                             </tr>

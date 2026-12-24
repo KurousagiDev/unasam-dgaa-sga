@@ -310,7 +310,10 @@ class ReportesController extends Controller
     {
         $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
-        return PDF::loadView('app.alumno.reportes.avance_notas.print', $this->armarAvanceNotas($alumno, $semestre))
+        $datos = $this->armarAvanceNotas($alumno, $semestre);
+        $this->redondearNotaFinalAvance($datos);
+
+        return PDF::loadView('app.alumno.reportes.avance_notas.print', $datos)
             ->setPaper('a4')
             ->stream('Avance de notas - ' . $alumno->getId() . '.pdf');
     }
@@ -712,6 +715,45 @@ class ReportesController extends Controller
             'cursos_en_curso' => $cursosEnCurso,
             'cursos_completos' => $cursosCompletos,
         ];
+    }
+
+    /**
+     * En el PDF de avance, la nota final del curso se redondea a entero.
+     * 10.5 pasa a 11 y ese valor alimenta promedios y gráficos.
+     *
+     * @param array $datos
+     * @return void
+     */
+    private function redondearNotaFinalAvance(array &$datos)
+    {
+        foreach ($datos['cursos'] as $curso) {
+            if (!$curso->avance) {
+                continue;
+            }
+
+            $avance = $curso->avance;
+            foreach (['promedio_avance', 'promedio_cierre', 'promedio_sustituido'] as $campo) {
+                if ($avance[$campo] !== null) {
+                    $avance[$campo] = round($avance[$campo]);
+                }
+            }
+
+            if ($avance['promedio_final'] !== null) {
+                $baseFinal = $avance['promedio_sustituido'] !== null
+                    ? $avance['promedio_sustituido']
+                    : $avance['promedio_cierre'];
+                if ($avance['aplazado_nota'] === null && $baseFinal !== null) {
+                    $avance['promedio_final'] = $baseFinal;
+                } else {
+                    $avance['promedio_final'] = round($avance['promedio_final']);
+                }
+                $avance['aprobado'] = $avance['promedio_final'] >= AvanceNotasCalculator::NOTA_APROBATORIA;
+            }
+
+            $curso->avance = $avance;
+        }
+
+        $datos['tablero'] = $this->armarTableroAvance($datos['cursos'], $datos['semestre']);
     }
 
     private function obtenFormulas($cursos_matriculados, $semestre)
