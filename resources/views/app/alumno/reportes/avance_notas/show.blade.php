@@ -133,7 +133,7 @@
                                             @if($avance['completo'] && $avance['promedio_final'] !== null)
                                                 <span class="badge {{ $avance['aprobado'] ? 'bg-success' : 'bg-danger' }}">
                                                     {{ $avance['aprobado'] ? 'Aprobado' : 'Desaprobado' }}
-                                                    ({{ number_format($avance['promedio_final_calculado'], 2, '.', '') }} / {{ $avance['promedio_final'] }})
+                                                    ({{ $avance['promedio_final'] }})
                                                 </span>
                                             @elseif($avance['pendientes'] > 0)
                                                 <span class="badge bg-warning text-dark">En curso</span>

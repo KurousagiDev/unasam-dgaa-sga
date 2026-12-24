@@ -44,13 +44,19 @@
         <table class="table table-bordered table-condensed resumen-cursos">
             <thead>
             <tr>
-                <th class="text-center" width="12%">Código</th>
-                <th>Curso</th>
-                <th class="text-center" width="8%">Créd.</th>
-                <th class="text-center" width="10%">Avance<br><small>Calc. / Red.</small></th>
-                <th class="text-center" width="10%">Cierre<br><small>Calc. / Red.</small></th>
-                <th class="text-center" width="8%">Pendientes</th>
-                <th class="text-center" width="12%">Estado</th>
+                <th class="text-center" width="12%" rowspan="2">Código</th>
+                <th rowspan="2">Curso</th>
+                <th class="text-center" width="8%" rowspan="2">Créd.</th>
+                <th class="text-center" colspan="2">Avance</th>
+                <th class="text-center" colspan="2">Cierre</th>
+                <th class="text-center" width="8%" rowspan="2">Pendientes</th>
+                <th class="text-center" width="12%" rowspan="2">Estado</th>
+            </tr>
+            <tr>
+                <th class="text-center" width="6%">Calc.</th>
+                <th class="text-center" width="5%">Red.</th>
+                <th class="text-center" width="6%">Calc.</th>
+                <th class="text-center" width="5%">Red.</th>
             </tr>
             </thead>
             <tbody>
@@ -66,37 +72,33 @@
                     <td>{{$nombreCurso}}</td>
                     <td class="text-center">{{$curso->datoscurso ? $curso->datoscurso->NumeroCreditos : '—'}}</td>
                     @if(!$curso->formulas || $curso->formulas->isEmpty())
-                        <td class="text-center">—</td>
-                        <td class="text-center">—</td>
+                        <td class="text-center" colspan="2">—</td>
+                        <td class="text-center" colspan="2">—</td>
                         <td class="text-center">—</td>
                         <td>Sin fórmula</td>
                     @elseif(!$visible)
-                        <td class="text-center">—</td>
-                        <td class="text-center">—</td>
+                        <td class="text-center" colspan="2">—</td>
+                        <td class="text-center" colspan="2">—</td>
                         <td class="text-center">—</td>
                         <td>Encuesta pendiente</td>
                     @else
                         <td class="text-center text-bold">
-                            @if($avance['promedio_avance'] !== null)
-                                {{number_format($avance['promedio_avance'], 2, '.', '')}}
-                                <div class="nota-redondeada">{{number_format($avance['promedio_avance_redondeado'], 0, '.', '')}}</div>
-                            @else
-                                —
-                            @endif
+                            {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 2, '.', '') : '—'}}
+                        </td>
+                        <td class="text-center nota-redondeada">
+                            {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance_redondeado'], 0, '.', '') : '—'}}
                         </td>
                         <td class="text-center">
-                            @if($avance['promedio_cierre'] !== null)
-                                {{number_format($avance['promedio_cierre'], 2, '.', '')}}
-                                <div class="nota-redondeada">{{number_format($avance['promedio_cierre_redondeado'], 0, '.', '')}}</div>
-                            @else
-                                —
-                            @endif
+                            {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 2, '.', '') : '—'}}
+                        </td>
+                        <td class="text-center nota-redondeada">
+                            {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre_redondeado'], 0, '.', '') : '—'}}
                         </td>
                         <td class="text-center">{{$avance['pendientes']}} de {{$avance['total_hojas']}}</td>
                         <td class="text-center">
                             @if($avance['completo'] && $avance['promedio_final'] !== null)
                                 {{$avance['aprobado'] ? 'Aprobado' : 'Desaprobado'}}
-                                ({{number_format($avance['promedio_final_calculado'], 2, '.', '')}} / {{$avance['promedio_final']}})
+                                ({{$avance['promedio_final']}})
                             @elseif($avance['pendientes'] > 0)
                                 En curso
                             @else
@@ -303,11 +305,15 @@
                     <table class="table table-bordered table-condensed tabla-notas">
                         <thead>
                         <tr>
-                            <th width="12%" style="background-color: {{$colorCurso}};">Criterio</th>
-                            <th style="background-color: {{$colorCurso}};">Descripción</th>
-                            <th width="10%" class="text-right" style="background-color: {{$colorCurso}};">Peso</th>
-                            <th width="12%" class="text-right" style="background-color: {{$colorCurso}};">Nota</th>
-                            <th width="14%" style="background-color: {{$colorCurso}};">Estado</th>
+                            <th width="12%" style="background-color: {{$colorCurso}};" rowspan="2">Criterio</th>
+                            <th style="background-color: {{$colorCurso}};" rowspan="2">Descripción</th>
+                            <th width="10%" class="text-right" style="background-color: {{$colorCurso}};" rowspan="2">Peso</th>
+                            <th class="text-center" style="background-color: {{$colorCurso}};" colspan="2">Nota</th>
+                            <th width="14%" style="background-color: {{$colorCurso}};" rowspan="2">Estado</th>
+                        </tr>
+                        <tr>
+                            <th width="8%" class="text-right" style="background-color: {{$colorCurso}};">Calc.</th>
+                            <th width="6%" class="text-right" style="background-color: {{$colorCurso}};">Red.</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -321,7 +327,7 @@
                                     @endif
                                 </td>
                                 <td class="text-right">{{$criterio['peso']}}</td>
-                                <td class="text-right">
+                                <td class="text-right" colspan="2">
                                     {{$criterio['nota_avance'] !== null ? number_format($criterio['nota_avance'], 2, '.', '') : '—'}}
                                 </td>
                                 <td class="text-center">
@@ -343,7 +349,7 @@
                                     <td>{{$detalle['variable']}}</td>
                                     <td>{{$detalle['descripcion']}}</td>
                                     <td class="text-right">{{$detalle['peso']}}</td>
-                                    <td class="text-right">
+                                    <td class="text-right" colspan="2">
                                         {{$detalle['nota'] !== null ? number_format($detalle['nota'], 2, '.', '') : '—'}}
                                     </td>
                                     <td>
@@ -365,31 +371,27 @@
                         <tr>
                             <td colspan="3" class="text-right text-bold">Promedio de avance</td>
                             <td class="text-right text-bold">
-                                @if($avance['promedio_avance'] !== null)
-                                    {{number_format($avance['promedio_avance'], 2, '.', '')}}
-                                    <div class="nota-redondeada">{{number_format($avance['promedio_avance_redondeado'], 0, '.', '')}}</div>
-                                @else
-                                    —
-                                @endif
+                                {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 2, '.', '') : '—'}}
+                            </td>
+                            <td class="text-right nota-redondeada">
+                                {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance_redondeado'], 0, '.', '') : '—'}}
                             </td>
                             <td>Solo ingresadas</td>
                         </tr>
                         <tr>
                             <td colspan="3" class="text-right text-bold">Promedio de cierre</td>
                             <td class="text-right text-bold">
-                                @if($avance['promedio_cierre'] !== null)
-                                    {{number_format($avance['promedio_cierre'], 2, '.', '')}}
-                                    <div class="nota-redondeada">{{number_format($avance['promedio_cierre_redondeado'], 0, '.', '')}}</div>
-                                @else
-                                    —
-                                @endif
+                                {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 2, '.', '') : '—'}}
+                            </td>
+                            <td class="text-right nota-redondeada">
+                                {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre_redondeado'], 0, '.', '') : '—'}}
                             </td>
                             <td>Pendientes = 0</td>
                         </tr>
                         @if($curso->sustitutorio)
                             <tr>
                                 <td colspan="3" class="text-right text-bold">Sustitutorio</td>
-                                <td class="text-right text-bold">
+                                <td class="text-right text-bold" colspan="2">
                                     {{$avance['sustitutorio_nota'] !== null ? number_format($avance['sustitutorio_nota'], 2, '.', '') : '—'}}
                                 </td>
                                 <td>
@@ -399,18 +401,16 @@
                             <tr>
                                 <td colspan="3" class="text-right text-bold">Promedio sustituido</td>
                                 <td class="text-right text-bold">
-                                    @if($avance['promedio_sustituido'] !== null)
-                                        {{number_format($avance['promedio_sustituido'], 2, '.', '')}}
-                                        <div class="nota-redondeada">{{number_format($avance['promedio_sustituido_redondeado'], 0, '.', '')}}</div>
-                                    @else
-                                        —
-                                    @endif
+                                    {{$avance['promedio_sustituido'] !== null ? number_format($avance['promedio_sustituido'], 2, '.', '') : '—'}}
+                                </td>
+                                <td class="text-right nota-redondeada">
+                                    {{$avance['promedio_sustituido'] !== null ? number_format($avance['promedio_sustituido_redondeado'], 0, '.', '') : '—'}}
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td colspan="3" class="text-right text-bold">Aplazado</td>
-                                <td class="text-right text-bold">
+                                <td class="text-right text-bold" colspan="2">
                                     @if(substr($semestre->Semestre, 4, 2) == '-0')
                                         —
                                     @else
@@ -425,7 +425,9 @@
                                 <td colspan="3" class="text-right text-bold">Promedio final</td>
                                 <td class="text-right text-bold">
                                     {{number_format($avance['promedio_final_calculado'], 2, '.', '')}}
-                                    <div class="nota-redondeada">{{$avance['promedio_final']}}</div>
+                                </td>
+                                <td class="text-right nota-redondeada">
+                                    {{$avance['promedio_final']}}
                                 </td>
                                 <td>{{$avance['aprobado'] ? 'Aprobado' : 'Desaprobado'}}</td>
                             </tr>
@@ -572,9 +574,13 @@
             margin-top: 2px;
         }
 
-        .kpi-redondeado,
-        .nota-redondeada {
+        .kpi-redondeado {
             font-size: 8px;
+            color: #555;
+            font-weight: normal;
+        }
+
+        .nota-redondeada {
             color: #555;
             font-weight: normal;
         }
