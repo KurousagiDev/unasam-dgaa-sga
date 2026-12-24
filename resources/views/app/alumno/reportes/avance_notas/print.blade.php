@@ -82,10 +82,10 @@
                         <td class="text-center">—</td>
                         <td>Encuesta pendiente</td>
                     @else
-                        <td class="text-center text-bold">
+                        <td class="text-center">
                             {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 2, '.', '') : '—'}}
                         </td>
-                        <td class="text-center nota-redondeada">
+                        <td class="text-center nota-redondeada nota-avance-redondeada">
                             {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance_redondeado'], 0, '.', '') : '—'}}
                         </td>
                         <td class="text-center">
@@ -117,7 +117,6 @@
             <br>
             El promedio de avance usa solo las evaluaciones ya ingresadas.
             En el resumen y el detalle se muestra el valor calculado y el redondeado.
-            Los gráficos usan solo el valor redondeado.
         </p>
         <div class="tablero-avance">
             <table class="tablero-kpis">
@@ -370,10 +369,10 @@
                         <tfoot>
                         <tr>
                             <td colspan="3" class="text-right text-bold">Promedio de avance</td>
-                            <td class="text-right text-bold">
+                            <td class="text-right">
                                 {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 2, '.', '') : '—'}}
                             </td>
-                            <td class="text-right nota-redondeada">
+                            <td class="text-right nota-redondeada nota-avance-redondeada">
                                 {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance_redondeado'], 0, '.', '') : '—'}}
                             </td>
                             <td>Solo ingresadas</td>
@@ -583,6 +582,14 @@
         .nota-redondeada {
             color: #555;
             font-weight: normal;
+        }
+
+        .nota-avance-redondeada {
+            font-weight: bold;
+            color: #222;
+            background-color: #f0f0f0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
         .grafico-bloque {

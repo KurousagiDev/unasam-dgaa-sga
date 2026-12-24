@@ -112,10 +112,10 @@
                                         <td class="text-center">—</td>
                                         <td>Encuesta pendiente</td>
                                     @else
-                                        <td class="text-center fw-bold">
+                                        <td class="text-center">
                                             @if($avance['promedio_avance'] !== null)
                                                 {{ number_format($avance['promedio_avance'], 2, '.', '') }}
-                                                <div class="small text-muted fw-normal">{{ number_format($avance['promedio_avance_redondeado'], 0, '.', '') }}</div>
+                                                <div class="small fw-bold nota-avance-redondeada">{{ number_format($avance['promedio_avance_redondeado'], 0, '.', '') }}</div>
                                             @else
                                                 —
                                             @endif
@@ -153,10 +153,7 @@
                     </div>
                     <p class="text-muted small mt-3 mb-0">
                         El promedio de avance usa solo las evaluaciones ya ingresadas.
-                        El promedio de cierre trata las pendientes como 0, igual que el acta.
-                        Una nota pendiente no es un cero.
                         En el resumen y el detalle se muestra el valor calculado y el redondeado.
-                        Los gráficos usan solo el valor redondeado.
                     </p>
                 </div>
             </div>
@@ -279,10 +276,10 @@
                                     <tfoot>
                                     <tr>
                                         <td colspan="3" class="text-end fw-bold">Promedio de avance</td>
-                                        <td class="text-end fw-bold">
+                                        <td class="text-end">
                                             @if($avance['promedio_avance'] !== null)
                                                 {{ number_format($avance['promedio_avance'], 2, '.', '') }}
-                                                <div class="small text-muted fw-normal">{{ number_format($avance['promedio_avance_redondeado'], 0, '.', '') }}</div>
+                                                <div class="small fw-bold nota-avance-redondeada">{{ number_format($avance['promedio_avance_redondeado'], 0, '.', '') }}</div>
                                             @else
                                                 —
                                             @endif
@@ -623,6 +620,15 @@
         .fila-criterio td {
             font-weight: 600;
             background-color: var(--bs-tertiary-bg);
+        }
+
+        .nota-avance-redondeada {
+            display: inline-block;
+            margin-top: 0.15rem;
+            padding: 0.05rem 0.35rem;
+            color: var(--bs-body-color);
+            background-color: var(--bs-tertiary-bg);
+            border-radius: 0.25rem;
         }
 
         .fila-detalle td:first-child,
