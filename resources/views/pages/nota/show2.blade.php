@@ -10,7 +10,7 @@
         <div v-for="(pagina, nota) in notas">
             <div class="row">
                 <div class="col-xs-3">
-                    <img src="{{ public_path() .'/images/logo_frase_md.png'}}" width="190px" height="50px" alt="Unasam">
+                    <img src="{{ public_path() .'/images/logo_frase.png'}}" width="190px" height="50px" alt="Unasam">
                 </div>
                 <div class="col-xs-6">
                     <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
@@ -18,7 +18,6 @@
                         Oficina General de Estudios</h5>
                 </div>
                 <div class="col-xs-3 text-right">
-                    <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}" width="150px" height="50px" alt="Unasam">
                 </div>
             </div>
             <div class="row">

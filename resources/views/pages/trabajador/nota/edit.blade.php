@@ -295,6 +295,45 @@
                     }
                     return html;
                 },
+                notaVacia: function (valor) {
+                    return valor === '' || valor === null || typeof valor === 'undefined'
+                        || (isFinite(parseFloat(valor)) && parseFloat(valor) >= 21);
+                },
+                completarVaciosComoCero: function () {
+                    var self = this;
+                    var formulasConNota = {};
+                    this.notas.forEach(function (nota) {
+                        (nota.variables || []).forEach(function (variable) {
+                            if (variable.tipo == 1 && !self.notaVacia(variable.valor)) {
+                                formulasConNota[variable.id] = true;
+                            }
+                            (variable.detalles || []).forEach(function (detalle) {
+                                if (!self.notaVacia(detalle.valor)) {
+                                    formulasConNota[detalle.id] = true;
+                                }
+                            });
+                        });
+                    });
+                    this.notas.forEach(function (nota) {
+                        (nota.variables || []).forEach(function (variable) {
+                            if (variable.tipo == 1
+                                && formulasConNota[variable.id]
+                                && self.notaVacia(variable.valor)
+                                && !self.celdaBloqueada(nota, variable)
+                            ) {
+                                variable.valor = 0;
+                            }
+                            (variable.detalles || []).forEach(function (detalle) {
+                                if (formulasConNota[detalle.id]
+                                    && self.notaVacia(detalle.valor)
+                                    && !self.celdaBloqueada(nota, detalle)
+                                ) {
+                                    detalle.valor = 0;
+                                }
+                            });
+                        });
+                    });
+                },
                 promedioVariable: function (variable) {
                     var peso = 0;
                     var valor = 0;
@@ -321,6 +360,7 @@
                     self.saving = true;
                     axios.put(self.updateUrl, { notas: self.notas })
                         .then(function (response) {
+                            self.completarVaciosComoCero();
                             var message = (response.data && response.data.message) ? response.data.message : 'Notas guardadas';
                             Swal.fire({ icon: 'success', title: 'Correcto', text: message, timer: 2500, showConfirmButton: false });
                         })

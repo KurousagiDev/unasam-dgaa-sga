@@ -477,7 +477,9 @@ class TrabajadorNotaController extends Controller
         NotaAudit::where('curso_programado_id', $curso)->delete();
         $notas_audit = collect();
         $batch = rand(1, 1000);
-        foreach ($request->get('notas') as $variables) {
+        $notasRequest = $request->get('notas');
+        $formulasConNota = $this->idsFormulasConNotaIngresada($notasRequest);
+        foreach ($notasRequest as $variables) {
             
             if (isset($variables['inhabilitado']) && $variables['inhabilitado'] && !user()->administrador()) {
                 continue;
@@ -490,7 +492,7 @@ class TrabajadorNotaController extends Controller
                         $formulaVar = $vars->whereLoose('id', $variable['id'])->first();
                         if (($formulaVar && $formulaVar->sigueModificable()) || $nota->modificable) {
                             $nota->update([
-                                'valor' => $this->valorParaGuardar($variable['valor'])
+                                'valor' => $this->valorParaGuardar($variable['valor'], isset($formulasConNota[$variable['id']]))
                             ]);
                             array_push($ids, $variable['id']);
                         }
@@ -525,7 +527,7 @@ class TrabajadorNotaController extends Controller
                     if (($formulaDet && $formulaDet->sigueModificable()) || ($detalle && $detalle->modificable)) {
                         if ($detalle) {
                             $detalle->update([
-                                'valor' => $this->valorParaGuardar($nota['valor'])
+                                'valor' => $this->valorParaGuardar($nota['valor'], isset($formulasConNota[$nota['id']]))
                             ]);
                             array_push($ids, $nota['id']);
                         }
@@ -1133,16 +1135,58 @@ class TrabajadorNotaController extends Controller
     }
 
     /**
-     * El 0 es una nota válida. Solo null y '' se guardan como 21 (vacío).
+     * El 0 es una nota válida. El vacío se guarda como 21, o como 0
+     * si esa fórmula ya tiene al menos una nota ingresada.
      *
      * @param mixed $valor
+     * @param bool $formulaConNotaIngresada
      * @return mixed
      */
-    private function valorParaGuardar($valor)
+    private function valorParaGuardar($valor, $formulaConNotaIngresada = false)
     {
-        if ($valor === null || $valor === '') {
-            return '21';
+        if ($this->notaVacia($valor)) {
+            return $formulaConNotaIngresada ? '0' : '21';
         }
         return $valor;
+    }
+
+    /**
+     * Fórmulas (columnas) con al menos una nota ingresada en el request.
+     *
+     * @param mixed $notas
+     * @return array
+     */
+    private function idsFormulasConNotaIngresada($notas)
+    {
+        $ids = [];
+        if (!is_array($notas)) {
+            return $ids;
+        }
+
+        foreach ($notas as $alumnoNotas) {
+            if (empty($alumnoNotas['variables']) || !is_array($alumnoNotas['variables'])) {
+                continue;
+            }
+            foreach ($alumnoNotas['variables'] as $variable) {
+                if (isset($variable['tipo']) && $variable['tipo'] == 1
+                    && isset($variable['id'])
+                    && !$this->notaVacia(isset($variable['valor']) ? $variable['valor'] : null)
+                ) {
+                    $ids[$variable['id']] = true;
+                }
+                if (empty($variable['detalles']) || !is_array($variable['detalles'])) {
+                    continue;
+                }
+                foreach ($variable['detalles'] as $detalle) {
+                    if (isset($detalle['id'])
+                        && !$this->notaVacia(isset($detalle['valor']) ? $detalle['valor'] : null)
+                    ) {
+                        $ids[$detalle['id']] = true;
+                    }
+                }
+            }
+        }
+
+        return $ids;
     }
 }

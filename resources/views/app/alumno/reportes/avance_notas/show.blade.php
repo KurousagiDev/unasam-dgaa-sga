@@ -4,59 +4,52 @@
 
 @section('content')
     <div class="container">
+        <div class="row header-membrete">
+            <div class="col-xs-4 text-left">
+                <img src="{{ public_path() .'/images/logo_frase.png'}}"
+                     width="300px" alt="Unasam">
+            </div>
+            <div class="col-xs-8 text-muted text-right">
+                <h5 class="lead" style="font-size: 15px; margin-bottom: 0">Vicerrectorado académico</h5>
+                <div class="lead" style="font-size: 12px;">Dirección General de Asuntos Académicos</div>
+            </div>
+        </div>
+        <hr>
+        <div class="row row-valign-middle">
+            <div class="col-xs-8">
+                <h2 style="margin-top: 0;">Avance de notas
+                    <small>{{$semestre->Semestre}}</small>
+                </h2>
+                <p>
+                    {{$alumno->escuela->nombre}} - {{$alumno->Curricula}}
+                </p>
+            </div>
+            <div class="col-xs-4">
+                <div class="text-right text-muted" style="font-size: 10px;">
+                    {{Carbon::now()}}
+                </div>
+                <div class="text-right text-muted" style="font-size: 8px;">
+                    {{user()->getId()}}
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-8">
+                <h4>{{$alumno->NombreCompleto}}
+                    <small>{{$alumno->getId()}}</small>
+                </h4>
+            </div>
+        </div>
         @foreach($cursos as $curso)
             <div style="page-break-inside: avoid" class="">
-                <div class="row pad-all">
-                    <div class="col-xs-12">
-                        <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
-                             style="float: left;"
-                             width="300px" height="75px" alt="Unasam">
-                        <h4 class="text-center pull-right">Vicerrectorado académico <br>
-                            <small> Oficina General de Estudios</small>
+                <div class="row">
+                    <div class="col-xs-8">
+                        <h4>{{$curso->curso->Nombre}}
                         </h4>
                     </div>
                 </div>
-                <hr>
-                <div class="row">
-                    <div class="col-xs-8">
-                        <h1 class="pad-no mar-no">Avance de notas
-                            <small>{{$semestre->Semestre}}</small>
-                        </h1>
-                    </div>
-                    <div class="col-xs-1">
-
-                    </div>
-                    <div class="col-xs-3 pull-right" style="float: right">
-                        <div class="text-right">
-                            {{Carbon::now()}}
-                            <br>
-                            {{user()->getId()}}
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-xs-8">
-                        <h3>{{$curso->curso->Nombre}}
-                        </h3>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-xs-8">
-                        <p>
-                            <strong>Escuela: </strong>{{$alumno->escuela->nombre}}
-                        </p>
-                    </div>
-                    <div class="col-xs-4">
-                        <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-xs-8">
-                        <h4>{{$alumno->NombreCompleto}}
-                            <small>{{$alumno->getId()}}</small>
-                        </h4>
-                    </div>
-                </div>
+               
+               
 
                 @if($curso->formulas)
                     @if($curso->Encuesta || $semestre->Semestre != config('settings.semestre') || guard()=='admin')
@@ -184,6 +177,31 @@
 
         .pad-rgt {
             padding-right: 10px !important;
+        }
+
+        .header-membrete,
+        .row-valign-middle {
+            display: table;
+            width: 100%;
+        }
+
+        .header-membrete {
+            margin-bottom: 30px;
+        }
+
+        .header-membrete:before,
+        .header-membrete:after,
+        .row-valign-middle:before,
+        .row-valign-middle:after {
+            display: none;
+            content: none;
+        }
+
+        .header-membrete > [class*="col-"],
+        .row-valign-middle > [class*="col-"] {
+            display: table-cell;
+            float: none;
+            vertical-align: middle;
         }
     </style>
 @endsection
