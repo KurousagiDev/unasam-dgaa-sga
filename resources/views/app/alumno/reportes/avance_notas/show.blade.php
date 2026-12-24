@@ -44,23 +44,26 @@
         <table class="table table-bordered table-condensed resumen-cursos">
             <thead>
             <tr>
+                <th class="text-center" width="12%">Código</th>
                 <th>Curso</th>
                 <th class="text-center" width="8%">Créd.</th>
                 <th class="text-center" width="12%">Avance</th>
                 <th class="text-center" width="12%">Cierre</th>
                 <th class="text-center" width="14%">Pendientes</th>
-                <th width="18%">Estado</th>
+                <th class="text-center" width="16%">Estado</th>
             </tr>
             </thead>
             <tbody>
-            @foreach($cursos as $curso)
+            @foreach($cursos as $indice => $curso)
                 @php
                     $visible = $curso->Encuesta || $semestre->Semestre != config('settings.semestre') || guard()=='admin';
                     $nombreCurso = $curso->datoscurso ? $curso->datoscurso->Nombre : $curso->Curso;
                     $avance = $curso->avance;
+                    $colorCurso = color_curso($indice);
                 @endphp
                 <tr>
-                    <td>{{$curso->Curso}} — {{$nombreCurso}}</td>
+                    <td class="text-center text-bold celda-codigo" style="background-color: {{$colorCurso}};">{{$curso->Curso}}</td>
+                    <td>{{$nombreCurso}}</td>
                     <td class="text-center">{{$curso->datoscurso ? $curso->datoscurso->NumeroCreditos : '—'}}</td>
                     @if(!$curso->formulas || $curso->formulas->isEmpty())
                         <td class="text-center">—</td>
@@ -80,7 +83,7 @@
                             {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 2, '.', '') : '—'}}
                         </td>
                         <td class="text-center">{{$avance['pendientes']}} de {{$avance['total_hojas']}}</td>
-                        <td>
+                        <td class="text-center">
                             @if($avance['completo'] && $avance['promedio_final'] !== null)
                                 {{$avance['aprobado'] ? 'Aprobado' : 'Desaprobado'}}
                                 ({{$avance['promedio_final']}})
@@ -137,13 +140,13 @@
                 <div class="grafico-titulo">Avance por curso</div>
                 <div class="grafico-ayuda">Escala 0–20. La línea marca la nota aprobatoria 11.</div>
                 <table class="grafico-tabla">
-                    @foreach($tablero['filas'] as $fila)
+                    @foreach($tablero['filas'] as $indice => $fila)
                         <tr>
-                            <td class="grafico-etiqueta">{{$fila['etiqueta']}}</td>
+                            <td class="grafico-etiqueta" style="color: {{color_curso_fuente($indice)}};">{{$fila['etiqueta']}}</td>
                             <td class="grafico-pista-celda">
-                                <div class="barra-pista">
+                                <div class="progress ">
                                     @if($fila['visible'] && $fila['avance'] !== null)
-                                        <div class="barra-avance {{$fila['avance'] >= 11 ? 'barra-ok' : 'barra-baja'}}"
+                                        <div class="progress-bar  {{$fila['avance'] >= 11 ? 'progress-bar-success' : 'progress-bar-danger'}}"
                                              style="width: {{min(100, max(0, $fila['avance'] * 5))}}%;"></div>
                                     @endif
                                     <div class="barra-umbral"></div>
@@ -165,25 +168,25 @@
                 <div class="grafico-titulo">Avance y cierre por curso</div>
                 <div class="grafico-ayuda">La barra ámbar es el cierre si las pendientes se registran como 0.</div>
                 <div class="grafico-leyenda">
-                    <span class="leyenda-item"><span class="leyenda-muestra leyenda-avance"></span> Avance ≥ 11</span>
-                    <span class="leyenda-item"><span class="leyenda-muestra leyenda-baja"></span> Avance &lt; 11</span>
-                    <span class="leyenda-item"><span class="leyenda-muestra leyenda-cierre"></span> Cierre</span>
+                    <span class="leyenda-item"><span class="leyenda-muestra progress-bar progress-bar-success "></span> Avance ≥ 11</span>
+                    <span class="leyenda-item"><span class="leyenda-muestra progress-bar progress-bar-danger "></span> Avance &lt; 11</span>
+                    <span class="leyenda-item"><span class="leyenda-muestra progress-bar progress-bar-warning "></span> Cierre</span>
                 </div>
                 <table class="grafico-tabla">
-                    @foreach($tablero['filas'] as $fila)
+                    @foreach($tablero['filas'] as $indice => $fila)
                         <tr>
-                            <td class="grafico-etiqueta">{{$fila['etiqueta']}}</td>
+                            <td class="grafico-etiqueta" style="color: {{color_curso_fuente($indice)}};">{{$fila['etiqueta']}}</td>
                             <td class="grafico-pista-celda">
-                                <div class="barra-pista barra-pista-doble">
+                                <div class="progress  progress-doble">
                                     @if($fila['visible'] && $fila['avance'] !== null)
-                                        <div class="barra-avance {{$fila['avance'] >= 11 ? 'barra-ok' : 'barra-baja'}}"
+                                        <div class="progress-bar  {{$fila['avance'] >= 11 ? 'progress-bar-success' : 'progress-bar-danger'}}"
                                              style="width: {{min(100, max(0, $fila['avance'] * 5))}}%;"></div>
                                     @endif
                                     <div class="barra-umbral"></div>
                                 </div>
-                                <div class="barra-pista barra-pista-doble">
+                                <div class="progress  progress-doble">
                                     @if($fila['visible'] && $fila['cierre'] !== null)
-                                        <div class="barra-cierre"
+                                        <div class="progress-bar  progress-bar-warning"
                                              style="width: {{min(100, max(0, $fila['cierre'] * 5))}}%;"></div>
                                     @endif
                                     <div class="barra-umbral"></div>
@@ -207,13 +210,13 @@
                 <div class="grafico-titulo">Evaluaciones ingresadas por curso</div>
                 <div class="grafico-ayuda">Porcentaje de hojas de la fórmula que ya tienen nota.</div>
                 <table class="grafico-tabla">
-                    @foreach($tablero['filas'] as $fila)
+                    @foreach($tablero['filas'] as $indice => $fila)
                         <tr>
-                            <td class="grafico-etiqueta">{{$fila['etiqueta']}}</td>
+                            <td class="grafico-etiqueta" style="color: {{color_curso_fuente($indice)}};">{{$fila['etiqueta']}}</td>
                             <td class="grafico-pista-celda">
-                                <div class="barra-pista">
+                                <div class="progress ">
                                     @if($fila['visible'] && $fila['pct_ingresadas'] !== null)
-                                        <div class="barra-progreso"
+                                        <div class="progress-bar  progress-bar-info"
                                              style="width: {{min(100, max(0, $fila['pct_ingresadas']))}}%;"></div>
                                     @endif
                                 </div>
@@ -231,15 +234,20 @@
             </div>
         </div>
 
-        @foreach($cursos as $curso)
+        @foreach($cursos as $indice => $curso)
             @php
                 $visible = $curso->Encuesta || $semestre->Semestre != config('settings.semestre') || guard()=='admin';
                 $nombreCurso = $curso->datoscurso ? $curso->datoscurso->Nombre : $curso->Curso;
                 $avance = $curso->avance;
+                $colorCurso = color_curso($indice);
+                $colorCursoFuente = color_curso_fuente($indice);
             @endphp
-            <div class="bloque-curso">
+            <div class="bloque-curso" style="border-left-color: {{$colorCursoFuente}};">
                 <div class="curso-cabecera">
-                    <h4>{{$curso->Curso}} — {{$nombreCurso}}</h4>
+                    <h4>
+                        <span class="curso-codigo" style="color: {{$colorCursoFuente}};">{{$curso->Curso}}</span>
+                        — {{$nombreCurso}}
+                    </h4>
                     <div class="curso-meta-row">
                         <div class="curso-meta">
                             @if($curso->datoscurso)
@@ -275,11 +283,11 @@
                     <table class="table table-bordered table-condensed tabla-notas">
                         <thead>
                         <tr>
-                            <th width="12%">Criterio</th>
-                            <th>Descripción</th>
-                            <th width="10%" class="text-right">Peso</th>
-                            <th width="12%" class="text-right">Nota</th>
-                            <th width="14%">Estado</th>
+                            <th width="12%" style="background-color: {{$colorCurso}};">Criterio</th>
+                            <th style="background-color: {{$colorCurso}};">Descripción</th>
+                            <th width="10%" class="text-right" style="background-color: {{$colorCurso}};">Peso</th>
+                            <th width="12%" class="text-right" style="background-color: {{$colorCurso}};">Nota</th>
+                            <th width="14%" style="background-color: {{$colorCurso}};">Estado</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -296,7 +304,7 @@
                                 <td class="text-right">
                                     {{$criterio['nota_avance'] !== null ? number_format($criterio['nota_avance'], 2, '.', '') : '—'}}
                                 </td>
-                                <td>
+                                <td class="text-center">
                                     @if($criterio['estado'] == 'completo' || $criterio['estado'] == 'ingresada')
                                         Ingresada
                                     @elseif($criterio['estado'] == 'parcial')
@@ -448,6 +456,18 @@
             width: 100%;
         }
 
+        .celda-codigo {
+            color: #222;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .grafico-etiqueta {
+            background: transparent;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
         .nota-ayuda {
             font-size: 9px;
             color: #555;
@@ -533,29 +553,11 @@
 
         .leyenda-muestra {
             display: inline-block;
-            width: 10px;
+            float: none;
+            width: 12px;
             height: 8px;
             margin-right: 3px;
             vertical-align: middle;
-        }
-
-        .leyenda-avance,
-        .barra-ok {
-            background: #57a663;
-        }
-
-        .leyenda-baja,
-        .barra-baja {
-            background: #dc7272;
-        }
-
-        .leyenda-cierre,
-        .barra-cierre {
-            background: #e29956;
-        }
-
-        .barra-progreso {
-            background: #5e98cb;
         }
 
         .grafico-tabla {
@@ -572,7 +574,9 @@
         .grafico-etiqueta {
             width: 78px;
             font-size: 8px;
-            padding-right: 6px !important;
+            font-weight: bold;
+            text-align: center;
+            padding: 2px 4px !important;
         }
 
         .grafico-valor {
@@ -590,22 +594,39 @@
             width: auto;
         }
 
-        .barra-pista {
+        .tablero-avance .progress {
             position: relative;
             height: 10px;
-            background: #eef2f5;
-            width: 100%;
+            margin-bottom: 0;
+            background-color: #eef2f5;
+            border-radius: 2px;
+            box-shadow: none;
         }
 
-        .barra-pista-doble {
-            height: 7px;
+        .tablero-avance .progress-doble {
+            height: 8px;
             margin-bottom: 2px;
         }
 
-        .barra-avance,
-        .barra-cierre,
-        .barra-progreso {
-            height: 100%;
+        .tablero-avance .progress-bar {
+            line-height: 10px;
+            box-shadow: none;
+        }
+
+        .tablero-avance .progress-bar-success {
+            background-color: #57a663;
+        }
+
+        .tablero-avance .progress-bar-danger {
+            background-color: #dc7272;
+        }
+
+        .tablero-avance .progress-bar-warning {
+            background-color: #e29956;
+        }
+
+        .tablero-avance .progress-bar-info {
+            background-color: #5e98cb;
         }
 
         .barra-umbral {
@@ -615,15 +636,27 @@
             left: 55%;
             width: 1px;
             background: #1f4e79;
+            z-index: 2;
         }
 
         .bloque-curso {
             margin-bottom: 18px;
+            padding-left: 8px;
+            border-left: 3px solid #ccc;
             page-break-inside: avoid !important;
         }
 
         .curso-cabecera h4 {
             margin-bottom: 2px;
+        }
+
+        .curso-codigo {
+            font-weight: bold;
+        }
+
+        .tabla-notas thead th {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
         .curso-meta,
@@ -657,6 +690,10 @@
         .fila-detalle td:first-child,
         .fila-detalle td:nth-child(2) {
             padding-left: 16px;
+        }
+
+        tr, th, td {
+            vertical-align: middle !important;
         }
     </style>
 @endsection

@@ -113,3 +113,29 @@ if (!function_exists('decode')) {
         return ($v);
     }
 }
+
+if (!function_exists('color_curso')) {
+    /**
+     * Color de fondo de la paleta de cursos, según índice.
+     *
+     * @param int $indice
+     * @return string
+     */
+    function color_curso($indice)
+    {
+        return \App\Support\ColoresCurso::fondo($indice);
+    }
+}
+
+if (!function_exists('color_curso_fuente')) {
+    /**
+     * Color de texto o borde de la paleta de cursos, según índice.
+     *
+     * @param int $indice
+     * @return string
+     */
+    function color_curso_fuente($indice)
+    {
+        return \App\Support\ColoresCurso::fuente($indice);
+    }
+}
