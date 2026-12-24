@@ -300,25 +300,14 @@ class ReportesController extends Controller
     {
         $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
-        $cursos_matriculados = Rendimiento::cursosProgramados($alumno, $semestre)
-            ->select(
-                'Rendimiento.Alumno',
-                'CursoProgramado.CursoProgramado',
-                'CursoProgramado.TrabajadorTeoria',
-                'CursoProgramado.Nombredocente',
-                'Rendimiento.Escuela',
-                'Rendimiento.Curricula',
-                'Rendimiento.Curso',
-                'Rendimiento.Seccion',
-                'Rendimiento.Grupo',
-                'Rendimiento.Encuesta'
-            )
-            ->distinct()->get();
+        return view('app.alumno.reportes.avance_notas.show', $this->armarAvanceNotas($alumno, $semestre));
+    }
 
-        $cursos = $this->obtenFormulas($cursos_matriculados, $semestre);
-        $tablero = $this->armarTableroAvance($cursos, $semestre);
+    public function avance_notas_pdf(Alumno $alumno, Semestre $semestre, Request $request)
+    {
+        $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
-        return PDF::loadView('app.alumno.reportes.avance_notas.show', compact('semestre', 'alumno', 'cursos', 'tablero'))
+        return PDF::loadView('app.alumno.reportes.avance_notas.print', $this->armarAvanceNotas($alumno, $semestre))
             ->setPaper('a4')
             ->stream('Avance de notas - ' . $alumno->getId() . '.pdf');
     }
@@ -538,6 +527,36 @@ class ReportesController extends Controller
 
 
         return array('facultad' => $facultad, 'dni' => $dni, 'table' => $table);
+    }
+
+    /**
+     * Cursos, fórmulas y tablero del avance de notas.
+     *
+     * @param \App\Alumno $alumno
+     * @param \App\Semestre $semestre
+     * @return array
+     */
+    private function armarAvanceNotas(Alumno $alumno, Semestre $semestre)
+    {
+        $cursos_matriculados = Rendimiento::cursosProgramados($alumno, $semestre)
+            ->select(
+                'Rendimiento.Alumno',
+                'CursoProgramado.CursoProgramado',
+                'CursoProgramado.TrabajadorTeoria',
+                'CursoProgramado.Nombredocente',
+                'Rendimiento.Escuela',
+                'Rendimiento.Curricula',
+                'Rendimiento.Curso',
+                'Rendimiento.Seccion',
+                'Rendimiento.Grupo',
+                'Rendimiento.Encuesta'
+            )
+            ->distinct()->get();
+
+        $cursos = $this->obtenFormulas($cursos_matriculados, $semestre);
+        $tablero = $this->armarTableroAvance($cursos, $semestre);
+
+        return compact('semestre', 'alumno', 'cursos', 'tablero');
     }
 
     /**

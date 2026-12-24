@@ -42,6 +42,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta', 'alumno_d
     Route::get('alumno/{alumno}/veces_llevadas', 'Web\Alumno\ReportesController@vecesLlevadas')->name('alumno.veces_llevadas.show');
     Route::get('alumno/{alumno}/resumen_pronabec', 'Web\Alumno\ReportesController@resumenPronabec')->name('alumno.resumen_pronabec.show');
     Route::get('alumno/{alumno}/avance_notas/{semestre}', 'Web\Alumno\ReportesController@avance_notas')->name('alumno.avance_notas.show');
+    Route::get('alumno/{alumno}/avance_notas/{semestre}/pdf', 'Web\Alumno\ReportesController@avance_notas_pdf')->name('alumno.avance_notas.pdf');
     Route::get('alumno/{alumno}/boleta_notas/{semestre}', 'Web\Alumno\ReportesController@boleta_notas')->name('alumno.boleta_notas.show');
     Route::get('alumno/{alumno}/consolidado_notas/{semestre}', 'Web\Alumno\ReportesController@consolidado_notas')->name('alumno.consolidado_notas.show');
     Route::get('alumno/{alumno}/analisis_academico/{semestre}', 'Web\Alumno\ReportesController@analisisAcademico')->name('alumno.analisis_academico.show');

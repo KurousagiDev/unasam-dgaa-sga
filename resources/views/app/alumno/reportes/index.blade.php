@@ -148,7 +148,7 @@
                                                 </div>
                                                 <div class="flex-grow-1">
                                                     <div class="h6 d-block mb-2 text-decoration-none">Avance de notas</div>
-                                                    <div class="badge bg-light text-dark">Notas ingresadas a la preacta docente</div>
+                                                    <div class="badge bg-light text-dark">Vista previa e impresión PDF</div>
                                                 </div>
                                             </a>
                                             <a href="{{ route('alumno.boleta_notas.show', [$alumno, $semestre]) }}"
