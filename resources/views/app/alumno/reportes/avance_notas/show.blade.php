@@ -47,10 +47,10 @@
                 <th class="text-center" width="12%">Código</th>
                 <th>Curso</th>
                 <th class="text-center" width="8%">Créd.</th>
-                <th class="text-center" width="12%">Avance</th>
-                <th class="text-center" width="12%">Cierre</th>
-                <th class="text-center" width="14%">Pendientes</th>
-                <th class="text-center" width="16%">Estado</th>
+                <th class="text-center" width="8%">Avance</th>
+                <th class="text-center" width="8%">Cierre</th>
+                <th class="text-center" width="8%">Pendientes</th>
+                <th class="text-center" width="8%">Estado</th>
             </tr>
             </thead>
             <tbody>
@@ -99,6 +99,10 @@
             </tbody>
         </table>
         <p class="nota-ayuda">
+            
+            <strong>Importante:</strong> Este documento muestra solo el avance de notas.
+            Las notas finales se pueden consultar en la Boleta de notas, después de que el docente valide su preacta.
+            <br>
             El promedio de avance usa solo las evaluaciones ya ingresadas.
             El promedio de cierre trata las pendientes como 0, igual que el acta.
             Una nota pendiente no es un cero.
@@ -472,6 +476,10 @@
             font-size: 9px;
             color: #555;
             margin-bottom: 16px;
+        }
+
+        .nota-ayuda strong {
+            color: #222;
         }
 
         .tablero-avance {
