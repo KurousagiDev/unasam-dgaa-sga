@@ -45,8 +45,8 @@
             <thead>
             <tr>
                 <th class="text-center" width="14%">Código</th>
-                <th class="text-center" width="10%">Grupo</th>
                 <th>Curso</th>
+                <th class="text-center" width="10%">Sección</th>
                 <th class="text-center" width="12%">Créd.</th>
                 <th class="text-center" width="12%">Promedio</th>
             </tr>
@@ -57,11 +57,11 @@
                     <td class="text-center text-bold celda-codigo" style="background-color: {{ color_curso($indice) }};">
                         {{ $curso->curso }}
                     </td>
-                    <td class="text-center">{{ $curso->seccion }}</td>
                     <td>
                         <div class="text-bold">{{ encode($curso->nombre) }}</div>
                         <div class="text-muted curso-docente">{{ encode(isset($curso->docente) ? $curso->docente : '—') }}</div>
                     </td>
+                    <td class="text-center">{{ $curso->seccion }}</td>
                     <td class="text-center">{{ $curso->numerocreditos }}</td>
                     <td class="text-center text-bold">
                         {{ is_numeric($curso->promedio) ? number_format($curso->promedio, 2, '.', '') : $curso->promedio }}
@@ -93,28 +93,58 @@
         <p class="nota-ayuda">
             Esta boleta muestra las notas finales validadas en el acta, después de que el docente validó su preacta.
         </p>
-        @php
-            $graficoCursos = [];
-            foreach ($detalle['cursos'] as $indice => $curso) {
-                if (!is_numeric($curso->promedio)) {
-                    continue;
-                }
-                $graficoCursos[] = [
-                    'codigo' => $curso->curso,
-                    'nombre' => encode($curso->nombre),
-                    'promedio' => round((float) $curso->promedio, 2),
-                    'color' => color_curso_fuente($indice),
-                    'fondo' => color_curso($indice),
-                ];
-            }
-            $altoGrafico = max(280, count($graficoCursos) * 38 + 96);
-        @endphp
-        @if(count($graficoCursos) > 0)
+        @if(count($detalle['cursos']) > 0)
             <div class="grafico-boleta">
-                <div class="grafico-boleta-titulo">Promedio por curso</div>
-                <div class="grafico-boleta-ayuda">Escala 0–20. La línea marca la nota aprobatoria 11.</div>
-                <div class="chartjs-boleta-canvas" style="height: {{ $altoGrafico }}px;">
-                    <canvas id="graficoPromedios" width="700" height="{{ $altoGrafico }}" aria-label="Promedio por curso"></canvas>
+                <div class="grafico-titulo">Promedio por curso</div>
+                <div class="grafico-ayuda">Escala 0–20. Cada barra usa el color del curso. La línea marca la nota aprobatoria 11.</div>
+                <table class="grafico-tabla">
+                    @foreach($detalle['cursos'] as $indice => $curso)
+                        <tr>
+                            <td class="grafico-etiqueta" style="color: {{ color_curso_fuente($indice) }};">{{ $curso->curso }}</td>
+                            <td class="grafico-pista-celda">
+                                <div class="progress">
+                                    @if(is_numeric($curso->promedio))
+                                        <div class="progress-bar"
+                                             style="width: {{ min(100, max(0, $curso->promedio * 5)) }}%; background-color: {{ color_curso($indice) }}; border: 1px solid {{ color_curso($indice) }};"></div>
+                                    @endif
+                                    <div class="barra-umbral"></div>
+                                </div>
+                            </td>
+                            <td class="grafico-valor">
+                                {{ is_numeric($curso->promedio) ? number_format($curso->promedio, 2, '.', '') : '—' }}
+                            </td>
+                        </tr>
+                    @endforeach
+                </table>
+            </div>
+            @php
+                $cursosAprobados = 0;
+                $cursosDesaprobados = 0;
+                foreach ($detalle['cursos'] as $curso) {
+                    if (is_numeric($curso->promedio) && $curso->promedio >= 11) {
+                        $cursosAprobados++;
+                    } else {
+                        $cursosDesaprobados++;
+                    }
+                }
+                $cursosResultado = $cursosAprobados + $cursosDesaprobados;
+                $pctAprobados = $cursosResultado > 0 ? round($cursosAprobados * 100 / $cursosResultado, 2) : 0;
+                $pctDesaprobados = $cursosResultado > 0 ? round(100 - $pctAprobados, 2) : 0;
+            @endphp
+            <div class="grafico-boleta grafico-resultado">
+                <div class="grafico-titulo">Aprobados y desaprobados</div>
+                <div class="grafico-ayuda">Número de cursos con promedio ≥ 11 y con promedio &lt; 11.</div>
+                <div class="progress progress-stacked">
+                    @if($cursosAprobados > 0)
+                        <div class="progress-bar progress-bar-success" style="width: {{ $pctAprobados }}%;">{{ $cursosAprobados }}</div>
+                    @endif
+                    @if($cursosDesaprobados > 0)
+                        <div class="progress-bar progress-bar-danger" style="width: {{ $pctDesaprobados }}%;">{{ $cursosDesaprobados }}</div>
+                    @endif
+                </div>
+                <div class="grafico-leyenda">
+                    <span class="leyenda-item"><span class="leyenda-muestra progress-bar progress-bar-success"></span> {{ $cursosAprobados }} aprobados</span>
+                    <span class="leyenda-item"><span class="leyenda-muestra progress-bar progress-bar-danger"></span> {{ $cursosDesaprobados }} desaprobados</span>
                 </div>
             </div>
         @endif
@@ -129,22 +159,117 @@
             page-break-inside: avoid;
         }
 
-        .grafico-boleta-titulo {
-            font-size: 13px;
+        .grafico-titulo {
+            font-size: 11px;
             font-weight: bold;
-            color: #222;
-            margin-bottom: 2px;
+            margin-bottom: 1px;
         }
 
-        .grafico-boleta-ayuda {
-            font-size: 9px;
+        .grafico-ayuda,
+        .grafico-leyenda {
+            font-size: 8px;
             color: #555;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
-        .chartjs-boleta-canvas {
+        .leyenda-item {
+            margin-right: 12px;
+        }
+
+        .leyenda-muestra {
+            display: inline-block;
+            float: none;
+            width: 12px;
+            height: 8px;
+            margin-right: 3px;
+            vertical-align: middle;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .grafico-tabla {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .grafico-tabla td {
+            padding: 2px 0;
+            vertical-align: middle;
+            border: 0;
+        }
+
+        .grafico-etiqueta {
+            width: 78px;
+            font-size: 8px;
+            font-weight: bold;
+            text-align: center;
+            padding: 2px 4px !important;
+            background: transparent;
+        }
+
+        .grafico-valor {
+            width: 42px;
+            font-size: 8px;
+            text-align: right;
+            padding-left: 6px !important;
+        }
+
+        .grafico-pista-celda {
+            width: auto;
+        }
+
+        .grafico-boleta .progress {
             position: relative;
-            width: 700px;
+            height: 10px;
+            margin-bottom: 0;
+            background-color: #eef2f5;
+            border-radius: 2px;
+            box-shadow: none;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .grafico-boleta .progress-bar {
+            line-height: 10px;
+            box-shadow: none;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .grafico-boleta .progress-bar-success {
+            background-color: #57a663;
+        }
+
+        .grafico-boleta .progress-bar-danger {
+            background-color: #dc7272;
+        }
+
+        .grafico-resultado {
+            margin-top: 12px;
+        }
+
+        .grafico-boleta .progress-stacked {
+            height: 18px;
+            margin-bottom: 4px;
+        }
+
+        .grafico-boleta .progress-stacked .progress-bar {
+            float: left;
+            line-height: 18px;
+            font-size: 9px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .barra-umbral {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 55%;
+            width: 1px;
+            background: #1f4e79;
+            z-index: 2;
         }
 
         @media print {
@@ -222,160 +347,4 @@
             vertical-align: middle !important;
         }
     </style>
-@endsection
-
-@section('js')
-    <script>
-        if (!Function.prototype.bind) {
-            Function.prototype.bind = function (thisp) {
-                var fn = this;
-                return function () {
-                    return fn.apply(thisp, arguments);
-                };
-            };
-        }
-        window.requestAnimationFrame = window.requestAnimationFrame || function (cb) {
-            return setTimeout(cb, 16);
-        };
-        window.cancelAnimationFrame = window.cancelAnimationFrame || function (id) {
-            clearTimeout(id);
-        };
-        (function () {
-            var proto = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
-            if (!proto) {
-                return;
-            }
-            var original = proto.setLineDash;
-            proto.setLineDash = function (dash) {
-                if (!original) {
-                    return;
-                }
-                if (!dash || !dash.length) {
-                    dash = [1, 0];
-                }
-                return original.call(this, dash);
-            };
-        })();
-    </script>
-    @if(count($graficoCursos) > 0)
-    <script>
-        @php
-            include(public_path() . '/js/plugins/chart2.9.4.js');
-        @endphp
-    </script>
-    <script>
-        (function () {
-            var canvas = document.getElementById('graficoPromedios');
-            if (!canvas || typeof Chart === 'undefined') {
-                return;
-            }
-
-            var cursos = {!! json_encode($graficoCursos, JSON_UNESCAPED_UNICODE) !!};
-            var etiquetas = [];
-            var promedios = [];
-            var fondos = [];
-            var bordes = [];
-            var i;
-
-            for (i = 0; i < cursos.length; i++) {
-                etiquetas.push(cursos[i].codigo);
-                promedios.push(cursos[i].promedio);
-                fondos.push(cursos[i].fondo);
-                bordes.push(cursos[i].color);
-            }
-
-            Chart.pluginService.register({
-                afterDraw: function (chart) {
-                    if (!chart.chartArea || chart.canvas.id !== 'graficoPromedios') {
-                        return;
-                    }
-
-                    var ctx = chart.chart.ctx;
-                    var xScale = chart.scales['x-axis-0'];
-                    var meta = chart.getDatasetMeta(0);
-                    var xUmbral = xScale.getPixelForValue(11);
-                    var j;
-                    var barra;
-                    var valor;
-                    var xValor;
-
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.moveTo(xUmbral, chart.chartArea.top);
-                    ctx.lineTo(xUmbral, chart.chartArea.bottom);
-                    ctx.lineWidth = 1;
-                    ctx.strokeStyle = '#c53030';
-                    ctx.stroke();
-                    ctx.fillStyle = '#c53030';
-                    ctx.font = '9px DejaVu Sans, sans-serif';
-                    ctx.fillText('11', xUmbral + 3, chart.chartArea.top + 10);
-
-                    ctx.font = '10px DejaVu Sans, sans-serif';
-                    ctx.textBaseline = 'middle';
-                    for (j = 0; j < meta.data.length; j++) {
-                        barra = meta.data[j];
-                        valor = chart.data.datasets[0].data[j];
-                        if (valor >= 17) {
-                            ctx.fillStyle = '#222';
-                            ctx.textAlign = 'right';
-                            ctx.fillText(valor.toFixed(2), barra._model.x - 6, barra._model.y);
-                        } else {
-                            ctx.fillStyle = '#333';
-                            ctx.textAlign = 'left';
-                            ctx.fillText(valor.toFixed(2), barra._model.x + 6, barra._model.y);
-                        }
-                    }
-                    ctx.textAlign = 'left';
-                    ctx.restore();
-                }
-            });
-
-            new Chart(canvas, {
-                type: 'horizontalBar',
-                data: {
-                    labels: etiquetas,
-                    datasets: [{
-                        label: 'Promedio',
-                        data: promedios,
-                        backgroundColor: fondos,
-                        borderColor: bordes,
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    layout: {
-                        padding: { right: 8 }
-                    },
-                    legend: { display: false },
-                    tooltips: {
-                        callbacks: {
-                            title: function (items) {
-                                var indice = items[0].index;
-                                return cursos[indice].codigo + ' · ' + cursos[indice].nombre;
-                            }
-                        }
-                    },
-                    scales: {
-                        xAxes: [{
-                            ticks: {
-                                beginAtZero: true,
-                                min: 0,
-                                max: 20,
-                                stepSize: 2,
-                                fontColor: '#555'
-                            },
-                            gridLines: { color: 'rgba(108, 117, 125, .15)' }
-                        }],
-                        yAxes: [{
-                            ticks: { fontColor: '#333' },
-                            gridLines: { display: false }
-                        }]
-                    }
-                }
-            });
-        })();
-    </script>
-    @endif
 @endsection

@@ -177,6 +177,12 @@ Ejemplos en el proyecto:
 
 ---
 
+## Gráficos
+
+Para barras de notas, preferir HTML/CSS. Si hace falta una librería JS, seguir [GRAFICOS_PDF.md](GRAFICOS_PDF.md): wkhtmltopdf 0.12.4 no ejecuta Chart.js 4 y Chart.js 2 necesita polyfills y un contenedor con tamaño fijo.
+
+---
+
 ## Vista PDF: buenas prácticas
 
 ### Tablas
