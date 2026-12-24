@@ -40,106 +40,352 @@
                 </h4>
             </div>
         </div>
+
+        <table class="table table-bordered table-condensed resumen-cursos">
+            <thead>
+            <tr>
+                <th>Curso</th>
+                <th class="text-center" width="8%">Créd.</th>
+                <th class="text-center" width="12%">Avance</th>
+                <th class="text-center" width="12%">Cierre</th>
+                <th class="text-center" width="14%">Pendientes</th>
+                <th width="18%">Estado</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach($cursos as $curso)
+                @php
+                    $visible = $curso->Encuesta || $semestre->Semestre != config('settings.semestre') || guard()=='admin';
+                    $nombreCurso = $curso->datoscurso ? $curso->datoscurso->Nombre : $curso->Curso;
+                    $avance = $curso->avance;
+                @endphp
+                <tr>
+                    <td>{{$curso->Curso}} — {{$nombreCurso}}</td>
+                    <td class="text-center">{{$curso->datoscurso ? $curso->datoscurso->NumeroCreditos : '—'}}</td>
+                    @if(!$curso->formulas || $curso->formulas->isEmpty())
+                        <td class="text-center">—</td>
+                        <td class="text-center">—</td>
+                        <td class="text-center">—</td>
+                        <td>Sin fórmula</td>
+                    @elseif(!$visible)
+                        <td class="text-center">—</td>
+                        <td class="text-center">—</td>
+                        <td class="text-center">—</td>
+                        <td>Encuesta pendiente</td>
+                    @else
+                        <td class="text-center text-bold">
+                            {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 2, '.', '') : '—'}}
+                        </td>
+                        <td class="text-center">
+                            {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 2, '.', '') : '—'}}
+                        </td>
+                        <td class="text-center">{{$avance['pendientes']}} de {{$avance['total_hojas']}}</td>
+                        <td>
+                            @if($avance['completo'] && $avance['promedio_final'] !== null)
+                                {{$avance['aprobado'] ? 'Aprobado' : 'Desaprobado'}}
+                                ({{$avance['promedio_final']}})
+                            @elseif($avance['pendientes'] > 0)
+                                En curso
+                            @else
+                                Completo
+                            @endif
+                        </td>
+                    @endif
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+        <p class="nota-ayuda">
+            El promedio de avance usa solo las evaluaciones ya ingresadas.
+            El promedio de cierre trata las pendientes como 0, igual que el acta.
+            Una nota pendiente no es un cero.
+        </p>
+        <div class="tablero-avance">
+            <table class="tablero-kpis">
+                <tr>
+                    <td class="kpi-avance">
+                        <div class="kpi-valor">
+                            {{$tablero['promedio_avance'] !== null ? number_format($tablero['promedio_avance'], 2, '.', '') : '—'}}
+                        </div>
+                        <div class="kpi-etiqueta">Promedio ponderado de avance</div>
+                    </td>
+                    <td class="kpi-cierre">
+                        <div class="kpi-valor">
+                            {{$tablero['promedio_cierre'] !== null ? number_format($tablero['promedio_cierre'], 2, '.', '') : '—'}}
+                        </div>
+                        <div class="kpi-etiqueta">Promedio ponderado de cierre</div>
+                    </td>
+                    <td class="kpi-progreso">
+                        <div class="kpi-valor">
+                            {{$tablero['pct_evaluaciones'] !== null ? number_format($tablero['pct_evaluaciones'], 1, '.', '') . '%' : '—'}}
+                        </div>
+                        <div class="kpi-etiqueta">
+                            Evaluaciones ingresadas
+                            ({{$tablero['evaluaciones_ingresadas']}} de {{$tablero['evaluaciones_total']}})
+                        </div>
+                    </td>
+                    <td class="kpi-aprobados">
+                        <div class="kpi-valor">
+                            {{$tablero['cursos_aprobatorios']}} / {{$tablero['cursos_con_avance']}}
+                        </div>
+                        <div class="kpi-etiqueta">Cursos con avance ≥ 11</div>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="grafico-bloque">
+                <div class="grafico-titulo">Avance por curso</div>
+                <div class="grafico-ayuda">Escala 0–20. La línea marca la nota aprobatoria 11.</div>
+                <table class="grafico-tabla">
+                    @foreach($tablero['filas'] as $fila)
+                        <tr>
+                            <td class="grafico-etiqueta">{{$fila['etiqueta']}}</td>
+                            <td class="grafico-pista-celda">
+                                <div class="barra-pista">
+                                    @if($fila['visible'] && $fila['avance'] !== null)
+                                        <div class="barra-avance {{$fila['avance'] >= 11 ? 'barra-ok' : 'barra-baja'}}"
+                                             style="width: {{min(100, max(0, $fila['avance'] * 5))}}%;"></div>
+                                    @endif
+                                    <div class="barra-umbral"></div>
+                                </div>
+                            </td>
+                            <td class="grafico-valor">
+                                @if($fila['visible'] && $fila['avance'] !== null)
+                                    {{number_format($fila['avance'], 2, '.', '')}}
+                                @else
+                                    —
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </table>
+            </div>
+
+            <div class="grafico-bloque">
+                <div class="grafico-titulo">Avance y cierre por curso</div>
+                <div class="grafico-ayuda">La barra ámbar es el cierre si las pendientes se registran como 0.</div>
+                <div class="grafico-leyenda">
+                    <span class="leyenda-item"><span class="leyenda-muestra leyenda-avance"></span> Avance ≥ 11</span>
+                    <span class="leyenda-item"><span class="leyenda-muestra leyenda-baja"></span> Avance &lt; 11</span>
+                    <span class="leyenda-item"><span class="leyenda-muestra leyenda-cierre"></span> Cierre</span>
+                </div>
+                <table class="grafico-tabla">
+                    @foreach($tablero['filas'] as $fila)
+                        <tr>
+                            <td class="grafico-etiqueta">{{$fila['etiqueta']}}</td>
+                            <td class="grafico-pista-celda">
+                                <div class="barra-pista barra-pista-doble">
+                                    @if($fila['visible'] && $fila['avance'] !== null)
+                                        <div class="barra-avance {{$fila['avance'] >= 11 ? 'barra-ok' : 'barra-baja'}}"
+                                             style="width: {{min(100, max(0, $fila['avance'] * 5))}}%;"></div>
+                                    @endif
+                                    <div class="barra-umbral"></div>
+                                </div>
+                                <div class="barra-pista barra-pista-doble">
+                                    @if($fila['visible'] && $fila['cierre'] !== null)
+                                        <div class="barra-cierre"
+                                             style="width: {{min(100, max(0, $fila['cierre'] * 5))}}%;"></div>
+                                    @endif
+                                    <div class="barra-umbral"></div>
+                                </div>
+                            </td>
+                            <td class="grafico-valor grafico-valor-doble">
+                                @if($fila['visible'])
+                                    {{$fila['avance'] !== null ? number_format($fila['avance'], 2, '.', '') : '—'}}
+                                    <br>
+                                    {{$fila['cierre'] !== null ? number_format($fila['cierre'], 2, '.', '') : '—'}}
+                                @else
+                                    —
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </table>
+            </div>
+
+            <div class="grafico-bloque">
+                <div class="grafico-titulo">Evaluaciones ingresadas por curso</div>
+                <div class="grafico-ayuda">Porcentaje de hojas de la fórmula que ya tienen nota.</div>
+                <table class="grafico-tabla">
+                    @foreach($tablero['filas'] as $fila)
+                        <tr>
+                            <td class="grafico-etiqueta">{{$fila['etiqueta']}}</td>
+                            <td class="grafico-pista-celda">
+                                <div class="barra-pista">
+                                    @if($fila['visible'] && $fila['pct_ingresadas'] !== null)
+                                        <div class="barra-progreso"
+                                             style="width: {{min(100, max(0, $fila['pct_ingresadas']))}}%;"></div>
+                                    @endif
+                                </div>
+                            </td>
+                            <td class="grafico-valor">
+                                @if($fila['visible'] && $fila['pct_ingresadas'] !== null)
+                                    {{number_format($fila['pct_ingresadas'], 1, '.', '')}}%
+                                @else
+                                    —
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </table>
+            </div>
+        </div>
+
         @foreach($cursos as $curso)
-            <div style="page-break-inside: avoid" class="">
-                <div class="row">
-                    <div class="col-xs-8">
-                        <h4>{{$curso->curso->Nombre}}
-                        </h4>
+            @php
+                $visible = $curso->Encuesta || $semestre->Semestre != config('settings.semestre') || guard()=='admin';
+                $nombreCurso = $curso->datoscurso ? $curso->datoscurso->Nombre : $curso->Curso;
+                $avance = $curso->avance;
+            @endphp
+            <div class="bloque-curso">
+                <div class="curso-cabecera">
+                    <h4>{{$curso->Curso}} — {{$nombreCurso}}</h4>
+                    <div class="curso-meta-row">
+                        <div class="curso-meta">
+                            @if($curso->datoscurso)
+                                {{$curso->datoscurso->NumeroCreditos}} créditos
+                            @endif
+                            @if($curso->Seccion)
+                                · Sección {{$curso->Seccion}}
+                            @endif
+                            @if($curso->Grupo)
+                                · Grupo {{$curso->Grupo}}
+                            @endif
+                            @if(!empty($curso->Nombredocente))
+                                · {{$curso->Nombredocente}}
+                            @endif
+                        </div>
+                        @if($avance && !empty($avance['formula_texto']))
+                            <div class="curso-formula">Fórmula: {{$avance['formula_texto']}}</div>
+                        @endif
                     </div>
                 </div>
-               
-               
 
-                @if($curso->formulas)
-                    @if($curso->Encuesta || $semestre->Semestre != config('settings.semestre') || guard()=='admin')
-                        <div class="row pad-all">
-                            <table class="table table-bordered table-condensed" style="font-size: 9px; width: 100%">
-                                <tr>
-                                    <th width="5%">N°</th>
-                                    <th width="10%">Criterio</th>
-                                    <th width="45%">Descripción</th>
-                                    <th width="20%">Peso</th>
-                                    <th width="20%">Nota</th>
-                                </tr>
-                                <tbody>
-                                @foreach($curso->formulas as $key=>$variable)
-                                    <tr>
-                                        <td class="text-bold">{{$key+1}}</td>
-                                        <td class="text-bold">{{$variable->variable}}</td>
-                                        <td class="text-bold">{{$variable->descripcion}}</td>
-                                        <td class="text-bold text-right">{{$variable->peso}}</td>
-                                        @if($variable->peso!=0)
-                                            <td class="text-bold text-right">
-                                                {{round($variable->valor_total/$variable->peso,2)>20?'--':round($variable->valor_total/$variable->peso,2)}}
-                                            </td>
+                @if(!$curso->formulas || $curso->formulas->isEmpty())
+                    <div class="alert alert-warning">
+                        Este curso todavía no tiene fórmula de evaluación registrada.
+                    </div>
+                @elseif(!$visible)
+                    <div class="alert alert-info">
+                        Srs. Estudiantes: Se les recuerda y exhorta a cumplir puntualmente las normas de índole
+                        académico, por lo que se les pide completar la encuesta al
+                        desempeño docente dentro de las fechas establecidas.
+                    </div>
+                @else
+                    <table class="table table-bordered table-condensed tabla-notas">
+                        <thead>
+                        <tr>
+                            <th width="12%">Criterio</th>
+                            <th>Descripción</th>
+                            <th width="10%" class="text-right">Peso</th>
+                            <th width="12%" class="text-right">Nota</th>
+                            <th width="14%">Estado</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($avance['criterios'] as $criterio)
+                            <tr class="fila-criterio">
+                                <td>{{$criterio['variable']}}</td>
+                                <td>
+                                    {{$criterio['descripcion']}}
+                                    @if(!empty($criterio['formula_texto']))
+                                        <div class="subformula">{{$criterio['formula_texto']}}</div>
+                                    @endif
+                                </td>
+                                <td class="text-right">{{$criterio['peso']}}</td>
+                                <td class="text-right">
+                                    {{$criterio['nota_avance'] !== null ? number_format($criterio['nota_avance'], 2, '.', '') : '—'}}
+                                </td>
+                                <td>
+                                    @if($criterio['estado'] == 'completo' || $criterio['estado'] == 'ingresada')
+                                        Ingresada
+                                    @elseif($criterio['estado'] == 'parcial')
+                                        Parcial
+                                    @elseif($criterio['estado'] == 'cero')
+                                        Cero
+                                    @elseif($criterio['estado'] == 'sustituida')
+                                        Sustituida
+                                    @else
+                                        Pendiente
+                                    @endif
+                                </td>
+                            </tr>
+                            @foreach($criterio['detalles'] as $detalle)
+                                <tr class="fila-detalle">
+                                    <td>{{$detalle['variable']}}</td>
+                                    <td>{{$detalle['descripcion']}}</td>
+                                    <td class="text-right">{{$detalle['peso']}}</td>
+                                    <td class="text-right">
+                                        {{$detalle['nota'] !== null ? number_format($detalle['nota'], 2, '.', '') : '—'}}
+                                    </td>
+                                    <td>
+                                        @if($detalle['estado'] == 'sustituida')
+                                            Sustituida
+                                        @elseif($detalle['estado'] == 'cero')
+                                            Cero
+                                        @elseif($detalle['estado'] == 'ingresada')
+                                            Ingresada
                                         @else
-                                            <td>
-                                                El peso es 0
-                                            </td>
+                                            Pendiente
                                         @endif
-                                    </tr>
-                                    @foreach($variable->detalles as $key2=>$detalle)
-                                        <tr>
-                                            <td class="pad-lft">{{$key+1}}-{{$key2+1}}</td>
-                                            <td class="pad-lft">{{$detalle->variable}}</td>
-                                            <td class="pad-lft">{{$detalle->descripcion}}</td>
-                                            <td class="pad-rgt text-right">{{$detalle->peso}}</td>
-                                            @if($detalle->peso!=0)
-                                                <td class="pad-rgt text-right">{{round($detalle->valor_total/$detalle->peso,2)>20?'--':round($detalle->valor_total/$detalle->peso,2)}}</td>
-                                            @else
-                                                <td>El peso es 0</td>
-                                            @endif
-                                        </tr>
-                                    @endforeach
-                                @endforeach
-                                </tbody>
-                                <tfoot>
-                                <tr>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                    <td class="text-bold">Promedio</td>
-                                    <td class="text-bold text-right">
-                                        {{--round($curso->valor_total,2)>20?'--':round($curso->valor_total,2)--}}
                                     </td>
                                 </tr>
-                                @if($curso->sustitutorio)
-                                    <tr>
-                                        <td class=""></td>
-                                        <td class=""></td>
-                                        <td class=""></td>
-                                        <td class="text-bold ">Sustitutorio</td>
-                                        <td class="text-bold  text-right">
-                                            {{$curso->sustitutorio->sustitutorio<=20?$curso->sustitutorio->sustitutorio:'--'}}
-                                            ({{$curso->sustitutorio->sustitutorio<=20?$curso->sustitutorio->variable:'--'}}
-                                            )
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class=""></td>
-                                        <td class=""></td>
-                                        <td class=""></td>
-                                        <td class="text-bold">Aplazado</td>
-                                        <td class="text-bold text-right">
-                                            @if(substr($semestre->Semestre, 4, 2) == '-0')
-                                                --
-                                            @else
-                                            {{$curso->sustitutorio->aplazado<=20?$curso->sustitutorio->aplazado:'--'}}
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endif
-                                </tfoot>
-                            </table>
-                        </div>
-                    @else
-                        <div class="alert alert-info">
-                            Srs. Estudiantes: Se les recuerda y exorta a cumplir puntualmente las normas de índole
-                            académico, por lo que se les pide completar la encuesta al
-                            desempeño docente dentro de las fechas establecidas.
-                        </div>
-                    @endif
+                            @endforeach
+                        @endforeach
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="3" class="text-right text-bold">Promedio de avance</td>
+                            <td class="text-right text-bold">
+                                {{$avance['promedio_avance'] !== null ? number_format($avance['promedio_avance'], 2, '.', '') : '—'}}
+                            </td>
+                            <td>Solo ingresadas</td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" class="text-right text-bold">Promedio de cierre</td>
+                            <td class="text-right text-bold">
+                                {{$avance['promedio_cierre'] !== null ? number_format($avance['promedio_cierre'], 2, '.', '') : '—'}}
+                            </td>
+                            <td>Pendientes = 0</td>
+                        </tr>
+                        @if($curso->sustitutorio)
+                            <tr>
+                                <td colspan="3" class="text-right text-bold">Sustitutorio</td>
+                                <td class="text-right text-bold">
+                                    {{$avance['sustitutorio_nota'] !== null ? number_format($avance['sustitutorio_nota'], 2, '.', '') : '—'}}
+                                </td>
+                                <td>
+                                    {{$avance['sustitutorio_variable'] ? $avance['sustitutorio_variable'] : '—'}}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-right text-bold">Promedio sustituido</td>
+                                <td class="text-right text-bold">
+                                    {{$avance['promedio_sustituido'] !== null ? number_format($avance['promedio_sustituido'], 2, '.', '') : '—'}}
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-right text-bold">Aplazado</td>
+                                <td class="text-right text-bold">
+                                    @if(substr($semestre->Semestre, 4, 2) == '-0')
+                                        —
+                                    @else
+                                        {{$avance['aplazado_nota'] !== null ? number_format($avance['aplazado_nota'], 2, '.', '') : '—'}}
+                                    @endif
+                                </td>
+                                <td></td>
+                            </tr>
+                        @endif
+                        @if($avance['promedio_final'] !== null)
+                            <tr>
+                                <td colspan="3" class="text-right text-bold">Promedio final</td>
+                                <td class="text-right text-bold">{{$avance['promedio_final']}}</td>
+                                <td>{{$avance['aprobado'] ? 'Aprobado' : 'Desaprobado'}}</td>
+                            </tr>
+                        @endif
+                        </tfoot>
+                    </table>
                 @endif
             </div>
         @endforeach
@@ -171,14 +417,6 @@
             }
         }
 
-        .pad-lft {
-            padding-left: 10px !important;
-        }
-
-        .pad-rgt {
-            padding-right: 10px !important;
-        }
-
         .header-membrete,
         .row-valign-middle {
             display: table;
@@ -202,6 +440,223 @@
             display: table-cell;
             float: none;
             vertical-align: middle;
+        }
+
+        .resumen-cursos,
+        .tabla-notas {
+            font-size: 10px;
+            width: 100%;
+        }
+
+        .nota-ayuda {
+            font-size: 9px;
+            color: #555;
+            margin-bottom: 16px;
+        }
+
+        .tablero-avance {
+            margin-bottom: 18px;
+            page-break-inside: avoid;
+        }
+
+        .tablero-kpis {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+
+        .tablero-kpis td {
+            width: 25%;
+            border: 1px solid #d0d7de;
+            text-align: center;
+            padding: 8px 6px;
+            vertical-align: middle;
+        }
+
+        .kpi-avance {
+            background: #e8f2fb;
+            border-color: #8fb8dc !important;
+        }
+
+        .kpi-cierre {
+            background: #fff4e5;
+            border-color: #f0c48a !important;
+        }
+
+        .kpi-progreso {
+            background: #eaf6f4;
+            border-color: #8ec9c0 !important;
+        }
+
+        .kpi-aprobados {
+            background: #eaf6ea;
+            border-color: #93c793 !important;
+        }
+
+        .kpi-avance .kpi-valor { color: #1f6aa5; }
+        .kpi-cierre .kpi-valor { color: #c56a00; }
+        .kpi-progreso .kpi-valor { color: #0f766e; }
+        .kpi-aprobados .kpi-valor { color: #2e7d32; }
+
+        .kpi-valor {
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .kpi-etiqueta {
+            font-size: 8px;
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .grafico-bloque {
+            margin-bottom: 12px;
+        }
+
+        .grafico-titulo {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 1px;
+        }
+
+        .grafico-ayuda,
+        .grafico-leyenda {
+            font-size: 8px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+
+        .leyenda-item {
+            margin-right: 12px;
+        }
+
+        .leyenda-muestra {
+            display: inline-block;
+            width: 10px;
+            height: 8px;
+            margin-right: 3px;
+            vertical-align: middle;
+        }
+
+        .leyenda-avance,
+        .barra-ok {
+            background: #57a663;
+        }
+
+        .leyenda-baja,
+        .barra-baja {
+            background: #dc7272;
+        }
+
+        .leyenda-cierre,
+        .barra-cierre {
+            background: #e29956;
+        }
+
+        .barra-progreso {
+            background: #5e98cb;
+        }
+
+        .grafico-tabla {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .grafico-tabla td {
+            padding: 2px 0;
+            vertical-align: middle;
+            border: 0;
+        }
+
+        .grafico-etiqueta {
+            width: 78px;
+            font-size: 8px;
+            padding-right: 6px !important;
+        }
+
+        .grafico-valor {
+            width: 42px;
+            font-size: 8px;
+            text-align: right;
+            padding-left: 6px !important;
+        }
+
+        .grafico-valor-doble {
+            line-height: 1.15;
+        }
+
+        .grafico-pista-celda {
+            width: auto;
+        }
+
+        .barra-pista {
+            position: relative;
+            height: 10px;
+            background: #eef2f5;
+            width: 100%;
+        }
+
+        .barra-pista-doble {
+            height: 7px;
+            margin-bottom: 2px;
+        }
+
+        .barra-avance,
+        .barra-cierre,
+        .barra-progreso {
+            height: 100%;
+        }
+
+        .barra-umbral {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 55%;
+            width: 1px;
+            background: #1f4e79;
+        }
+
+        .bloque-curso {
+            margin-bottom: 18px;
+            page-break-inside: avoid !important;
+        }
+
+        .curso-cabecera h4 {
+            margin-bottom: 2px;
+        }
+
+        .curso-meta,
+        .curso-formula,
+        .subformula {
+            font-size: 9px;
+            color: #555;
+        }
+
+        .curso-meta-row {
+            display: table;
+            width: 100%;
+            margin-bottom: 6px;
+        }
+
+        .curso-meta-row .curso-meta,
+        .curso-meta-row .curso-formula {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        .curso-meta-row .curso-formula {
+            text-align: right;
+        }
+
+        .fila-criterio td {
+            font-weight: bold;
+            background: #f3f3f3;
+        }
+
+        .fila-detalle td:first-child,
+        .fila-detalle td:nth-child(2) {
+            padding-left: 16px;
         }
     </style>
 @endsection

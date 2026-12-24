@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Web\Alumno;
 use App\Alumno;
 use App\Aplazado;
 use App\Curricula;
+use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
 use App\Formula;
+use App\Services\Alumno\AvanceNotasCalculator;
 use App\HorarioAlt;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -299,15 +301,26 @@ class ReportesController extends Controller
         $this->authorizeForUser(user(), 'ver_reportes_academicos', $alumno);
 
         $cursos_matriculados = Rendimiento::cursosProgramados($alumno, $semestre)
-            ->select('Rendimiento.Alumno', 'CursoProgramado.CursoProgramado', 'CursoProgramado.TrabajadorTeoria', 'Rendimiento.Escuela', 'Rendimiento.Curricula', 'Rendimiento.Curso', 'Rendimiento.Encuesta')
+            ->select(
+                'Rendimiento.Alumno',
+                'CursoProgramado.CursoProgramado',
+                'CursoProgramado.TrabajadorTeoria',
+                'CursoProgramado.Nombredocente',
+                'Rendimiento.Escuela',
+                'Rendimiento.Curricula',
+                'Rendimiento.Curso',
+                'Rendimiento.Seccion',
+                'Rendimiento.Grupo',
+                'Rendimiento.Encuesta'
+            )
             ->distinct()->get();
 
-        $cursos = $this->obtenFormulas($cursos_matriculados);
-        $cursos->load('curso');
+        $cursos = $this->obtenFormulas($cursos_matriculados, $semestre);
+        $tablero = $this->armarTableroAvance($cursos, $semestre);
 
-        return PDF::loadView('app.alumno.reportes.avance_notas.show', compact('semestre', 'alumno', 'cursos'))
+        return PDF::loadView('app.alumno.reportes.avance_notas.show', compact('semestre', 'alumno', 'cursos', 'tablero'))
             ->setPaper('a4')
-            ->stream('Boleta de notas - ' . $alumno->getId() . '.pdf');
+            ->stream('Avance de notas - ' . $alumno->getId() . '.pdf');
     }
 
     public function consolidado_notas(Alumno $alumno, Semestre $semestre, Request $request)
@@ -527,36 +540,191 @@ class ReportesController extends Controller
         return array('facultad' => $facultad, 'dni' => $dni, 'table' => $table);
     }
 
-    private function obtenFormulas($cursos_matriculados)
+    /**
+     * Totales y filas para el tablero gráfico del avance de notas.
+     *
+     * @param \Illuminate\Support\Collection $cursos
+     * @param \App\Semestre $semestre
+     * @return array
+     */
+    private function armarTableroAvance($cursos, $semestre)
     {
+        $filas = [];
+        $creditosAvance = 0;
+        $sumaAvance = 0;
+        $creditosCierre = 0;
+        $sumaCierre = 0;
+        $evaluacionesIngresadas = 0;
+        $evaluacionesTotal = 0;
+        $cursosConAvance = 0;
+        $cursosAprobatorios = 0;
+        $cursosEnCurso = 0;
+        $cursosCompletos = 0;
+
+        foreach ($cursos as $curso) {
+            $visible = $curso->Encuesta || $semestre->Semestre != config('settings.semestre') || guard() == 'admin';
+            $avance = $curso->avance;
+            $creditos = $curso->datoscurso ? (int) $curso->datoscurso->NumeroCreditos : 0;
+            $nombre = $curso->datoscurso ? $curso->datoscurso->Nombre : $curso->Curso;
+            $fila = [
+                'codigo' => $curso->Curso,
+                'nombre' => $nombre,
+                'etiqueta' => trim($curso->Curso),
+                'creditos' => $creditos,
+                'avance' => null,
+                'cierre' => null,
+                'pct_ingresadas' => null,
+                'ingresadas' => 0,
+                'total_hojas' => 0,
+                'visible' => false,
+                'estado' => 'Sin fórmula',
+            ];
+
+            if (!$curso->formulas || $curso->formulas->isEmpty() || !$avance) {
+                $filas[] = $fila;
+                continue;
+            }
+
+            if (!$visible) {
+                $fila['estado'] = 'Encuesta pendiente';
+                $filas[] = $fila;
+                continue;
+            }
+
+            $ingresadas = max(0, (int) $avance['total_hojas'] - (int) $avance['pendientes']);
+            $totalHojas = (int) $avance['total_hojas'];
+            $fila['visible'] = true;
+            $fila['avance'] = $avance['promedio_avance'];
+            $fila['cierre'] = $avance['promedio_cierre'];
+            $fila['ingresadas'] = $ingresadas;
+            $fila['total_hojas'] = $totalHojas;
+            $fila['pct_ingresadas'] = $totalHojas > 0 ? round($ingresadas * 100 / $totalHojas, 1) : 0;
+            $fila['estado'] = $avance['pendientes'] > 0 ? 'En curso' : 'Completo';
+
+            $evaluacionesIngresadas += $ingresadas;
+            $evaluacionesTotal += $totalHojas;
+
+            if ($avance['promedio_avance'] !== null && $creditos > 0) {
+                $sumaAvance += $avance['promedio_avance'] * $creditos;
+                $creditosAvance += $creditos;
+                $cursosConAvance++;
+                if ($avance['promedio_avance'] >= 11) {
+                    $cursosAprobatorios++;
+                }
+            }
+            if ($avance['promedio_cierre'] !== null && $creditos > 0) {
+                $sumaCierre += $avance['promedio_cierre'] * $creditos;
+                $creditosCierre += $creditos;
+            }
+            if ($avance['pendientes'] > 0) {
+                $cursosEnCurso++;
+            } else {
+                $cursosCompletos++;
+            }
+
+            $filas[] = $fila;
+        }
+
+        return [
+            'filas' => $filas,
+            'promedio_avance' => $creditosAvance > 0 ? round($sumaAvance / $creditosAvance, 2) : null,
+            'promedio_cierre' => $creditosCierre > 0 ? round($sumaCierre / $creditosCierre, 2) : null,
+            'evaluaciones_ingresadas' => $evaluacionesIngresadas,
+            'evaluaciones_total' => $evaluacionesTotal,
+            'pct_evaluaciones' => $evaluacionesTotal > 0 ? round($evaluacionesIngresadas * 100 / $evaluacionesTotal, 1) : null,
+            'cursos_con_avance' => $cursosConAvance,
+            'cursos_aprobatorios' => $cursosAprobatorios,
+            'cursos_en_curso' => $cursosEnCurso,
+            'cursos_completos' => $cursosCompletos,
+        ];
+    }
+
+    private function obtenFormulas($cursos_matriculados, $semestre)
+    {
+        $calculator = new AvanceNotasCalculator();
+        $permiteAplazado = substr($semestre->Semestre, 4, 2) != '-0';
+
         foreach ($cursos_matriculados as $curso) {
-            $curso->formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)
-                ->with(['detalles.notaAlumno' => function ($query) use ($curso) {
+            $curso->datoscurso = Curso::where('Curso', $curso->Curso)
+                ->where('Escuela', $curso->Escuela)
+                ->where('Curricula', $curso->Curricula)
+                ->first();
+
+            $curso->formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)
+                ->where('variable_id', 0)
+                ->orderBy('id')
+                ->with(['detalles' => function ($query) {
+                    $query->orderBy('id');
+                }, 'detalles.notaAlumno' => function ($query) use ($curso) {
                     return $query->where('alumno', $curso->Alumno);
                 }, 'notaAlumno' => function ($query) use ($curso) {
                     return $query->where('alumno', $curso->Alumno);
                 }])->get();
+
+            $curso->sustitutorio = Aplazado::where('alumno', $curso->Alumno)
+                ->where('curso_programado_id', $curso->CursoProgramado)
+                ->first();
+
+            $curso->avance = null;
             if (!$curso->formulas->isEmpty()) {
-                foreach ($curso->formulas as $formula) {
-                    if (!$formula->detalles->isEmpty()) {
-                        foreach ($formula->detalles as $detalle) {
-                            $nota = $detalle->notaAlumno ? $detalle->notaAlumno->valor : 0;
-                            if ($nota > 20 || $nota < 0) {
-                                $nota = 0;
-                            }
-                            $detalle->valor_total = $nota * $detalle->peso;
-                        }
-                        $formula->valor_total = $formula->peso * $formula->detalles->sum('valor_total') / $formula->detalles->sum('peso');
-                    } else {
-                        $nota = $formula->notaAlumno ? $formula->notaAlumno->valor : 0;
-                        $formula->valor_total = $nota * $formula->peso;
-                    }
-                }
-                $curso->valor_total = $curso->formulas->sum('valor_total') / $curso->formulas->sum('peso');
+                $curso->avance = $calculator->calcular(
+                    $this->formulasParaCalculo($curso->formulas),
+                    $this->sustitutorioParaCalculo($curso->sustitutorio),
+                    $permiteAplazado
+                );
             }
-            $curso->sustitutorio = Aplazado::where('alumno', $curso->Alumno)->where('curso_programado_id', $curso->CursoProgramado)->first();
         }
         return $cursos_matriculados;
+    }
+
+    /**
+     * @param \Illuminate\Support\Collection $formulas
+     * @return array
+     */
+    private function formulasParaCalculo($formulas)
+    {
+        $criterios = [];
+        foreach ($formulas as $formula) {
+            $detalles = [];
+            foreach ($formula->detalles as $detalle) {
+                $detalles[] = [
+                    'id' => $detalle->id,
+                    'variable' => $detalle->variable,
+                    'descripcion' => $detalle->descripcion,
+                    'peso' => $detalle->peso,
+                    'nota' => $detalle->notaAlumno ? $detalle->notaAlumno->valor : null,
+                    'nota_id' => $detalle->notaAlumno ? $detalle->notaAlumno->id : null,
+                ];
+            }
+            $criterios[] = [
+                'id' => $formula->id,
+                'variable' => $formula->variable,
+                'descripcion' => $formula->descripcion,
+                'peso' => $formula->peso,
+                'nota' => $formula->notaAlumno ? $formula->notaAlumno->valor : null,
+                'nota_id' => $formula->notaAlumno ? $formula->notaAlumno->id : null,
+                'detalles' => $detalles,
+            ];
+        }
+        return $criterios;
+    }
+
+    /**
+     * @param \App\Aplazado|null $sustitutorio
+     * @return array|null
+     */
+    private function sustitutorioParaCalculo($sustitutorio)
+    {
+        if (!$sustitutorio) {
+            return null;
+        }
+        return [
+            'formula_id' => $sustitutorio->formula_id,
+            'nota_id' => $sustitutorio->nota_id,
+            'variable' => $sustitutorio->variable,
+            'sustitutorio' => $sustitutorio->sustitutorio,
+            'aplazado' => $sustitutorio->aplazado,
+        ];
     }
 
     private function armarDataCatedraCompartidaAlumno(Alumno $alumno, $semestre)
