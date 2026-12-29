@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Acta;
+use App\ActaValidacionAutorizacion;
 use App;
 use PDF;
 use App\Alumno;
@@ -196,7 +197,7 @@ class ActaController extends Controller
             }
          //   return abort(403, 'No puede acceder, periodo de validación de actas finalizado');
 
-            if (!config('settings.actas_validables')) {
+            if (!ActaValidacionAutorizacion::permiteValidacionDocente($curso_programado->CursoProgramado, $curso_programado->Semestre)) {
                 return abort(403, 'No puede acceder, periodo de validación de actas finalizado');
             }
         }
@@ -246,7 +247,7 @@ class ActaController extends Controller
             if (date('Y-m-d') > '2025-03-03') {
                // return response(['message' => 'Proceso de validación finalizada'], 403);
             }
-            if (!config('settings.actas_validables')) {
+            if (!ActaValidacionAutorizacion::permiteValidacionDocente($curso_programado->CursoProgramado, $curso_programado->Semestre)) {
                 return abort(403, 'No puede acceder, periodo de validación de actas finalizado');
             }
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
@@ -365,6 +366,13 @@ class ActaController extends Controller
             $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
             $pdf->save('res/actas/' . $codigo . '.pdf', true);
         });
+
+        if (guard() == 'docente') {
+            ActaValidacionAutorizacion::consumir(
+                $curso_programado->CursoProgramado,
+                $curso_programado->Semestre
+            );
+        }
 
         return response(['message' => 'Finalizado', 200]);
     }

@@ -88,6 +88,10 @@ Route::group(['middleware' => ['auth:admin']], function () {
         ->name('escuelas.preactas_pendientes.index');
     Route::get('escuela/{escuela}/preactas-pendientes', 'Web\Escuela\PreactasPendientesController@index')
         ->name('escuela.preactas_pendientes.index');
+    Route::post('escuela/{escuela}/preactas-pendientes/{cursoProgramado}/autorizar', 'Web\Escuela\PreactasPendientesController@autorizar')
+        ->name('escuela.preactas_pendientes.autorizar');
+    Route::delete('escuela/{escuela}/preactas-pendientes/{cursoProgramado}/autorizar', 'Web\Escuela\PreactasPendientesController@revocar')
+        ->name('escuela.preactas_pendientes.revocar');
     Route::get('escuelas/validacion_horario', 'Web\Escuela\ValidacionHorarioEscuelasController@index')
         ->name('escuelas.validacion_horario.index');
     Route::get('escuelas/procesos', 'Web\Escuela\EscuelaProcesosController@index')
