@@ -555,6 +555,12 @@ class TrabajadorNotaController extends Controller
                 }
             }
         }
+        
+        $chunks = collect($notas_audit)->chunk(100);
+        foreach ($chunks as $chunk) {
+            NotaAudit::insert($chunk->toArray());
+        }
+        
         return $ids;
     }
 
