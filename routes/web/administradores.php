@@ -84,6 +84,10 @@ Route::group(['middleware' => ['auth:admin']], function () {
         ->name('escuelas.accesos.index');
     Route::get('escuelas/formulas-vencidas', 'Web\Admin\FormulasVencidasReporteController@index')
         ->name('escuelas.formulas_vencidas.index');
+    Route::get('escuelas/preactas-pendientes', 'Web\Admin\PreactasPendientesReporteController@index')
+        ->name('escuelas.preactas_pendientes.index');
+    Route::get('escuela/{escuela}/preactas-pendientes', 'Web\Escuela\PreactasPendientesController@index')
+        ->name('escuela.preactas_pendientes.index');
     Route::get('escuelas/validacion_horario', 'Web\Escuela\ValidacionHorarioEscuelasController@index')
         ->name('escuelas.validacion_horario.index');
     Route::get('escuelas/procesos', 'Web\Escuela\EscuelaProcesosController@index')

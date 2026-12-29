@@ -74,6 +74,11 @@
                     'url' => route('escuelas.formulas_vencidas.index'),
                     'text' => 'Fórmulas vencidas por escuela'
                 ])
+                @include('layouts.nifty3.navigation._sidebar_item', [
+                    'id' => 'escuelas_preactas_pendientes_index',
+                    'url' => route('escuelas.preactas_pendientes.index'),
+                    'text' => 'Preactas no validadas por escuela'
+                ])
             </ul>
         </li>
         <li  class="nav-item has-sub">
