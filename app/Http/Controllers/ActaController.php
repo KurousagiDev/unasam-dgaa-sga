@@ -36,7 +36,7 @@ class ActaController extends Controller
         if (guard() == 'admin') {
             $this->middleware('auth:admin');
         } else {
-            $this->middleware('auth:docente', ['except' => ['index', 'create', 'store', 'destroy']]);
+            $this->middleware('auth:docente');
         }
     }
 
@@ -47,25 +47,62 @@ class ActaController extends Controller
      */
     public function index(Request $request)
     {
-        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        //  dd($semestre);
+        $this->restringirListado();
+
+        $semestre = $this->semestreDesdeRequest($request);
+        $filtro = $this->filtroDesdeRequest($request);
         $cursos_programados = CursoProgramado::programados($semestre)->get();
-        // $cursos_en_actas = Acta::where('semestre', $semestre)->select('curso_programado_id')->get();
-        $cursos_programados = $cursos_programados->load('acta');
-        $docentes = Trabajador::select('NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
-        ->whereIn('Trabajador', $cursos_programados->pluck('TrabajadorTeoria')->toArray())
-        ->with('departamento')
-        ->get();
-        $cursos_programados->map(function ($curso) use ($docentes) {
+        $idsValidados = Acta::where('semestre', $semestre)
+            ->where('aprobado', 1)
+            ->pluck('curso_programado_id')
+            ->unique()
+            ->values();
+        $mapaValidados = array_flip($idsValidados->toArray());
+
+        $total = $cursos_programados->count();
+        $validados = 0;
+        foreach ($cursos_programados as $curso) {
+            if (isset($mapaValidados[$curso->CursoProgramado])) {
+                $validados++;
+            }
+        }
+
+        $cursos_programados = $cursos_programados->filter(function ($curso) use ($filtro, $mapaValidados) {
+            $validado = isset($mapaValidados[$curso->CursoProgramado]);
+            if ($filtro === 'validados') {
+                return $validado;
+            }
+            if ($filtro === 'pendientes') {
+                return !$validado;
+            }
+            return true;
+        })->values();
+
+        $actasPorCurso = $this->actasPreferidasPorCurso($semestre, $cursos_programados->pluck('CursoProgramado'));
+        $trabajadorIds = $cursos_programados->pluck('TrabajadorTeoria')->toArray();
+        $docentes = empty($trabajadorIds)
+            ? collect([])
+            : Trabajador::select('NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
+                ->whereIn('Trabajador', $trabajadorIds)
+                ->with('departamento')
+                ->get();
+        $cursos_programados->map(function ($curso) use ($docentes, $actasPorCurso) {
             $curso->nombre = encode($curso->nombre);
             $curso->nombre_escuela = encode($curso->nombre_escuela);
             $docente = $docentes->whereLoose('Trabajador', $curso->TrabajadorTeoria)->first();
             $curso->docente = encode($docente ? $docente->NombreCompleto : '--');
             $curso->departamento_academico = $docente ? ($docente->departamento ? $docente->departamento->nombre : '-') : '--';
+            $curso->acta = isset($actasPorCurso[$curso->CursoProgramado]) ? $actasPorCurso[$curso->CursoProgramado] : null;
             return $curso;
         });
         return response([
-            'cursos' => $cursos_programados
+            'cursos' => $cursos_programados,
+            'filtro' => $filtro,
+            'totales' => [
+                'todos' => $total,
+                'validados' => $validados,
+                'pendientes' => $total - $validados
+            ]
         ], 200);
     }
 
@@ -76,7 +113,9 @@ class ActaController extends Controller
      */
     public function create(Request $request)
     {
-        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $this->restringirListado();
+
+        $semestre = $this->semestreDesdeRequest($request);
 
         $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
         return view('app.actas.create', compact('semestres', 'semestre'));
@@ -90,13 +129,35 @@ class ActaController extends Controller
      */
     public function store(Request $request)
     {
-        $cursos = CursoProgramado::where('Semestre', config('settings')->semestre)
-            ->select('CursoProgramado as curso_programado_id', 'Semestre as semestre')
-            ->distinct('CursoProgramado')->get()->toArray();
-        Configuracion::activo()->update(['actas' => 1]);
-        Acta::insert($cursos);
+        $this->restringirApertura();
 
-        return back();
+        $semestre = $this->semestreDesdeRequest($request);
+        $existentes = array_flip(Acta::where('semestre', $semestre)->pluck('curso_programado_id')->toArray());
+        $programados = CursoProgramado::where('Semestre', $semestre)
+            ->select('CursoProgramado as curso_programado_id', 'Semestre as semestre')
+            ->distinct('CursoProgramado')
+            ->get()
+            ->toArray();
+
+        $cursos = [];
+        $ahora = Carbon::now()->toDateTimeString();
+        foreach ($programados as $curso) {
+            if (!isset($existentes[$curso['curso_programado_id']])) {
+                $curso['created_at'] = $ahora;
+                $curso['updated_at'] = $ahora;
+                $cursos[] = $curso;
+            }
+        }
+
+        if ($semestre == config('settings')->semestre) {
+            Configuracion::activo()->update(['actas' => 1]);
+        }
+
+        if (!empty($cursos)) {
+            Acta::insert($cursos);
+        }
+
+        return redirect('/actas/create?semestre=' . urlencode($semestre));
     }
 
     /**
@@ -367,6 +428,8 @@ class ActaController extends Controller
      */
     public function destroy($id)
     {
+        $this->restringirApertura();
+
         if (user()->administrador()) {
             DB::connection('sqlsrv')->table('audit.actas_validadas')->insert([
                 'curso_programado_id' => $id,
@@ -435,5 +498,55 @@ class ActaController extends Controller
         return response([
             'message' => 'Finalizado', 'redirect' => $siguiente->curso_programado_id, 'correcto' => $request->get('correcto')
         ], 200);
+    }
+
+    private function semestreDesdeRequest(Request $request)
+    {
+        $semestre = trim((string) $request->get('semestre', ''));
+
+        return $semestre !== '' ? $semestre : config('settings')->semestre;
+    }
+
+    private function filtroDesdeRequest(Request $request)
+    {
+        $filtro = trim((string) $request->get('filtro', 'pendientes'));
+
+        return in_array($filtro, ['todos', 'validados', 'pendientes']) ? $filtro : 'pendientes';
+    }
+
+    private function restringirListado()
+    {
+        if (!user() || guard() != 'admin') {
+            abort(403, 'No puede acceder al listado de actas');
+        }
+    }
+
+    private function restringirApertura()
+    {
+        if (!user() || !user()->administrador()) {
+            abort(403, 'No puede aperturar ni eliminar actas');
+        }
+    }
+
+    private function actasPreferidasPorCurso($semestre, $cursoIds)
+    {
+        $actasPorCurso = [];
+        if ($cursoIds->isEmpty()) {
+            return $actasPorCurso;
+        }
+
+        $actas = Acta::where('semestre', $semestre)
+            ->whereIn('curso_programado_id', $cursoIds->toArray())
+            ->orderBy('id')
+            ->get();
+
+        foreach ($actas as $acta) {
+            $actual = isset($actasPorCurso[$acta->curso_programado_id]) ? $actasPorCurso[$acta->curso_programado_id] : null;
+            if (!$actual || $acta->aprobado || !$actual->aprobado) {
+                $actasPorCurso[$acta->curso_programado_id] = $acta;
+            }
+        }
+
+        return $actasPorCurso;
     }
 }

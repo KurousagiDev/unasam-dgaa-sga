@@ -6,7 +6,8 @@ use App\Acta;
 use App\CursoProgramado;
 use App\Formula;
 use App\Models\Indicadores\ResumenActa;
-use App\Silabo;
+use App\Models\Sga\Silabo;
+use App\Semestre;
 use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
@@ -55,21 +56,36 @@ class ActasController extends Controller
      */
     public function show($semestre)
     {
-        $cursos_programados = CursoProgramado::select(DB::raw('COUNT(*) as total, MAX(CursoProgramado) as maximo, MIN(CursoProgramado) as minimo'))
-            ->where('Semestre', $semestre)
-            //->where('Tipo', '!=', 'H')
-            ->first();
-        $actas_transferidas = Acta::where('semestre', $semestre)->count();
-        $actas_validadas = Acta::where('semestre', $semestre)->where('aprobado', 1)->count();
-        $formulas = Formula::whereBetween('curso_programado_id', [$cursos_programados->minimo, $cursos_programados->maximo])
-            ->select(DB::raw('COUNT(DISTINCT curso_programado_id) as total'))->first();
-        $silabos = Silabo::where('semestre', $semestre)->count();
+        $cursoIds = CursoProgramado::where('Semestre', $semestre)->pluck('CursoProgramado');
+        $cursosProgramados = $cursoIds->count();
+
+        $actasTransferidas = $this->contarCursosDistintos(
+            Acta::where('semestre', $semestre),
+            'curso_programado_id',
+            $cursoIds
+        );
+        $actasValidadas = $this->contarCursosDistintos(
+            Acta::where('semestre', $semestre)->where('aprobado', 1),
+            'curso_programado_id',
+            $cursoIds
+        );
+        $formulas = $this->contarCursosDistintos(
+            Formula::query(),
+            'curso_programado_id',
+            $cursoIds
+        );
+        $silabos = $this->contarCursosDistintos(
+            Silabo::query(),
+            'CursoProgramado',
+            $cursoIds
+        );
+
         $indicadores = (object)[
-            'cursos_programados' => $cursos_programados->total,
-            'actas_validadas' => $actas_validadas,
-            'actas_transferidas' => $actas_transferidas,
+            'cursos_programados' => $cursosProgramados,
+            'actas_validadas' => $actasValidadas,
+            'actas_transferidas' => $actasTransferidas,
             'silabos' => $silabos,
-            'formulas' => $formulas->total
+            'formulas' => $formulas
         ];
 
         ResumenActa::create([
@@ -84,7 +100,35 @@ class ActasController extends Controller
             'usuario_type' => get_class(user()),
             'usuario_id' => user()->getId()
         ]);
-        return view('app.indicadores.actas.show', compact('semestre', 'indicadores'));
+        $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
+
+        return view('app.indicadores.actas.show', compact('semestre', 'indicadores', 'semestres'));
+    }
+
+    /**
+     * Cuenta cursos distintos del semestre que cumplen la consulta.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder $query
+     * @param  string $columna
+     * @param  \Illuminate\Support\Collection $cursoIds
+     * @return int
+     */
+    private function contarCursosDistintos($query, $columna, $cursoIds)
+    {
+        if ($cursoIds->isEmpty()) {
+            return 0;
+        }
+
+        $total = 0;
+        foreach ($cursoIds->chunk(1000) as $chunk) {
+            $total += (int) (clone $query)
+                ->whereIn($columna, $chunk->values()->all())
+                ->select(DB::raw('COUNT(DISTINCT '.$columna.') as total'))
+                ->first()
+                ->total;
+        }
+
+        return $total;
     }
 
     /**
